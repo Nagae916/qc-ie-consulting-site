@@ -4,6 +4,10 @@
   "plugins": ["unused-imports"],
   "overrides": [
     {
+      "files": ["src/data/guides/*.ts"],
+      "rules": { "import/no-anonymous-default-export": ["error", { "allowObject": true }] }
+    },
+    {
       "files": ["content/**/*.mdx"],
       "rules": {
         "no-restricted-syntax": [

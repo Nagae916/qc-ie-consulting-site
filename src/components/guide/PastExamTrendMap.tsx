@@ -66,7 +66,7 @@ type AnswerFrameRule = {
   navigatorDescription: string;
 };
 
-const DATA_PATH = '/data/engineer/past-exam-questions.json';
+import { engineerQuestions as DATA_PATH } from "@/data/exams/routes";
 const PAGE_SIZE = 8;
 
 const answerFrameRules = answerFrameRulesData as AnswerFrameRule[];

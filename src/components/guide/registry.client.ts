@@ -3,6 +3,11 @@
 
 import type React from 'react';
 import dynamic from 'next/dynamic';
+const ReliabilityTimeline = dynamic(() => import('./ReliabilityTimeline'));
+const MachineInterval = dynamic(() => import('./MachineInterval'));
+const WorkshopLight = dynamic(() => import('./MachineInterval').then(module => module.Bulb));
+const TermExample = dynamic(() => import('./TermExample'));
+import TermLink from './TermLink';
 import GuideQuiz from './GuideQuiz';
 import EngineeringLearningMap from './EngineeringLearningMap';
 import IssueDecompositionMatrix from './IssueDecompositionMatrix';
@@ -10,7 +15,7 @@ import AnswerStructureBuilder from './AnswerStructureBuilder';
 import FirstExamRoadmap from './FirstExamRoadmap';
 import SecondExamRoadmap from './SecondExamRoadmap';
 import StatLearningMap from './StatLearningMap';
-import QcLearningMap from './QcLearningMap';
+const QcLearningMap = dynamic(() => import('./QcLearningMap'));
 const DescriptiveStatsExplorer = dynamic(() => import('./DescriptiveStatsExplorer'), { ssr: false });
 const DSQuizTrainer = dynamic(() => import('./DSQuizTrainer'), { ssr: false });
 const EngineerKeywordMap = dynamic(() => import('./EngineerKeywordMap'), { ssr: false });
@@ -60,6 +65,11 @@ const asDefault = async <T extends Record<string, any>>(
  * - dynamic import は SSR 無効（{ ssr:false }）
  */
 export const GUIDE_COMPONENTS = {
+  TermLink,
+  ReliabilityTimeline,
+  MachineInterval,
+  WorkshopLight,
+  TermExample,
   GuideQuiz,
   EngineeringLearningMap,
   IssueDecompositionMatrix,

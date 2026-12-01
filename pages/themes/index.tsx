@@ -1,3 +1,4 @@
+import { siteIdentity } from "@/data/n-ie-lab";
 import Link from "next/link";
 
 import { ContentCard } from "@/components/site/ContentCard";
@@ -22,7 +23,7 @@ export default function ThemesIndexPage() {
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "N-IE Lab 4つの専門領域",
+          name: `${siteIdentity.name} 4つの専門領域`,
           url: "https://n-ie-qclab.com/themes",
         }}
       />

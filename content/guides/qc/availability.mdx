@@ -1,0 +1,102 @@
+---
+title: "アベイラビリティ"
+description: "必要な時間のうち、設備を使える状態にあった時間の割合です。包装機の運転記録から求め方を学びます。"
+exam: qc
+slug: availability
+status: published
+layout: glossary
+tags: ["信頼性", "保全", "Availability／可用性"]
+---
+
+**アベイラビリティ（Availability／可用性）** とは、設備が必要だった時間のうち、**その設備を有効に使える状態にあった時間の割合**です。実際に生産した時間ではなく、必要なときに設備が機能を果たせる状態だったかを見ます。
+
+<aside className="factory-blackboard">
+  <strong>必要な時間のうち、どれだけ設備を使えるか</strong>
+  <p>故障の頻度を下げて稼働を長くするか、故障後の復旧を早めて停止を短くするか。どちらも、必要な時間のうち設備を使える割合を高める方法です。</p>
+</aside>
+
+<MachineInterval measure="availability" />
+
+<span id="使用シーン" />
+
+<h2 id="図で理解する">具体例：包装機の運転記録から計算してみる</h2>
+
+生産計画を立てる前に、ある包装機の運転履歴（全1,020時間）を振り返ります。この間は設備が必要で、2回の故障修復を除いて包装機を使える状態でした。
+
+<ReliabilityTimeline measure="availability" />
+
+<h2 id="計算と結果の読み方">数値計算の手順</h2>
+
+必要だった1,020時間のうち、使えたのは1,000時間です。停止にこの故障修復だけを含めると、1サイクルの平均時間に占める平均稼働時間からも求められます。この例では稼働・停止を同じ2サイクルから平均しているため、記録全体の割合と一致します。
+
+<div className="factory-equation">
+  <span className="factory-equation-name">アベイラビリティ</span>
+  <div className="maintenance-formula">
+
+$$
+=\!\frac{\mathrm{MTBF}}{\mathrm{MTBF}\!+\!\mathrm{MTTR}}
+$$
+
+  </div>
+</div>
+
+包装機の記録では、平均故障間隔が500時間、平均修復時間が10時間です。
+
+<div className="maintenance-formula">
+
+$$
+\frac{500}{500+10}\approx98.04\%
+$$
+
+</div>
+
+<section className="factory-exercise" aria-labelledby="availability-practice">
+  <h3 id="availability-practice">計算例題｜別の設備で試す</h3>
+  <p>平均故障間隔（MTBF）が180時間、平均修復時間（MTTR）が20時間の設備があります。修復以外に停止がない場合、アベイラビリティは何%ですか。</p>
+  <details>
+    <summary>解き方を見る</summary>
+
+$$
+\begin{gathered}
+\frac{180}{180+20}\\
+=90\%
+\end{gathered}
+$$
+
+    <p>1サイクルの平均は200時間。そのうち使える180時間を、200時間で割ります。</p>
+  </details>
+</section>
+
+<aside className="factory-blackboard">
+  <h3 id="次に見るページ"><WorkshopLight lit={true} />現場の判断ポイント</h3>
+  <p>故障が多いなら、部品や運転条件を調べ、故障の頻度を下げます。復旧に時間がかかるなら、作業を分けて時間のかかる手順を見直します。</p>
+</aside>
+
+対策後は定期点検や部品待ちを含めるかをそろえて比較します。<TermLink term="生産計画" />で稼働を見積もるときも、停止の集計条件を確かめます。
+
+- [MTBFを500時間に固定し、修復が早まる効果を試す](/guides/qc/mttr#試して確かめる修復を早めると稼働率はどう変わるか)
+- [MTBFとMTTRの両方を変え、目標99%に必要な修復時間を調べる](/tools/availability-simulator)
+
+<details>
+<summary>補助演習｜時間と割合の計算</summary>
+
+<GuideQuiz title="補助演習｜時間と割合の計算" questions={[
+  {
+    level: "basic",
+    question: "包装機が必要だった1,020時間のうち、使える状態だったのは1,000時間でした。この記録から分かるアベイラビリティは約何%ですか。",
+    choices: ["1.96%", "98.04%", "100%"],
+    answer: 1,
+    explanation: "正解は98.04%です。図の稼働2区間を足した1,000時間を、修復も含む全1,020時間で割ります。1.96%は使えなかった時間の割合です。"
+  },
+  {
+    level: "standard",
+    question: "修復だけが停止要因のモデルで、MTBFを500時間に固定し、MTTRを10時間から5時間にするとどうなりますか。",
+    choices: ["約99.01%に上がる", "約98.04%のまま", "約50%に下がる"],
+    answer: 0,
+    explanation: "モデルでは500時間を505時間で割ります。故障するまでの稼働時間は変えず、修復で使えない時間だけを短くした試算です。"
+  }
+]} />
+
+</details>
+
+出典：[NASA「Availability」](https://www.nasa.gov/wp-content/uploads/2023/11/160727.1-availability-what-is-it.pdf)。包装機の数値は学習用の例です。

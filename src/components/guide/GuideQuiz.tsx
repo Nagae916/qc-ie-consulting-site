@@ -15,15 +15,14 @@ type Props = {
   questions: QuizQuestion[];
 };
 
-export default function GuideQuiz({ title = '理解度チェック', questions }: Props) {
+export default function GuideQuiz({ title = '今回の復習クイズ', questions }: Props) {
   const [selected, setSelected] = useState<Record<number, number>>({});
 
   return (
     <section className="guide-quiz" aria-label={title}>
       <div className="guide-quiz__header">
-        <p className="guide-kicker">CHECK</p>
         <h2>{title}</h2>
-        <p>最後に2問だけ確認しましょう。選択すると、正誤と短い解説が表示されます。</p>
+        <p>選択すると、正誤と短い解説が表示されます。</p>
       </div>
 
       <div className="guide-quiz__list">
@@ -55,6 +54,7 @@ export default function GuideQuiz({ title = '理解度チェック', questions }
                     <button
                       type="button"
                       key={choice}
+                      aria-pressed={isChosen}
                       className={stateClass}
                       onClick={() => setSelected((prev) => ({ ...prev, [qi]: ci }))}
                     >
@@ -63,12 +63,12 @@ export default function GuideQuiz({ title = '理解度チェック', questions }
                   );
                 })}
               </div>
-              {answered ? (
+              <div aria-live="polite">{answered ? (
                 <div className={correct ? 'guide-quiz__answer is-correct' : 'guide-quiz__answer is-wrong'}>
                   <strong>{correct ? '正解です' : 'もう一歩です'}</strong>
                   <p>{q.explanation}</p>
                 </div>
-              ) : null}
+              ) : null}</div>
             </div>
           );
         })}

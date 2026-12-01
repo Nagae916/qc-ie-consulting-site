@@ -73,8 +73,10 @@ function runScript(script, capture = false) {
 }
 
 const before = snapshot();
+execFileSync(process.execPath, ['scripts/test-keyword-data.cjs'], {stdio:'inherit'});
 
 for (const script of [
+  'validate:data',
   'test:frontmatter',
   'check:source-format',
   'check:frontmatter',
@@ -107,8 +109,9 @@ if (mode === 'ci') {
   const buildOutput = runScript('build:next', true);
   const pageMatches = [...buildOutput.matchAll(/Generating static pages \((?:\d+\/)?(\d+)\)/g)];
   const pageCount = pageMatches.length ? Number(pageMatches.at(-1)[1]) : NaN;
-  if (pageCount !== 266) {
-    console.error(`Expected 266 generated static pages, received ${String(pageCount)}.`);
+  const expectedPages=270+require('../src/data/.catalog/standalone.json').length;
+  if (pageCount !== expectedPages) {
+    console.error(`Expected ${expectedPages} generated static pages, received ${String(pageCount)}.`);
     process.exit(1);
   }
 
@@ -139,6 +142,8 @@ if (mode === 'ci') {
     runScript(script);
   }
   console.log(`Build baseline OK: staticPages=${pageCount}, guideFirstLoadJs=${guideFirstLoadKb}kB.`);
+  execFileSync(process.execPath, ['scripts/validate-glossary-output.cjs'], {stdio:'inherit'});
+  execFileSync(process.execPath, ['scripts/check-keyword-routes.cjs'], {stdio:'inherit'});
 }
 
 compareSnapshots(before, snapshot());

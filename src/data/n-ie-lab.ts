@@ -35,10 +35,11 @@ export type ThemeDefinition = {
 };
 
 export const siteIdentity = {
-  name: "N-IE Lab",
+  name: "トリノメ 経営工学図解ラボ",
   domain: "n-ie-qclab.com",
   siteUrl: "https://n-ie-qclab.com",
-  message: "ものづくりは、仕組みが見えるともっと面白い。",
+  message: "経営工学の全体を、目で見て理解する。",
+  learningSummary: "ものづくりを図解で学ぶ経営工学ラボ",
   subMessage:
     "品質、生産、データ、組織。製品が生まれ、安定して届けられるまでを、経営工学の視点から読み解きます。",
   description:
@@ -46,11 +47,10 @@ export const siteIdentity = {
 } as const;
 
 export const primaryNavigation = [
-  { label: "専門領域", href: "/themes" },
-  { label: "ケース", href: "/cases" },
-  { label: "ツール", href: "/tools" },
+  { label: "キーワード索引", href: "/guides/engineer/keywords#term-index" },
   { label: "資格学習", href: "/learn" },
-  { label: "N-IE Labについて", href: "/about" },
+  { label: "ツール・ケース", href: "/#home-practice" },
+  { label: "ラボについて", href: "/about" },
 ] as const;
 
 export const manufacturingQuestions = [
@@ -419,27 +419,10 @@ export const supportingInformationAreas = [
 ] as const;
 
 export const homeLearningGuides = [
-  {
-    eyebrow: "ケースから学ぶ",
-    title: "実績ゼロから、品質規格をどう決めるか",
-    description: "要求、試作結果、工程リスクから、暫定規格と見直し条件を組み立てます。",
-    href: "/cases/quality-standard-before-production",
-    action: "判断過程を見る",
-  },
-  {
-    eyebrow: "操作して確かめる",
-    title: "管理図ツール",
-    description: "工程の安定状態と異常の兆候を、サンプルデータで確かめます。",
-    href: "/tools/control-chart",
-    action: "管理図を試す",
-  },
-  {
-    eyebrow: "知識をつなぐ",
-    title: "工程能力",
-    description: "規格と工程のばらつきから、安定して作れる状態かを判断します。",
-    href: "/guides/engineer/process-capability",
-    action: "工程能力を学ぶ",
-  },
+  {sample:3, heading:"図解", title:"アベイラビリティの基本", description:"包装機の記録から、設備を使える時間の割合を読む。", href:"/guides/qc/availability"},
+  {sample:1, heading:"ツール", title:"管理図ツール", description:"測定値の推移から、工程の変化を見つける。", href:"/tools/control-chart"},
+  {sample:2, heading:"シミュレーター", title:"可用性シミュレーター", description:"故障間隔と修復時間を変えて、可用性を比べる。", href:"/tools/availability-simulator"},
+  {sample:0, heading:"実務ケース", title:"実績ゼロから、品質規格をどう決めるか", description:"試作結果を根拠に、暫定規格と見直し条件を決める。", href:"/cases/quality-standard-before-production"},
 ] as const;
 
 export const homeToolHrefs = [
@@ -492,7 +475,7 @@ export const homeCtas = [
   },
   {
     title: "ケースとプロフィールを見る",
-    description: "判断の進め方と、N-IE Labが扱う専門領域を確認します。",
+    description: "判断の進め方と、当ラボが扱う専門領域を確認します。",
     href: "/cases",
   },
   {

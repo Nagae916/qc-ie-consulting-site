@@ -1,3 +1,4 @@
+import { siteIdentity } from "@/data/n-ie-lab";
 import { ContentCard } from "@/components/site/ContentCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { SiteMeta } from "@/components/site/SiteMeta";
@@ -13,7 +14,7 @@ export default function CasesIndexPage() {
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "N-IE Lab ケースから学ぶ",
+          name: `${siteIdentity.name} ケースから学ぶ`,
           url: "https://n-ie-qclab.com/cases",
         }}
       />

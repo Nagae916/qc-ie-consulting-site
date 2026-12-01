@@ -3,7 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const EXPECTED_PRERENDER_ROUTES = 249;
+const standalonePaths = require('../src/data/.catalog/standalone.json');
+const EXPECTED_PRERENDER_ROUTES = 253 + standalonePaths.length;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -24,6 +25,9 @@ function main() {
   const pageData = {};
 
   if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
+  for (const slug of ['mttr', 'mtbf', 'mttf', 'availability']) {
+    if (!routes.includes('/guides/qc/' + slug)) failures.push('missing reliability guide: ' + slug);
+  }
   if (routes.includes(DRAFT_ROUTE)) failures.push(`draft route generated=${DRAFT_ROUTE}`);
 
   for (const slug of REVIEW_SLUGS) {
@@ -51,7 +55,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 266,
+    staticPageBaseline: 270 + standalonePaths.length,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

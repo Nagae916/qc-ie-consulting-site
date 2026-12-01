@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">
+  <defs>
+    <pattern id="paper" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#afc1b5" stroke-width=".7"/></pattern>
+    <g id="sheet"><rect width="100" height="70" fill="#f8f8ed"/><rect width="100" height="70" fill="url(#paper)"/></g>
+  </defs>
+  <symbol id="sample-0" viewBox="0 0 100 70"><use href="#sheet"/><path d="M19 51V19H74L82 27V51Z" fill="#fcfbef" stroke="#31574d" stroke-width="2"/><path d="M26 28H55M26 34H46M26 42H68" stroke="#557166" stroke-width="2"/><path d="M60 30l5 5 10-13" stroke="#996828" stroke-width="3" fill="none"/></symbol>
+  <symbol id="sample-1" viewBox="0 0 100 70"><use href="#sheet"/><path d="M11 21H90M11 49H90" stroke="#a55e45" stroke-dasharray="4 3"/><path d="M11 35H90" stroke="#809488"/><path d="M12 41l11-10 12 6 12-7 12 8 12-6 12-18" fill="none" stroke="#225649" stroke-width="2.5"/><circle cx="83" cy="14" r="3" fill="#a55e45"/></symbol>
+  <symbol id="sample-2" viewBox="0 0 100 70"><use href="#sheet"/><path d="M16 24H84M16 46H84" stroke="#31574d" stroke-width="3"/><g fill="#e7bd64" stroke="#31574d" stroke-width="2"><rect x="53" y="17" width="9" height="14"/><rect x="30" y="39" width="9" height="14"/></g></symbol>
+  <symbol id="sample-3" viewBox="0 0 100 70"><use href="#sheet"/><g fill="#35685a"><rect x="10" y="24" width="32" height="15"/><rect x="47" y="24" width="35" height="15"/></g><path d="M42 24h5v15h-5zm40 0h7v15h-7z" fill="#ac6449"/><path d="M10 44v4h79v-4" fill="none" stroke="#546b60"/></symbol>
+  <symbol id="mini-3" viewBox="0 0 200 56"><rect width="200" height="56" fill="#f3f7ef"/><rect width="200" height="56" fill="url(#paper)"/><rect x="12" y="20" width="176" height="16" fill="#447363"/><path d="M95 20v16m92-16v16" stroke="#a55231" stroke-width="2"/><path d="M12 40v3h176v-3" stroke="#44625c" fill="none"/></symbol>
+  <symbol id="mini-1" viewBox="0 0 200 56"><rect width="200" height="56" fill="#f2f6f7"/><rect width="200" height="56" fill="url(#paper)"/><path d="M12 15h176M12 44h176" stroke="#9b593a" stroke-dasharray="4 3"/><path d="M12 30h176" stroke="#8aada3"/><path d="m14 34 18-9 20 10 19-8 19 4 20-10 18 14 19-9 18 4 19-22" fill="none" stroke="#1e5e50" stroke-width="2.5"/><circle cx="184" cy="8" r="4" fill="#a55231" stroke="#fff"/></symbol>
+</svg>

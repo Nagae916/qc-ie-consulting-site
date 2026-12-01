@@ -1,8 +1,16 @@
+import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
+import dynamic from "next/dynamic";
+import termStyle from "@/components/guide/TermGuide.module.css";
+import { themes, indexHref, displayTerm, termCategories, themeTags, processTags, glossaryIndexHref, toIndexItem, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
+import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
+import { indexRows, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
+import { pageLessons } from "@/lib/keyword-detail";
+import { DomainIcon } from "@/components/site/DomainIcon";
 import Link from "next/link";
 import * as React from "react";
 import { allGuides, type Guide } from "contentlayer/generated";
-import { useMDXComponent } from "next-contentlayer2/hooks";
+import { getMDXComponent } from "next-contentlayer2/hooks";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -16,10 +24,13 @@ import rehypeStringify from "rehype-stringify";
 
 import { GUIDE_COMPONENTS, type GuideComponentMap } from "@/components/guide/registry.client";
 import { SiteMeta } from "@/components/site/SiteMeta";
-import { isPublishedGuideStatus, normalizeGuideStatus } from "@/lib/frontmatter-normalization";
+import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
+
+const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
+const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 
 type ExamKey = "qc" | "stat" | "engineer";
-type GuideStatus = "published" | "draft" | "planned" | "needs-review" | "wip";
+type GuidePageData = Pick<Guide,"title"|"exam"|"slug"|"description"|"layout"|"version"> & {_raw:{flattenedPath:string}};
 type KnowledgeRelationKind = "prerequisite" | "together" | "application";
 type KnowledgeRelation = {
   relation: KnowledgeRelationKind;
@@ -57,22 +68,6 @@ const THEME: Record<ExamKey, { accent: string; link: string; title: string; bord
   },
 };
 
-const statusLabels: Record<GuideStatus, string> = {
-  published: "公開済み",
-  draft: "下書き",
-  planned: "準備中",
-  "needs-review": "要レビュー",
-  wip: "作成中",
-};
-
-const statusClasses: Record<GuideStatus, string> = {
-  published: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  draft: "bg-slate-50 text-slate-700 border-slate-200",
-  planned: "bg-amber-50 text-amber-800 border-amber-200",
-  "needs-review": "bg-rose-50 text-rose-800 border-rose-200",
-  wip: "bg-sky-50 text-sky-800 border-sky-200",
-};
-
 const knowledgeRelationLabels: Record<KnowledgeRelationKind, string> = {
   prerequisite: "先に理解する",
   together: "併せて理解する",
@@ -103,7 +98,7 @@ const toExamKey = (v: unknown): ExamKey | null => {
   return null;
 };
 
-function stablePath(g: Guide): { exam: ExamKey; slug: string; url: string } {
+function stablePath(g: GuidePageData): { exam: ExamKey; slug: string; url: string } {
   const raw = String(g._raw?.flattenedPath ?? "");
   const parts = raw.split("/");
   const rawExam = parts[1] ?? "";
@@ -152,16 +147,23 @@ export const getStaticPaths: GetStaticPaths = async () => {
       return true;
     })
     .map(({ exam, slug }) => ({ params: { exam, slug } }));
+  for(const href of standalonePaths){
+    const [, ,exam,slug]=href.split("/");
+    if(!slug || exam!=="engineer" || allGuides.some(g=>stablePath(g).url===href)) throw new Error("Conflicting standalone keyword (including drafts): "+href);
+    paths.push({params:{exam,slug}});
+  }
   return { paths, fallback: false };
 };
 
 export const getStaticProps: GetStaticProps<{
-  guide: Guide;
+  guide: GuidePageData;
   exam: ExamKey;
   mdxCode: string | null;
   html: string | null;
   publishedYmd: string;
   updatedYmd: string;
+  termIndex?: TermIndexItem[];
+  pageTerms?: TermDetail[];
   relatedKnowledge: KnowledgeRelation[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
@@ -175,7 +177,16 @@ export const getStaticProps: GetStaticProps<{
       return exam === examParam && slug.toLowerCase() === slugParam;
     }) ?? null;
 
-  if (!guide) return { notFound: true };
+  const pathname="/guides/"+examParam+"/"+slugParam;
+  if(!guide && !standalonePaths.includes(pathname)) return {notFound:true};
+  const lessons=await pageLessons(pathname);
+  const pageTerms=lessons.map(item=>item.term);
+  if(!guide){
+    const summary=keywordsSummary.find(item=>item.href===pathname);
+    const body=lessons.find(item=>item.term.href===pathname)?.body;
+    if(!summary || !body) throw new Error("Missing standalone guide: "+pathname);
+    return {props:{guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:await mdToHtml(body),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+  }
 
   const mdxCode = (guide as { body?: { code?: string } })?.body?.code ?? null;
   const html = mdxCode ? null : await mdToHtml(guide.body.raw);
@@ -197,7 +208,11 @@ export const getStaticProps: GetStaticProps<{
     publishedUrls,
   );
 
-  return { props: { guide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
+  const isIndex = guide.url==="/guides/engineer/keywords";
+  const {title,exam,slug,description,layout,version,_raw} = guide;
+  const pageGuide = isIndex ? {title,exam,slug,description:description??"",layout:layout??"",version,_raw} : guide;
+  const indexProps = isIndex ? {termIndex:indexRows.map(toIndexItem)} : pageTerms.length ? {pageTerms} : {};
+  return { props: { ...indexProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
 };
 
 export default function GuidePage({
@@ -208,15 +223,31 @@ export default function GuidePage({
   publishedYmd,
   updatedYmd,
   relatedKnowledge,
+  termIndex,
+  pageTerms,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const theme = THEME[exam];
   const { url } = stablePath(guide);
   const guideMeta = guide as { slug?: unknown; description?: unknown; version?: unknown; status?: unknown; layout?: unknown };
-  const status = normalizeGuideStatus(guideMeta.status);
+  const lessonLayout = ["/guides/qc/mttr", "/guides/qc/mtbf", "/guides/qc/mttf", "/guides/qc/availability", "/guides/engineer/control-chart", "/guides/engineer/qfd", "/guides/engineer/bom"].includes(url);
+  useTermReturnFocus(url);
+  const [fragment,setFragment]=React.useState("");
+  React.useEffect(()=>{
+    function read(){setFragment(termLocationFragment(location.hash))}
+    read();window.addEventListener("hashchange",read);return ()=>window.removeEventListener("hashchange",read);
+  },[url]);
+  const pageTerm = pageTerms?.find(t=>t.href===url);
+  const selectedTerm = pageTerms?.find(t=>t.href===url+"#"+fragment) ?? pageTerm;
+  const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
+  const crumbs = term ? [
+    ["ホーム","/"],["用語索引",indexHref()],
+    [termCategories[term.category],glossaryIndexHref({category:term.category})],[displayTerm(term.label),term.href]
+  ] : null;
+  const legacyExamHref=exam==="qc"?indexHref("quality","qms"):`/guides/${exam}`;
   const description = typeof guideMeta.description === "string" ? guideMeta.description : "";
   const isEditorialLearning = guideMeta.layout === "editorial-learning";
 
-  const MDX = useMDXComponent(mdxCode || "");
+  const MDX = React.useMemo(()=>mdxCode ? getMDXComponent(mdxCode) : ()=>null,[mdxCode]);
   const components = React.useMemo(() => GUIDE_COMPONENTS as GuideComponentMap, []);
   const jsonLd = [
     {
@@ -226,17 +257,17 @@ export default function GuidePage({
       description,
       datePublished: publishedYmd || undefined,
       dateModified: updatedYmd || undefined,
-      author: { "@type": "Organization", name: "N-IE Lab" },
-      publisher: { "@type": "Organization", name: "N-IE Lab" },
+      author: { "@type": "Organization", name: siteIdentity.name },
+      publisher: { "@type": "Organization", name: siteIdentity.name },
       mainEntityOfPage: `https://n-ie-qclab.com${url}`,
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
+      itemListElement: crumbs ? crumbs.map(([name,href],i)=>({"@type":"ListItem",position:i+1,name,item:"https://n-ie-qclab.com"+href})) : [
         { "@type": "ListItem", position: 1, name: "ホーム", item: "https://n-ie-qclab.com/" },
         { "@type": "ListItem", position: 2, name: "ガイド", item: "https://n-ie-qclab.com/guides" },
-        { "@type": "ListItem", position: 3, name: EXAM_LABEL[exam], item: `https://n-ie-qclab.com/guides/${exam}` },
+        { "@type": "ListItem", position: 3, name: EXAM_LABEL[exam], item: "https://n-ie-qclab.com"+legacyExamHref },
         { "@type": "ListItem", position: 4, name: guide.title, item: `https://n-ie-qclab.com${url}` },
       ],
     },
@@ -249,7 +280,7 @@ export default function GuidePage({
         <div className="mx-auto max-w-6xl px-4 pt-6">
           <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />
           <p className="text-xs leading-5 text-slate-500" suppressHydrationWarning>
-            {statusLabels[status]}
+
             {updatedYmd ? ` / 更新 ${updatedYmd}` : ""}
             {guideMeta.version ? ` / v${String(guideMeta.version)}` : ""}
           </p>
@@ -261,7 +292,7 @@ export default function GuidePage({
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main className={`mx-auto max-w-3xl px-4 py-8 ${lessonLayout ? termStyle.maintenance : ""}`}>
       <SiteMeta
         title={guide.title}
         description={description}
@@ -270,24 +301,32 @@ export default function GuidePage({
         jsonLd={jsonLd}
       />
 
-      <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />
+      {crumbs ? <nav aria-label="パンくず" className="mb-4 flex flex-wrap gap-x-2 text-sm leading-6">{crumbs.map(([name,href],i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true">›</span>}{i===crumbs.length-1?<span aria-current="page">{name}</span>:<a href={href} className="text-teal-800 underline">{name}</a>}</React.Fragment>)}</nav> : <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />}
 
-      <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />
-      <h1 className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{guide.title}</h1>
+      {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
+      <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : undefined} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
-        <StatusBadge status={status} />
+        {term && <nav aria-label="用語の分類" className={lessonLayout ? termStyle.tags : "flex flex-wrap gap-x-3 gap-y-1 text-sm text-teal-800 underline"}>
+          <a data-primary href={glossaryIndexHref({category:term.category})}>{termCategories[term.category]}</a>
+          {term.themeTags.map(tag=><a key={tag} href={glossaryIndexHref({tag})}>{themeTags[tag]}</a>)}
+          {term.processTags.map(process=><a key={process} href={glossaryIndexHref({process})}>{processTags[process]}</a>)}
+          {term.theme && <a href={indexHref(term.field,term.theme)}>{themes[term.theme]!.name}</a>}
+        </nav>}
         <span suppressHydrationWarning>{updatedYmd ? `更新: ${updatedYmd}` : ""}</span>
         {guideMeta.version ? <span className="ml-2">v{String(guideMeta.version)}</span> : null}
       </div>
 
-      <article className="prose prose-neutral mt-6 max-w-none">
+      {termIndex && <WorkshopTermIndex entries={termIndex} />}
+      {termIndex && <details className="mt-6"><summary className="cursor-pointer font-bold">技術士学習の既存テーマ別・答案用途別一覧</summary><article className="prose mt-4 max-w-none"><MDX components={components} /></article></details>}
+      {!termIndex && <article className={`prose prose-neutral mt-6 max-w-none ${(lessonLayout || term?.theme==="reliability") ? termStyle.lesson : ""} ${guideMeta.layout==="glossary" ? termStyle.glossary : ""}`}>
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
-      </article>
+      </article>}
 
+      {term && <GlossaryStudy key={term.termId} term={term} />}
       <KnowledgeRelations items={relatedKnowledge} />
 
-      <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />
+      {!term && !termIndex && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
     </main>
   );
 }
@@ -323,20 +362,12 @@ function Breadcrumb({ exam, title, themeLink }: { exam: ExamKey; title: string; 
         ガイド
       </Link>
       <span aria-hidden="true"> / </span>
-      <Link href={`/guides/${exam}`} className={`underline ${themeLink}`}>
+      <Link href={exam==="qc"?indexHref("quality","qms"):`/guides/${exam}`} className={`underline ${themeLink}`}>
         {EXAM_LABEL[exam]}
       </Link>
       <span aria-hidden="true"> / </span>
       <span className="text-gray-700">{title}</span>
     </nav>
-  );
-}
-
-function StatusBadge({ status }: { status: GuideStatus }) {
-  return (
-    <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${statusClasses[status]}`}>
-      {statusLabels[status]}
-    </span>
   );
 }
 
@@ -364,7 +395,7 @@ function GuideBackLinks({
     },
     {
       title: "トップページへ戻る",
-      description: "N-IE Labの入口へ戻る",
+      description: "当ラボの入口へ戻る",
       href: "/",
     },
   ];

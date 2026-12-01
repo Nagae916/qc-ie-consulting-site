@@ -47,3 +47,6 @@ Thumbs.db
 qc-ie-consulting-site.old/
 qc-ie-consulting-site/
 on
+
+# Built from the per-keyword data modules by validate:data
+/src/data/.catalog/

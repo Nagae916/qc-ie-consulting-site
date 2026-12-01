@@ -20,21 +20,7 @@ const EXAM_DESCRIPTION: Record<ExamKey, string> = {
   engineer: "技術士第二次試験、経営工学、生産管理、QMS改善を学ぶためのガイド一覧です。",
 };
 
-const statusLabels: Record<GuideStatus, string> = {
-  published: "公開済み",
-  draft: "下書き",
-  planned: "準備中",
-  "needs-review": "要レビュー",
-  wip: "作成中",
-};
 
-const statusClasses: Record<GuideStatus, string> = {
-  published: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  draft: "bg-slate-50 text-slate-700 border-slate-200",
-  planned: "bg-amber-50 text-amber-800 border-amber-200",
-  "needs-review": "bg-rose-50 text-rose-800 border-rose-200",
-  wip: "bg-sky-50 text-sky-800 border-sky-200",
-};
 
 const THEME: Record<
   ExamKey,
@@ -295,7 +281,7 @@ export default function ExamIndex({ exam, guides }: InferGetStaticPropsType<type
         </section>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleThemeGuides.map(({ id, href, tags, updatedYmd, title, description, section, status }) => (
+          {visibleThemeGuides.map(({ id, href, tags, updatedYmd, title, description, section }) => (
             <article key={id} className={`rounded-2xl border bg-white shadow-sm ${t.border}`}>
               <div className={`h-1 w-full rounded-t-2xl ${t.accent}`} />
               <div className="p-5">
@@ -303,11 +289,9 @@ export default function ExamIndex({ exam, guides }: InferGetStaticPropsType<type
                   <Link href={href} className={`${t.title} hover:underline`}>{title}</Link>
                 </h2>
 
-                {(section || tags.length > 0 || status) && (
+                {(section || tags.length > 0) && (
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${statusClasses[status]}`}>
-                      {statusLabels[status]}
-                    </span>
+
                     {section && (
                       <span className={`inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
                         {section}
@@ -449,9 +433,7 @@ function AuxiliaryLinks({ title, description, items, themeLink }: { title: strin
           <Link key={item.href} href={item.href} className="rounded-xl border border-slate-200 p-4 hover:border-slate-400">
             <span className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-500">{classificationLabels[item.classification]}</span>
-              <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${statusClasses[item.status]}`}>
-                {statusLabels[item.status]}
-              </span>
+
             </span>
             <span className={`mt-1 block text-sm font-bold ${themeLink}`}>{item.title}</span>
           </Link>

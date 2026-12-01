@@ -1,0 +1,31 @@
+.lesson{color:#203b38;line-height:1.85;font-size:1rem}.lesson p,.lesson table,.lesson figure{margin-block:.85rem}.lesson h2{margin:2rem 0 .65rem;border-top:1px solid #a5bab1;padding-top:1rem;font:700 1.4rem/1.5 "Yu Mincho",serif}.lesson [id]{scroll-margin-top:6rem}.lesson a{text-decoration:underline;text-underline-offset:.2em;color:#165e55}.lesson table{width:100%;border-collapse:collapse}.lesson th,.lesson td{padding:.5rem;border:1px solid #b6c9bf}.lesson th{background:#edf4f0}.lesson :global(.term-figure){padding:1rem;border-block:1px solid #9bafa6;background:#f6f8f4}.lesson figcaption{margin-top:.65rem;font-size:.95rem}.lesson :global(.term-timeline){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;text-align:center;line-height:1.55}.lesson :global(.term-timeline) span,.lesson :global(.term-timeline) strong{align-self:stretch;padding:.45rem .1rem;background:#d6e9e0}.lesson :global(.term-timeline) strong{background:#ffedc3;border:2px solid #906b32}.lesson :global(.term-tree) ul{margin:.35rem 0 .35rem 1rem;border-left:2px solid #688779;padding-left:1.3rem;list-style:none}.lesson :global(.term-tree) li{position:relative}.lesson :global(.term-tree) li:before{content:"";position:absolute;left:-1.3rem;width:1rem;top:.85em;border-top:2px solid #688779}
+.lesson :global(.maintenance-formula .katex-html) {
+  white-space: normal;
+}
+.maintenance > h1 {font:700 1.875rem/1.35 "Yu Mincho","Hiragino Mincho ProN",serif;color:#203d36;margin:1.35rem 0 1rem;letter-spacing:0}
+.maintenance > h1 {text-wrap:balance}
+.tags {display:flex;flex-wrap:wrap;gap:.4rem}
+.tags a {display:inline-flex;align-items:center;padding:.26rem .6rem;min-height:2rem;color:#205d53;background:#faf9f4;border:1px solid #497a6c;font-size:.88rem;text-decoration:none}
+.tags a[data-primary] {background:#dfede6;font-weight:700;border-bottom-width:2px}
+.tags a:hover {text-decoration:underline}
+.maintenance a:focus-visible {outline:3px solid #bd6322;outline-offset:3px}
+.maintenance .lesson h2 {color:#203d36}
+.maintenance .lesson h2 a,.maintenance .lesson h3 a {color:inherit;text-decoration:none}
+.maintenance .lesson h3 {font-size:1.08rem;font-weight:700;margin:.9rem 0 .25rem}
+.maintenance .lesson ul {list-style:disc;padding-left:1.25rem}
+.maintenance .lesson li a {display:inline-block;padding:.25rem 0}
+@media(min-width:760px){.maintenance > h1{font-size:3rem;margin:1.8rem 0 1.25rem}}
+.glossary h2 {border:0;padding:0;margin:1.75rem 0 .6rem}
+.glossary :global(.factory-blackboard) {margin:.9rem 0;padding:.75rem 1rem;background:#23564a;color:#fbf8ef;border-radius:5px}
+.glossary :global(.factory-blackboard) strong {color:#f9d97f}
+.glossary :global(.factory-blackboard) p {margin:.25rem 0 0}
+.glossary :global(.factory-blackboard) p:first-child {margin:0}
+.glossary summary {cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.glossary :global(.factory-equation) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .4rem}
+.glossary :global(.factory-equation-name) {font-family:KaTeX_Main,"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.1em}
+.glossary :global(.factory-equation > .maintenance-formula) {min-width:0}
+.glossary :global(.factory-equation .katex-display) {margin:0}
+.glossary :global(.factory-exercise) {margin:1.15rem 0;padding:.7rem .85rem;background:#fbf8ef;border:1px solid #b9cbbf;border-radius:5px}
+.glossary :global(.factory-exercise h3) {margin:0}
+.glossary :global(.factory-blackboard h3) {display:flex;gap:.5rem;align-items:center;margin:0;color:#fbf8ef}
+.glossary :global(.factory-blackboard h3 svg) {width:1.45rem;height:1.65rem;flex:none}

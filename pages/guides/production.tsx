@@ -33,7 +33,7 @@ const learningAreas = [
     title: "IE・作業改善",
     description: "作業・工程・レイアウトを改善する",
     keywords: [
-      { label: "作業研究", href: "/guides/engineer/work-study" },
+      { label: "作業研究", href: "/guides/engineer/practice-productivity-improvement#使うキーワードを選ぶ" },
       { label: "標準時間", href: "/guides/engineer/standard-time" },
       { label: "ラインバランシング", href: "/guides/engineer/line-balancing" },
     ],

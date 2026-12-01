@@ -4,13 +4,15 @@ import React, { useMemo, useState } from 'react';
 type Props = {
   defaultMTBF?: number; minMTBF?: number; maxMTBF?: number;
   defaultMTTR?: number; minMTTR?: number; maxMTTR?: number;
+  fixedMTBF?: boolean;
+  showTargets?: boolean;
   targetAvailability?: number;
 };
 
 export default function AvailabilitySimulator({
   defaultMTBF = 500, minMTBF = 10,  maxMTBF = 1000,
   defaultMTTR = 10,  minMTTR = 1,   maxMTTR = 100,
-  targetAvailability = 99,
+  targetAvailability = 99, fixedMTBF = false, showTargets = true,
 }: Props) {
   const [mtbfMin, mtbfMax] = useMemo(
     () => [Math.min(minMTBF, maxMTBF), Math.max(minMTBF, maxMTBF)],
@@ -58,16 +60,17 @@ export default function AvailabilitySimulator({
 
   return (
     <div style={card}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, marginBottom: 16 }}>
         <div>
           <div style={label}>MTBF（平均故障間隔 / 時間）</div>
+          {fixedMTBF ? <p>{mtbf} 時間（固定）</p> : <>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <input
               aria-label="MTBF range"
               type="range"
               min={mtbfMin} max={mtbfMax} value={mtbf}
               onChange={e => onChangeMTBF(e.target.value)}
-              style={{ flex: 1 }}
+              style={{ flex: 1, minWidth: 0 }}
             />
             <input
               aria-label="MTBF number"
@@ -80,7 +83,7 @@ export default function AvailabilitySimulator({
           </div>
           <div style={{ color: '#64748b', fontSize: 12, marginTop: 6 }}>
             範囲: {mtbfMin}–{mtbfMax} 時間
-          </div>
+          </div></>}
         </div>
 
         <div>
@@ -91,7 +94,7 @@ export default function AvailabilitySimulator({
               type="range"
               min={mttrMin} max={mttrMax} value={mttr}
               onChange={e => onChangeMTTR(e.target.value)}
-              style={{ flex: 1 }}
+              style={{ flex: 1, minWidth: 0 }}
             />
             <input
               aria-label="MTTR number"
@@ -123,12 +126,12 @@ export default function AvailabilitySimulator({
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 12, marginTop: 16 }}>
         <div style={metric}>
           <div style={{ color: '#64748b', fontSize: 12 }}>月あたり停止時間の目安</div>
           <div style={{ fontWeight: 800, fontSize: 22 }}>{downtimePerMonth.toFixed(1)} 時間</div>
         </div>
-        <div style={metric}>
+        {showTargets && <><div style={metric}>
           <div style={{ color: '#64748b', fontSize: 12 }}>目標 {targetAvailability.toFixed(2)}% に必要なMTTR</div>
           <div style={{ fontWeight: 800, fontSize: 22 }}>{requiredMttrForTarget.toFixed(1)} 時間以下</div>
         </div>
@@ -137,7 +140,7 @@ export default function AvailabilitySimulator({
           <div style={{ fontWeight: 800, fontSize: 22, color: targetMet ? '#0f766e' : '#b45309' }}>
             {targetMet ? '達成' : '未達'}
           </div>
-        </div>
+        </div></>}
       </div>
     </div>
   );

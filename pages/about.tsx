@@ -15,7 +15,7 @@ const workingPrinciples = [
 export default function AboutPage() {
   return (
     <>
-      <SiteMeta title="N-IE Labについて" description={siteIdentity.description} path="/about" />
+      <SiteMeta title="このラボについて" description={siteIdentity.description} path="/about" />
       <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900">
         <section className="border-b border-slate-200 bg-white">
           <div className="mx-auto max-w-5xl px-4 py-14">
@@ -43,7 +43,7 @@ export default function AboutPage() {
               ["キャリアポートフォリオ", "実務課題を構造化し、成果物へ変える進め方を示します。"],
             ].map(([title, description]) => (
               <article key={title} className="border-t-4 border-teal-600 bg-white p-5">
-                <h2 className="text-lg font-bold">{title}</h2>
+                <h2 className="pixel-heading text-lg font-bold">{title}</h2>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
               </article>
             ))}

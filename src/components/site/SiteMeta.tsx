@@ -26,7 +26,7 @@ export function SiteMeta({
   noIndex = false,
   jsonLd,
 }: SiteMetaProps) {
-  const pageTitle = title ? `${title} | ${siteIdentity.name}` : "N-IE Lab｜品質・生産・データをつなぐ経営工学メディア";
+  const pageTitle = title ? `${title} | ${siteIdentity.name}` : siteIdentity.name;
   const canonical = toAbsoluteUrl(path);
   const imageUrl = toAbsoluteUrl(image);
 

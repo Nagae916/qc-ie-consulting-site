@@ -1,5 +1,5 @@
 ---
-title: "信頼性工学スタディガイド"
+title: "信頼性工学｜信頼性と保全の用語ガイド"
 exam: "qc"
 slug: "reliability"
 section: "品質管理"
@@ -10,54 +10,22 @@ date: "2025-09-16"
 updatedAt: "2025-09-16"
 ---
 
-import AvailabilitySimulator from '../../../src/components/guide/AvailabilitySimulator'
 
-# 信頼性工学スタディガイド
+信頼性は、製品や設備が指定の条件と期間で、求められる機能を果たす性質です。故障せずに働く長さと、故障してから直す速さは別の尺度で捉えます。
 
-<div className="guide-hero">
-  <p className="guide-kicker">ここだけは押さえよう</p>
-  <h2>信頼性は「壊れにくさ」と「直しやすさ」を分けて考える</h2>
-  <p>MTBFを伸ばす施策とMTTRを短くする施策を分けて見ると、改善の優先順位が見えやすくなります。</p>
-</div>
+修復して繰り返し使う設備と、故障したら交換する部品では、同じ「時間」でも記録の読み方が違います。知りたいことから選んでください。
 
-信頼性工学は、故障しにくさ、修理しやすさ、使える状態を維持できるかを扱う分野です。
-品質管理では、製品品質だけでなく、設備保全やサービス品質にも関係します。
+<h2 id="mttr">修復にかかった時間を知る</h2>
 
-<AvailabilitySimulator />
+[平均修復時間（MTTR）の用語ガイドへ](/guides/qc/mttr)。稼働と修復を区別し、完了した修復の記録だけを平均します。
 
-## 基本用語
+## 故障するまでの時間を知る
 
-- `MTBF`: 平均故障間隔
-- `MTTR`: 平均修復時間
-- `MTTF`: 平均故障時間
-- `Availability`: 可用性、稼働率
+- [平均故障間隔（MTBF）](/guides/qc/mtbf)：修理を繰り返す設備の稼働区間を読みます。
+- [平均故障時間（MTTF）](/guides/qc/mttf)：別々の部品を使い始めてから、それぞれの初故障までを読みます。
 
 ## 可用性の考え方
 
-可用性は、次の式で表せます。
+[アベイラビリティ](/guides/qc/availability)は、故障しにくさだけでは決まりません。止まった後、再び使えるまでの時間も効きます。
 
-```text
-Availability = MTBF / (MTBF + MTTR)
-```
-
-MTBFを伸ばす取り組みと、MTTRを短くする取り組みはどちらも重要です。
-現場では、故障を減らす改善と、復旧を早くする標準化を組み合わせて考えます。
-
-<GuideQuiz
-  questions={[
-    {
-      level: 'basic',
-      question: 'MTBFが表すものはどれですか？',
-      choices: ['平均故障間隔', '平均修復時間', '平均在庫量'],
-      answer: 0,
-      explanation: 'MTBFは平均故障間隔で、故障と故障の間の平均的な時間を表します。',
-    },
-    {
-      level: 'standard',
-      question: '可用性を上げる施策として適切な組み合わせはどれですか？',
-      choices: ['MTBFを伸ばし、MTTRを短くする', 'MTBFを短くし、MTTRを長くする', '故障記録を残さない'],
-      answer: 0,
-      explanation: '可用性は MTBF / (MTBF + MTTR) なので、故障しにくく、復旧しやすい状態が有利です。',
-    },
-  ]}
-/>
+[信頼性・保全の用語一覧](/guides/engineer/keywords?field=quality&theme=reliability#term-index) ／ [品質管理・QMSの用語一覧](/guides/engineer/keywords?field=quality&theme=qms#term-index)

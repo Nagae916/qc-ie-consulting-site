@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <SiteMeta
         title="お問い合わせ"
-        description="N-IE Labへの相談内容を整理し、公開プロフィールから連絡方法を確認するための案内です。"
+        description="当ラボへの相談内容を整理し、公開プロフィールから連絡方法を確認するための案内です。"
         path="/contact"
       />
       <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900">

@@ -31,7 +31,7 @@ export default function ServicesPage() {
     <>
       <SiteMeta
         title="相談できる内容"
-        description="品質規格、評価設計、改善プロセス、研修・図解・ツール化について、N-IE Labが支援できる領域を紹介します。"
+        description="品質規格、評価設計、改善プロセス、研修・図解・ツール化について、当ラボが支援できる領域を紹介します。"
         path="/services"
       />
       <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900">

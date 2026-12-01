@@ -140,7 +140,7 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
     <>
       <SiteMeta
         title="ガイド"
-        description="N-IE Labの体系学習ガイドです。QC・品質管理、統計・データ分析、技術士 経営工学部門、生産管理から学習を始められます。"
+        description="当ラボの体系学習ガイドです。QC・品質管理、統計・データ分析、技術士 経営工学部門、生産管理から学習を始められます。"
         path="/guides"
       />
 
@@ -150,7 +150,7 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
             <p className="text-sm font-semibold tracking-[0.18em] text-teal-700">GUIDES</p>
             <h1 className="mt-3 text-4xl font-black md:text-5xl">学びたい領域から選ぶ</h1>
             <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-              N-IE Labでは、経営工学を中心に、QC・品質管理、統計・データ分析、技術士 経営工学部門、生産管理を体系的に学べます。
+              当ラボでは、経営工学を中心に、QC・品質管理、統計・データ分析、技術士 経営工学部門、生産管理を体系的に学べます。
               まずは目的に合う領域を選び、各ガイドで全体像から深掘りしていきます。
             </p>
           </div>

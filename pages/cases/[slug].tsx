@@ -1,3 +1,4 @@
+import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 
@@ -36,8 +37,8 @@ export default function CaseStudyPage({ study }: InferGetStaticPropsType<typeof 
     datePublished: study.publishedAt,
     dateModified: study.updatedAt,
     keywords: study.tags.join(", "),
-    author: { "@type": "Organization", name: "N-IE Lab" },
-    publisher: { "@type": "Organization", name: "N-IE Lab" },
+    author: { "@type": "Organization", name: siteIdentity.name },
+    publisher: { "@type": "Organization", name: siteIdentity.name },
     mainEntityOfPage: `https://n-ie-qclab.com${path}`,
   };
   const breadcrumbJsonLd = {
@@ -101,7 +102,7 @@ export default function CaseStudyPage({ study }: InferGetStaticPropsType<typeof 
         <section className="border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-4xl px-4 py-10">
             <h2 className="text-2xl font-bold">関連記事</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">原則を確認し、関連するテーマやN-IE Labの考え方へ進めます。</p>
+            <p className="mt-2 text-sm leading-7 text-slate-600">原則を確認し、関連するテーマや当ラボの考え方へ進めます。</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {study.relatedLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="rounded-lg border border-slate-200 bg-slate-50 p-4 hover:border-teal-500">

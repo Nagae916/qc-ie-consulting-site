@@ -1,5 +1,5 @@
 ---
-title: "BOM｜技術士 経営工学キーワード"
+title: "部品表（BOM）｜用語ガイド"
 description: "BOMを、部品構成、MRP、原価管理、設計変更、サプライチェーン管理の観点から整理します。"
 tags: ["技術士", "経営工学", "BOM", "生産管理", "SCM"]
 exam: engineer
@@ -7,56 +7,110 @@ slug: bom
 status: published
 ---
 
-# BOM
 
-## 1. このキーワードの位置付け
+**部品表（Bill of Materials／BOM）** は、完成品を何から組み立てるかを、親子関係と数量で記録した表です。「員数」は、親を一つ作るために必要な子の数量です。[出典：Oracle「Maintaining BOMs」](https://docs.oracle.com/cd/G17334_01/fscm92pbr52/eng/fscm/smfg/MaintainingBOMs-9f2ae7.html)
 
-BOMは、製品を構成する部品、材料、数量、階層関係を表す部品表です。経営工学部門では、MRP、原価管理、設計変更、在庫管理、サプライチェーン管理の基礎情報として重要です。
+<span id="どんな場面で使うか" />
 
-## 2. 定義・原理
+<h2 id="使用シーン">事例で理解する</h2>
 
-BOMは、製品1単位を作るために必要な部品と数量を階層構造で示します。設計BOM、製造BOM、サービスBOMなど目的により種類があり、BOM精度がMRP、購買、在庫、原価、工程設計の品質を左右します。
+生産管理の担当者が、運搬台車を3台組み立てる前に、軸受をいくつ用意するかを確かめます。台車1台には車輪組が4組、車輪組1組には軸受が2個必要です。
 
-## 3. 特徴3つ
+<h2 id="図で理解する台車を親から子へたどる">図で理解する｜台車から軸受へ</h2>
 
-1. 製品構成を階層的に表す
-2. MRP、原価、調達、在庫管理の基礎になる
-3. 設計変更や工程変更の影響範囲を把握できる
+<figure className="term-figure">
+  <div className="term-tree">
+    <b><TermExample topic="bom" compact />運搬台車（製品）</b>
+    <ul>
+      <li>台枠（部品）</li>
+      <li>車輪組（組立品）<ul><li>車輪（部品）</li><li>軸受（部品）</li></ul></li>
+    </ul>
+  </div>
+  <figcaption>構成図は「何が何に付くか」を示します。軸受の直接の親は、運搬台車ではなく車輪組です。</figcaption>
+</figure>
 
-## 4. 技術士答案で使うときの論点
+構成図の枝1本を、員数表の1行に移します。「運搬台車 → 車輪組」と「車輪組 → 軸受」は別の行です。それぞれの親を一つ作るときに必要な数を記録します。
 
-答案では、欠品、過剰在庫、原価差異、設計変更トラブル、生産計画の乱れを説明する際に使えます。BOMを正確に保つことで、MRP精度、調達計画、原価管理、トレーサビリティを改善できます。
+| 親 | 子 | 親1個当たりの員数 |
+| --- | --- | ---: |
+| 運搬台車 | 台枠 | 1枚 |
+| 運搬台車 | 車輪組 | 4組 |
+| 車輪組 | 車輪 | 1個 |
+| 車輪組 | 軸受 | 2個 |
 
-## 5. 実務上の問題点3つ
+<h2 id="計算と結果の読み方">読み方・使い方</h2>
 
-1. 設計BOMと製造BOMが一致せず、現場で混乱する
-2. 代替部品や変更履歴が管理されず誤手配が起きる
-3. BOM精度が低く、MRPや原価計算が不正確になる
+台車から軸受までの枝だけをたどり、台車の台数と、枝ごとの員数を掛けます。
 
-## 6. 対策・改善策
+<div className="maintenance-formula">
 
-- BOMの種類、責任者、更新手順を明確にする
-- PLM、ERP、MESを連携し、変更履歴を管理する
-- BOM監査と棚卸によりデータ精度を維持する
-- 代替部品、共通部品、設計変更のルールを標準化する
+$$
+\begin{gathered}
+3\,\text{台}\times4\,\text{組/台}\\
+{}\times2\,\text{個/組}=24\,\text{個}
+\end{gathered}
+$$
 
-## 7. 応用例・企業事例
+</div>
 
-新製品立上げ時にBOMが不正確だと、部品欠品や過剰手配が発生する。設計変更をPLMで管理し、ERPのMRPへ正しく反映することで、調達、在庫、原価の精度を高められる。
+24個は組立で使う総数です。在庫や納期を加味した手配量は、<TermLink term="MRP">資材所要量計画（MRP）</TermLink>で考えます。
 
-## 8. 今後の展望
+<h3>BOMをどう作るか</h3>
 
-多品種化、短納期化、設計変更増加により、BOM管理はより重要になる。今後は、PLM、ERP、MES、デジタルツインを連携し、設計から製造、保守まで一貫したBOM管理が求められる。
+1. 図面・組立構成を確認する。
+2. 親と子を決める。
+3. 部品番号と、親1個当たりの員数・単位を登録する。
+4. 登録内容を図面と照合する。
 
-## 9. 600字答案例
+<GuideQuiz questions={[
+  {
+    "level": "basic",
+    "question": "この台車を3台組み立てるとき、軸受の総所要量は？",
+    "choices": [
+      "6個",
+      "12個",
+      "24個"
+    ],
+    "answer": 2,
+    "explanation": "3台 × 台車当たり4組 × 1組当たり2個 = 24個です。在庫や予備は差し引いていません。"
+  },
+  {
+    "level": "standard",
+    "question": "軸受の員数を2個から3個に変更したとき、台車1台の台枠は？",
+    "choices": [
+      "1枚のまま",
+      "3枚になる",
+      "4枚になる"
+    ],
+    "answer": 0,
+    "explanation": "変更されたのは車輪組の下の枝です。台車と台枠の親子関係は変わりません。"
+  }
+]} />
 
-多品種化と設計変更の増加により、BOMの精度は生産計画、調達、原価管理に大きく影響する。課題は、設計BOMと製造BOMが一致しないこと、変更履歴が管理されないこと、BOM精度低下によりMRPや原価計算が不正確になることである。解決策として、BOMの種類、責任者、更新手順を明確にし、PLMとERPを連携させて変更情報を一元管理する。さらに、BOM監査、棚卸、代替部品ルール、共通部品化によりデータ品質を維持する。導入時には現場独自運用や更新遅れのリスクがあるため、教育と承認フローを整備する。技術者は、BOMを単なる部品表ではなく、QCDとサプライチェーン管理の基盤として扱う必要がある。
+<h2 id="実務で押さえるポイント">実務で押さえるポイント</h2>
 
-## 10. 関連キーワード
+員数は「直接の親一つ当たり」が基準です。台車1台で軸受を8個使うことと、車輪組1組に軸受2個を登録することを区別します。設計変更では版と適用開始時期を記録し、旧版で作る品と新版で作る品の図面・部品表を混ぜないようにします。
 
-- [MRP](/guides/engineer/mrp)
-- [PLM](/guides/engineer/plm)
-- [ERP](/guides/engineer/erp)
-- [変更管理](/guides/engineer/change-management)
+<h2 id="関連用語">関連用語・技術士対策</h2>
+
+- <TermLink term="MRP">資材所要量計画（MRP）</TermLink>
+- <TermLink term="生産計画" />
+- [製品ライフサイクル管理（PLM）](/guides/engineer/plm)
 - [原価管理](/guides/engineer/cost-management)
-- [技術士 経営工学 最重要キーワード100](/guides/engineer/keyword-priority-100)
+
+[部品表（BOM）の用語説明・答案例](/guides/engineer/keyword-priority-100#bom-answer-material)
+
+<h3>旧版から移設した答案素材</h3>
+
+旧見出しからお越しの場合は、各項目の原文をキーワード100で読めます。
+
+<ul>
+  <li id="3-特徴3つ"><a href="/guides/engineer/keyword-priority-100#bom-material-3">3. 特徴3つ</a></li>
+  <li id="4-技術士答案で使うときの論点"><a href="/guides/engineer/keyword-priority-100#bom-material-4">4. 技術士答案で使うときの論点</a></li>
+  <li id="5-実務上の問題点3つ"><a href="/guides/engineer/keyword-priority-100#bom-material-5">5. 実務上の問題点3つ</a></li>
+  <li id="6-対策改善策"><a href="/guides/engineer/keyword-priority-100#bom-material-6">6. 対策・改善策</a></li>
+  <li id="7-応用例企業事例"><a href="/guides/engineer/keyword-priority-100#bom-material-7">7. 応用例・企業事例</a></li>
+  <li id="8-今後の展望"><a href="/guides/engineer/keyword-priority-100#bom-material-8">8. 今後の展望</a></li>
+  <li id="9-600字答案例"><a href="/guides/engineer/keyword-priority-100#bom-material-9">9. 旧「600字答案例」の原文</a></li>
+  <li id="10-関連キーワード"><a href="/guides/engineer/keyword-priority-100#bom-material-10">10. 関連キーワード</a></li>
+</ul>

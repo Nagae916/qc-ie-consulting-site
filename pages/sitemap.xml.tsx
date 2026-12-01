@@ -1,3 +1,4 @@
+import { standalonePaths } from "@/data/keywords-summary";
 import type { GetServerSideProps } from "next";
 import { allGuides } from "contentlayer/generated";
 
@@ -56,6 +57,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ...caseStudies.map((study) => ({ path: `/cases/${study.slug}`, lastmod: `${study.updatedAt}T00:00:00.000Z` })),
     ...labTools.filter((tool) => tool.href.startsWith("/tools/")).map((tool) => ({ path: tool.href })),
     ...guideEntries,
+    ...standalonePaths.map(path=>({path})),
   ];
 
   const unique = Array.from(new Map(entries.map((entry) => [entry.path, entry])).values());

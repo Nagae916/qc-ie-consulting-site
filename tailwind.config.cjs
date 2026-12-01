@@ -6,6 +6,8 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
     "./content/guides/qc/how-to-set-quality-standards.mdx",
     "./content/guides/qc/third-party-testing-validity.mdx",
+    "./content/guides/engineer/qfd.mdx",
+    "./content/guides/engineer/keywords.mdx",
   ],
   theme: {
     extend: {
