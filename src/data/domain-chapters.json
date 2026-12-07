@@ -1,0 +1,28 @@
+{
+  "production": [
+    {
+      "id": "systems",
+      "label": "生産方式"
+    },
+    {
+      "id": "planning",
+      "label": "工程・MRP"
+    },
+    {
+      "id": "work",
+      "label": "作業・IE"
+    },
+    {
+      "id": "improvement",
+      "label": "改善・編成"
+    },
+    {
+      "id": "reliability",
+      "label": "設備・信頼性"
+    },
+    {
+      "id": "delivery",
+      "label": "納期・現品"
+    }
+  ]
+}

@@ -4,7 +4,9 @@ const fs = require('fs');
 const path = require('path');
 
 const standalonePaths = require('../src/data/.catalog/standalone.json');
-const EXPECTED_PRERENDER_ROUTES = 253 + standalonePaths.length;
+const journeyPaths = require('../src/data/.catalog/journeys.json');
+const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
+const EXPECTED_PRERENDER_ROUTES = 253 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -55,7 +57,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 270 + standalonePaths.length,
+    staticPageBaseline: 270 + standalonePaths.length + journeyCount,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

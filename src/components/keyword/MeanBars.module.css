@@ -1,0 +1,54 @@
+.chart {
+  width: min(calc(100% - 1.25rem), 36rem);
+  margin: .75rem auto 0;
+  padding-block: .85rem;
+  border-block: 1px solid var(--rule, #c2d0cb);
+  background: transparent;
+  color: var(--ink, #16382c);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: fit-content(36%) minmax(0, 1fr) fit-content(28%);
+  column-gap: .65rem;
+  align-items: center;
+}
+
+.label, .value {
+  min-width: 0;
+  padding-block: .55rem;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.label { grid-column: 1; }
+.value { grid-column: 3; text-align: end; }
+
+.track {
+  grid-column: 2;
+  height: .9rem;
+  background: #e1e8e1;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--green, #20634e);
+}
+
+.average { background: #855a1a; }
+.axis {
+  grid-column: 2;
+  text-align: center;
+  padding-top: .35rem;
+  border-top: 1px solid currentColor;
+  color: var(--quiet, #496164);
+  font-size: .78rem;
+}
+
+@media (forced-colors: active) {
+  .bar { background: CanvasText; forced-color-adjust: none; }
+}

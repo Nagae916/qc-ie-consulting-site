@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="270" viewBox="0 0 376 270" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">品質二元論（狩野モデル）の2次元グラフ</title>
+  <desc id="desc">横軸は物理的充足度、縦軸は顧客満足度。魅力的品質は充足すると満足が高まり、一元的品質は充足度とともに満足度が上がる。当たり前品質は不足すると不満になり、充足しても満足度は中立に近づく。</desc>
+  <g fill="#16382C" font-size="14">
+    <text x="9" y="20">顧客満足度（下：不満 ── 上：満足）</text>
+    <text x="9" y="256">物理的充足度（左：不充足 ── 右：充足）</text>
+  </g>
+  <path d="M13 132H248 M131 224V32" fill="none" stroke="#75897D"/>
+  <path d="m248 132-6-3v6z M131 32l-3 6h6z" fill="#75897D"/>
+  <g fill="none" stroke-width="2.8">
+    <path d="M22 127C126 127 193 120 233 40" stroke="#AF541A"/>
+    <path d="M22 207 233 62" stroke="#16382C"/>
+    <path d="M22 220C53 151 103 138 233 136" stroke="#9E2A2B"/>
+  </g>
+  <g fill="none" stroke="#66796D" stroke-dasharray="3 3">
+    <path d="M235 40H255"/><path d="M235 62 246 82H255"/><path d="M235 136 248 153H255"/>
+  </g>
+  <g font-size="15" font-weight="650">
+    <text x="261" y="45" fill="#994715">魅力的品質</text>
+    <text x="261" y="88" fill="#16382C">一元的品質</text>
+    <text x="261" y="159" fill="#9E2A2B">当たり前品質</text>
+  </g>
+</svg>

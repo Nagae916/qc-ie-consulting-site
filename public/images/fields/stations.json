@@ -1,0 +1,37 @@
+{
+  "design-qa": {
+    "id": "lab",
+    "number": "01",
+    "name": "設計・品質保証"
+  },
+  "production": {
+    "id": "factory",
+    "number": "02",
+    "name": "生産・工場"
+  },
+  "logistics": {
+    "id": "port",
+    "number": "03",
+    "name": "物流・SCM"
+  },
+  "management": {
+    "id": "guild",
+    "number": "04",
+    "name": "経営"
+  },
+  "customer-service": {
+    "id": "town",
+    "number": "05",
+    "name": "顧客サービス"
+  },
+  "data": {
+    "id": "tower",
+    "number": "06",
+    "name": "統計・データ"
+  },
+  "csr": {
+    "id": "cape",
+    "number": "07",
+    "name": "CSR"
+  }
+}

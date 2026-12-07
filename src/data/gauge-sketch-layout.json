@@ -1,0 +1,11 @@
+{
+  "width": 360,
+  "rowHeight": 38,
+  "footerHeight": 50,
+  "rows": {
+    "availability-stops": 1,
+    "availability-restarts": 2,
+    "availability-prevention": 2,
+    "availability-recovery": 3
+  }
+}

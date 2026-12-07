@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="88" viewBox="0 0 360 88" font-family="system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#16382C">
+<defs><pattern id="ticks" width="10" height="11" patternUnits="userSpaceOnUse"><path d="M0 0v11" stroke="#699181" stroke-width="1"/></pattern><pattern id="stop-dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#68491F"/></pattern></defs>
+<text x="6" y="14" >100時間のイメージ（稼働99h ＋ 停止1h）</text><g shape-rendering="crispEdges"><rect x="6" y="19" width="348" height="11" fill="#16382C"/><rect x="6" y="19" width="348" height="11" fill="url(#ticks)"/><rect x="178.26" y="19" width="3.48" height="11" fill="#A47836"/><rect x="178.26" y="19" width="3.48" height="11" fill="url(#stop-dots)"/></g>
+<path d="M48 39 H177 v-2 h2 v-3 h2 v3 h2 v2 H188 v2 h2 V57 h-2 v2 H48 v-2 h-2 V41 h2 Z" stroke="#16382C" fill="#F7F6F1" shape-rendering="crispEdges"/><text x="118" y="53" text-anchor="middle">停止1hだけなら安心？</text>
+<text x="6" y="81" fill="#B91C1C" font-weight="700">数字上はアベイラビリティ99%</text>
+</svg>

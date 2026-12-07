@@ -1,0 +1,53 @@
+import type { TermQuiz } from "./term-hierarchy";
+
+type Segment = { label: string; value?: number; kind?: "run" | "repair" };
+export type DialogueFigure = { asset: string; alt: string };
+type Exchange = { perspective?: string; cueQuestion: string; questionConclusion?: string; aiAnswer: string; answerLink?: { label: string; href: string }; questionFigure?: DialogueFigure; answerFigure?: DialogueFigure; points?: string[] };
+
+export type KeywordPlatform = {
+  chapterId?: string;
+  skillTree?: {
+    routes: { sources: string[]; relation: string; targets: string[] }[];
+    note?: string;
+  };
+  term: string;
+  english: string;
+  reading?: string;
+  alias?: string[];
+  formalDefinition: string;
+  definitionSource?: string;
+  plainSummary: string;
+  workbench?: "safety-stock" | "xyz-analysis" | "mean-median-mode";
+  inventory?: { kind: "eoq" | "reorder-point" | "periodic-review"; guide: string };
+  tableHeadings?: [string,string,string,string];
+  atlas?: {label:string; nodes:{label:string;href?:string}[]}[];
+  comparison?: [label: string, target: string, meaning: string, unit: string, href: string | null][];
+  certifications: string[];
+  diagram: {
+    lead: string;
+    formula?: string;
+  } & (
+    | { kind: "illustration"; asset: string }
+    | { kind: "flow" | "timeline"; segments: Segment[]; unit?: string }
+    | { kind: "mean-bars"; segments: (Segment & { value: number })[]; unit: string; meanLabel?: string; axisLabel: string }
+  );
+  dialogueLead?: string;
+  dialogue: [Exchange, Exchange];
+  quizzes: [TermQuiz, TermQuiz];
+  related: { prerequisites: string[]; extensions: string[] };
+  simulator?: {
+    formulaId: "availability";
+    parameters: {
+      id: "mtbf" | "mttr";
+      label: string;
+      min: number;
+      max: number;
+      step: number;
+      initial: number;
+      unit: string;
+    }[];
+    presets: { label: string; mtbf: number; mttr: number }[];
+    guide: string;
+    note: string;
+  };
+};

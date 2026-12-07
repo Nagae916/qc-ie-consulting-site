@@ -26,6 +26,10 @@ const baseConfig = {
   // MD/MDX はページ化せず Contentlayer 経由で読むため、拡張子は TS/TSX のみに限定
   pageExtensions: ['ts', 'tsx'],
 
+  async redirects() {
+    return [{ source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true }];
+  },
+
   async rewrites() {
     return [
       // 将来、ツール用の固定パスを足す場合だけここに追記

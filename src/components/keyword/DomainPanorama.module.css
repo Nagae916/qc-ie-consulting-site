@@ -1,0 +1,46 @@
+.field {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 15 / 4;
+  max-height: 144px;
+  margin: 0;
+  background: linear-gradient(to bottom, #597862 0 48%, #365a46 48% 80%, #294d3e 80%);
+  color: #f1fae5;
+}
+
+.field picture,
+.field img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.field picture {
+  position: absolute;
+  inset: 0;
+}
+
+.field img {
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.field figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .25em .7em;
+  background: #102e24;
+  color: #f1fae5;
+  font: 600 .8125rem/1.4 sans-serif;
+}
+
+.field b {
+  padding-right: .55em;
+  border-right: 1px solid #78967d;
+  font: bold 1em/1 monospace;
+}

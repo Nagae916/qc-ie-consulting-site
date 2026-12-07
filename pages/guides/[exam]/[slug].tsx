@@ -24,10 +24,15 @@ import rehypeStringify from "rehype-stringify";
 
 import { GUIDE_COMPONENTS, type GuideComponentMap } from "@/components/guide/registry.client";
 import { SiteMeta } from "@/components/site/SiteMeta";
+import {miniFor} from "@/lib/journeys";
+import type {JourneyMini} from "@/data/keyword-journey";
+const JourneyMiniBar=dynamic(()=>import("@/components/keyword/JourneyMap").then(m=>m.JourneyMiniBar));
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
+const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
+type LessonPage = NonNullable<Awaited<ReturnType<typeof pageLessons>>[number]["lessonPage"]>;
 
 type ExamKey = "qc" | "stat" | "engineer";
 type GuidePageData = Pick<Guide,"title"|"exam"|"slug"|"description"|"layout"|"version"> & {_raw:{flattenedPath:string}};
@@ -164,6 +169,8 @@ export const getStaticProps: GetStaticProps<{
   updatedYmd: string;
   termIndex?: TermIndexItem[];
   pageTerms?: TermDetail[];
+  lessonPage?: LessonPage;
+  termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
@@ -181,11 +188,15 @@ export const getStaticProps: GetStaticProps<{
   if(!guide && !standalonePaths.includes(pathname)) return {notFound:true};
   const lessons=await pageLessons(pathname);
   const pageTerms=lessons.map(item=>item.term);
+  const primary=lessons.find(item=>item.term.href===pathname);
+  const guideJourney=lessons.length===0?miniFor(pathname):undefined;
+    const lessonProps=primary?.lessonPage ? {lessonPage:primary.lessonPage} : lessons.some(l=>l.journey) && !["/guides/engineer/keywords","/guides/engineer/keyword-priority-100"].includes(pathname)
+    ? {termJourneys:Object.fromEntries(lessons.flatMap(l=>l.journey?[[l.term.href,l.journey]]:[]))} : guideJourney?{termJourneys:{[pathname]:guideJourney}}:{};
   if(!guide){
     const summary=keywordsSummary.find(item=>item.href===pathname);
-    const body=lessons.find(item=>item.term.href===pathname)?.body;
-    if(!summary || !body) throw new Error("Missing standalone guide: "+pathname);
-    return {props:{guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:await mdToHtml(body),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+    const body=primary?.body;
+    if(!summary || (!body && !primary?.lessonPage)) throw new Error("Missing standalone guide: "+pathname);
+    return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:body ? await mdToHtml(body) : null,pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
   const mdxCode = (guide as { body?: { code?: string } })?.body?.code ?? null;
@@ -210,9 +221,9 @@ export const getStaticProps: GetStaticProps<{
 
   const isIndex = guide.url==="/guides/engineer/keywords";
   const {title,exam,slug,description,layout,version,_raw} = guide;
-  const pageGuide = isIndex ? {title,exam,slug,description:description??"",layout:layout??"",version,_raw} : guide;
+  const pageGuide = isIndex || primary?.lessonPage ? {title,exam,slug,description:description??"",layout:layout??"",version,_raw} : guide;
   const indexProps = isIndex ? {termIndex:indexRows.map(toIndexItem)} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
+  return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
 };
 
 export default function GuidePage({
@@ -225,6 +236,8 @@ export default function GuidePage({
   relatedKnowledge,
   termIndex,
   pageTerms,
+  lessonPage,
+  termJourneys,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const theme = THEME[exam];
   const { url } = stablePath(guide);
@@ -273,6 +286,19 @@ export default function GuidePage({
     },
   ];
 
+  if (lessonPage && pageTerm) {
+    return <>
+      <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+      <KeywordLesson key={pageTerm.termId} {...lessonPage} term={pageTerm}>
+        {(mdxCode || html) && <aside aria-label="補足資料と出典" className="prose max-w-none">
+          {mdxCode && lessonPage.lesson.atlas ? <details><summary>{guide.title}</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
+        </aside>}
+        {!lessonPage.lesson.dialogue[0].perspective && <GlossaryStudy term={pageTerm} recordOnly />}
+        <KnowledgeRelations items={relatedKnowledge} />
+      </KeywordLesson>
+    </>;
+  }
+
   if (isEditorialLearning) {
     return (
       <main className="min-h-screen bg-[#fafaf8] text-slate-900">
@@ -303,6 +329,7 @@ export default function GuidePage({
 
       {crumbs ? <nav aria-label="パンくず" className="mb-4 flex flex-wrap gap-x-2 text-sm leading-6">{crumbs.map(([name,href],i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true">›</span>}{i===crumbs.length-1?<span aria-current="page">{name}</span>:<a href={href} className="text-teal-800 underline">{name}</a>}</React.Fragment>)}</nav> : <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />}
 
+      {termJourneys?.[term?.href??url] && <JourneyMiniBar journey={termJourneys[term?.href??url]!} currentHref={term?.href??url}/>}
       {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
       <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : undefined} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 

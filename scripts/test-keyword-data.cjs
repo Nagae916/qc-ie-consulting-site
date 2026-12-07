@@ -11,20 +11,104 @@ function run(error){
 }
 try{
   fs.mkdirSync(dir,{recursive:true});fs.cpSync('src/data/guides',path.join(dir,'guides'),{recursive:true});
-  for(const name of ['domains.json','glossary-term-ids.json'])fs.copyFileSync('src/data/'+name,path.join(dir,name));
+  for(const name of ['domains.json','domain-chapters.json','glossary-term-ids.json','journey-plan.json'])fs.copyFileSync('src/data/'+name,path.join(dir,name));
+  fs.cpSync('public/images/keyword',path.join(root,'public/images/keyword'),{recursive:true});
   const initial=fs.readdirSync(path.join(dir,'guides')).length;
   const sample={id:'fixture-001',title:'検証用語1',category:'production',domainId:'production',registeredOn:'2026-01-01',summary:'追加例を既存教材に接続する。',href:'/guides/engineer/fixture-001',index:{tier:'extended',level:'基礎',themeTags:['planning'],processTags:['ship'],aliases:[]},body:'工程を記録して比較します。',related:[{id:'term-013',role:'companion',reason:'設備の記録を読み比べます。'}]};
   for(let n=0;n<Math.max(1,500-initial);n++){
     const id='fixture-'+String(n+1).padStart(3,'0');save({...sample,id,title:'検証用語'+(n+1),href:'/guides/engineer/'+id});
   }
+  const quiz={question:'Which measure?',choices:['A','B','C'],answerIndex:0,explanation:'A measures operating time.'};
+  const platform={
+    term:'Fixture',english:'Availability',formalDefinition:'Fraction of time available.',plainSummary:'Can it run?',
+    certifications:[],diagram:{kind:'timeline',lead:'Operating record',segments:[{label:'Up',kind:'run',value:5}]},
+    simulator:{formulaId:'availability',guide:'Compare both settings.',note:'Same time unit.',
+      parameters:[{id:'mtbf',label:'Run',min:1,max:2,step:0.1,initial:1.3,unit:'h'},
+        {id:'mttr',label:'Repair',min:0,max:1,step:0.1,initial:0.2,unit:'h'}],
+      presets:[{label:'Baseline',mtbf:1,mttr:0}]},
+    dialogueLead:'What does this measure tell us?',
+    dialogue:[{cueQuestion:'What changed?',aiAnswer:'Repair time.'},{cueQuestion:'What stayed fixed?',aiAnswer:'Operating time.'}],quizzes:[quiz,{...quiz,question:'Which changed?'}],
+    related:{prerequisites:['term-011'],extensions:['term-010']},
+  };
+  const platformOnly={...sample,body:undefined,index:{...sample.index,tier:'core100'},platform};
+  save(platformOnly);
   run();
   const summaries=JSON.parse(fs.readFileSync(path.join(dir,'.catalog','summaries.json')));
   assert.equal(summaries.length,Math.max(500,initial+1));
-  assert.ok(summaries.every(row=>!['quiz','body','related','index'].some(key=>key in row)));
-  const paths=JSON.parse(fs.readFileSync(path.join(dir,'.catalog','standalone.json')));
-  assert.ok(paths.includes(sample.href));
+  const projection=name=>JSON.parse(fs.readFileSync(path.join(dir,'.catalog',name+'.json')));
+  assert.ok(summaries.every(row=>!['quiz','body','related','index','platform'].some(key=>key in row)));
+  assert.ok(projection('index-rows').every(row=>!('platform' in row)));
+  assert.ok(projection('standalone').includes(sample.href),'platform-only core100 has a standalone path');
+  const basic={...platform,simulator:undefined,
+    diagram:{kind:'mean-bars',lead:'Time to failure',unit:'h',meanLabel:'MTTF',axisLabel:'Time',segments:[{label:'A',value:1.5},{label:'B',value:1.5}]}};
+  const attached={...platformOnly,href:'/guides/qc/fixture-lesson',platform:basic};
+  save(attached);run();
+  assert.ok(!projection('standalone').includes(attached.href),'existing page is not registered twice');
+  assert.ok(!projection('standalone').includes(sample.href),'stale standalone path removed');
+  save({...attached,platform:{...basic,diagram:{kind:'flow',lead:'Steps',segments:[{label:'Observe'}]},
+    simulator:platform.simulator}});run();
+  save(sample);run();
+  assert.ok(projection('standalone').includes(sample.href),'legacy body still generates a standalone path');
+  save({...attached,href:attached.href+'#term'});run(/no hash/);
+  save({...platformOnly,quiz:{}});run(/invalid quiz/);
+  save({...platformOnly,platform:undefined});run(/invalid quiz/);
+  const invalidPlatform=[
+    [p=>{p.chapterId='missing';},/chapterId/],
+    [p=>{p.skillTree={routes:[{sources:[sample.id],relation:'example',targets:['missing']}]};},/unknown node/],
+    [p=>{p.domainId='data';},/unexpected field domainId/],
+    [p=>{delete p.formalDefinition;},/formalDefinition/],
+    [p=>{p.reading=' ';},/reading/],
+    [p=>{p.alias=['Alias','Alias'];},/alias: duplicate/],
+    [p=>{p.certifications=null;},/certifications/],
+    [p=>{p.diagram.kind='unsupported';},/diagram.kind/],
+    [p=>{p.diagram.segments=[];},/diagram.segments/],
+    [p=>{p.diagram.segments[0].value=0;},/segments.value/],
+    [p=>{p.diagram.segments[0].kind='unknown';},/segments.kind/],
+    [p=>{p.simulator.formulaId='unknown';},/formulaId/],
+    [p=>{p.simulator.parameters[0].id='mttr';},/one mtbf and one mttr/],
+    [p=>{p.simulator.parameters[0].min=3;},/invalid range/],
+    [p=>{p.simulator.parameters[0].min=0;},/positive denominator/],
+    [p=>{p.simulator.parameters[0].step=0;},/invalid range/],
+    [p=>{p.simulator.parameters[0].initial=1.25;},/invalid range/],
+    [p=>{p.simulator.presets[0].mttr=1.1;},/outside parameter scale/],
+    [p=>{p.simulator.presets[0].mtbf=1.25;},/outside parameter scale/],
+    [p=>{p.definitionSource=' ';},/definitionSource/],
+    [p=>{p.dialogue[0].answerFigure={asset:'../missing',alt:'Example'};},/unknown illustration/],
+    [p=>{p.dialogue[0].questionFigure={asset:'mttf-observation',alt:''};},/figure.alt/],
+    [p=>{p.dialogue.pop();},/dialogue: expected 2/],
+    [p=>{p.dialogue[0].aiAnswer=' ';},/dialogue.aiAnswer/],
+    [p=>{p.quizzes.pop();},/quizzes: expected 2/],
+    [p=>{p.quizzes[1].choices[0]='B';},/choices: duplicate/],
+    [p=>{p.quizzes[0].answerIndex=3;},/answerIndex/],
+    [p=>{p.related.extensions=[sample.id];},/invalid target/],
+    [p=>{p.related.prerequisites=['missing'];},/invalid target/],
+    [p=>{p.related.extensions=['term-011'];},/related: duplicate/],
+    [p=>{p.related.extensions=['term-010','term-010'];},/extensions: duplicate/],
+    [p=>{p.related.extensions=Array(5).fill('term-010');},/extensions: expected/],
+  ];
+  for(const [change,error] of invalidPlatform) {
+    const invalid=structuredClone(platform);
+    change(invalid);save({...platformOnly,platform:invalid});run(error);
+  }
+  const invalidBasic=[
+    [p=>{delete p.dialogueLead;},/dialogueLead/],
+    [p=>{p.diagram.segments.pop();},/diagram.segments: expected 2/],
+    [p=>{p.diagram.segments[1].label=' A ';},/segments.label: duplicate/],
+    [p=>{delete p.diagram.unit;},/diagram.unit/],
+    [p=>{p.diagram.unit=' ';},/diagram.unit/],
+    [p=>{delete p.diagram.segments[0].value;},/segments.value/],
+    ...[0,-1,'2',JSON.rawJSON('1e400')].map(value=>[p=>{p.diagram.segments[0].value=value;},/segments.value/]),
+    [p=>{p.dialogueLead=' ';},/dialogueLead/],
+    [p=>{p.diagram.axisLabel=' ';},/diagram.axisLabel/],
+    [p=>{p.dialogue[1].cueQuestion=p.dialogue[0].cueQuestion;},/dialogue.cueQuestion: duplicate/],
+    [p=>{p.diagram.meanLabel=' ';},/diagram.meanLabel/],
+  ];
+  for(const [change,error] of invalidBasic) {
+    const invalid=structuredClone(basic);
+    change(invalid);save({...attached,platform:invalid});run(error);
+  }
   for(const [change,error] of [[{category:null},/category\/domainId/],[{domainId:'unmapped'},/category\/domainId/],[{title:'アベイラビリティ'},/duplicate title/],[{id:'term-013'},/ID mismatch/],[{related:[{id:'missing',role:'next',reason:'理由'}]},/invalid related term/]]){
     fs.writeFileSync(file(sample.id),'export default '+JSON.stringify({...sample,...change})+';\n');run(error);
   }
-  console.log('Catalog fixtures OK: '+summaries.length+' rows; standalone registration; lightweight projection; 5 invalid records rejected.');
+  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8)+' invalid records rejected.');
 }finally{fs.rmSync(root,{recursive:true,force:true});}

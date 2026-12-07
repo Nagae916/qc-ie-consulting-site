@@ -4,12 +4,12 @@ import GuideQuiz from "./GuideQuiz";
 import { hasProgress, toggleProgress, useGlossaryProgress } from "./glossary-progress";
 import styles from "./Glossary.module.css";
 
-export default function GlossaryStudy({term}:{term:TermDetail}) {
+export default function GlossaryStudy({term,recordOnly=false}:{term:TermDetail;recordOnly?:boolean}) {
   const {progress,ready}=useGlossaryProgress();
   const {quiz,related,externalLinks}=term;
   const external=[["noteの詳細解説",externalLinks?.note],["SNSの要点図解",externalLinks?.sns]] as const;
   return <div className={styles.study}>
-    {quiz && <GuideQuiz questions={[{
+    {!recordOnly && quiz && <GuideQuiz questions={[{
       level:"basic",question:quiz.question,choices:quiz.choices,answer:quiz.answerIndex,explanation:quiz.explanation,
     }]}/>}
     <section aria-label={displayTerm(term.label)+"の学習記録"}>
@@ -20,7 +20,7 @@ export default function GlossaryStudy({term}:{term:TermDetail}) {
         <button type="button" disabled={!ready} aria-pressed={hasProgress(progress,term.termId,"review")} onClick={()=>toggleProgress(term.termId,"review")}>あとで復習</button>
       </div>
     </section>
-    {related.length>0 && <section id={term.tier==="core100"?"関連用語":undefined} aria-labelledby="glossary-related">
+    {!recordOnly && related.length>0 && <section id={term.tier==="core100"?"関連用語":undefined} aria-labelledby="glossary-related">
       <h2 id="glossary-related" className={styles.sectionTitle}>関連用語マップ</h2>
       <ul className={styles.related}>
         {related.map(r=><li key={r.href}>
