@@ -1,6 +1,6 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import type { KeywordPlatform } from "@/data/keyword-platform";
-import styles from "./KeywordLesson.module.css";
+import { ExperimentShell, ExperimentSlider, ExperimentPresets, ExperimentLegend } from "./ExperimentShell";
 
 type Experiment = NonNullable<KeywordPlatform["inventory"]>;
 type Control = [label:string,min:number,max:number,step:number,unit:string];
@@ -39,7 +39,7 @@ function Plot({kind,values,parts}:{kind:Experiment["kind"];values:number[];parts
       <circle cx={x(opt)} cy={y(hold(opt))} r="3" fill="#f7f6f1" stroke="#215c47" strokeWidth="2"/>
       <circle cx={x(a)} cy={y(total(a))} r="4" fill="#9e2a2b" stroke="#fff" strokeWidth="1.5"/>
       <text x={x(opt)} y="140" textAnchor="middle">Q*</text><text x="304" y="156" textAnchor="end">1回の発注量 Q</text>
-      {series.map(({color,dash,label},i)=><g key={label} transform={`translate(${8+i*103},177)`}><path d="M0 0h18" stroke={color} strokeWidth={i===2?3:2} strokeDasharray={dash}/><text x="23" y="4">{label}</text></g>)}
+      {series.map(({color,dash,label},i)=><ExperimentLegend key={label} label={label} x={8+i*103} y={177} color={color} dash={dash} width={i===2?3:2} fontSize={13}/>)}
     </svg>;
   }
   const sum=parts.reduce((n,p)=>n+p,0)||1;
@@ -49,15 +49,15 @@ function Plot({kind,values,parts}:{kind:Experiment["kind"];values:number[];parts
   </svg>;
 }
 export default function InventoryExperiment({experiment}:{experiment:Experiment}){
-  const config=configs[experiment.kind],id=useId();
+  const config=configs[experiment.kind];
   const [values,set]=useState(config.presets[config.initial]![1]);
   const result=calculate(experiment.kind,values);
-  return <div><p>{experiment.guide}</p><div className={styles.presets} role="group" aria-label="試算条件">
-    {config.presets.map(([label,next])=><button type="button" key={label} aria-pressed={values.every((x,i)=>x===next[i])} onClick={()=>set(next)}>{label}</button>)}</div>
-    <div className={styles.instrument}><div>{config.controls.map(([label,min,max,step,unit],i)=><div className={styles.parameter} key={label}>
-      <label htmlFor={id+i}>{label}</label><strong>{fmt.format(values[i]!)} {unit}</strong>
-      <input type="range" id={id+i} min={min} max={max} step={step} value={values[i]} onChange={e=>{const n=e.currentTarget.valueAsNumber;set(old=>old.map((v,j)=>j===i?n:v));}}/></div>)}</div>
-      <div className={styles.result}><span>{result.label}</span><output aria-live="polite">{fmt.format(result.value)}<small>{result.unit}</small></output>
+  return <div><p>{experiment.guide}</p><ExperimentPresets items={config.presets.map(([label,next])=>({
+    label,selected:values.every((x,i)=>x===next[i]),apply:()=>set(next)}))}/>
+    <ExperimentShell controls={config.controls.map(([label,min,max,step,unit],i)=>
+      <ExperimentSlider key={label} label={label} min={min} max={max} step={step} value={values[i]!}
+        display={fmt.format(values[i]!)+" "+unit} onChange={n=>set(old=>old.map((v,j)=>j===i?n:v))}/>)}>
+      <span>{result.label}</span><output aria-live="polite">{fmt.format(result.value)}<small>{result.unit}</small></output>
       <dl>{result.rows.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <Plot kind={experiment.kind} values={values} parts={result.parts}/></div></div></div>;
+      <Plot kind={experiment.kind} values={values} parts={result.parts}/></ExperimentShell></div>;
 }

@@ -1,5 +1,9 @@
 import type { TermQuiz } from "./term-hierarchy";
 
+// A future catalog term may be referenced before it has a canonical URL.
+export type FutureTerm = {termId:string; label:string};
+export type TreeRef = string | FutureTerm;
+
 type Segment = { label: string; value?: number; kind?: "run" | "repair" };
 export type DialogueFigure = { asset: string; alt: string };
 type Exchange = { perspective?: string; cueQuestion: string; questionConclusion?: string; aiAnswer: string; answerLink?: { label: string; href: string }; questionFigure?: DialogueFigure; answerFigure?: DialogueFigure; points?: string[] };
@@ -7,7 +11,7 @@ type Exchange = { perspective?: string; cueQuestion: string; questionConclusion?
 export type KeywordPlatform = {
   chapterId?: string;
   skillTree?: {
-    routes: { sources: string[]; relation: string; targets: string[] }[];
+    routes: { sources: TreeRef[]; relation: string; targets: TreeRef[] }[];
     note?: string;
   };
   term: string;
@@ -20,7 +24,7 @@ export type KeywordPlatform = {
   workbench?: "safety-stock" | "xyz-analysis" | "mean-median-mode";
   inventory?: { kind: "eoq" | "reorder-point" | "periodic-review"; guide: string };
   tableHeadings?: [string,string,string,string];
-  atlas?: {label:string; nodes:{label:string;href?:string}[]}[];
+  atlas?: {label:string; nodes:{label:string;href?:string;termId?:string}[]}[];
   comparison?: [label: string, target: string, meaning: string, unit: string, href: string | null][];
   certifications: string[];
   diagram: {

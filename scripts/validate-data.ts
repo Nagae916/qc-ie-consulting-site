@@ -72,6 +72,9 @@ function simulator(s: NonNullable<KeywordPlatform["simulator"]>, at: string) {
   }
   texts(s.presets.map(p=>p.label),1,8,at+".presets.label");
 }
+function validateFutureId(id:unknown, at:string) {
+  assert.ok(typeof id==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id),at+": invalid termId");
+}
 function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyMap<string,Source>) {
   const at=id+".platform";
   shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas",at);
@@ -92,6 +95,11 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
       textValue(group.label,at+".atlas.label");list(group.nodes,1,10,at+".atlas.nodes");
       for(const node of group.nodes){
         textValue(node.label,at+".atlas.node");
+        shape(node,"label href termId",at+".atlas.node");
+        if(node.termId!==undefined){
+          validateFutureId(node.termId,at+".atlas.node");
+          assert.ok(node.href===undefined,at+".atlas: choose termId or href");
+        }
         if(node.href!==undefined) assert.ok(hrefs.has(node.href),at+".atlas: unknown destination "+node.href);
       }
     }
@@ -103,19 +111,32 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     list(p.skillTree.routes,1,8,at+".skillTree.routes");
     if(p.skillTree.note!==undefined) textValue(p.skillTree.note,at+".skillTree.note");
     let includesCurrent=false;
-    for(const r of p.skillTree.routes){
+    const edges=p.skillTree.routes.map(r=>{
       shape(r,"sources relation targets",at+".skillTree.route");
       textValue(r.relation,at+".skillTree.relation");
-      for(const nodes of [r.sources,r.targets]) {
-        texts(nodes,1,4,at+".skillTree.nodes");
-        for(const node of nodes) assert.ok(recordsById.has(node),at+".skillTree: unknown node "+node);
-        includesCurrent ||= nodes.includes(id);
-      }
-      assert.ok(!r.targets.some(t=>r.sources.includes(t)),at+".skillTree: self edge");
-    }
-    const pending = new Set(p.skillTree.routes.flatMap(r=>r.targets));
+      const ids=(nodes:typeof r.sources)=>{
+        list(nodes,1,4,at+".skillTree.nodes");
+        const keys=nodes.map(node=>{
+          if(typeof node==="string"){
+            assert.ok(recordsById.has(node),at+".skillTree: unknown node "+node);
+            return node;
+          }
+          shape(node,"label termId",at+".skillTree.node");
+          textValue(node.label,at+".skillTree.label");
+          validateFutureId(node.termId,at+".skillTree");
+          return node.termId;
+        });
+        texts(keys,1,4,at+".skillTree.nodes");
+        includesCurrent ||= keys.includes(id);
+        return keys;
+      };
+      const sources=ids(r.sources),targets=ids(r.targets);
+      assert.ok(!targets.some(t=>sources.includes(t)),at+".skillTree: self edge");
+      return {sources,targets};
+    });
+    const pending = new Set(edges.flatMap(r=>r.targets));
     while(pending.size) {
-      const ready=[...pending].filter(id=>p.skillTree!.routes.filter(r=>r.targets.includes(id)).every(r=>r.sources.every(s=>!pending.has(s))));
+      const ready=[...pending].filter(id=>edges.filter(r=>r.targets.includes(id)).every(r=>r.sources.every(s=>!pending.has(s))));
       assert.ok(ready.length,at+".skillTree: cycle");
       ready.forEach(id=>pending.delete(id));
     }
@@ -232,7 +253,7 @@ const save=(name:string,data:unknown)=>{
   const file=path.join(out,name+".json"), json=JSON.stringify(data)+"\n";
   if(!fs.existsSync(file)||fs.readFileSync(file,"utf8")!==json) fs.writeFileSync(file,json);
 };
-type Ref = {id:string|null;label:string;guide?:string};
+type Ref = {id?:string|null;label:string;guide?:string;termId?:string};
 type Plan = {id:string;domain:Source["domainId"];group:string;goal:string;hazard:string;legacy:string[];
   detail?:{title:string;lead:string;input:string;output:string;first:string;hazards:string[];stages:(Ref&{description?:string;hazard:string|null;level:string;rank?:string;sub?:string;terms?:Ref[]})[];prereqs:(Ref & {companion?:Ref})[];skills?:Ref[]}};
 const plans:Plan[]=JSON.parse(fs.readFileSync("src/data/journey-plan.json","utf8"));
@@ -246,7 +267,13 @@ for(const r of records.filter(r=>r.number!==undefined || r.unified_group!==undef
 }
 const link=(r:Source)=>({label:r.title,href:r.href});
 const resolve=(ref:Ref)=>{
-  const r=ref.id===null?null:byId.get(ref.id);
+  if(ref.termId!==undefined){
+    validateFutureId(ref.termId,"journey");
+    assert.ok(ref.id==null && ref.guide===undefined,"journey: choose termId or legacy reference");
+    return {label:ref.label,href:byId.get(ref.termId)?.href??null};
+  }
+  assert.notEqual(ref.id,undefined,"missing journey reference");
+  const r=ref.id==null?null:byId.get(ref.id);
   assert.ok(ref.id===null || r,"unknown journey term "+ref.id);
   if(ref.guide)assert.ok(ref.id===null && /^\/guides\/(engineer|qc|stat)\/[a-z0-9-]+$/.test(ref.guide),"invalid journey guide");
   return {label:ref.label,href:r?.href??ref.guide??null};
@@ -264,8 +291,8 @@ const journeys:KeywordJourney[]=plans.map(plan=>{
   const units=core.some(s=>"terms" in s);
   if(units) {
     const used=new Set<string>();
-    for(const s of core){
-      assert.ok("terms" in s && s.terms?.length && s.href && s.terms[0]?.href===s.href,"missing primary unit term "+s.label);
+    for(const [index,s] of core.entries()){
+      assert.ok("terms" in s && s.terms?.length && (s.href || (d?.stages[index]?.termId && d.stages[index]?.terms?.[0]?.termId===d.stages[index]?.termId)) && s.terms[0]?.href===s.href,"missing primary unit term "+s.label);
       for(const term of s.terms) if(term.href){
         assert.ok(!used.has(term.href),"duplicate unit term "+term.href);
         used.add(term.href);

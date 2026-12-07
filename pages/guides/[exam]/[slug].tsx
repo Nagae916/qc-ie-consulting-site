@@ -221,7 +221,7 @@ export const getStaticProps: GetStaticProps<{
 
   const isIndex = guide.url==="/guides/engineer/keywords";
   const {title,exam,slug,description,layout,version,_raw} = guide;
-  const pageGuide = isIndex || primary?.lessonPage ? {title,exam,slug,description:description??"",layout:layout??"",version,_raw} : guide;
+  const pageGuide: GuidePageData = {title,exam,slug,description:description??"",layout:layout??"",version,_raw:{flattenedPath:_raw.flattenedPath}};
   const indexProps = isIndex ? {termIndex:indexRows.map(toIndexItem)} : pageTerms.length ? {pageTerms} : {};
   return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
 };

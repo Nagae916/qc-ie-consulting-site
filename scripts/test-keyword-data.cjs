@@ -31,6 +31,14 @@ try{
     related:{prerequisites:['term-011'],extensions:['term-010']},
   };
   const platformOnly={...sample,body:undefined,index:{...sample.index,tier:'core100'},platform};
+  // The same future key is inert before registration, then follows the catalog URL.
+  const future={termId:'phase1-future',label:'Future'};
+  platform.atlas=[{label:'Next',nodes:[future]}];
+  platform.skillTree={routes:[{sources:[sample.id],relation:'Next',targets:[future]}]};
+  const planFile=path.join(dir,'journey-plan.json'), plans=JSON.parse(fs.readFileSync(planFile));
+  const plan=plans.find(q=>q.detail?.stages?.some(s=>s.terms));
+  plan.detail.prereqs.push(future);
+  fs.writeFileSync(planFile,JSON.stringify(plans));
   save(platformOnly);
   run();
   const summaries=JSON.parse(fs.readFileSync(path.join(dir,'.catalog','summaries.json')));
@@ -39,6 +47,18 @@ try{
   assert.ok(summaries.every(row=>!['quiz','body','related','index','platform'].some(key=>key in row)));
   assert.ok(projection('index-rows').every(row=>!('platform' in row)));
   assert.ok(projection('standalone').includes(sample.href),'platform-only core100 has a standalone path');
+  const {resolveFutureTerm}=require('../src/lib/keyword-reference.ts');
+  const checkFuture=expected=>{
+    const prereq=projection('journeys').find(q=>q.id===plan.id).prerequisites.at(-1);
+    assert.equal(prereq.href,expected);
+    const catalog=new Map(projection('summaries').map(r=>[r.id,r]));
+    assert.equal(resolveFutureTerm(future,catalog).href,expected);
+  };
+  checkFuture(null);
+  const canonical='/guides/qc/future-guide#section';
+  save({...sample,id:future.termId,title:'Future',href:canonical,body:undefined});
+  run();checkFuture(canonical);
+  fs.unlinkSync(file(future.termId));
   const basic={...platform,simulator:undefined,
     diagram:{kind:'mean-bars',lead:'Time to failure',unit:'h',meanLabel:'MTTF',axisLabel:'Time',segments:[{label:'A',value:1.5},{label:'B',value:1.5}]}};
   const attached={...platformOnly,href:'/guides/qc/fixture-lesson',platform:basic};

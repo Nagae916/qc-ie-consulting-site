@@ -5,6 +5,8 @@ import type { KeywordPlatform } from "@/data/keyword-platform";
 import type { TermQuiz } from "@/data/term-hierarchy";
 import styles from "./KeywordLesson.module.css";
 
+import { ExperimentShell, ExperimentSlider, ExperimentPresets } from "./ExperimentShell";
+
 type Simulator = NonNullable<KeywordPlatform["simulator"]>;
 
 export function AvailabilityExperiment({ simulator }: { simulator: Simulator }) {
@@ -19,29 +21,12 @@ export function AvailabilityExperiment({ simulator }: { simulator: Simulator }) 
   return (
     <>
       <p>{simulator.guide}</p>
-      {simulator.presets.length > 0 && (
-        <div role="group" aria-label="試算条件" className={styles.presets}>
-          {simulator.presets.map(p => <button key={p.label} type="button"
-            aria-pressed={p.mtbf === times.mtbf && p.mttr === times.mttr}
-            onClick={() => setTimes({ mtbf: p.mtbf, mttr: p.mttr })}>{p.label}</button>)}
-        </div>
-      )}
-      <div className={styles.instrument}>
-        <div>
-          {simulator.parameters.map(p => (
-            <div key={p.id} className={styles.parameter}>
-              <label htmlFor={inputId + p.id}>{p.label}</label>
-              <strong>{times[p.id]} <small>{p.unit}</small></strong>
-              <input id={inputId + p.id} type="range" min={p.min} max={p.max} step={p.step}
-                value={times[p.id]} aria-valuetext={times[p.id] + p.unit}
-                onChange={event => {
-                  const value = event.currentTarget.valueAsNumber;
-                  setTimes(current => ({ ...current, [p.id]: value }));
-                }} />
-            </div>
-          ))}
-        </div>
-        <div className={styles.result}>
+      <ExperimentPresets items={simulator.presets.map(p=>({label:p.label,
+        selected:p.mtbf===times.mtbf && p.mttr===times.mttr,apply:()=>setTimes({mtbf:p.mtbf,mttr:p.mttr})}))}/>
+      <ExperimentShell controls={simulator.parameters.map(p=><ExperimentSlider key={p.id} id={inputId+p.id}
+        label={p.label} min={p.min} max={p.max} step={p.step} value={times[p.id]}
+        display={<>{times[p.id]} <small>{p.unit}</small></>} valueText={times[p.id]+p.unit}
+        onChange={value=>setTimes(current=>({...current,[p.id]:value}))}/>)}>
           <span>アベイラビリティ</span>
           <output aria-label="アベイラビリティ" htmlFor={simulator.parameters.map(p => inputId + p.id).join(" ")} aria-live="polite">
             {percent === null ? "算出不可" : <>{percent.toFixed(2)}<small>%</small></>}
@@ -55,8 +40,7 @@ export function AvailabilityExperiment({ simulator }: { simulator: Simulator }) 
               {total > 0 ? (100 * times.mttr / total).toFixed(2) + " 時間" : "算出不可"}
             </output>
           </p>
-        </div>
-      </div>
+      </ExperimentShell>
       <p className={styles.note}>{simulator.note}</p>
     </>
   );

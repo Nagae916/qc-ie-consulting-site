@@ -32,7 +32,7 @@ function main() {
   }
   if (routes.includes(DRAFT_ROUTE)) failures.push(`draft route generated=${DRAFT_ROUTE}`);
 
-  for (const slug of REVIEW_SLUGS) {
+  for (const slug of [...REVIEW_SLUGS, 'keyword-priority-100']) {
     const route = `/guides/engineer/${slug}`;
     const file = path.join(process.cwd(), '.next', 'server', 'pages', 'guides', 'engineer', `${slug}.json`);
     if (!routes.includes(route)) failures.push(`missing route=${route}`);
@@ -40,6 +40,8 @@ function main() {
       failures.push(`missing page data=${route}`);
       continue;
     }
+    const props = JSON.parse(fs.readFileSync(file, 'utf8')).pageProps;
+    if ('body' in props.guide || !props.mdxCode) failures.push(`unexpected MDX payload=${route}`);
     const bytes = fs.statSync(file).size;
     pageData[route] = bytes;
     if (bytes >= PAGE_DATA_LIMIT) failures.push(`page data ${route}=${bytes}`);

@@ -55,14 +55,23 @@ function compareSnapshots(before, after) {
   console.log(`Tracked source snapshot unchanged (${before.hashes.size} files).`);
 }
 
+const totalStart = performance.now();
+function timed(name, run) {
+  const start = performance.now();
+  try { return run(); }
+  finally { console.log(`[timing] ${name}: ${((performance.now()-start)/1000).toFixed(2)}s`); }
+}
+
 function runScript(script, capture = false) {
+  // validate:data already ran in this pipeline. Keep standalone npm prehooks intact.
+  const args = ['build:next','typecheck'].includes(script) ? ['--ignore-scripts','run',script] : ['run',script];
   console.log(`\n> npm run ${script}`);
-  const result = spawnSync(process.execPath, [npmCli, 'run', script], {
+  const result = timed(script, () => spawnSync(process.execPath, [npmCli, ...args], {
     cwd: process.cwd(),
     env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
     encoding: 'utf8',
     stdio: capture ? 'pipe' : 'inherit',
-  });
+  }));
   if (capture) {
     process.stdout.write(result.stdout || '');
     process.stderr.write(result.stderr || '');
@@ -72,8 +81,8 @@ function runScript(script, capture = false) {
   return `${result.stdout || ''}\n${result.stderr || ''}`;
 }
 
-const before = snapshot();
-execFileSync(process.execPath, ['scripts/test-keyword-data.cjs'], {stdio:'inherit'});
+const before = timed('snapshot:before', snapshot);
+timed('test-keyword-data.cjs', () => execFileSync(process.execPath, ['scripts/test-keyword-data.cjs'], {stdio:'inherit'}));
 
 for (const script of [
   'validate:data',
@@ -143,8 +152,9 @@ if (mode === 'ci') {
     runScript(script);
   }
   console.log(`Build baseline OK: staticPages=${pageCount}, guideFirstLoadJs=${guideFirstLoadKb}kB.`);
-  execFileSync(process.execPath, ['scripts/validate-glossary-output.cjs'], {stdio:'inherit'});
-  execFileSync(process.execPath, ['scripts/check-keyword-routes.cjs'], {stdio:'inherit'});
+  timed('validate-glossary-output.cjs', () => execFileSync(process.execPath, ['scripts/validate-glossary-output.cjs'], {stdio:'inherit'}));
+  timed('check-keyword-routes.cjs', () => execFileSync(process.execPath, ['scripts/check-keyword-routes.cjs'], {stdio:'inherit'}));
 }
 
-compareSnapshots(before, snapshot());
+timed('snapshot:after', () => compareSnapshots(before, snapshot()));
+console.log(`[timing] ${mode} total: ${((performance.now()-totalStart)/1000).toFixed(2)}s`);
