@@ -43,7 +43,7 @@ export default {
     "definitionSource": "厚生労働省「職場のあんぜんサイト（ヒヤリハット事例）」・ビジネス・キャリア検定（生産管理）の安全衛生管理に基づく。",
     "plainSummary": "「あぶないっ！」と冷や汗をかいた体験を個人の胸にしまわず、職場みんなで共有して対策する活動。怒られるのが怖くて隠してしまう空気をなくし、「報告してくれてありがとう！」と歓迎する文化が成功の秘訣です。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

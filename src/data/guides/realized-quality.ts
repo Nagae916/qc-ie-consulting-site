@@ -53,7 +53,7 @@ export default {
     "definitionSource": "JIS Z 8101-2／日本品質管理学会（JSQC）",
     "plainSummary": "設計の「ねらい」どおりに、現場で実際に仕上がった結果の精度と安定度。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

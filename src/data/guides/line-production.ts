@@ -43,7 +43,7 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）・ビジネス・キャリア検定（生産管理）の生産方式解説に基づく。",
     "plainSummary": "回転寿司やベルトコンベアのように、部品が流れてくる前を1人ひとりが「ネジ締め専門」「検査専門」と分業して仕上げる方式。覚える作業が少ないので、同じものを速く大量に作るのが大得意です。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

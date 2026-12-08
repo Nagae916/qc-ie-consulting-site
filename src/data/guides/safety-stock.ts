@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）・ビジネス・キャリア検定（ロジスティクス管理）・中小企業診断士（運営管理）の在庫管理理論に基づく。",
     "plainSummary": "「いつもより急に注文が増えた！」「トラックが遅れた！」という不測の事態でもお店や工場を止めないための『お守り在庫』。少なすぎると欠品、多すぎると保管コスト地獄になるため、統計でちょうどいい量を計算します。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

@@ -51,16 +51,16 @@ for (const [asset, rows, bubble, boxWidth, conclusion] of sketches) {
   assert.equal(rows.length, layout.rows[name], "Intrinsic image size: " + name);
   const height = layout.rowHeight * rows.length + layout.footerHeight;
   const content = rows.map(({label,value,intervals,restarts}, i) => {
-    const y = i * layout.rowHeight + 19;
-    return text(left, y-5, label) + (value ? text(left+width,y-5,value,'text-anchor="end"') : "") + gauge(y, intervals, restarts);
+    const y = i * layout.rowHeight + 22;
+    return text(left, y-8, label) + (value ? text(left+width,y-8,value,'text-anchor="end"') : "") + gauge(y, intervals, restarts);
   });
   const [start,duration] = rows.at(-1).intervals.at(-1);
   const tip = Math.round(left + width * (start + duration / 2));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${layout.width}" height="${height}" viewBox="0 0 ${layout.width} ${height}" font-family="system-ui, sans-serif" font-size="12.5" font-weight="400" fill="${ink}">
 <defs><pattern id="ticks" width="10" height="11" patternUnits="userSpaceOnUse"><path d="M0 0v11" stroke="#699181" stroke-width="1"/></pattern><pattern id="stop-dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#68491F"/></pattern></defs>
 ${content.join("\n")}
-${callout(height-49, tip, boxWidth, bubble)}
-${text(left,height-7,conclusion,'fill="#B91C1C" font-weight="700"')}
+${callout(height-44, tip, boxWidth, bubble)}
+${text(left,height-5,conclusion,'fill="#B91C1C" font-weight="700"')}
 </svg>\n`;
   const dest = path.resolve(__dirname, "../public/images/keyword", name+".svg");
   if (process.argv.includes("--check")) {

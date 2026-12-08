@@ -1,49 +1,67 @@
-import { useState } from "react";
 import type { KeywordPlatform } from "@/data/keyword-platform";
-import { ExperimentShell, ExperimentSlider as Slider, ExperimentPresets, ExperimentLegend as Legend } from "./ExperimentShell";
+import { ExperimentShell, Point, type Story } from "./ExperimentShell";
 
-type Kind = NonNullable<KeywordPlatform["workbench"]>;
-type Preset = readonly [string, number[]];
-const presets: Record<Kind, Preset[]> = {
-  "safety-stock":[["標準95%",[1,20,4]],["高保証99%",[3,20,4]],["LT短縮",[1,20,1]]],
-  "xyz-analysis":[["X:定番品",[100,98,105,97,102,98]],["Y:季節品",[60,80,120,150,110,80]],["Z:特注品",[0,250,10,0,320,20]]],
-  "mean-median-mode":[["対称データ",[20,30,40,40,40,50,60]],["外れ値あり",[20,30,40,40,40,50,200]],["二峰性",[20,20,20,50,80,80,80]]]
+type Kind=NonNullable<KeywordPlatform["workbench"]>;
+const stories:Record<Kind,Story>={
+  "safety-stock":{frames:[
+    {name:"短い納期",value:1,caption:"納期が1日なら、需要の標準偏差20個に安全係数を掛けます。"},
+    {name:"納期延長",value:9,caption:"納期が長くなるほど需要の不確かさが増え、安全在庫の帯が厚くなります。"},
+    {name:"標準納期",value:4,caption:"納期を標準の4日に戻すと、安全在庫は1日の場合の2倍になります。"}
+  ],conclusion:"安全在庫は納期の平方根に比例。サービス率95%なら納期1日で33個、4日で66個。"},
+  "xyz-analysis":{frames:[
+    {name:"不規則な需要",value:90,caption:"月間需要の振れが大きいと、平均に対する標準偏差の比も大きくなります。"},
+    {name:"中程度の変動",value:45,caption:"平均需要はそのままでも、山と谷が浅くなると変動係数は下がります。"},
+    {name:"安定した需要",value:5,caption:"月ごとの差が小さくなると、需要が安定したXランクに着地します。"}
+  ],conclusion:"変動係数は標準偏差÷平均。平均100個でも、月ごとの振れでZ・Y・Xに分かれます。"},
+  "mean-median-mode":{frames:[
+    {name:"対称な分布",value:60,caption:"左右が対称な7件の記録では、平均値・中央値・最頻値が一致します。"},
+    {name:"外れ値",value:200,caption:"最大値だけが大きくなると、中央値や最頻値よりも平均値が動きます。"},
+    {name:"基準の分布",value:60,caption:"最大値を元に戻すと、三つの代表値は再び同じ位置にそろいます。"}
+  ],conclusion:"最大値が60分から200分になると平均は40分から60分へ。中央値・最頻値は40分のまま。"}
 };
-const factors=[1.28,1.65,2.05,2.33,3.09], levels=["90%","95%","98%","99%","99.9%"];
-const fmt=(n:number)=>Number(n.toFixed(2)).toString();
-const avg=(v:number[])=>v.reduce((a,b)=>a+b,0)/v.length;
-
-function SafetyStock({values,change}:{values:number[];change:(i:number,n:number)=>void}){
-  const [level=1,sigma=20,lt=4]=values, qty=Math.ceil(factors[level]!*sigma*Math.sqrt(lt)),dy=70*qty/618, top=107-dy;
-  return <ExperimentShell controls={<>
-    <Slider label="目標サービス率（許容欠品率）" value={level} min={0} max={4} display={levels[level]+" (k="+factors[level]+")"} onChange={n=>change(0,n)}/>
-    <Slider label="1日あたり需要の標準偏差 σ" value={sigma} min={5} max={50} display={sigma+"個"} onChange={n=>change(1,n)}/>
-    <Slider label="調達リードタイム LT" value={lt} min={1} max={16} display={lt+"日"} onChange={n=>change(2,n)}/>
-    </>}><span>必要安全在庫数（個）</span><output aria-live="polite">{qty}個</output>
-    <p>標準95%：66個 ／ {qty>66?"+":""}{fmt(100*(qty-66)/66)}%</p>
-    <svg viewBox="0 0 300 152" role="img" aria-label="安全在庫（SS）"><rect x="12" y={top} width="276" height={dy} fill="#c9ddcf"/><path d={`M12 ${top-28}l88 28v-28l88 28v-28l100 28`} fill="none" stroke="#215c47" strokeWidth="2"/><path d={`M12 ${top}h276`} stroke="#a65821" strokeDasharray="5 3"/><Legend label="在庫量"/><Legend label="安全在庫（SS）" x={135} dash="5 3" color="#a65821"/></svg>
-    <p>LTを1/4に短縮すると安全在庫は半分になる（√LT効果）</p></ExperimentShell>;
+const ink="#215c47", warm="#a65821", red="#903031";
+function SafetyPlot({qty}:{qty:number}){
+  const top=99-qty*.55;
+  return <svg viewBox="0 0 320 131" role="img" aria-label="在庫量の推移と安全在庫の帯">
+    <rect x="12" y={top} width="296" height={99-top} fill="#c9ddcf"/>
+    <path d={`M12 ${top-30}l98 30v-30l98 30v-30l100 30`} fill="none" stroke={ink} strokeWidth="2"/>
+    <path d={`M12 ${top}h296`} stroke={warm} strokeDasharray="5 3"/><Point x={308} y={top}/>
+    <path d="M12 116h18" stroke={ink}/><text x="36" y="120">在庫量</text>
+    <path d="M144 116h18" stroke={warm} strokeDasharray="5 3"/><text x="168" y="120">安全在庫</text>
+  </svg>;
 }
-function Demand({values}:{values:number[]}){
-  const [abc,setAbc]=useState("A"),mean=avg(values),sd=Math.sqrt(avg(values.map(v=>(v-mean)**2))),cv=sd/mean,group=cv<.25?"X":cv<.5?"Y":"Z",tag=abc+group;
-  const policy: Record<string,string>={AX:"自動定量発注・少安全在庫",AZ:"見込み在庫を絞って受注生産/個別交渉",CZ:"在庫廃止・都度手配"};
-  const y=(n:number)=>109-90*n/320;
-  return <ExperimentShell controls={<><label>ABCランク <select value={abc} onChange={e=>setAbc(e.target.value)}>{["A","B","C"].map(v=><option key={v}>{v}</option>)}</select></label><p>X &lt; 0.25、Y: 0.25〜0.50、Z ≧ 0.50</p></>}><span>判定ランク</span><output aria-live="polite">{tag}</output><dl>{[["平均需要",mean],["標準偏差",sd],["変動係数（CV）",cv]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{fmt(Number(v))}</dd></div>)}</dl>
-    <svg viewBox="0 0 300 152" role="img" aria-label="6か月の需要折れ線"><path d={`M12 ${y(mean)}h276`} stroke="#a65821" strokeDasharray="5 3"/><polyline points={values.map((v,i)=>(12+55*i)+","+y(v)).join(" ")} fill="none" stroke="#215c47" strokeWidth="2"/>{values.map((v,i)=><rect key={i} x={10+55*i} y={y(v)-2} width="4" height="4" fill="#215c47"/>)}<Legend label="月次需要"/><Legend x={134} label="平均需要" color="#a65821" dash="5 3"/></svg>
-    <p>{policy[tag]??({X:"自動発注・低在庫",Y:"定期見直し・需要予測",Z:"受注生産（MTO）や個別管理"}[group])}</p></ExperimentShell>;
+function demand(v:number){
+  const values=[-1,1,-.5,.5,-1,1].map(n=>100+n*v);
+  const avg=values.reduce((a,b)=>a+b,0)/values.length;
+  const sd=Math.sqrt(values.reduce((a,b)=>a+(b-avg)**2,0)/values.length),cv=sd/avg;
+  const y=(n:number)=>107-n*.46;
+  return {input:"月間需要の最大偏差",inputValue:v.toFixed(1)+" 個",output:"変動係数・ランク",outputValue:cv.toFixed(3)+" / "+(cv<.25?"X":cv<.5?"Y":"Z"),
+    graph:<svg viewBox="0 0 320 141" role="img" aria-label="6か月の需要と平均100個の基準線">
+      <path d={`M14 ${y(avg)}h290`} stroke={warm} strokeDasharray="5 3"/>
+      <polyline points={values.map((n,i)=>(14+58*i)+","+y(n)).join(" ")} fill="none" stroke={ink} strokeWidth="2"/>
+      {values.map((n,i)=><circle key={i} cx={14+58*i} cy={y(n)} r="2.5" fill={ink}/>)}<Point x={304} y={y(values[5]!)}/>
+      <text x="14" y="126">1か月目</text><text x="115" y="126">破線：平均100個</text><text x="305" y="126" textAnchor="end">6か月目</text>
+    </svg>};
 }
-function Center({values,change}:{values:number[];change:(i:number,n:number)=>void}){
-  const sorted=[...values].sort((a,b)=>a-b),mean=avg(values),median=sorted[3]!,counts=new Map<number,number>();
-  for(const v of sorted) counts.set(v,(counts.get(v)??0)+1);
-  const max=Math.max(...counts.values()),modes=[...counts].filter(([,n])=>n===max).map(([v])=>v);
-  const x=(n:number)=>15+270*(n-20)/280;
-  return <ExperimentShell controls={<><Slider label="7番目（最大値）のデータ値" value={values[6]!} min={40} max={300} display={values[6]+"分"} onChange={n=>change(6,n)}/><p>{values.join("・")}</p></>}><dl aria-live="polite">{[["平均値",fmt(mean)],["中央値",median],["最頻値",modes.join("・")]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <svg viewBox="0 0 300 150" role="img" aria-label="ドットプロット"><path d="M12 48h276" stroke="#83938a"/>{[...counts].map(([v,n])=><g key={v}>{Array.from({length:n},(_,i)=><circle key={i} cx={x(v)} cy={42-i*8} r="3" fill="#215c47"/>)}</g>)}
-    {[{label:"平均値",vs:[mean],c:"#9e2a2b"},{label:"中央値",vs:[median],c:"#215c47"},{label:"最頻値",vs:modes,c:"#a65821"}].map(({label,vs,c},i)=><g key={label}>{vs.map(v=><path key={v} d={`M${x(v)} ${54+i*18}v10`} stroke={c} strokeWidth="3"/>)}<Legend label={label} color={c} x={8+96*i}/></g>)}</svg></ExperimentShell>;
+function center(v:number){
+  const values=[20,30,40,40,40,50,v], mean=values.reduce((a,b)=>a+b,0)/values.length;
+  const counts=new Map<number,number>();for(const n of values) counts.set(n,(counts.get(n)??0)+1);
+  const x=(n:number)=>90+(n-20)*1.15;
+  return {input:"7件目の最大値",inputValue:v.toFixed(1)+" 分",output:"平均値",outputValue:mean.toFixed(1)+" 分",
+    graph:<svg viewBox="0 0 320 130" role="img" aria-label="7件のドットプロットと平均値・中央値・最頻値の位置">
+      <text x="8" y="26">使用時間</text><path d="M88 33h212" stroke="#91a196"/>
+      {[...counts].map(([n,k])=><g key={n}>{Array.from({length:k},(_,i)=><circle key={i} cx={x(n)} cy={28-8*i} r="3" fill={ink}/>)}</g>)}
+      {[[mean,"平均値",red],[values[3]!,"中央値",ink],[40,"最頻値",warm]].map(([n,label,color],i)=><g key={String(label)} transform={`translate(0,${52+i*23})`}>
+        <text x="8" y="4">{label}</text><path d="M88 0h212" stroke="#d4dbd1"/>
+        {i===0?<Point x={x(Number(n))} y={0}/>:<circle cx={x(Number(n))} cy="0" r="3.5" fill={String(color)}/>}
+      </g>)}<text x="90" y="123">20分</text><text x="300" y="123" textAnchor="end">200分</text>
+    </svg>};
 }
 export default function BatchExperiment({kind}:{kind:Kind}){
-  const choices=presets[kind],[values,set]=useState(choices[0]![1]);
-  const change=(i:number,n:number)=>set(old=>old.map((v,j)=>j===i?n:v));
-  return <><ExperimentPresets items={choices.map(([label,v])=>({label,selected:v.every((n,i)=>n===values[i]),apply:()=>set(v)}))}/>
-    {kind==="safety-stock"?<SafetyStock values={values} change={change}/>:kind==="xyz-analysis"?<Demand values={values}/>:<Center values={values} change={change}/>}</>;
+  return <ExperimentShell story={stories[kind]} read={value=>{
+    if(kind==="xyz-analysis") return demand(value);
+    if(kind==="mean-median-mode") return center(value);
+    const qty=Math.ceil(1.65*20*Math.sqrt(value));
+    return {input:"調達リードタイム",inputValue:value.toFixed(1)+" 日",output:"必要安全在庫",outputValue:qty+" 個",graph:<SafetyPlot qty={qty}/>};
+  }}/>;
 }

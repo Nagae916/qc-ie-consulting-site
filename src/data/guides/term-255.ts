@@ -48,8 +48,8 @@ export default {
     "definitionSource": "JIS Q 9000／日本科学技術連盟（JUSE）・日本品質管理学会（JSQC）",
     "plainSummary": "品質を品保部門だけの仕事にせず、経営から営業・開発・現場まで全員で回し続ける「会社まるごとの品質経営」。",
     "certifications": [
-      "QC検定",
-      "技術士"
+      { "certId": "qc-kentei" },
+      { "certId": "pe-ie" }
     ],
     "diagram": {
       "kind": "illustration",

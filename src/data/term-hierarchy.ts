@@ -39,7 +39,8 @@ export type TermRow = {
 export type TermQuiz = {question:string; choices:[string,string,string]; answerIndex:0|1|2; explanation:string};
 export type RelationKind = keyof typeof relationLabels;
 export type ResolvedRelation = {role:RelationKind; label:string; href:string; reason:string};
-export type TermDetail = TermRow & {quiz?:TermQuiz; related:ResolvedRelation[]; externalLinks?:{note?:string;sns?:string}};
+export type TermDetail = TermRow & {quiz?:TermQuiz; related:ResolvedRelation[]; externalLinks?:{note?:string;sns?:string};
+  certifications?: { certId: import("./keyword-platform").CertId; label:string; href:string|null }[]};
 export type TermIndexItem = [
   id:string, label:string, href:string, aliases:string[],
   legacyFields:number, legacyTheme:number, category:number, tags:number, processes:number,

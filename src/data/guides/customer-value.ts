@@ -38,8 +38,8 @@ export default {
     "definitionSource": "フィリップ・コトラー（マーケティング・マネジメント）・中小企業診断士（企業経営理論）における顧客提供価値の定義に基づく。",
     "plainSummary": "お客さんが「買ってよかった！」と感じるのは、モノの良さ（便益）が、払ったお金や手間（コスト）をしっかり上回ったとき。値段を下げるだけでなく、「手間や不安を減らす」ことでも価値はグッと上がります。",
     "certifications": [
-      "QC検定",
-      "中小企業診断士"
+      { "certId": "qc-kentei" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

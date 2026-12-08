@@ -53,7 +53,7 @@ export default {
     "definitionSource": "品質管理検定（QC検定）公式テキスト・JIS Q 9000（品質マネジメントシステムの基本）のプロセスアプローチ概念に基づく。",
     "plainSummary": "工場の出口で不良品を取り除くだけでなく、「設計・調達・製造・検査のバトンリレー全体で不良を生まない仕組み」を1枚の地図にしたもの。誰がどこで品質の番人になるかが一目でわかります。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

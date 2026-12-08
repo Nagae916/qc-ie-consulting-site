@@ -1,4 +1,5 @@
 import type { TermQuiz } from "./term-hierarchy";
+export type CertId = keyof typeof import("./certifications.json");
 
 // A future catalog term may be referenced before it has a canonical URL.
 export type FutureTerm = {termId:string; label:string};
@@ -26,7 +27,7 @@ export type KeywordPlatform = {
   tableHeadings?: [string,string,string,string];
   atlas?: {label:string; nodes:{label:string;href?:string;termId?:string}[]}[];
   comparison?: [label: string, target: string, meaning: string, unit: string, href: string | null][];
-  certifications: string[];
+  certifications: { certId: CertId }[];
   diagram: {
     lead: string;
     formula?: string;

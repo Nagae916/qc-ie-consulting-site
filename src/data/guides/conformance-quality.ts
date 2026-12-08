@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Q 9000:2015（品質マネジメントシステム―基本及び用語）／日本品質管理学会（JSQC）",
     "plainSummary": "設計図という「お手本」どおりに、ブレなく正確に作れているかを表す製造現場の成績表。",
     "certifications": [
-      "QC検定",
-      "ビジネスキャリア検定"
+      { "certId": "qc-kentei" },
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

@@ -48,7 +48,7 @@ export default {
     "definitionSource": "中央労働災害防止協会（中災防）「ゼロ災運動・KYT基礎4ラウンド法」・鉄道総合技術研究所の指差呼称エラー低減研究に基づく。",
     "plainSummary": "作業の前に「もしここで滑ったら？」「指を挟んだら？」と先回りして危険を想像するのがKYT、現場で「スイッチ切、ヨシ！」と指差し＋声出しで脳を目覚めさせるのが指差呼称。慣れやうっかりによるミスを強力に防ぎます。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

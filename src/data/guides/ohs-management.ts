@@ -43,8 +43,8 @@ export default {
     "definitionSource": "ISO 45001:2018 / JIS Q 45001:2018「労働安全衛生マネジメントシステム―要求事項及び利用の手引」",
     "plainSummary": "事故が起きてから謝るのではなく、危険の芽（ハザード）を先回りで潰し続ける「組織ぐるみの安全システム」。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "技術士"
+      { "certId": "biz-career-production" },
+      { "certId": "pe-ie" }
     ],
     "diagram": {
       "kind": "illustration",

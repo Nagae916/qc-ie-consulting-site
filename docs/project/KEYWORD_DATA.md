@@ -14,7 +14,7 @@
 
 `platform` は用語レコードの任意項目。型は `src/data/keyword-platform.ts` の `KeywordPlatform`。未指定なら旧形式のままでよく、不完全な platform や null を代わりに置かない。既存の独立した MDX には元の href のまま追加できるが、見出し（#付きURL）には追加しない。domainId は親レコードを引き継ぎ、platform に重ねて書かない。構造化本文は要約・索引に含めない。
 
-- **用語と説明**：term、english、formalDefinition、plainSummary は必須。reading と alias は任意。文字列は空白のみ不可、各4,096文字以内。alias と certifications は各0〜16件で重複不可。該当資格なしは `certifications: []`。
+- **用語と説明**：term、english、formalDefinition、plainSummary は必須。reading と alias は任意。文字列は空白のみ不可、各4,096文字以内。alias と certifications は各0〜16件で重複不可。資格は `certifications: [{ "certId": "qc-kentei" }]` の形で登録し、該当資格なしは空配列とする。表示名は `src/data/certifications.json` で管理する。対応する `pages/roadmaps/<certId>` の静的ページがある場合だけ、資格タグからリンクする。
 - **図解**：diagram には kind、lead、segments を記す。flow と timeline は1〜24件。flow は label のみでもよく、timeline は各区間に数値の value が必須。mean-bars は同じ単位の測定値を2〜24件並べる形式で、空でない共通の unit が必須。各測定に固有の label（前後の空白を除いて判定）と数値の value を記す。meanLabel は平均棒の表示名（任意）。axisLabel に横軸の意味を記す。測定値が同じでもよい。どの形式でも、記入する value は正の有限数とする。要素の kind を指定する場合は run / repair のいずれか。flow・timeline の unit と、全形式の formula は任意。
 - **導入問い**：dialogueLead に「ここが”トリノメ”！」に続く導入文を記す。要点は独立した項目にせず、続く2組の質問に含める。対話に指定された改行は文字列中の `\n` として保存する。
 - **試算（任意）**：simulator の formulaId は availability。mtbf と mttr を各1個、同じ時間単位で用意する。各範囲は有限で `0 ≤ min < max`、step は正。両方の最小値を0にはしない。max・initial・各プリセット値は min 起点の刻みに合わせる。プリセットは1〜8件でラベルを重複させない。guide と note で比較方法と前提を示す。

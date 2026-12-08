@@ -81,7 +81,7 @@ export default {
     "formalDefinition": "修理を行わず交換する非修理系（電球・電子部品など）において、使用開始から最初の故障が発生するまでの平均時間を表す信頼性指標。",
     "plainSummary": "交換する製品・部品の「平均寿命」をならして見る",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "mean-bars",

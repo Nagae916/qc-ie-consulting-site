@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）／中小企業診断士・ビジネスキャリア検定標準テキスト",
     "plainSummary": "注文を待たずに需要を見込んで先に完成品を作っておく「即納・量産型」の生産スタイル。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

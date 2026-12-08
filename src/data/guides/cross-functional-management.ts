@@ -53,7 +53,7 @@ export default {
     "definitionSource": "JIS Q 9023（方針管理の指針）・品質管理検定（QC検定）公式テキストのTQM推進体制に基づく。",
     "plainSummary": "「設計部・購買部・製造部」といった縦割りの組織だけだと、各部門が自分の成績だけを守ろうとして全体がチグハグになりがち。そこに「品質委員会」「原価委員会」のような横串を通して、会社全体のQCDを揃える仕組みです。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

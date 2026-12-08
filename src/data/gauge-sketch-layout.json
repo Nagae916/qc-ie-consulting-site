@@ -1,7 +1,7 @@
 {
   "width": 360,
-  "rowHeight": 38,
-  "footerHeight": 50,
+  "rowHeight": 45,
+  "footerHeight": 49,
   "rows": {
     "availability-stops": 1,
     "availability-restarts": 2,

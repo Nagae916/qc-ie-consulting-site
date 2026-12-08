@@ -2,7 +2,7 @@ import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import dynamic from "next/dynamic";
 import termStyle from "@/components/guide/TermGuide.module.css";
-import { themes, indexHref, displayTerm, termCategories, themeTags, processTags, glossaryIndexHref, toIndexItem, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
+import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, toIndexItem, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
 import { indexRows, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
 import { pageLessons } from "@/lib/keyword-detail";
@@ -29,6 +29,8 @@ import type {JourneyMini} from "@/data/keyword-journey";
 const JourneyMiniBar=dynamic(()=>import("@/components/keyword/JourneyMap").then(m=>m.JourneyMiniBar));
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
+const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
+const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz").then(m=>m.EmbeddedKeywordQuiz));
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
@@ -261,7 +263,7 @@ export default function GuidePage({
   const isEditorialLearning = guideMeta.layout === "editorial-learning";
 
   const MDX = React.useMemo(()=>mdxCode ? getMDXComponent(mdxCode) : ()=>null,[mdxCode]);
-  const components = React.useMemo(() => GUIDE_COMPONENTS as GuideComponentMap, []);
+  const components = React.useMemo(() => (term ? {...GUIDE_COMPONENTS, GuideQuiz:EmbeddedKeywordQuiz} : GUIDE_COMPONENTS) as GuideComponentMap, [term]);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -333,11 +335,11 @@ export default function GuidePage({
       {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
       <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : undefined} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 
+      {term && <KeywordMetaBar term={term} />}
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
         {term && <nav aria-label="用語の分類" className={lessonLayout ? termStyle.tags : "flex flex-wrap gap-x-3 gap-y-1 text-sm text-teal-800 underline"}>
           <a data-primary href={glossaryIndexHref({category:term.category})}>{termCategories[term.category]}</a>
           {term.themeTags.map(tag=><a key={tag} href={glossaryIndexHref({tag})}>{themeTags[tag]}</a>)}
-          {term.processTags.map(process=><a key={process} href={glossaryIndexHref({process})}>{processTags[process]}</a>)}
           {term.theme && <a href={indexHref(term.field,term.theme)}>{themes[term.theme]!.name}</a>}
         </nav>}
         <span suppressHydrationWarning>{updatedYmd ? `更新: ${updatedYmd}` : ""}</span>

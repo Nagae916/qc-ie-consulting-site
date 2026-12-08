@@ -43,7 +43,7 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）・ビジネス・キャリア検定（生産管理／ロジスティクス管理）の在庫管理手法に基づく。",
     "plainSummary": "お家のシャンプーやティッシュで「1本目が空になって予備を開けたら、すぐ次の1本を買う」のと同じ仕組み。いちいち在庫数を数えたりPCに入力したりしなくても、ネジや消耗品を欠品なく回せます。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

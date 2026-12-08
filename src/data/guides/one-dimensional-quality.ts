@@ -53,7 +53,7 @@ export default {
     "definitionSource": "狩野紀昭ら（1984）「魅力的品質と当たり前品質」・品質管理検定（QC検定）公式テキストの品質二元論に基づく。",
     "plainSummary": "「良ければ良いほど嬉しく、悪ければ悪いほどガッカリする」という、いちばん素直な比例関係の品質。燃費・電池持ち・待ち時間の短さなど、カタログのスペック比較でライバルと真っ向勝負になるポイントです。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

@@ -53,7 +53,7 @@ export default {
     "definitionSource": "JIS Z 8101-2／日本品質管理学会（JSQC）",
     "plainSummary": "ものづくりを始める前に「どこを狙って作るか」を決める設計のマト（目標設定）。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

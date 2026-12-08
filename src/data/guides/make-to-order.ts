@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）／中小企業診断士・ビジネスキャリア検定標準テキスト",
     "plainSummary": "注文が入ってから作り始めるため、完成品の売れ残りゼロ＆カスタム対応に強い「注文制作スタイル」。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

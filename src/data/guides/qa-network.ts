@@ -43,7 +43,7 @@ export default {
     "definitionSource": "品質管理検定（QC検定）公式テキスト・トヨタ生産方式／品質保証活動における「QAネットワーク（保証の網）」手法に基づく。",
     "plainSummary": "「うっかりミスが起きない工夫」と「起きても次の工程へ通さない工夫」の二重の網を工場全体に張り、どの工程の網目が粗いかを点数で見える化する仕組みです。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

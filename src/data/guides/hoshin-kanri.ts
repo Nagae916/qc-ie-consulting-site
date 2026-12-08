@@ -53,7 +53,7 @@ export default {
     "definitionSource": "JIS Q 9023:2018「方針管理の指針」／日本品質管理学会（JSQC）",
     "plainSummary": "社長の目標をそのまま現場へ丸投げせず、上位の「ねらい」と現場の「実行案」をキャッチボールで擦り合わせて組織全体を同じ方向へ動かす仕組み。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

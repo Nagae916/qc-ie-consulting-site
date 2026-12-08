@@ -43,7 +43,7 @@ export default {
     "definitionSource": "狩野紀昭ほか（1984）「魅力的品質と当たり前品質」『品質』Vol.14 No.2",
     "plainSummary": "なくても怒られないが、あると「これ欲しかった！」と感動して選ばれる「加点方式のキラー価値」。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

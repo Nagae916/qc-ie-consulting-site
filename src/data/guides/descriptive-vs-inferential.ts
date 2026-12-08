@@ -48,8 +48,8 @@ export default {
     "definitionSource": "JIS Z 8101-1（統計―用語及び記号）／統計検定公式テキスト",
     "plainSummary": "手元の数字を分かりやすくまとめるのが「記述」、その一部から見えない全体を読み解くのが「推測」。",
     "certifications": [
-      "統計検定",
-      "QC検定"
+      { "certId": "toukei-2" },
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

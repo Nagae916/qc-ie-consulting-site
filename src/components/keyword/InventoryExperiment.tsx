@@ -1,63 +1,56 @@
-import { useState } from "react";
 import type { KeywordPlatform } from "@/data/keyword-platform";
-import { ExperimentShell, ExperimentSlider, ExperimentPresets, ExperimentLegend } from "./ExperimentShell";
+import { ExperimentShell, Point, type Story } from "./ExperimentShell";
 
-type Experiment = NonNullable<KeywordPlatform["inventory"]>;
-type Control = [label:string,min:number,max:number,step:number,unit:string];
-type Config = {controls:Control[]; presets:[string,number[]][]; initial:number};
-const configs:Record<Experiment["kind"],Config>={
-  eoq:{initial:1,controls:[["1回の発注量 Q",200,3000,50,"個"],["年間需要量 D",2000,20000,100,"個"],["1回あたり発注費 S",1000,10000,100,"円"],["1個あたり年間保管費 H",20,300,1,"円"]],
-    presets:[["小口発注",[500,10000,5000,100]],["EOQ最適",[1000,10000,5000,100]],["まとめ買",[2000,10000,5000,100]]]},
-  "reorder-point":{initial:0,controls:[["1日平均需要",5,50,1,"個/日"],["調達リードタイム",1,14,1,"日"],["安全在庫",0,100,1,"個"]],
-    presets:[["標準設定",[20,5,40]],["LT短縮",[20,3,40]],["需要増",[30,5,40]]]},
-  "periodic-review":{initial:0,controls:[["発注間隔",1,30,1,"日"],["調達リードタイム",1,14,1,"日"],["1日予想需要",5,50,1,"個/日"],["安全在庫",0,100,1,"個"],["現在在庫",0,300,1,"個"],["発注残（入荷待ち）",0,200,1,"個"]],
-    presets:[["標準在庫",[7,3,20,50,100,0]],["発注残有",[7,3,20,50,100,60]],["需要急増",[7,3,30,50,100,0]]]}
+type Kind=NonNullable<KeywordPlatform["inventory"]>["kind"];
+const stories:Record<Kind,Story>={
+  eoq:{frames:[
+    {name:"小口発注",value:500,caption:"小口で何度も発注すると、保管費より年間発注費が大きくなります。"},
+    {name:"まとめ買い",value:2000,caption:"まとめ買いで発注回数は減りますが、平均在庫と保管費は増えます。"},
+    {name:"最適発注量",value:1000,caption:"発注量を戻すと、二つの費用が等しくなる点で総費用が最小になります。"}
+  ],conclusion:"1回1,000個で発注費と保管費が各5万円、年間総費用は10万円。"},
+  "reorder-point":{frames:[
+    {name:"短納期",value:3,caption:"納品までが短ければ、入荷を待つ間に使う在庫は少なく済みます。"},
+    {name:"長納期",value:8,caption:"納期が延びるほど入荷までの需要が増え、高い在庫水準で発注します。"},
+    {name:"標準納期",value:5,caption:"標準の5日間に使う100個に、安全在庫40個を足します。"}
+  ],conclusion:"発注点は「納期中の需要＋安全在庫」。この条件では140個。"},
+  "periodic-review":{frames:[
+    {name:"入荷待ち",value:60,caption:"発注済みでこれから入る分は、今回の発注量から差し引きます。"},
+    {name:"発注残が多い",value:120,caption:"手元の在庫が同じでも、入荷待ちが多いほど追加の発注は減ります。"},
+    {name:"標準在庫",value:0,caption:"入荷待ちがなければ、必要総量と手元の在庫との差を発注します。"}
+  ],conclusion:"必要総量250個から現在庫100個と発注残を引く。発注残ゼロなら150個。"}
 };
-const fmt=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:1});
-function calculate(kind:Experiment["kind"],v:number[]){
-  const [a=0,b=0,c=0,d=0,e=0,f=0]=v;
-  if(kind==="eoq"){
-    const order=b*c/a,hold=d*a/2,opt=Math.sqrt(2*b*c/d);
-    return {label:"年間総費用",value:order+hold,unit:"円",rows:[["理論EOQ",fmt.format(opt)+"個"],["年間発注費",fmt.format(order)+"円"],["年間保管費",fmt.format(hold)+"円"],["EOQとの差額",fmt.format(order+hold-d*opt)+"円"]],parts:[order,hold]};
-  }
-  if(kind==="reorder-point")return {label:"発注点",value:a*b+c,unit:"個",rows:[["リードタイム中需要",a*b+"個"],["安全在庫",c+"個"]],parts:[a*b,c]};
-  const target=(a+b)*c+d,q=Math.max(0,target-e-f);
-  return {label:"今回発注量",value:q,unit:"個",rows:[["カバー期間",a+b+"日"],["必要総量",target+"個"],["現在在庫",e+"個"],["発注残",f+"個"]],parts:[e,f,q]};
-}
-function Plot({kind,values,parts}:{kind:Experiment["kind"];values:number[];parts:number[]}){
-  const [a=1,b=1,c=1,d=1]=values;
-  if(kind==="eoq"){
-    const opt=Math.sqrt(2*b*c/d),max=Math.max(3000,opt*1.45),lo=Math.min(200,opt*.35);
-    const xs=Array.from({length:96},(_,i)=>lo+(max-lo)*i/95),order=(q:number)=>b*c/q,hold=(q:number)=>q*d/2,total=(q:number)=>order(q)+hold(q);
-    const ymax=Math.max(total(lo),total(max)),x=(q:number)=>16+287*(q-lo)/(max-lo),y=(cost:number)=>124-91*cost/ymax;
-    const series=[{fn:order,color:"#215c47",dash:"5 3",label:"年間発注費"},{fn:hold,color:"#a65821",label:"年間保管費"},{fn:total,color:"#9e2a2b",label:"年間総費用"}];
-    return <svg viewBox="0 0 320 190" role="img" aria-label="年間発注費・年間保管費・年間総費用と現在の発注量" fontSize="13" fill="#16382c">
-      <text x="10" y="18">年間コスト（円）</text>
-      <path d="M16 27v97h288" fill="none" stroke="#83938a"/>
-      <path stroke="#637a77" strokeDasharray="2 3" d={`M${x(opt)} ${y(total(opt))}V124`}/>
-      {series.map(({fn,color,dash,label},i)=><polyline key={label} fill="none" stroke={color} strokeDasharray={dash} strokeWidth={i===2?3:1.8} points={xs.map(q=>x(q).toFixed(1)+","+y(fn(q)).toFixed(1)).join(" ")}/>)}
-      <circle cx={x(opt)} cy={y(hold(opt))} r="3" fill="#f7f6f1" stroke="#215c47" strokeWidth="2"/>
-      <circle cx={x(a)} cy={y(total(a))} r="4" fill="#9e2a2b" stroke="#fff" strokeWidth="1.5"/>
-      <text x={x(opt)} y="140" textAnchor="middle">Q*</text><text x="304" y="156" textAnchor="end">1回の発注量 Q</text>
-      {series.map(({color,dash,label},i)=><ExperimentLegend key={label} label={label} x={8+i*103} y={177} color={color} dash={dash} width={i===2?3:2} fontSize={13}/>)}
-    </svg>;
-  }
-  const sum=parts.reduce((n,p)=>n+p,0)||1;
-  return <svg viewBox={kind==="reorder-point"?"0 0 300 103":"0 0 300 20"} role="img" aria-label={kind==="reorder-point"?"発注点と安全在庫":"現在在庫・発注残・今回発注量"}>
-    {parts.map((p,i)=><rect key={i} x={parts.slice(0,i).reduce((n,v)=>n+v,0)/sum*300} width={p/sum*300} y="1" height="13" fill={["#16382c","#b56832","#688d80"][i]}/>)}
-    {kind==="reorder-point" && <><path d={`M4 24L104 ${96-72*c/(sum+200)}V24L204 ${96-72*c/(sum+200)}V24L296 ${96-72*c/(sum+200)}`} fill="none" stroke="#16382c" strokeWidth="2"/><path d={`M4 ${96-72*sum/(sum+200)}h292`} stroke="#ac561c" strokeDasharray="4 3"/></>}
+const fmt=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:0});
+const order=(q:number)=>10000*5000/q, hold=(q:number)=>q*100/2, total=(q:number)=>order(q)+hold(q);
+const x=(q:number)=>14+(q-250)*282/2250, y=(cost:number)=>116-cost*90/220000;
+const series=[{label:"年間発注費",fn:order,color:"#215c47",dash:"5 3"},{label:"年間保管費",fn:hold,color:"#a65821"},{label:"年間総費用",fn:total,color:"#903031"}]
+  .map(row=>({...row,points:Array.from({length:91},(_,i)=>{const q=250+25*i;return x(q)+","+y(row.fn(q));}).join(" ")}));
+function CostPlot({q}:{q:number}){
+  return <svg viewBox="0 0 320 164" role="img" aria-label="発注量に対する年間費用。赤い点は現在の総費用">
+    <text x="14" y="14">年間費用（円）</text><path d="M14 21v95h282" fill="none" stroke="#85998a"/>
+    {series.map(r=><polyline key={r.label} points={r.points} fill="none" stroke={r.color} strokeDasharray={r.dash} strokeWidth={r.fn===total?3:2}/>)}
+    <path d={`M${x(q)} 116V${y(total(q))}`} stroke="#85998a" strokeDasharray="2 3"/><Point x={x(q)} y={y(total(q))}/>
+    <text x="296" y="133" textAnchor="end">発注量（個）</text>
+    {series.map((r,i)=><g key={r.label} transform={`translate(${10+103*i},151)`}><path d="M0 0h15" stroke={r.color} strokeDasharray={r.dash} strokeWidth="2"/><text x="19" y="4">{r.label}</text></g>)}
   </svg>;
 }
-export default function InventoryExperiment({experiment}:{experiment:Experiment}){
-  const config=configs[experiment.kind];
-  const [values,set]=useState(config.presets[config.initial]![1]);
-  const result=calculate(experiment.kind,values);
-  return <div><p>{experiment.guide}</p><ExperimentPresets items={config.presets.map(([label,next])=>({
-    label,selected:values.every((x,i)=>x===next[i]),apply:()=>set(next)}))}/>
-    <ExperimentShell controls={config.controls.map(([label,min,max,step,unit],i)=>
-      <ExperimentSlider key={label} label={label} min={min} max={max} step={step} value={values[i]!}
-        display={fmt.format(values[i]!)+" "+unit} onChange={n=>set(old=>old.map((v,j)=>j===i?n:v))}/>)}>
-      <span>{result.label}</span><output aria-live="polite">{fmt.format(result.value)}<small>{result.unit}</small></output>
-      <dl>{result.rows.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <Plot kind={experiment.kind} values={values} parts={result.parts}/></ExperimentShell></div>;
+function StockBar({parts,labels,max,point}:{parts:number[];labels:string[];max:number;point:number}){
+  const colors=["#215c47","#ae7437","#879f9b"];
+  let offset=0;
+  return <svg viewBox="0 0 320 99" role="img" aria-label={labels.join("・")+"の内訳"}>
+    <text x="12" y="16">{max}個を基準に比較</text><rect x="12" y="29" width="296" height="18" fill="#e3e8de"/>
+    {parts.map((n,i)=>{const start=offset;offset+=n;return <rect key={labels[i]} x={12+296*start/max} y="29" height="18" width={296*n/max} fill={colors[i]}/>;})}
+    <Point x={12+296*point/max} y={48}/>
+    {labels.map((label,i)=><g key={label} transform={`translate(${12+100*i},77)`}><rect y="-8" width="8" height="8" fill={colors[i]}/><text x="12">{label}</text></g>)}
+  </svg>;
+}
+export default function InventoryExperiment({experiment}:{experiment:NonNullable<KeywordPlatform["inventory"]>}){
+  const kind=experiment.kind;
+  return <ExperimentShell story={stories[kind]} read={v=>{
+    if(kind==="eoq") return {input:"1回の発注量",inputValue:fmt.format(v)+" 個",output:"年間総費用",outputValue:fmt.format(total(v))+" 円",graph:<CostPlot q={v}/>};
+    if(kind==="reorder-point"){const demand=20*v;return {input:"調達リードタイム",inputValue:v.toFixed(1)+" 日",output:"発注点",outputValue:fmt.format(demand+40)+" 個",
+      graph:<StockBar parts={[demand,40]} labels={["納期中の需要","安全在庫"]} max={200} point={demand+40}/>};}
+    const quantity=Math.max(0,(7+3)*20+50-100-v);
+    return {input:"発注残",inputValue:fmt.format(v)+" 個",output:"今回発注量",outputValue:fmt.format(quantity)+" 個",
+      graph:<StockBar parts={[100,v,quantity]} labels={["現在庫","発注残","今回発注量"]} max={250} point={100+v}/>};
+  }}/>;
 }

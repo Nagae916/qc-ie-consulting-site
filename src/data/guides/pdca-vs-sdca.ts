@@ -48,8 +48,8 @@ export default {
     "definitionSource": "品質管理検定（QC検定）公式テキスト・ビジネス・キャリア検定（生産管理）の日常管理・維持改善サイクルに基づく。",
     "plainSummary": "PDCAは「坂道を上ってレベルアップする動き」、SDCAは「せっかく上った坂から転げ落ちないように歯止めをかける動き」。この2つを交互に回すからこそ、現場のレベルが着実に積み上がります。",
     "certifications": [
-      "QC検定",
-      "ビジネスキャリア検定"
+      { "certId": "qc-kentei" },
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

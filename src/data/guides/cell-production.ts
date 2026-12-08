@@ -43,7 +43,7 @@ export default {
     "definitionSource": "ビジネス・キャリア検定（生産管理）・経済産業省ものづくり白書等におけるセル生産方式（屋台方式・U字ライン方式）の定義に基づく。",
     "plainSummary": "ラーメン屋台の店主が、1人で麺を茹でてスープを注ぎ盛り付けまで完結させるような仕組み。コンベアを使わずU字の作業台で少人数が全工程を受け持つため、注文の増減や品種の切り替えに素早く対応できます。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

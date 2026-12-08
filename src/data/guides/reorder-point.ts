@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）／中小企業診断士・ビジネスキャリア検定標準テキスト",
     "plainSummary": "「残りが〇個を切ったら、決まった量を自動で注文する」――手間が少なく続けやすい定番の補充ルール。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

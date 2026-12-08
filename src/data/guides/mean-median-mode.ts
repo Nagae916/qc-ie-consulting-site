@@ -38,8 +38,8 @@ export default {
     "definitionSource": "統計検定公式テキスト・品質管理検定（QC検定）公式テキストの記述統計・代表値に基づく。",
     "plainSummary": "データの「だいたい真ん中」を表す3兄弟。ぜんぶ足して割る『平均値』、背の順に並べてど真ん中の『中央値』、一番人気の『最頻値』——外れ値（極端に大きい値）が1つ混ざるだけで、平均値だけは一気に引っ張られてしまいます。",
     "certifications": [
-      "統計検定",
-      "QC検定"
+      { "certId": "toukei-2" },
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

@@ -48,8 +48,8 @@ export default {
     "definitionSource": "H. W. ハインリッヒ（1931）『災害防止の科学的アプローチ』・厚生労働省の労働安全衛生推進資料・ビジネス・キャリア検定に基づく。",
     "plainSummary": "大事故はある日突然ゼロから起きるのではなく、「あぶない！」「ヒヤッとした」という小さなサインが何百回も積み重なった末に起きます。氷山の土台にある300のヒヤリハットを潰すことが、大事故を防ぐ一番の近道です。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "QC検定"
+      { "certId": "biz-career-production" },
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

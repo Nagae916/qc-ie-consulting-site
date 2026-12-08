@@ -43,8 +43,8 @@ export default {
     "definitionSource": "ジョン・ボイド（米国空軍大佐）の意思決定理論・中小企業診断士／技術士領域の経営戦略・危機管理フレームワークに基づく。",
     "plainSummary": "じっくり計画（P）を練ってから動くPDCAに対し、OODAは「まず目の前の現実を見る（観察）→ 意味を読み解く（判断）→ 即決める→ 即動く！」という臨機応変のループ。災害対応や変化の速い市場で威力を発揮します。",
     "certifications": [
-      "中小企業診断士",
-      "技術士"
+      { "certId": "sme-consultant" },
+      { "certId": "pe-ie" }
     ],
     "diagram": {
       "kind": "illustration",

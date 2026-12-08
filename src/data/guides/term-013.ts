@@ -58,7 +58,7 @@ export default {
     "definitionSource": "参考：JIS Z 8115（ディペンダビリティ用語）／IEC 60050-192",
     "plainSummary": "「壊れにくさ（MTBF）」と「直しやすさ（MTTR）」のバランスで見る",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "timeline",

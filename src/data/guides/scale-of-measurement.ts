@@ -43,8 +43,8 @@ export default {
     "definitionSource": "スティーヴンズ（S. S. Stevens, 1946）の尺度分類・統計検定公式テキストに基づく。",
     "plainSummary": "同じ「数字」に見えても、背番号（名義）、ランキング順位（順序）、摂氏温度（間隔）、重さや売上（比例）では、足し算や割り算をしていいかが全く違います。分析の前に「この数字は何のタイプか？」を見分ける4つのものさしです。",
     "certifications": [
-      "統計検定",
-      "DS検定"
+      { "certId": "toukei-2" },
+      { "certId": "ds-expert" }
     ],
     "diagram": {
       "kind": "illustration",

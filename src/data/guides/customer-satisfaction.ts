@@ -38,8 +38,8 @@ export default {
     "definitionSource": "JIS Q 9000（品質マネジメントシステム—基本及び用語）・オリバー（Oliver）の期待不一致モデル・中小企業診断士（企業経営理論）に基づく。",
     "plainSummary": "「思っていたより良かった！」なら大満足、「期待していたほどじゃなかった…」ならガッカリ。モノの絶対的な性能だけでなく、お客さんの『事前の期待』と『実際の体験』のギャップで決まります。",
     "certifications": [
-      "QC検定",
-      "中小企業診断士"
+      { "certId": "qc-kentei" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

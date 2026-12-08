@@ -53,8 +53,8 @@ export default {
     "definitionSource": "狩野紀昭ほか（1984）「魅力的品質と当たり前品質」『品質』Vol.14 No.2",
     "plainSummary": "品質を良くすれば必ず満足度が比例して上がるとは限らない――「欠けると怒られる品質」と「あると感動される品質」を切り分ける地図。",
     "certifications": [
-      "QC検定",
-      "中小企業診断士"
+      { "certId": "qc-kentei" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

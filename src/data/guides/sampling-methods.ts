@@ -43,8 +43,8 @@ export default {
     "definitionSource": "JIS Z 8101-1（統計―用語及び記号）／統計検定公式テキスト",
     "plainSummary": "現場の条件やコストに合わせて「偏りを防ぎつつ、ムダなく代表を選ぶ」ための取り方の型。",
     "certifications": [
-      "統計検定",
-      "QC検定"
+      { "certId": "toukei-2" },
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

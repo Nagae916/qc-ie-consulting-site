@@ -10,6 +10,7 @@ type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omi
   related:{id:string;role:RelationKind;reason:string}[];quiz?:TermQuiz;platform?:KeywordPlatform;externalLinks?:{note?:string;sns?:string}};
 const dir="src/data/guides", out="src/data/.catalog";
 const domains=JSON.parse(fs.readFileSync("src/data/domains.json","utf8"));
+const certifications=JSON.parse(fs.readFileSync("src/data/certifications.json","utf8"));
 const chapters:Record<string,{id:string;label:string}[]>=JSON.parse(fs.readFileSync("src/data/domain-chapters.json","utf8"));
 for(const [domain,steps] of Object.entries(chapters)){
   assert.ok(Object.hasOwn(domains,domain),"unknown chapter domain "+domain);
@@ -145,7 +146,12 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   if(p.definitionSource!==undefined) textValue(p.definitionSource,at+".definitionSource");
   if(p.reading!==undefined) textValue(p.reading,at+".reading");
   if(p.alias!==undefined) texts(p.alias,0,16,at+".alias");
-  texts(p.certifications,0,16,at+".certifications");
+  list(p.certifications,0,16,at+".certifications");
+  texts(p.certifications.map(c=>{
+    shape(c,"certId",at+".certifications");
+    assert.ok(Object.hasOwn(certifications,c.certId),at+": unknown certId "+c.certId);
+    return c.certId;
+  }),0,16,at+".certifications");
 
   if(p.comparison!==undefined) {
     list(p.comparison,2,12,at+".comparison");

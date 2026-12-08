@@ -48,8 +48,8 @@ export default {
     "definitionSource": "品質管理検定（QC検定）公式テキスト・ビジネス・キャリア検定（生産管理）の品質保証・量産立上げ管理に基づく。",
     "plainSummary": "新製品の量産スタート直後は、試作では出なかった思わぬ不具合が起きやすい「いちばん危ない時期」。工程が安定するまで期間限定で監視の目を増やし、問題が出たらすぐ直す集中ケア期間です。",
     "certifications": [
-      "QC検定",
-      "ビジネスキャリア検定"
+      { "certId": "qc-kentei" },
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

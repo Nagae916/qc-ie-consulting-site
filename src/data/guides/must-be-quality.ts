@@ -48,7 +48,7 @@ export default {
     "definitionSource": "狩野紀昭ほか（1984）「魅力的品質と当たり前品質」『品質』Vol.14 No.2",
     "plainSummary": "できていても褒められないが、1つでも欠けた瞬間に信頼を失う「減点方式の絶対ライン」。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

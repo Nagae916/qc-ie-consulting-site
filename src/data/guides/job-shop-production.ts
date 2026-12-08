@@ -48,7 +48,7 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）・ビジネス・キャリア検定（生産管理）の生産形態分類に基づく。",
     "plainSummary": "「オーダーメイドの1点もの」「クッキーを天板1枚分まとめて焼く」「ペットボトル飲料を24時間流し続ける」——作る種類の多さと量の違いで、工場の動かし方は大きく3タイプに分かれます。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

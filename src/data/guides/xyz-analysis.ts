@@ -48,7 +48,7 @@ export default {
     "definitionSource": "ビジネス・キャリア検定（ロジスティクス管理）・サプライチェーンマネジメント（SCM）におけるABC-XYZ分類手法に基づく。",
     "plainSummary": "ABC分析が「売上や金額の大きさ」を見るのに対し、XYZ分析は「売れ方の安定度（予測しやすさ）」を見ます。売上トップのA品目でも、毎日安定して売れる（AX）か、気まぐれにドカンと売れる（AZ）かで、在庫の持ち方はまったく変わります。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",

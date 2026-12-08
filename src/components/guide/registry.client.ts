@@ -8,7 +8,7 @@ const MachineInterval = dynamic(() => import('./MachineInterval'));
 const WorkshopLight = dynamic(() => import('./MachineInterval').then(module => module.Bulb));
 const TermExample = dynamic(() => import('./TermExample'));
 import TermLink from './TermLink';
-import GuideQuiz from './GuideQuiz';
+const GuideQuiz = dynamic(() => import('./GuideQuiz'));
 import EngineeringLearningMap from './EngineeringLearningMap';
 import IssueDecompositionMatrix from './IssueDecompositionMatrix';
 import AnswerStructureBuilder from './AnswerStructureBuilder';

@@ -43,8 +43,8 @@ export default {
     "definitionSource": "JIS Z 8101-1（統計―用語及び記号）／統計検定公式テキスト",
     "plainSummary": "大鍋のスープ全体が「母集団」、味見でおたま1杯すくうのが「標本（サンプリング）」。",
     "certifications": [
-      "統計検定",
-      "QC検定"
+      { "certId": "toukei-2" },
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

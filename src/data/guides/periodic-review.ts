@@ -53,8 +53,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）／中小企業診断士・ビジネスキャリア検定標準テキスト",
     "plainSummary": "「毎週〇曜日に棚を見て、売れ行き予測に合わせて今回頼む数を決め直す」――変動に強いきめ細かい補充ルール。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

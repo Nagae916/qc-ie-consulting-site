@@ -2,15 +2,18 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UnitSteps, SkillTree, type Tree, type Unit } from "./LearningRoute";
+import { UnitSteps, type Tree, type Unit } from "./LearningRoute";
+import { KeywordConnections } from "./KeywordConnections";
+import { KeywordMetaBar } from "./KeywordMetaBar";
+import { LessonMascot } from "./LessonMascot";
+import { RelatedWords } from "./RelatedWords";
 import { MeanBars } from "./MeanBars";
 import { LessonText } from "./LessonText";
 import { JourneyMiniBar } from "./JourneyMap";
 import type { JourneyMini } from "@/data/keyword-journey";
 import domains from "@/data/domains.json";
-import gaugeLayout from "@/data/gauge-sketch-layout.json";
 import type { DialogueFigure, KeywordPlatform } from "@/data/keyword-platform";
-import { glossaryIndexHref, indexHref, processTags, termCategories, themes, type TermDetail } from "@/data/term-hierarchy";
+import { glossaryIndexHref, indexHref, termCategories, themes, type TermDetail } from "@/data/term-hierarchy";
 import { DomainPanorama, domainMapHref } from "./DomainPanorama";
 import { AvailabilityExperiment, LessonQuestion } from "./KeywordActivities";
 import styles from "./KeywordLesson.module.css";
@@ -25,6 +28,7 @@ type Props = {
   links: { prerequisites: LessonLink[]; extensions: LessonLink[] };
   unit?: Unit;
   tree?: Tree;
+  sketchSizes:Record<string,[number,number]>;
   children?: ReactNode;
 };
 
@@ -75,12 +79,9 @@ function ReviewCheckIcon() {
   </svg>;
 }
 
-function Sketch({ figure }: { figure: DialogueFigure }) {
-  const rows = (gaugeLayout.rows as Partial<Record<string, number>>)[figure.asset];
+function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[number,number]; conclusion?:string|undefined}) {
   return <dd className={styles.sketch}><Image src={`/images/keyword/${figure.asset}.svg`}
-    alt={figure.alt} width={rows ? gaugeLayout.width : 360}
-    height={rows ? rows * gaugeLayout.rowHeight + gaugeLayout.footerHeight : 216}
-    data-pixel-gauge={rows ? true : undefined} unoptimized /></dd>;
+    alt={figure.alt} width={size[0]} height={size[1]} style={{maxWidth:size[0]}} unoptimized />{conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
 }
 
 function ExchangePoints({items}:{items:string[]}) {
@@ -90,44 +91,35 @@ function ExchangePoints({items}:{items:string[]}) {
   </div>;
 }
 
-function Answer({text,link}:{text:string; link?:LessonLink | undefined}) {
-  if (!link) return <LessonText text={text}/>;
-  const [before,after] = text.split(link.label);
-  return <>{before}<a className={styles.answerLink} href={link.href}>{link.label}</a>{after}</>;
+function DialogueText({ text, link }: { text: string; link?: LessonLink | undefined }) {
+  const end = text.search(/[。！？]/u);
+  const lead = end < 0 ? text : text.slice(0, end + 1);
+  const rest = text.slice(lead.length);
+  function inline(part: string) {
+    const at = link ? part.indexOf(link.label) : -1;
+    if (!link || at < 0) return <LessonText text={part} />;
+    return <><LessonText text={part.slice(0, at)} /><a className={styles.answerLink} href={link.href}>{link.label}</a><LessonText text={part.slice(at + link.label.length)} /></>;
+  }
+  return <><strong className={styles.dialogueLeadSentence}>{inline(lead)}</strong>
+    {rest.trim() && <span className={styles.dialogueSupport}>{inline(rest.trimStart())}</span>}</>;
 }
 
-function MetricComparison({rows,current,headings}:{rows: NonNullable<KeywordPlatform["comparison"]>; current: string; headings?:KeywordPlatform["tableHeadings"]}) {
-  const indicator=(label:string,href:string|null)=>href===null ? <strong>{label}</strong> : href===current
-    ? <strong className={styles.currentIndicator} aria-current="page">{label}</strong>
-    : <Link href={href}>{label}</Link>;
-  return <div className={styles.metrics} data-inventory={headings ? true : undefined}>
-    <table className={styles.comparison}>
-      <caption>関連指標の比較</caption>
-      <thead><tr>{(headings ?? ["指標","対象","意味","単位"]).map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{rows.map(([name,target,meaning,unit,href])=><tr key={name}><th scope="row">{indicator(name,href)}</th>
-        <td>{target}</td><td>{meaning}</td><td>{unit}</td></tr>)}</tbody>
-    </table>
-    <div className={styles.metricList}><h3>関連指標の比較</h3>
-      <ul>{rows.map(([name,target,meaning,unit,href])=><li key={name}>
-        {headings ? <><div>{indicator(name,href)}</div>{[target,meaning,unit].map((cell,i)=><p key={i}><b>{headings[i+1]}：</b>{cell}</p>)}</> : <><div>{indicator(name,href)}<small>{target} ・ {unit}</small></div><p>{meaning}</p></>}
-      </li>)}</ul>
-    </div>
-  </div>;
+function Perspective({text}:{text:string}) {
+  const match=/^(視点[0-9０-９]+)([：:])\s*(.+)$/u.exec(text);
+  return <h3 className={styles.perspective}>{match
+    ? <><span className={styles.viewBadge}>{match[1]}<span className="sr-only">{match[2]}</span></span><span>{match[3]}</span></> : text}</h3>;
 }
 
-function RelatedList({ title, items }: { title: string; items: LessonLink[] }) {
-  if (!items.length) return null;
-  return <div><h3>{title}</h3><ul>{items.map(link => <li key={link.href}>
-    <Link href={link.href}><span aria-hidden="true">→</span>{link.label}</Link>
-  </li>)}</ul></div>;
-}
+const simulationHeading = "数値シミュレーション例";
 
-export default function KeywordLesson({ lesson, term, links, unit, tree, journey, children }: Props) {
+export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children }: Props) {
   const domain = term.domainId;
   const domainName = domain && (lesson.atlas ? ({"design-qa":"設計・品保",data:"データ・統計",csr:"CSR・倫理"} as Partial<typeof domains>)[domain] ?? domains[domain] : domains[domain]);
   const availability = term.termId === "term-013";
   const single = !!lesson.dialogue[0].perspective;
   const { simulator } = lesson;
+  // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
+  const samePlot = simulator?.formulaId === "availability" || lesson.inventory?.kind === "eoq" || lesson.workbench === "safety-stock";
   return (
     <main className={styles.main} data-reading={single ? "column" : undefined}>
       {domain && <DomainPanorama domain={domain} />}
@@ -145,6 +137,7 @@ export default function KeywordLesson({ lesson, term, links, unit, tree, journey
         <header className={styles.header}>
           <div className={styles.identity}>
             <h1>{lesson.term}</h1>
+            <KeywordMetaBar term={term} />
             <p className={styles.english} lang="en">{lesson.english}</p>
             {lesson.reading && <p className={styles.meta}>読み：{lesson.reading}</p>}
             {!!lesson.alias?.length && <p className={styles.meta}>別名：{lesson.alias.join("、")}</p>}
@@ -154,35 +147,33 @@ export default function KeywordLesson({ lesson, term, links, unit, tree, journey
           </div>
           <div role="note" aria-label="要点と図解" className={styles.memo} id="図で理解する">
             <p><LessonText text={lesson.plainSummary}/></p>
-            <Diagram diagram={lesson.diagram} availability={availability} />
+            {!samePlot ? <Diagram diagram={lesson.diagram} availability={availability} /> : availability && <div id="availability-concept-title" className={styles.memoExplanation}>
+              <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <p>{lesson.diagram.formula}</p>}
+            </div>}
           </div>
-          <ul className={styles.tags} aria-label="工程・テーマ・関連資格">
-            {term.processTags.map(process => <li key={process}><Link href={glossaryIndexHref({ process })}>{processTags[process]}</Link></li>)}
-            {lesson.certifications.map(c => <li key={c}>{c}</li>)}
-          </ul>
         </header>
-        {lesson.workbench && <Chapter title="数値を動かして確かめる" headingId="batch-simulator">
+        {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator">
           <BatchExperiment key={lesson.workbench} kind={lesson.workbench}/>
-          {lesson.comparison && <MetricComparison rows={lesson.comparison} headings={lesson.tableHeadings} current={term.href}/>}
+          <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
-        {lesson.inventory && <Chapter title="数値を動かして確かめる" headingId="inventory-simulator">
+        {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">
           <InventoryExperiment experiment={lesson.inventory} />
-          {lesson.comparison && <MetricComparison rows={lesson.comparison} headings={lesson.tableHeadings} current={term.href} />}
+          <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
-        {simulator && <Chapter title="数値を動かして確かめる" id="計算と結果の読み方" headingId="chapter-02">
+        {simulator && <Chapter title={simulationHeading} id="計算と結果の読み方" headingId="chapter-02">
           <AvailabilityExperiment simulator={simulator} />
-          {lesson.comparison && <MetricComparison rows={lesson.comparison} current={term.href} />}
+          <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
         <Chapter emblem={single} title="ここが”トリノメ”！" lead={lesson.dialogueLead} id={simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
           <div id="使用シーン">
             {lesson.dialogue.map((pair, i) => {
               return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (simulator ? "chapter-03" : "chapter-02") : undefined}>
-                {pair.perspective && <h3 className={styles.perspective}>{pair.perspective}</h3>}
+                {pair.perspective && <Perspective text={pair.perspective} />}
                 <dl className={styles.dialogue}>
-                  <div><dt><Image src="/images/mascots/v4/kyu_worry.png" alt="" width={58} height={58} />キュー</dt>
-                    <dd>{pair.cueQuestion}</dd>{pair.questionFigure && <Sketch figure={pair.questionFigure} />}{pair.questionConclusion && <dd className={styles.sketch}><details className={styles.conclusion}><summary>結論</summary><strong>{pair.questionConclusion}</strong></details></dd>}</div>
-                  <div><dt><Image src="/images/mascots/v4/ai_idea.png" alt="" width={58} height={58} />アイ</dt>
-                    <dd><Answer text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} />}</div>
+                  <div><dt><LessonMascot name="kyu" expression="worry" />キュー</dt>
+                    <dd><DialogueText text={pair.cueQuestion} /></dd>{pair.questionFigure && <Sketch figure={pair.questionFigure} size={sketchSizes[pair.questionFigure.asset]!} conclusion={pair.questionConclusion} />}</div>
+                  <div><dt><LessonMascot name="ai" expression="idea" />アイ</dt>
+                    <dd><DialogueText text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} size={sketchSizes[pair.answerFigure.asset]!} />}</div>
                 </dl>
                 {pair.points && <ExchangePoints items={pair.points} />}
               </div>;
@@ -192,17 +183,7 @@ export default function KeywordLesson({ lesson, term, links, unit, tree, journey
         <Chapter emblem={single} title="確認クイズ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
           {lesson.quizzes.map((quiz, i) => <LessonQuestion key={i} quiz={quiz} number={i + 1} lettered={single} />)}
         </Chapter>
-        <Chapter title={tree || lesson.atlas ? "関連用語（スキルツリー）" : "学習の道すじ"} id="関連用語" headingId="glossary-related">
-          {lesson.atlas ? <nav className={styles.atlas} aria-label="関連用語（スキルツリー）"><strong aria-current="page">▶ {lesson.term}</strong>{lesson.atlas.map(g=><div key={g.label}><b>{g.label}</b><ul>{g.nodes.map(n=><li key={n.label}>{n.href ? <Link href={n.href}>{n.label}</Link> : n.label}</li>)}</ul></div>)}</nav> : tree ? <SkillTree tree={tree} /> : <div className={styles.related}>
-            <RelatedList title="基礎・構成要素" items={links.prerequisites} />
-            <p className={styles.currentTerm}><small>現在地</small>{lesson.term}</p>
-            <RelatedList title="実務・応用へ広げる" items={links.extensions} />
-          </div>}
-          <nav id={availability ? "次に見るページ" : undefined} className={styles.returnLinks} aria-label="用語の探索に戻る">
-            {domain && <Link href={domainMapHref(domain)}>← {domainName}の地図{single ? "へ" : "に"}戻る</Link>}
-            {(tree || lesson.atlas) ? <Link href="/#process-board">トップの7領域マップへ戻る</Link> : <Link href={glossaryIndexHref()}>用語索引に戻る</Link>}
-          </nav>
-        </Chapter>
+        <KeywordConnections term={term} tree={tree} groups={lesson.atlas} />
         {children}
       </div>
     </main>

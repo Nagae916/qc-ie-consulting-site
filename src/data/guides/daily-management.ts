@@ -43,7 +43,7 @@ export default {
     "definitionSource": "日本品質管理学会（JSQC）標準「日常管理の指針」／JIS Q 9000",
     "plainSummary": "毎日当たり前の品質・納期・安全をブレずに守り抜き、異常が出たらすぐ直して標準を強くする「現場の土台づくり」。",
     "certifications": [
-      "QC検定"
+      { "certId": "qc-kentei" }
     ],
     "diagram": {
       "kind": "illustration",

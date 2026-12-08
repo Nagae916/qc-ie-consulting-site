@@ -48,8 +48,8 @@ export default {
     "definitionSource": "JIS Z 8141（生産管理用語）／中小企業診断士・ビジネスキャリア検定標準テキスト",
     "plainSummary": "共通パーツだけ先に用意しておき、注文に合わせて最後だけ組み立てる「短納期×カスタムのいいとこ取り」。",
     "certifications": [
-      "ビジネスキャリア検定",
-      "中小企業診断士"
+      { "certId": "biz-career-production" },
+      { "certId": "sme-consultant" }
     ],
     "diagram": {
       "kind": "illustration",

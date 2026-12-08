@@ -38,7 +38,7 @@ export default {
     "definitionSource": "労働安全衛生法（昭和47年法律第57号）／厚生労働省",
     "plainSummary": "職場で働く人の命と健康を守るため、会社が必ず守らなければならない「安全衛生の最低ルールブック」。",
     "certifications": [
-      "ビジネスキャリア検定"
+      { "certId": "biz-career-production" }
     ],
     "diagram": {
       "kind": "illustration",
