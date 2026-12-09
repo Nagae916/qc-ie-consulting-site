@@ -11,7 +11,7 @@ import styles from "./Roadmaps.module.css";
 export const getStaticProps: GetStaticProps<RoadmapHub> = async () => ({props:buildRoadmapHub()});
 
 
-export default function Roadmaps({axes}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof getStaticProps>) {
   const [current,setCurrent] = useState("");
   useEffect(() => {
     const read = () => setCurrent(location.hash.slice(1));
@@ -30,10 +30,17 @@ export default function Roadmaps({axes}: InferGetStaticPropsType<typeof getStati
         <DialogueTurn speaker="kyu" expression="happy">なるほど！今の仕事に近い軸から始めて、基礎→応用へと一歩ずつ地図を広げていけばいいんだね！</DialogueTurn>
       </div>
       <nav className={styles.axes} aria-label="学習軸">
-        {axes.map((a,i)=><a key={a.certId} className={current===a.certId?"torinome-frame":undefined} href={"#"+a.certId} aria-current={current===a.certId?"location":undefined}>
-          <span>0{i+1}</span>{a.axis}<small>{a.count}語</small></a>)}
+        {axes.map(a=><a key={a.certId} className={current===a.certId?"torinome-frame":undefined} href={"#"+a.certId} aria-current={current===a.certId?"location":undefined}>
+          <span>0{a.number}</span>{a.shortTitle}</a>)}
       </nav>
-      {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis} />)}
+      <div className={styles.chapters}>
+        {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis} />)}
+        <section className={styles.preview} aria-labelledby="ds-preview">
+          <small>準備中 ／ Coming Soon</small>
+          <h2 id="ds-preview">DS検定（データサイエンティスト検定）</h2>
+          <p>別資格の参考ガイド：<Link href={dsGuide.href}>{dsGuide.label}</Link></p>
+        </section>
+      </div>
       <section className={styles.practice} aria-labelledby="practice-guides">
         <h2 id="practice-guides">実践演習・試験対策ガイド一覧</h2>
         <ul>{learningAreas.map(area=><li key={area.href}><Link href={area.href}>{area.title}</Link></li>)}

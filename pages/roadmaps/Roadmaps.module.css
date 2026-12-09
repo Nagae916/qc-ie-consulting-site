@@ -9,13 +9,17 @@
 .axes a[aria-current] { color:var(--tm-cream); background:var(--tm-ink); border-color:var(--tm-gold); }
 .axes span { font:700 .8rem/1.4 system-ui,sans-serif; }
 .axes span { color:var(--tm-ink); background:var(--tm-gold); padding:.12rem .3rem; }
-.axes small { margin-left:auto; white-space:nowrap; }
+.chapters { display:grid; gap:5rem; margin:2rem 0; }
+.preview { border-left:4px solid var(--tm-gold); background:var(--tm-cream); padding:1rem 1.25rem; }
+.preview small { color:var(--tm-muted); font-weight:700; }
+.preview h2 { font-size:1.25rem; font-weight:750; margin:.25rem 0; }
 .back { font-weight:700; }
 .practice { border-top:2px solid var(--tm-ink); padding-block:1rem; }
 .practice h2 { font-size:1.25rem; font-weight:750; }
 .practice h3 { margin-top:1rem; scroll-margin-top:6rem; font-weight:700; }
 .practice ul { display:flex; gap:.4rem 1.25rem; flex-wrap:wrap; margin-top:.4rem; }
 @media(max-width:767px){
+ .chapters { gap:3.5rem; }
  .window { padding:.75rem; }
  .axes { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .axes a { font-size:.85rem; }

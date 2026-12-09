@@ -47,7 +47,11 @@ async function verify(){
     const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
-    assert.equal(hub.axes.length,4);
+    assert.deepEqual(hub.axes.map(a=>a.certId),['pe-ie','qc-kentei','toukei-2','biz-career-production']);
+    assert.deepEqual(hub.axes.map(a=>a.number),[1,2,3,4]);
+    assert.deepEqual(hub.axes.map(a=>a.levels.length),[3,3,3,2]);
+    assert.ok(hasId(hubDoc,'ds-preview'));
+    assert.equal(hub.dsGuide.href,'/guides/stat/ds-certification-roadmap');
     for(const [exam,certId] of Object.entries({qc:'qc-kentei',stat:'toukei-2',engineer:'pe-ie',production:'biz-career-production'})){
       const route='/guides/'+exam;
       const json=fs.readFileSync(pages+route+'.json');
@@ -60,14 +64,12 @@ async function verify(){
     }
     for(const axis of hub.axes){
       assert.ok(hasId(hubDoc,axis.certId),'missing certification anchor '+axis.certId);
-      const published=new Set();
+      assert.ok(!("dsGuide" in axis));
       for(const step of axis.levels){
         for(const term of step.terms)assert.equal(term.href,byId.get(term.termId)??null);
-        const hrefs=new Set([...step.terms,...step.related].map(t=>t.href).filter(Boolean));
-        assert.equal(step.count,hrefs.size,'wrong roadmap step count');
-        hrefs.forEach(href=>published.add(href));
+        assert.ok(step.terms.length>=3&&step.terms.length<=4&&step.paths.length>0);
+        assert.ok(!("related" in step));
       }
-      assert.equal(axis.count,published.size,'wrong roadmap axis count');
     }
     assert.ok(roadmapBytes<50000,'Roadmap Page Data must be below 50 kB: '+roadmapBytes);
     console.log('Roadmap Page Data: '+roadmapBytes+' bytes');
