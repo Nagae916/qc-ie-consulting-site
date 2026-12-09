@@ -62,6 +62,7 @@ export default function LearningIndex() {
             <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
               資格はサイトの目的ではなく、理解を体系化し、説明できる力を確認する手段です。今の業務や学習目標に近い入口から進んでください。
             </p>
+            <Link href="/roadmaps" className="mt-5 inline-block font-bold text-[var(--tm-ink)] underline underline-offset-4">資格別ロードマップを見る →</Link>
           </div>
         </section>
 

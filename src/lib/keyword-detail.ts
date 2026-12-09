@@ -8,6 +8,7 @@ import domainChapters from "@/data/domain-chapters.json";
 import { resolveFutureTerm } from "./keyword-reference";
 import { miniFor } from "./journeys";
 import { registeredRoadmaps, resolveCertification } from "./certification-roadmaps";
+import { certificationIds } from "@/data/term-certifications";
 import { resolveRelatedNotes, type RelatedNote } from "./related-notes";
 import { NOTE_PROFILE_URL } from "@/data/social";
 
@@ -34,9 +35,8 @@ export async function pageLessons(pathname:string) {
       return {role,reason,href:target.href,label:displayTerm(target.title)};
     });
     const quiz=lesson.quiz ?? lesson.platform?.quizzes[0];
-    const track = ({qc:"qc-kentei",engineer:"pe-ie",stat:"toukei-2"} as const)[pathname.split("/")[2] as "qc"|"engineer"|"stat"];
-    const certs = lesson.platform?.certifications ?? (track ? [{certId:track}] : []);
-    const term:TermDetail = {...row,related,certifications:certs.map(c=>resolveCertification(c.certId,registeredRoadmaps)),
+    const certs = certificationIds(row.href,lesson.platform?.certifications);
+    const term:TermDetail = {...row,related,certifications:certs.map(id=>resolveCertification(id,registeredRoadmaps)),
       ...(lesson.relatedNotes?.length ? { relatedNotes: resolveRelatedNotes(lesson.relatedNotes, NOTE_PROFILE_URL, row.href) } : {}),
       ...(quiz?{quiz}:{}),...(lesson.externalLinks?{externalLinks:lesson.externalLinks}:{})};
     const linksFor=(ids:string[])=>ids.map(id=>{

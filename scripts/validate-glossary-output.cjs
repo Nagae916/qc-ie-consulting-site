@@ -38,8 +38,9 @@ async function main() {
   assert.equal(entries.size, termIndex.length, 'Duplicate glossary IDs');
 
   const html = new Map(), props = new Map();
-  function checkHref(href) {
-    assert.ok(href.startsWith('/guides/'), href);
+  function checkHref(href, certId) {
+    if (certId) assert.ok(href==='/roadmaps#'+certId || href==='/roadmaps/'+certId, href);
+    else assert.ok(href.startsWith('/guides/'), href);
     const [pathname, fragment] = href.split('#');
     if (!html.has(pathname)) html.set(pathname, fs.readFileSync(pathFor(pathname, '.html'), 'utf8'));
     const contents = html.get(pathname);
@@ -108,7 +109,7 @@ async function main() {
     assert.equal(new Set(term.related.map(edge => edge.href)).size, term.related.length, id);
     assert.ok(term.related.every(edge => edge.reason.trim()), id);
     assert.ok(term.certifications?.every(c=>c.certId && c.label),id+': structured certifications');
-    for(const cert of term.certifications) if(cert.href) checkHref(cert.href);
+    for(const cert of term.certifications) if(cert.href) checkHref(cert.href,cert.certId);
     if(lesson && href===pathname) {
       const rendered=html.get(pathname);
       assert.ok(!rendered.includes('<summary>結論</summary>'),id+': conclusions are visible without interaction');

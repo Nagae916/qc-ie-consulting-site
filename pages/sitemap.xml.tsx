@@ -13,6 +13,7 @@ const staticRoutes = [
   "/cases",
   "/tools",
   "/learn",
+  "/roadmaps",
   "/about",
   "/services",
   "/contact",

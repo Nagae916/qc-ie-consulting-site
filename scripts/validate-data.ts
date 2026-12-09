@@ -13,6 +13,7 @@ type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omi
   related:{id:string;role:RelationKind;reason:string}[];quiz?:TermQuiz;platform?:KeywordPlatform;externalLinks?:{note?:string;sns?:string}};
 const dir="src/data/guides", out="src/data/.catalog";
 const load = createRequire(import.meta.url);
+const { certificationIds } = load("../src/data/term-certifications.ts") as typeof import("../src/data/term-certifications");
 const { resolveRelatedNotes } = load("../src/lib/related-notes.ts") as typeof import("../src/lib/related-notes");
 const { NOTE_PROFILE_URL } = load("../src/data/social.ts") as typeof import("../src/data/social");
 const { walk, checkFile } = load("./check-frontmatter.js") as {
@@ -334,6 +335,7 @@ const journeys:KeywordJourney[]=plans.map(plan=>{
 });
 for(const id of Object.values(legacy))assert.ok(assigned.has(id),"missing journey assignment "+id);
 save("journeys",journeys);
+save("term-certifications",Object.fromEntries(records.map(r=>[r.id,certificationIds(r.href,r.platform?.certifications)])));
 save("map-links",Object.fromEntries(records.filter(r=>r.featuredOnMap).map(r=>[r.id,{title:r.title,href:r.href}])));
 save("summaries",summaries);save("index-rows",rows);
 save("standalone",records.filter(r=>r.body!==undefined || (r.platform!==undefined && r.href==="/guides/engineer/"+r.id && !fs.existsSync(path.join("content",r.href+".mdx")))).map(r=>r.href));

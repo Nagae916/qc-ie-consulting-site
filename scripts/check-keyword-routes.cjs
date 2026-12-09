@@ -27,12 +27,12 @@ async function verify(){
       return cache.get(pathname);
     }
     const targets=new Set(summaries.map(s=>s.href));
-    const hubs=['/','/learn','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
+    const hubs=['/','/learn','/roadmaps','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
     for(const href of hubs){
       const doc=await document(href);
       for(const a of elements(doc,'a')){
         if(!a.href||!/^\/(?!\/)/.test(a.href))continue;
-        const u=new URL(a.href,base); if(u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
+        const u=new URL(a.href,base); if(href==='/roadmaps'||u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
       }
     }
     for(const href of targets){
@@ -40,6 +40,24 @@ async function verify(){
       if(u.hash)assert.ok(doc.childNodes&&hasId(doc,decodeURIComponent(u.hash.slice(1))), 'missing anchor '+href);
     }
     const homeBytes=fs.statSync(pages+'/index.json').size;assert.ok(homeBytes<2699,'Home Page Data must be below 2699 bytes: '+homeBytes);
+    const roadmapBytes=fs.statSync(pages+'/roadmaps.json').size;
+    const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
+    const byId=new Map(summaries.map(t=>[t.id,t.href]));
+    const hubDoc=await document('/roadmaps');
+    assert.equal(hub.axes.length,4);
+    for(const axis of hub.axes){
+      assert.ok(hasId(hubDoc,axis.certId),'missing certification anchor '+axis.certId);
+      const published=new Set();
+      for(const step of axis.levels){
+        for(const term of step.terms)assert.equal(term.href,byId.get(term.termId)??null);
+        const hrefs=new Set([...step.terms,...step.related].map(t=>t.href).filter(Boolean));
+        assert.equal(step.count,hrefs.size,'wrong roadmap step count');
+        hrefs.forEach(href=>published.add(href));
+      }
+      assert.equal(axis.count,published.size,'wrong roadmap axis count');
+    }
+    assert.ok(roadmapBytes<50000,'Roadmap Page Data must be below 50 kB: '+roadmapBytes);
+    console.log('Roadmap Page Data: '+roadmapBytes+' bytes');
     console.log(`HTTP/canonical OK: ${summaries.length} catalog entries, ${targets.size} destinations, ${cache.size} pages; home ${homeBytes} bytes`);
   }finally{server.closeAllConnections();await new Promise(ok=>server.close(ok));await app.close();}
 }
