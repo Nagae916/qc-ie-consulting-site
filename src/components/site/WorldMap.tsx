@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { worldStations } from "@/data/world-stations";
-import { mascotExpression } from "@/lib/mascot-expression";
+import { DialogueTurn } from "./DialogueTurn";
 import styles from "./WorldMap.module.css";
 import { worldMapLayout } from "./world-map-layout";
 
@@ -98,9 +98,10 @@ export function WorldMap() {
       role="tabpanel" id={"panel-"+s.id} aria-labelledby={"tab-"+s.id} tabIndex={0}>
       <div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
       <p>{s.summary}</p>
-      <div className={styles.notes}>{([["kyu","worry","キューの疑問",s.qComment],["ai","idea","アイの要点",s.iComment]] as const).map(([face,expression,label,note])=><div key={face} data-speaker={face}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={mascotExpression(face,expression)} width="48" height="48" alt="" loading="lazy" /><p><strong>{label}</strong>{note}</p></div>)}</div>
+      <div className={styles.notes}>
+        <DialogueTurn speaker="kyu" expression="worry">{s.qComment}</DialogueTurn>
+        <DialogueTurn speaker="ai" expression="idea">{s.iComment}</DialogueTurn>
+      </div>
       <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
       <a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
       <a className="ml-3 inline-block" href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a>

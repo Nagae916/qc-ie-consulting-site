@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { GetStaticProps, InferGetStaticPropsType } from "next";
+import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
+import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
 import { SiteMeta } from "@/components/site/SiteMeta";
 
 const learningAreas = [
@@ -152,7 +155,9 @@ const nextLinks = [
   { label: "MRP", href: "/guides/engineer/mrp" },
 ];
 
-export default function ProductionGuidePage() {
+export const getStaticProps: GetStaticProps<{roadmap:RoadmapAxisData}> = async () => ({props:{roadmap:buildExamRoadmap("production")}});
+
+export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <>
       <SiteMeta
@@ -266,6 +271,7 @@ export default function ProductionGuidePage() {
             </div>
           </section>
         </div>
+        <div className="px-4 py-10 bg-[var(--tm-paper)]"><RoadmapAxis axis={roadmap} showHubLink /></div>
       </main>
     </>
   );

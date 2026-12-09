@@ -48,6 +48,16 @@ async function verify(){
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
     assert.equal(hub.axes.length,4);
+    for(const [exam,certId] of Object.entries({qc:'qc-kentei',stat:'toukei-2',engineer:'pe-ie',production:'biz-career-production'})){
+      const route='/guides/'+exam;
+      const json=fs.readFileSync(pages+route+'.json');
+      assert.ok(json.length<128000,'Page Data too large: '+route);
+      const axis=JSON.parse(json).pageProps.roadmap;
+      assert.equal(axis.certId,certId);
+      assert.deepEqual(axis,hub.axes.find(a=>a.certId===certId));
+      assert.ok(hasId(await document(route),certId),'Missing roadmap: '+route);
+      console.log(route+' Page Data: '+json.length+' bytes');
+    }
     for(const axis of hub.axes){
       assert.ok(hasId(hubDoc,axis.certId),'missing certification anchor '+axis.certId);
       const published=new Set();
