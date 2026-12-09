@@ -22,7 +22,16 @@ export type KeywordPlatform = {
   formalDefinition: string;
   definitionSource?: string;
   plainSummary: string;
-  workbench?: "safety-stock" | "xyz-analysis" | "mean-median-mode";
+  workbench?:
+    | "safety-stock"
+    | "xyz-analysis"
+    | "mean-median-mode"
+    | "kanban"
+    | "variance-std-dev"
+    | "coefficient-of-variation"
+    | "boxplot-five-number"
+    | "safety-risk-assessment"
+    | "frequency-severity-rate";
   inventory?: { kind: "eoq" | "reorder-point" | "periodic-review"; guide: string };
   tableHeadings?: [string,string,string,string];
   atlas?: {label:string; nodes:{label:string;href?:string;termId?:string}[]}[];

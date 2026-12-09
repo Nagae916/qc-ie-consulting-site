@@ -92,7 +92,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   const at=id+".platform";
   shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas",at);
   if(p.workbench!==undefined){
-    assert.ok(["safety-stock","xyz-analysis","mean-median-mode"].includes(p.workbench) && p.workbench===id && !p.simulator && !p.inventory && p.comparison,at+".workbench");
+    assert.ok(["safety-stock","xyz-analysis","mean-median-mode","kanban","variance-std-dev","coefficient-of-variation","boxplot-five-number","safety-risk-assessment","frequency-severity-rate"].includes(p.workbench) && p.workbench===id && !p.simulator && !p.inventory && p.comparison,at+".workbench");
     texts(p.tableHeadings!,4,4,at+".tableHeadings");
   }
   if(p.inventory){

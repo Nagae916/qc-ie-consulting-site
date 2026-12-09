@@ -11,7 +11,7 @@ import TermLink from './TermLink';
 const GuideQuiz = dynamic(() => import('./GuideQuiz'));
 import EngineeringLearningMap from './EngineeringLearningMap';
 import IssueDecompositionMatrix from './IssueDecompositionMatrix';
-import AnswerStructureBuilder from './AnswerStructureBuilder';
+const AnswerStructureBuilder = dynamic(() => import('./AnswerStructureBuilder'));
 import FirstExamRoadmap from './FirstExamRoadmap';
 import SecondExamRoadmap from './SecondExamRoadmap';
 import StatLearningMap from './StatLearningMap';
