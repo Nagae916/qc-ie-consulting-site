@@ -22,7 +22,6 @@ type JournalEntry = {
   kind: "update" | "insight";
   publishedOn: string;
   title: string;
-  summary: string;
   href: string;
   externalLinks?: { channel: string; href: string }[];
 };
@@ -67,7 +66,7 @@ export const getStaticProps: GetStaticProps<HomeData> = async () => {
     .sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)) || getGuideHref(a).localeCompare(getGuideHref(b)))
     .slice(0, 4).map(guide => ({
       id: guide._raw.flattenedPath, kind: "update", publishedOn: publicationDate(guide),
-      title: guide.title, summary: guide.description || "", href: getGuideHref(guide),
+      title: guide.title, href: getGuideHref(guide),
     }));
   return {
     props: {

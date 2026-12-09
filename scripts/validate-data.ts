@@ -1,14 +1,26 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
+import type { RelatedNote } from "../src/lib/related-notes";
 import type {KeywordPlatform} from "../src/data/keyword-platform";
 import type {KeywordJourney} from "../src/data/keyword-journey";
 import type {KeywordSummary} from "../src/data/keywords-summary";
 import type {TermRow, TermQuiz, RelationKind} from "../src/data/term-hierarchy";
 
 type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omit<TermRow,"termId"|"label"|"category"|"href"|"domainId">; body?:string;featuredOnMap?:boolean;
+  relatedNotes?:RelatedNote[];
   related:{id:string;role:RelationKind;reason:string}[];quiz?:TermQuiz;platform?:KeywordPlatform;externalLinks?:{note?:string;sns?:string}};
 const dir="src/data/guides", out="src/data/.catalog";
+const load = createRequire(import.meta.url);
+const { resolveRelatedNotes } = load("../src/lib/related-notes.ts") as typeof import("../src/lib/related-notes");
+const { NOTE_PROFILE_URL } = load("../src/data/social.ts") as typeof import("../src/data/social");
+const { walk, checkFile } = load("./check-frontmatter.js") as {
+  walk: (dir: string) => string[]; checkFile: (file: string) => {data: {relatedNotes?: unknown}};
+};
+for (const file of walk("content/guides")) {
+  resolveRelatedNotes(checkFile(file).data.relatedNotes, NOTE_PROFILE_URL, file);
+}
 const domains=JSON.parse(fs.readFileSync("src/data/domains.json","utf8"));
 const certifications=JSON.parse(fs.readFileSync("src/data/certifications.json","utf8"));
 const chapters:Record<string,{id:string;label:string}[]>=JSON.parse(fs.readFileSync("src/data/domain-chapters.json","utf8"));
@@ -242,6 +254,7 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
     const q=r.quiz;assert.ok(q&&checkText(q.question)&&checkText(q.explanation)&&q.choices?.length===3&&q.choices.every(checkText)&&new Set(q.choices).size===3&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<=2,file+": invalid quiz");
   }
   for(const url of Object.values(r.externalLinks??{})) assert.equal(new URL(url).protocol,"https:");
+  resolveRelatedNotes(r.relatedNotes, NOTE_PROFILE_URL, file);
   return r;
 });
 for(const key of ["id","href","title"] as const) assert.equal(new Set(records.map(r=>r[key])).size,records.length,"duplicate "+key);

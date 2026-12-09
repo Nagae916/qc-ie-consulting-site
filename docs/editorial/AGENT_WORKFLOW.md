@@ -19,7 +19,7 @@ Rawな思考、会話、メモ、Content Seedを、noteで読める記事案へ�
 - 導入、問い、考察、具体例、結論を整理する。
 - 事実、解釈、提案、経験を分ける。
 - 出典と引用元を確認し、不確かな帰属を断定しない。
-- N-IE Labの既存コンテンツとの重複を指摘する。
+- トリノメの既存コンテンツとの重複を指摘する。
 
 ### 出力
 
@@ -31,7 +31,7 @@ Rawな思考、会話、メモ、Content Seedを、noteで読める記事案へ�
 
 ## 3. Knowledge Curator
 
-note記事またはRaw Contentから、再利用可能なN-IE Lab Knowledgeの候補を抽出する。
+note記事またはRaw Contentから、再利用可能なトリノメ Knowledgeの候補を抽出する。
 
 ### 責務
 
@@ -76,7 +76,7 @@ Content Seed
 
 - 根拠のない引用、存在しない出典、曖昧な帰属を作らない。
 - 機密情報、個人情報、未公開の社内情報を残さない。
-- noteとN-IE Labへ同じ本文を二重掲載しない。
+- noteとトリノメへ同じ本文を二重掲載しない。
 - Protected Defaults、URL、ブランド、情報設計を独断で変更しない。
 - mainへ直接push、merge、Production公開しない。
 - すべてのSeedから無理に新規Knowledgeを作らない。

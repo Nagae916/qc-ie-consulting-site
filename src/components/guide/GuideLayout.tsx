@@ -14,7 +14,6 @@ export function GuideLayout({
   const header: React.CSSProperties = { position: 'sticky', top: 0, zIndex: 10, background: '#fff', borderBottom: '1px solid #e5e7eb' };
   const headerInner: React.CSSProperties = { maxWidth: 1100, margin: '0 auto', padding: '12px 16px' };
   const main: React.CSSProperties = { maxWidth: 1100, margin: '0 auto', padding: 16 };
-  const footer: React.CSSProperties = { borderTop: '1px solid #e5e7eb', marginTop: 32, padding: '16px 0', textAlign: 'center', color: '#6b7280' };
 
   return (
     <div style={wrap}>
@@ -37,7 +36,6 @@ export function GuideLayout({
         )}
         {children}
       </main>
-      <footer style={footer}>© 2025 品質管理学習リソース</footer>
     </div>
   );
 }

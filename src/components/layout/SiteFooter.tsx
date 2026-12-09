@@ -41,7 +41,7 @@ export function SiteFooter() {
           <ul className="mt-3 grid gap-2 text-sm text-[#e8e5d9]">
             {socialChannels.map((channel) => (
               <li key={channel.name}>
-                <a href={channel.href} target="_blank" rel="noreferrer" className="hover:text-white">
+                <a href={channel.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                   {channel.name} <span className="text-xs">@{channel.handle}</span>
                 </a>
               </li>

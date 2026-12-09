@@ -2,7 +2,7 @@
 
 ## Project Goal
 
-N-IE Labは、製造業で働く若手・中堅実務者に対して、品質、生産、データ、組織のつながりを経営工学の視点から分かりやすく示し、ものづくりの仕組みと面白さを伝える。
+トリノメ 経営工学図解ラボは、製造業で働く若手・中堅実務者に対して、品質、生産、データ、組織のつながりを経営工学の視点から分かりやすく示し、ものづくりの仕組みと面白さを伝える。
 
 同時に、運営者が実務課題を構造化し、品質規格、管理方法、評価設計、研修、図解、ツール等の具体的成果物へ落とし込めることを示す、信頼性の高いキャリアポートフォリオとして運用する。
 
@@ -31,7 +31,7 @@ N-IE Labは、製造業で働く若手・中堅実務者に対して、品質、
 
 現在のタスクに明示的な変更指示がない限り、次を維持する。
 
-- 表示ブランドは `N-IE Lab`、ドメインは `n-ie-qclab.com`。旧ブランド `N-IE QC Lab` は必要に応じて沿革・旧名称として扱う。
+- 表示ブランドは `トリノメ 経営工学図解ラボ`（略称 `トリノメ`）、ドメインは `n-ie-qclab.com`。
 - メインメッセージは「ものづくりは、仕組みが見えるともっと面白い。」。
 - 中心領域は経営工学、品質、生産、データ、改善。
 - メインターゲットは製造業で3〜10年程度働く若手・中堅実務者。資格受験者は重要な読者だが、サイト全体の中心にはしない。
@@ -77,7 +77,7 @@ Protected Defaultsを変更する明示的な指示を受けた場合は、影�
 ## Editorial Workflow
 
 - 編集作業の前に [Editorial Charter](docs/editorial/EDITORIAL_CHARTER.md) と [Site and Note Content Policy](docs/editorial/SITE_NOTE_CONTENT_POLICY.md) を読む。
-- noteは考え、経験、問い、背景を文章として残し、N-IE Labは他者が再利用できるKnowledgeを構造化して残す。同じ本文を両方へ掲載しない。
+- noteは考え、経験、問い、背景を文章として残し、トリノメ 経営工学図解ラボは他者が再利用できるKnowledgeを構造化して残す。同じ本文を両方へ掲載しない。
 - Knowledge作成時は [Knowledge Definition](docs/editorial/KNOWLEDGE_DEFINITION.md) を読み、既存ページとの重複を確認する。
 - 事実、解釈、提案、個人の経験を区別し、必要な出典と引用元を確認する。
 - 編集Agentの役割と受け渡しは [Agent Workflow](docs/editorial/AGENT_WORKFLOW.md) に従う。AgentはmainへのmergeやProduction公開を行わない。

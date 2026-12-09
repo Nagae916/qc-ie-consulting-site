@@ -17,7 +17,7 @@ export default function NoteFeed({
   items,
 }: {
   limit?: number;
-  user?: string;       // 例: "nieqc_0713" または "@nieqc_0713"
+  user?: string;       // 先頭の @ は省略可能
   items?: Item[];      // SSR/ISR で渡す（推奨）
 }) {
   // SSR 渡しがあればそれを初期表示。無ければ取得する。

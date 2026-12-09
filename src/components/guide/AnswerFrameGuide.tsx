@@ -140,7 +140,7 @@ function Detail({ frame }: { frame: AnswerFrameRule }) {
         <p className="text-xs font-bold text-emerald-700">{frame.examPart}</p>
         <h3 className="mt-1 text-xl font-bold text-slate-950">{frame.headline}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-700">
-          N-IE Labの練習目安は{frame.targetChars}字以内・原稿用紙{frame.manuscriptPages}枚、実用範囲は
+          トリノメの練習目安は{frame.targetChars}字以内・原稿用紙{frame.manuscriptPages}枚、実用範囲は
           {frame.practicalCharRange.min}〜{frame.practicalCharRange.max}字です。公式の採点基準ではありません。
         </p>
       </header>

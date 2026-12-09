@@ -47,7 +47,7 @@ export default function ContactPage() {
               {socialChannels.map((channel) => (
                 <li key={channel.name}>
                   <a href={channel.href} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-teal-700 underline decoration-teal-200 underline-offset-4">
-                    {channel.name}を開く
+                    {channel.name} <span className="text-xs">@{channel.handle}</span>
                   </a>
                 </li>
               ))}

@@ -30,7 +30,12 @@ try{
     dialogue:[{cueQuestion:'What changed?',aiAnswer:'Repair time.'},{cueQuestion:'What stayed fixed?',aiAnswer:'Operating time.'}],quizzes:[quiz,{...quiz,question:'Which changed?'}],
     related:{prerequisites:['term-011'],extensions:['term-010']},
   };
-  const platformOnly={...sample,body:undefined,index:{...sample.index,tier:'core100'},platform};
+  const note={title:'Study',description:'Examples',url:'/n/n0123456789ab',badge:'note'};
+  const platformOnly={...sample,body:undefined,index:{...sample.index,tier:'core100'},platform,relatedNotes:[note]};
+  const studyGuide=path.join(root,'content/guides/engineer/fixture-study.mdx');
+  fs.mkdirSync(path.dirname(studyGuide),{recursive:true});
+  const writeStudyNotes=notes=>fs.writeFileSync(studyGuide,'---\ntitle: Study\nrelatedNotes: '+JSON.stringify(notes)+'\n---\n');
+  writeStudyNotes([note]);
   // The same future key is inert before registration, then follows the catalog URL.
   const future={termId:'phase1-future',label:'Future'};
   platform.atlas=[{label:'Next',nodes:[future]}];
@@ -44,8 +49,20 @@ try{
   const summaries=JSON.parse(fs.readFileSync(path.join(dir,'.catalog','summaries.json')));
   assert.equal(summaries.length,Math.max(500,initial+1));
   const projection=name=>JSON.parse(fs.readFileSync(path.join(dir,'.catalog',name+'.json')));
-  assert.ok(summaries.every(row=>!['quiz','body','related','index','platform'].some(key=>key in row)));
-  assert.ok(projection('index-rows').every(row=>!('platform' in row)));
+  assert.ok(summaries.every(row=>!['quiz','body','related','relatedNotes','index','platform'].some(key=>key in row)));
+  assert.ok(projection('index-rows').every(row=>!('platform' in row) && !('relatedNotes' in row)));
+  const {NOTE_PROFILE_URL}=require('../src/data/social.ts');
+  const {resolveRelatedNotes}=require('../src/lib/related-notes.ts');
+  assert.deepEqual(resolveRelatedNotes([note],NOTE_PROFILE_URL,'fixture'),[{...note,url:NOTE_PROFILE_URL+note.url}]);
+  const invalidNotes=[{},[{...note,title:' '}],[{...note,description:''}],[{...note,badge:5}],
+    [{...note,url:'https://note.com.evil.test/name/n/n0123456789ab'}],[{...note,url:'javascript:alert(1)'}],
+    [note,{...note,url:NOTE_PROFILE_URL+note.url}]];
+  for(const relatedNotes of invalidNotes) {
+    save({...platformOnly,relatedNotes});run(/relatedNotes/);
+  }
+  save(platformOnly);
+  writeStudyNotes([{...note,url:'//example.org/article'}]);run(/fixture-study\.mdx\.relatedNotes/);
+  writeStudyNotes([note]);
   assert.ok(projection('standalone').includes(sample.href),'platform-only core100 has a standalone path');
   const {resolveFutureTerm}=require('../src/lib/keyword-reference.ts');
   const checkFuture=expected=>{
@@ -131,5 +148,5 @@ try{
   for(const [change,error] of [[{category:null},/category\/domainId/],[{domainId:'unmapped'},/category\/domainId/],[{title:'アベイラビリティ'},/duplicate title/],[{id:'term-013'},/ID mismatch/],[{related:[{id:'missing',role:'next',reason:'理由'}]},/invalid related term/]]){
     fs.writeFileSync(file(sample.id),'export default '+JSON.stringify({...sample,...change})+';\n');run(error);
   }
-  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8)+' invalid records rejected.');
+  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8+invalidNotes.length+1)+' invalid records rejected.');
 }finally{fs.rmSync(root,{recursive:true,force:true});}

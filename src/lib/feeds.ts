@@ -1,5 +1,6 @@
 // src/lib/feeds.ts
 import Parser from "rss-parser";
+import { NOTE_PROFILE_URL, SNS_ID } from "../data/social";
 
 export type FeedKey = "news" | "blog" | "note" | "instagram" | "x";
 
@@ -14,9 +15,9 @@ export type NormalizedFeedItem = {
 const env = {
   NEWS_RSS_URL: process.env.NEWS_RSS_URL || "",
   BLOG_RSS_URL: process.env.BLOG_RSS_URL || "",
-  NOTE_RSS_URL: process.env.NOTE_RSS_URL || "",
-  INSTAGRAM_RSS_URL: process.env.INSTAGRAM_RSS_URL || "",
-  X_RSS_URL: process.env.X_RSS_URL || "",
+  NOTE_RSS_URL: process.env.NOTE_RSS_URL ?? `${NOTE_PROFILE_URL}/rss/`,
+  INSTAGRAM_RSS_URL: process.env.INSTAGRAM_RSS_URL ?? `https://rsshub.app/instagram/user/${SNS_ID}`,
+  X_RSS_URL: process.env.X_RSS_URL ?? `https://nitter.net/${SNS_ID}/rss`,
 };
 
 function pickUrl(key: FeedKey): string {

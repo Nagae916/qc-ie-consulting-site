@@ -140,7 +140,7 @@ async function tryNitterHtml(user: string, limit: number): Promise<TweetItem[] |
         const screenName = m[1];
         const statusId = m[2];
         const rawHtml = String(m[3] ?? ''); // ← ★ undefined を空文字に
-        const link = `https://twitter.com/${screenName}/status/${statusId}`;
+        const link = `https://x.com/${screenName}/status/${statusId}`;
         if (seen.has(link)) continue;
         seen.add(link);
         const title = stripHtml(rawHtml).replace(/\s+/g, ' ').slice(0, 140);
@@ -173,7 +173,7 @@ async function tryJinaProxy(user: string, limit: number): Promise<TweetItem[] | 
         if (!m) continue;
         let link = m[0];
         // nitter のままなら twitter 本家URLに変換
-        link = link.replace(/https?:\/\/(?:www\.)?nitter\.net/, 'https://twitter.com');
+        link = link.replace(/https?:\/\/(?:www\.)?nitter\.net/, 'https://x.com');
         if (seen.has(link)) continue;
         seen.add(link);
         const title = line.replace(/\s+/g, ' ').trim().slice(0, 140);
@@ -218,7 +218,7 @@ export default async function handler(
 
     // 万一すべて失敗した場合でも「空白」を避ける
     if (!items || items.length === 0) {
-      const profile = `https://twitter.com/${user}`;
+      const profile = `https://x.com/${user}`;
       items = [
         { title: `${user} の投稿を見る`, link: profile, pubDate: null },
         { title: `${user} のプロフィール`, link: profile, pubDate: null },
@@ -236,7 +236,7 @@ export default async function handler(
     // 最後の砦：プロフィール3件で空白回避
     const userRaw = Array.isArray(req.query.user) ? req.query.user[0] : req.query.user;
     const user = String(userRaw ?? '').replace(/^@/, '').trim();
-    const profile = user ? `https://twitter.com/${user}` : 'https://twitter.com';
+    const profile = user ? `https://x.com/${user}` : 'https://x.com';
     return res.status(200).json([
       { title: `${user || 'X'} の投稿を見る`, link: profile, pubDate: null },
       { title: `${user || 'X'} のプロフィール`, link: profile, pubDate: null },

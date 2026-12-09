@@ -8,8 +8,11 @@ import domainChapters from "@/data/domain-chapters.json";
 import { resolveFutureTerm } from "./keyword-reference";
 import { miniFor } from "./journeys";
 import { registeredRoadmaps, resolveCertification } from "./certification-roadmaps";
+import { resolveRelatedNotes, type RelatedNote } from "./related-notes";
+import { NOTE_PROFILE_URL } from "@/data/social";
 
 type Lesson = {
+  relatedNotes?: RelatedNote[];
   related: {id:string;role:RelationKind;reason:string}[];
   quiz?:TermQuiz; externalLinks?:{note?:string;sns?:string}; body?:string; platform?:KeywordPlatform;
 };
@@ -34,6 +37,7 @@ export async function pageLessons(pathname:string) {
     const track = ({qc:"qc-kentei",engineer:"pe-ie",stat:"toukei-2"} as const)[pathname.split("/")[2] as "qc"|"engineer"|"stat"];
     const certs = lesson.platform?.certifications ?? (track ? [{certId:track}] : []);
     const term:TermDetail = {...row,related,certifications:certs.map(c=>resolveCertification(c.certId,registeredRoadmaps)),
+      ...(lesson.relatedNotes?.length ? { relatedNotes: resolveRelatedNotes(lesson.relatedNotes, NOTE_PROFILE_URL, row.href) } : {}),
       ...(quiz?{quiz}:{}),...(lesson.externalLinks?{externalLinks:lesson.externalLinks}:{})};
     const linksFor=(ids:string[])=>ids.map(id=>{
       const entry=byId.get(id);

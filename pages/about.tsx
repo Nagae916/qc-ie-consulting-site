@@ -26,8 +26,8 @@ export default function AboutPage() {
             <nav id="external-media" className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 scroll-mt-20 text-sm" aria-label="SNS・外部メディア">
               <span className="font-bold text-slate-700">SNS・外部メディア</span>
               {socialChannels.map((channel) => (
-                <a key={channel.name} href={channel.href} target="_blank" rel="noreferrer" className="font-bold text-teal-700 underline decoration-teal-200 underline-offset-4">
-                  {channel.name}
+                <a key={channel.name} href={channel.href} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-700 underline decoration-teal-200 underline-offset-4">
+                  {channel.name} <span className="text-xs">@{channel.handle}</span>
                 </a>
               ))}
             </nav>

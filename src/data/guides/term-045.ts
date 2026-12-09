@@ -6,6 +6,11 @@ export default {
   "domainId": "production",
   "registeredOn": null,
   "href": "/guides/engineer/standardization",
+  "relatedNotes": [{
+    "title": "「品質は、ルールから生まれる」～品質管理のプロが解説する社内標準化のすべて～",
+    "description": "なぜ社内ルールが必要なのかを現場目線で整理した解説記事（note）",
+    "url": "/n/ncfb284e875c1"
+  }],
   "index": {
     "field": "quality",
     "theme": "qms",

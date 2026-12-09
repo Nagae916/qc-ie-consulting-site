@@ -6,6 +6,8 @@ import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryInde
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
 import { indexRows, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
 import { pageLessons } from "@/lib/keyword-detail";
+import { resolveRelatedNotes, type RelatedNote } from "@/lib/related-notes";
+import { NOTE_PROFILE_URL } from "@/data/social";
 import { DomainIcon } from "@/components/site/DomainIcon";
 import Link from "next/link";
 import * as React from "react";
@@ -34,6 +36,7 @@ const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz")
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
+const RelatedNotes = dynamic(() => import("@/components/guide/RelatedNotes"));
 type LessonPage = NonNullable<Awaited<ReturnType<typeof pageLessons>>[number]["lessonPage"]>;
 
 type ExamKey = "qc" | "stat" | "engineer";
@@ -174,6 +177,7 @@ export const getStaticProps: GetStaticProps<{
   lessonPage?: LessonPage;
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
+  guideNotes?: RelatedNote[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
   const slugParam = String(params?.slug ?? "").trim().toLowerCase();
@@ -222,10 +226,12 @@ export const getStaticProps: GetStaticProps<{
   );
 
   const isIndex = guide.url==="/guides/engineer/keywords";
+  const guideNotes = resolveRelatedNotes((guide as {relatedNotes?: unknown}).relatedNotes, NOTE_PROFILE_URL, pathname);
   const {title,exam,slug,description,layout,version,_raw} = guide;
   const pageGuide: GuidePageData = {title,exam,slug,description:description??"",layout:layout??"",version,_raw:{flattenedPath:_raw.flattenedPath}};
   const indexProps = isIndex ? {termIndex:indexRows.map(toIndexItem)} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge }, revalidate: 60 };
+  return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+    ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
 export default function GuidePage({
@@ -236,6 +242,7 @@ export default function GuidePage({
   publishedYmd,
   updatedYmd,
   relatedKnowledge,
+  guideNotes,
   termIndex,
   pageTerms,
   lessonPage,
@@ -253,6 +260,8 @@ export default function GuidePage({
   },[url]);
   const pageTerm = pageTerms?.find(t=>t.href===url);
   const selectedTerm = pageTerms?.find(t=>t.href===url+"#"+fragment) ?? pageTerm;
+  const notes = [...new Map([...(selectedTerm?.relatedNotes ?? []), ...(guideNotes ?? [])].map(note => [note.url, note])).values()];
+  const noteSection = notes.length ? <RelatedNotes notes={notes} /> : null;
   const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
   const crumbs = term ? [
     ["ホーム","/"],["用語索引",indexHref()],
@@ -297,6 +306,7 @@ export default function GuidePage({
         </aside>}
         {!lessonPage.lesson.dialogue[0].perspective && <GlossaryStudy term={pageTerm} recordOnly />}
         <KnowledgeRelations items={relatedKnowledge} />
+        {noteSection}
       </KeywordLesson>
     </>;
   }
@@ -315,6 +325,7 @@ export default function GuidePage({
         </div>
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
         <KnowledgeRelations items={relatedKnowledge} />
+        {noteSection}
       </main>
     );
   }
@@ -354,6 +365,7 @@ export default function GuidePage({
 
       {term && <GlossaryStudy key={term.termId} term={term} />}
       <KnowledgeRelations items={relatedKnowledge} />
+      {noteSection}
 
       {!term && !termIndex && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
     </main>

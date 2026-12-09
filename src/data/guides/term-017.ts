@@ -7,6 +7,11 @@ export default {
   "domainId": "data",
   "registeredOn": null,
   "href": "/guides/stat/hypothesis-testing",
+  "relatedNotes": [{
+    "title": "【QC検定】「検定と推定」の基礎を完全攻略！統計検定の例題で学ぶ実践講座",
+    "description": "例題と解説ファイルで統計手法を実践的に固める有料講座（note）",
+    "url": "/n/na308f7f6cbf9"
+  }],
   "index": {
     "field": "data",
     "theme": "methods",

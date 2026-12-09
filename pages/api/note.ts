@@ -1,6 +1,7 @@
 // pages/api/note.ts
 import type { NextApiRequest, NextApiResponse } from "next";
 import Parser from "rss-parser";
+import { NOTE_PROFILE_URL } from "@/data/social";
 
 type NoteItem = {
   title: string;
@@ -11,8 +12,7 @@ type NoteItem = {
 type Data = { data: NoteItem[] } | { error: string };
 
 const parser = new Parser();
-// 既定はあなたの note アカウント
-const DEFAULT_NOTE_RSS = "https://note.com/nieqc_0713/rss";
+const DEFAULT_NOTE_RSS = `${NOTE_PROFILE_URL}/rss`;
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
   if (req.method !== "GET") {

@@ -115,6 +115,7 @@ export const Guide = defineDocumentType(() => ({
     relatedKeywords: { type: "json" },
     relatedQualifications: { type: "json" },
     knowledgeRelations: { type: "json" },
+    relatedNotes: { type: "json" },
     sources: { type: "json" },
     layout: { type: "string" },
     featured: { type: "json", default: false },
