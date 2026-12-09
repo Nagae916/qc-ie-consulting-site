@@ -76,7 +76,7 @@ export function WorldMap() {
               style={{left:left+"%",top:top+"%",width:width+"%",height:height+"%"}}>
               <span className={styles.plate} data-side={side} aria-hidden="true"
                 style={{left:((x-left)/width)*100+"%",top:((y-top)/height)*100+"%"}}>
-                <b>{i+1}</b> {station.name} →
+                <b>{i+1}</b> {station.name}
               </span>
             </a>
             <span aria-hidden="true" className={styles.colorLayer} style={{clipPath:clip}}/>

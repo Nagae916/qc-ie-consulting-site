@@ -22,13 +22,19 @@
  }
  .plate {
    position:absolute;display:flex;align-items:center;gap:.4rem;white-space:nowrap;
-   padding:.2rem .45rem;border:2px solid #691617;color:white;background:#9e2a2b;
-   font:700 .87rem/1.3 system-ui;visibility:hidden;transform:translateX(-50%);
+   padding:3px 7px;border:1px solid #d3dfc9;color:#fff;background:#1e3f30;
+   box-shadow:0 1px 2px #17291d55;font:700 14px/1.2 system-ui;transform:translateX(-50%);
  }
  .plate[data-side=above] {transform:translate(-50%,-100%)}
- .plate::before {content:"";position:absolute;inset:-.8rem 0}
- .plate b {padding:.1rem .28rem;color:#302817;background:#f5cb58;font-family:monospace}
- .hitbox[data-preview] .plate {visibility:visible}
+ /* Bridge the gap to this building without extending towards the opposite row. */
+ .plate::before {content:"";position:absolute;inset:auto 0 100%;height:.75rem}
+ .plate[data-side=above]::before {inset:100% 0 auto}
+ .plate b {display:grid;place-items:center;min-width:1.3em;height:1.3em;background:#e2ebdc;color:#1e3f30;font:inherit}
+ .hitbox[data-preview] {z-index:2}
+ .hitbox[data-preview] .plate {background:#9e2a2b;border-color:#fff3c9}
+ .hitbox[data-preview] .plate b {background:#f5cb58;color:#302817}
+ .hitbox[data-preview] .plate::after {content:"→"}
+ @media(min-width:1024px){.plate{font-size:16px;padding:4px 9px}}
  .hitbox[data-preview] + .colorLayer {opacity:1}
  @media(prefers-reduced-motion:no-preference){.colorLayer{transition:opacity .16s ease-out}}
 }
