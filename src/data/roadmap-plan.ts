@@ -13,7 +13,8 @@ export const roadmapPlan: Axis[] = [
     { level: "2級", focus: "実践的な生産システム設計・IE・SCM・原価管理・品質保証連携", terms: ["term-098","term-020","term-078","quality-assurance-system"], journeys: ["d2-3","d4-2"] },
   ], guides: [] },
   { certId: "toukei-2", axis: "データ・統計軸", title: "統計検定", stages: [
-    { level: "2級", focus: "記述統計・確率分布・推定・仮説検定・回帰分析", terms: ["descriptive-vs-inferential","boxplot-five-number","term-017",{termId:"point-and-interval-estimation",label:"点推定と区間推定（信頼区間）"}], journeys: ["d6-1","d6-2"] },
+    { level: "3級", focus: "データの読み方・尺度水準・代表値・散布度・箱ひげ図など統計の土台", terms: ["scale-of-measurement","mean-median-mode","variance-std-dev","boxplot-five-number"], journeys: ["d6-1"] },
+    { level: "2級", focus: "記述統計と推測統計・サンプリング・推定・仮説検定・回帰分析", terms: ["descriptive-vs-inferential","population-vs-sample","term-017",{termId:"point-and-interval-estimation",label:"点推定と区間推定（信頼区間）"}], journeys: ["d6-2"] },
     { level: "1級", focus: "数理統計・統計応用（理工学／社会科学など高度なモデリング）", terms: ["sampling-methods","term-055",{termId:"normal-distribution-3sigma",label:"正規分布（標準正規分布・3σ）"}], journeys: ["d6-3"] },
   ], guides: ["stat/data-science-stat-roadmap"] },
   { certId: "pe-ie", axis: "総合・最上位軸", title: "技術士（経営工学部門）", stages: [

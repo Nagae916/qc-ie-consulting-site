@@ -1,6 +1,6 @@
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { DomainIcon } from "@/components/site/DomainIcon";
 import { mascotExpression } from "@/lib/mascot-expression";
@@ -8,6 +8,21 @@ import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
 
 export const getStaticProps: GetStaticProps<RoadmapHub> = async () => ({props:buildRoadmapHub()});
+
+function DialogueTurn({speaker, expression, children}: {
+  speaker: Parameters<typeof mascotExpression>[0];
+  expression: Parameters<typeof mascotExpression>[1];
+  children: ReactNode;
+}) {
+  return <div className={styles.turn} data-speaker={speaker}>
+    <div className={styles.portrait}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={mascotExpression(speaker, expression)} alt="" width={96} height={96} />
+      <span>{speaker === "kyu" ? "キュー" : "アイ"}</span>
+    </div>
+    <p className={styles.bubble}>{children}</p>
+  </div>;
+}
 
 export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof getStaticProps>) {
   const [current,setCurrent] = useState("");
@@ -23,10 +38,9 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> ／ <Link href="/learn">資格学習</Link> ／ 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
       <div className={'torinome-frame '+styles.window}>
-        <div>{/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mascotExpression("kyu","worry")} alt="キュー" width="44" height="44" /><p>今の仕事に近い資格から始めたいキュ。どの用語を学べばいいキュ？</p></div>
-        <div>{/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mascotExpression("ai","idea")} alt="アイ" width="44" height="44" /><p>学びたい軸を選ぶピヨ。級・試験ごとに、重要用語から現場の「道のり」へ進めるピヨよ。</p></div>
+        <DialogueTurn speaker="kyu" expression="worry">資格の勉強を始めたいんだけど、いきなり2級や1級から受けてもいいのかな？どの資格から手をつければいいか迷っちゃうキュ…</DialogueTurn>
+        <DialogueTurn speaker="ai" expression="idea"><strong>まずは自分の実務に近い軸を選んで、基礎（3級レベル）から土台を固めるのが近道だよ。</strong> 受験する級が2級からでも、基本用語やデータの見方を飛ばすと応用でつまずきやすいんだ。各ステップの重要用語から現場の「道のり」へつなげて学んでいこう。</DialogueTurn>
+        <DialogueTurn speaker="kyu" expression="happy">なるほど！今の仕事に近い軸から始めて、基礎→応用へと一歩ずつ地図を広げていけばいいんだね！</DialogueTurn>
       </div>
       <nav className={styles.axes} aria-label="学習軸">
         {axes.map((a,i)=><a key={a.certId} className={current===a.certId?"torinome-frame":undefined} href={"#"+a.certId} aria-current={current===a.certId?"location":undefined}>
