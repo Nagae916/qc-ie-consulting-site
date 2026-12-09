@@ -16,9 +16,20 @@ import type { DialogueFigure, KeywordPlatform } from "@/data/keyword-platform";
 import { glossaryIndexHref, indexHref, termCategories, themes, type TermDetail } from "@/data/term-hierarchy";
 import { DomainPanorama, domainMapHref } from "./DomainPanorama";
 import { AvailabilityExperiment, LessonQuestion } from "./KeywordActivities";
+import type { B03Workbench } from "./B03Experiment";
 import styles from "./KeywordLesson.module.css";
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
+const B03Experiment = dynamic(() => import("./B03Experiment"));
 const InventoryExperiment = dynamic(() => import("./InventoryExperiment"));
+const b03Workbenches = new Set<string>([
+  "kanban",
+  "variance-std-dev",
+  "coefficient-of-variation",
+  "boxplot-five-number",
+  "safety-risk-assessment",
+  "frequency-severity-rate",
+]);
+const isB03Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind is B03Workbench => b03Workbenches.has(kind);
 
 type LessonLink = { href: string; label: string };
 type Props = {
@@ -119,7 +130,12 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
   const single = !!lesson.dialogue[0].perspective;
   const { simulator } = lesson;
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
-  const samePlot = simulator?.formulaId === "availability" || lesson.inventory?.kind === "eoq" || lesson.workbench === "safety-stock";
+  const samePlot = simulator?.formulaId === "availability"
+    || lesson.inventory?.kind === "eoq"
+    || lesson.workbench === "safety-stock"
+    || lesson.workbench === "coefficient-of-variation"
+    || lesson.workbench === "boxplot-five-number"
+    || lesson.workbench === "safety-risk-assessment";
   return (
     <main className={styles.main} data-reading={single ? "column" : undefined}>
       {domain && <DomainPanorama domain={domain} />}
@@ -153,7 +169,9 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           </div>
         </header>
         {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator">
-          <BatchExperiment key={lesson.workbench} kind={lesson.workbench}/>
+          {isB03Workbench(lesson.workbench)
+            ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
+            : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
           <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
         {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">

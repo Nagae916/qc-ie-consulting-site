@@ -1,7 +1,7 @@
 import type { KeywordPlatform } from "@/data/keyword-platform";
 import { ExperimentShell, Point, type Story } from "./ExperimentShell";
 
-type Kind=NonNullable<KeywordPlatform["workbench"]>;
+type Kind=Extract<NonNullable<KeywordPlatform["workbench"]>,"safety-stock"|"xyz-analysis"|"mean-median-mode">;
 const stories:Record<Kind,Story>={
   "safety-stock":{frames:[
     {name:"短い納期",value:1,caption:"納期が1日なら、需要の標準偏差20個に安全係数を掛けます。"},

@@ -88,7 +88,7 @@ async function main() {
       }
       if(pathname==='/guides/engineer/eoq') assert.ok(rendered.includes('<a href="/guides/engineer/safety-stock" aria-label="安全在庫">'));
       for(const row of lesson.comparison??[]) if(row[4]!==null) checkHref(row[4]);
-      const samePlot = lesson.inventory?.kind==='eoq' || lesson.workbench==='safety-stock';
+      const samePlot = lesson.inventory?.kind==='eoq' || ['safety-stock','coefficient-of-variation','boxplot-five-number','safety-risk-assessment'].includes(lesson.workbench);
       if(samePlot) assert.ok(!rendered.includes('/images/keyword/'+lesson.diagram.asset+'.svg'),id+': no duplicated concept plot');
       for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
