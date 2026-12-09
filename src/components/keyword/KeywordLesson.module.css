@@ -95,13 +95,16 @@
 .currentTerm { border-inline-start: 3px solid var(--green); padding-inline-start: .7rem; font-weight: 650; }
 .currentTerm small { display: block; font-size: .75rem; color: var(--quiet); }
 .note { margin-top: .75rem; font-size: .87rem; color: var(--quiet); }
-.dialogue > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.15rem; align-items: start; }
+.dialogue > div { --portrait-width:4.5rem; display:grid; grid-template-columns:var(--portrait-width) minmax(0,1fr); gap:1.15rem; align-items:start; }
+.dialogue > div:last-child { grid-template-columns:minmax(0,1fr) var(--portrait-width); }
+.dialogue > div:last-child dt { grid-column:2; grid-row:1; }
+.dialogue > div:last-child dd:not(.sketch) { grid-column:1; grid-row:1; justify-self:end; }
 .dialogue > div + div { padding-top: 1rem; margin-top: 1rem; border-top: 1px dotted var(--rule); }
 .dialogue dt { text-align: center; font-size: .82rem; font-weight: bold; }
 .dialogue dt small { display: block; font-size: .75rem; font-weight: 500; color: var(--quiet); }
 .dialogue dt img { display: block; width: 58px; height: 52px; margin-inline: auto; object-fit: contain; image-rendering: pixelated; }
-.dialogue dd:not(.sketch) { width:100%; max-width:40em; min-width:0; align-self:center; padding:.85rem 1.05rem; border:2px solid var(--ink); background:#fff; color:#47534c; line-height:1.7; overflow-wrap:anywhere; }
-.dialogue > div:last-child dd:not(.sketch) { background:#eef4ec; border:3px double #446957; color:#405b4b; }
+.dialogue dd:not(.sketch) { width:100%; max-width:40em; min-width:0; align-self:center; padding:.85rem 1.05rem; border:2px solid var(--ink); background:var(--tm-cream); color:#47534c; line-height:1.7; overflow-wrap:anywhere; }
+.dialogue > div:last-child dd:not(.sketch) { background:var(--tm-sage); border:3px double var(--tm-muted); color:#405b4b; }
 .dialogueLeadSentence { display:block; color:#222d28; font-weight:750; }
 .dialogue > div:last-child .dialogueLeadSentence { color:#16382c; }
 .dialogueSupport { display:block; margin-top:.45em; white-space:pre-line; }
@@ -166,7 +169,7 @@
   .flow li span { grid-column: 2; }
   .flow li:not(:last-child)::after { content: "↓"; right: auto; left: .3rem; top: 100%; }
   .related { grid-template-columns: 1fr; }
-  .dialogue > div { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .7rem; }
+  .dialogue > div { --portrait-width:3.4rem; gap:.7rem; }
 }
 .chapter:has(nav[aria-label="用語のつながり"]) { grid-template-columns:minmax(0,1fr); gap:.75rem; }
 .checklist { min-width:0; margin:26px 0 0; }
@@ -199,6 +202,7 @@
 .main[data-reading="column"] .dialogue > div { row-gap:var(--figure-gap); }
 .main[data-reading="column"] .dialogue > div + div { margin-top:var(--exchange-gap); }
 .main[data-reading="column"] .sketch { grid-column:2; min-width:0; }
+.main[data-reading="column"] .dialogue > div:last-child .sketch { grid-column:1; }
 .main[data-reading="column"] .sketch img { max-width:28rem; margin:0; }
 .main[data-reading="column"] .sketch img[data-pixel-gauge] { max-width:22.5rem; }
 .main[data-reading="column"] .returnLinks a { border:0; box-shadow:none; }
@@ -206,7 +210,7 @@
 @media(max-width:40rem) {
   .main[data-reading="column"] .crumbs li:first-child,.main[data-reading="column"] .crumbs li:nth-child(3) { display:none; }
   .main[data-reading="column"] .crumbs li:nth-child(2)::before { content:none; }
-  .main[data-reading="column"] .dialogue > div { grid-template-columns:2.5rem minmax(0,1fr); gap:.6rem; }
+  .main[data-reading="column"] .dialogue > div { --portrait-width:2.5rem; gap:.6rem; }
   .main[data-reading="column"] .dialogue dt img { width:40px; height:40px; }
 }
 .choice[data-lettered] { grid-template-columns:1em 1.35em minmax(0,1fr); column-gap:.45rem; }

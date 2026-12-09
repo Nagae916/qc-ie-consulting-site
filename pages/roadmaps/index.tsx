@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { DomainIcon } from "@/components/site/DomainIcon";
 import { mascotExpression } from "@/lib/mascot-expression";
+import { learningAreas } from "@/data/n-ie-lab";
 import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
 
@@ -35,7 +36,7 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
   return <>
     <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習の道のりをたどります。" />
     <main id="main-content" className={styles.page}>
-      <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> ／ <Link href="/learn">資格学習</Link> ／ 資格ロードマップ</nav>
+      <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
       <div className={'torinome-frame '+styles.window}>
         <DialogueTurn speaker="kyu" expression="worry">資格の勉強を始めたいんだけど、いきなり2級や1級から受けてもいいのかな？どの資格から手をつければいいか迷っちゃうキュ…</DialogueTurn>
@@ -60,7 +61,17 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
         {a.guides.length>0&&<div className={styles.guides}><b>関連ガイド</b>{a.guides.map(g=><a key={g.href} href={g.href}>{g.label}</a>)}</div>}
         {a.certId==="toukei-2"&&<aside className={styles.preview}><small>準備中 ／ Coming Soon</small><h3>DS検定（データサイエンティスト検定）</h3><p>別資格の参考ガイド：<a href={dsGuide.href}>{dsGuide.label}</a></p></aside>}
       </section>)}
-      <Link className={styles.back} href="/learn">← 資格学習へ戻る</Link>
+      <section className={styles.practice} aria-labelledby="practice-guides">
+        <h2 id="practice-guides">実践演習・試験対策ガイド一覧</h2>
+        <ul>{learningAreas.map(area=><li key={area.href}><Link href={area.href}>{area.title}</Link></li>)}
+          <li><Link href="/guides/engineer/practice">技術士の実践演習</Link></li>
+          <li><Link href="/guides/engineer/learning-map">ものづくり全体の学習マップ</Link></li>
+        </ul>
+        <h3 id="tes">TESの学習を、品質と評価へつなげる</h3>
+        <ul><li><Link href="/cases/third-party-testing-validity">外部試験結果の妥当性</Link></li>
+          <li><Link href="/guides/engineer/lca">LCA</Link></li><li><Link href="/guides/engineer/green-procurement">グリーン調達</Link></li></ul>
+      </section>
+      <Link className={styles.back} href="/themes">4テーマを見る</Link>
     </main>
   </>;
 }

@@ -60,7 +60,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 271 + standalonePaths.length + journeyCount,
+    staticPageBaseline: 270 + standalonePaths.length + journeyCount,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

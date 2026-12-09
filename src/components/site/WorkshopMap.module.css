@@ -60,8 +60,8 @@
 .introduction .shell {display:grid;grid-template-columns:minmax(0,1fr) 94px;align-items:center;column-gap:.6rem;}
 .heroText {display:contents;}
 .heroText h1 {grid-column:1/-1;}
-.mascotPair {display:block;width:100%;height:auto;image-rendering:pixelated;}
-.introduction .mascotPair {transform:scaleX(-1);}
+.mascotPair {display:flex;width:100%;align-items:end;}
+.mascotPair img {width:50%;height:auto;image-rendering:pixelated;}
 .byline .mascotPair {width:64px;}
 .works article a {display:inline-block;margin-top:.32rem;}
 @media (min-width:760px) {
@@ -99,6 +99,11 @@
 .columns li {padding:.6rem 0;border-bottom:1px solid var(--rule);}
 .columns li small,.columns time {display:block;font-size:.8rem;color:var(--muted);}
 .columns >div >a {display:inline-block;margin-top:.7rem;}
+.columns >div {align-self:start;}
+.columns .updates li {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.65rem;padding:.28rem 0;line-height:1.45;}
+.updates time {font-variant-numeric:tabular-nums;}
+.updates a {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.updates a:focus-visible {white-space:normal;}
 .channel {padding:.6rem 0;border-bottom:1px solid var(--rule);}
 .channel h4 a {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;}
 .channel small {color:var(--muted);font-weight:500;}

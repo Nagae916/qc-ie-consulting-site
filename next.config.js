@@ -28,7 +28,10 @@ const baseConfig = {
   pageExtensions: ['ts', 'tsx'],
 
   async redirects() {
-    return [{ source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true }];
+    return [
+      { source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true },
+      { source: '/learn', destination: '/roadmaps', statusCode: 301 },
+    ];
   },
 
   async rewrites() {

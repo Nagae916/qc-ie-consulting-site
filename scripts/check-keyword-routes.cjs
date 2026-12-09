@@ -27,7 +27,10 @@ async function verify(){
       return cache.get(pathname);
     }
     const targets=new Set(summaries.map(s=>s.href));
-    const hubs=['/','/learn','/roadmaps','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
+    const legacy=await fetch(base+'/learn',{redirect:'manual'});
+    assert.equal(legacy.status,301);
+    assert.equal(new URL(legacy.headers.get('location'),base).href,base+'/roadmaps');
+    const hubs=['/','/roadmaps','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
     for(const href of hubs){
       const doc=await document(href);
       for(const a of elements(doc,'a')){

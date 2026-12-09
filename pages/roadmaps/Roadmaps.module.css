@@ -41,6 +41,10 @@
 .guides b,.preview small { color:var(--tm-muted); font-weight:700; }
 .preview { margin-top:.6rem; padding:.3rem 1rem; border-left:3px solid var(--tm-gold); }
 .back { font-weight:700; }
+.practice { border-top:2px solid var(--tm-ink); padding-block:1rem; }
+.practice h2 { font-size:1.25rem; font-weight:750; }
+.practice h3 { margin-top:1rem; scroll-margin-top:6rem; font-weight:700; }
+.practice ul { display:flex; gap:.4rem 1.25rem; flex-wrap:wrap; margin-top:.4rem; }
 @media(max-width:767px){
  .flow { display:flex; flex-direction:column; }
  .window { padding:.75rem; }

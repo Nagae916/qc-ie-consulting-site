@@ -8,5 +8,5 @@ export function LessonMascot({name,expression,size=58}:{name:"ai"|"kyu";expressi
     alt="" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle",objectFit:"contain",imageRendering:"pixelated"}}/>;
 }
 export function HappyPair() {
-  return <span aria-hidden="true"><LessonMascot name="ai" expression="happy" size={32}/><LessonMascot name="kyu" expression="happy" size={32}/></span>;
+  return <span aria-hidden="true"><LessonMascot name="kyu" expression="happy" size={32}/><LessonMascot name="ai" expression="happy" size={32}/></span>;
 }

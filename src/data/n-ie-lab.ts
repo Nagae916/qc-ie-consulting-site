@@ -406,7 +406,7 @@ export const supportingInformationAreas = [
     title: "資格学習",
     supportingLabel: "資格から知識を探す",
     description: "資格の出題範囲を、品質・生産・データ・改善の知識へつなげます。",
-    href: "/learn",
+    href: "/roadmaps",
     topics: ["技術士〈経営工学〉", "QC検定", "統計検定・DS発展", "生産管理関連", "周辺資格"],
   },
   {
@@ -463,7 +463,7 @@ export const learningAreas = [
   {
     title: "TES",
     description: "繊維製品の品質、評価、ものづくりを関連テーマから深めます。",
-    href: "/learn#tes",
+    href: "/roadmaps#tes",
   },
 ] as const;
 

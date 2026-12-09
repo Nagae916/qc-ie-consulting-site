@@ -18,12 +18,9 @@ import { keywordsSummary } from "@/data/keywords-summary";
 import { qualificationLabels, pastExams } from "@/data/exams/routes";
 
 type JournalEntry = {
-  id: string;
-  kind: "update" | "insight";
   publishedOn: string;
   title: string;
   href: string;
-  externalLinks?: { channel: string; href: string }[];
 };
 
 type HomeData = {
@@ -64,8 +61,8 @@ export const getStaticProps: GetStaticProps<HomeData> = async () => {
   });
   const contentItems: JournalEntry[] = published.filter(g => /^\d{4}-\d\d-\d\d$/.test(publicationDate(g)))
     .sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)) || getGuideHref(a).localeCompare(getGuideHref(b)))
-    .slice(0, 4).map(guide => ({
-      id: guide._raw.flattenedPath, kind: "update", publishedOn: publicationDate(guide),
+    .slice(0, 2).map(guide => ({
+      publishedOn: publicationDate(guide),
       title: guide.title, href: getGuideHref(guide),
     }));
   return {
@@ -137,14 +134,13 @@ export default function HomePage({ contentItems, fields }: InferGetStaticPropsTy
                 {href === "/guides/stat" && <Link prefetch={false} href="/guides/stat/ds-certification-roadmap">DS発展のロードマップ</Link>}</p>
               </article>;
             })}</div>
-            <p className={styles.hubLinks}><Link id="open-learning" prefetch={false} href="/learn">資格学習ハブ</Link><Link prefetch={false} href="/learn#tes">TES（繊維製品品質管理士）</Link></p>
+            <p className={styles.hubLinks}><Link id="open-learning" prefetch={false} href="/roadmaps">資格ロードマップ</Link><Link prefetch={false} href="/roadmaps#tes">TES（繊維製品品質管理士）</Link></p>
           </div></section>
 
           <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>
             <h2 className="pixel-heading" id="home-updates">更新・発信</h2>
-            <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul>{contentItems.map(item => (
-              <li key={item.id}><small><time dateTime={item.publishedOn}>{item.publishedOn}</time>　{item.kind === "insight" ? "考察メモ" : "ガイド"}</small><a href={item.href}>{item.title}</a>
-                {item.externalLinks?.map(link => <a key={link.href} href={link.href}>{link.channel}で読む</a>)}</li>
+            <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul className={styles.updates}>{contentItems.map(item => (
+              <li key={item.href}><time dateTime={item.publishedOn}>{item.publishedOn}</time><a href={item.href} title={item.title}>{item.title}</a></li>
             ))}</ul><Link prefetch={false} href="/guides">すべてのガイドを見る</Link></div>
               <section className={styles.media} aria-labelledby="home-media"><h3 id="home-media">SNS・外部メディア</h3>
                 {channels.map(([name, description]) => {
