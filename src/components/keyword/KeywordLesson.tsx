@@ -17,9 +17,11 @@ import { glossaryIndexHref, indexHref, termCategories, themes, type TermDetail }
 import { DomainPanorama, domainMapHref } from "./DomainPanorama";
 import { AvailabilityExperiment, LessonQuestion } from "./KeywordActivities";
 import type { B03Workbench } from "./B03Experiment";
+import type { B04Workbench } from "./B04Experiment";
 import styles from "./KeywordLesson.module.css";
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
+const B04Experiment = dynamic(() => import("./B04Experiment"));
 const InventoryExperiment = dynamic(() => import("./InventoryExperiment"));
 const b03Workbenches = new Set<string>([
   "kanban",
@@ -29,7 +31,12 @@ const b03Workbenches = new Set<string>([
   "safety-risk-assessment",
   "frequency-severity-rate",
 ]);
+const b04Workbenches = new Set<string>([
+  "histogram",
+  "pareto-chart",
+]);
 const isB03Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind is B03Workbench => b03Workbenches.has(kind);
+const isB04Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind is B04Workbench => b04Workbenches.has(kind);
 
 type LessonLink = { href: string; label: string };
 type Props = {
@@ -135,7 +142,9 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
     || lesson.workbench === "safety-stock"
     || lesson.workbench === "coefficient-of-variation"
     || lesson.workbench === "boxplot-five-number"
-    || lesson.workbench === "safety-risk-assessment";
+    || lesson.workbench === "safety-risk-assessment"
+    || lesson.workbench === "histogram"
+    || lesson.workbench === "pareto-chart";
   return (
     <main className={styles.main} data-reading={single ? "column" : undefined}>
       {domain && <DomainPanorama domain={domain} />}
@@ -169,9 +178,11 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           </div>
         </header>
         {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator">
-          {isB03Workbench(lesson.workbench)
-            ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
-            : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
+          {isB04Workbench(lesson.workbench)
+            ? <B04Experiment key={lesson.workbench} kind={lesson.workbench} />
+            : isB03Workbench(lesson.workbench)
+              ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
+              : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
           <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
         {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">

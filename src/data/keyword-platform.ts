@@ -31,7 +31,9 @@ export type KeywordPlatform = {
     | "coefficient-of-variation"
     | "boxplot-five-number"
     | "safety-risk-assessment"
-    | "frequency-severity-rate";
+    | "frequency-severity-rate"
+    | "histogram"
+    | "pareto-chart";
   inventory?: { kind: "eoq" | "reorder-point" | "periodic-review"; guide: string };
   tableHeadings?: [string,string,string,string];
   atlas?: {label:string; nodes:{label:string;href?:string;termId?:string}[]}[];
