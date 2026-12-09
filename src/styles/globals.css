@@ -4,10 +4,38 @@
 
 :root {
   color-scheme: light;
+  --tm-paper: #F7F3E6;
+  --tm-cream: #FCF9F0;
+  --tm-ink: #1C3B2B;
+  --tm-muted: #4A6252;
+  --tm-sepia: #6C5640;
+  --tm-gold: #E2C15A;
+  --tm-sage: #E4EFE0;
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 antialiased;
+  @apply antialiased;
+  background: var(--tm-paper);
+  color: var(--tm-ink);
+}
+
+main.min-h-screen, main.min-h-\[70vh\] { background-color: var(--tm-paper); }
+main .bg-white { background-color: var(--tm-cream); }
+
+.torinome-frame {
+  position: relative;
+  border: 3px double var(--frame-ink, var(--tm-ink));
+}
+.torinome-frame::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 3;
+  pointer-events: none;
+  --corner: linear-gradient(var(--tm-gold), var(--tm-gold));
+  background: var(--corner) top left, var(--corner) top right, var(--corner) bottom left, var(--corner) bottom right;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
 
 a,
@@ -96,7 +124,7 @@ summary {
   }
 
   .case-diagram__items li:nth-child(4) {
-    @apply border-rose-300;
+    @apply border-amber-300;
   }
 
   .case-diagram__index {

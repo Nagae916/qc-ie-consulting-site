@@ -4,13 +4,13 @@ import { primaryNavigation, siteIdentity } from "@/data/n-ie-lab";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#aebeb3] bg-white [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#854722]">
+    <header className="sticky top-0 z-40 border-b border-[var(--tm-muted)] bg-[var(--tm-cream)] [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#854722]">
       <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
-        <Link href="/" className="mr-auto shrink-0 text-[#203d36] hover:text-teal-800">
-          <span className="flex items-center gap-1 sm:gap-2 whitespace-nowrap font-[Arial,sans-serif] text-sm font-extrabold leading-tight min-[375px]:text-base sm:text-xl">
+        <Link href="/" className="mr-auto min-w-0 text-[var(--tm-ink)] hover:text-teal-800">
+          <span className="flex items-center gap-1 sm:gap-2 whitespace-nowrap font-[Arial,sans-serif] text-xs font-extrabold leading-tight min-[375px]:text-sm sm:text-lg">
             <span aria-hidden="true" className="flex -skew-x-12 items-end gap-[3px]">
               <i className="h-3 w-1 bg-[#165e58]" /><i className="h-[18px] w-1 bg-[#52656a]" /><i className="h-[22px] w-1 bg-[#aa8331]" />
-            </span>{siteIdentity.name}
+            </span>トリノメ ― 経営工学図解ラボ ―
           </span>
           <span className="hidden text-[10px] leading-4 text-[#4e655c] min-[375px]:block sm:text-xs">{siteIdentity.learningSummary}</span>
         </Link>
@@ -28,7 +28,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link href="/services" className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded border border-[#537367] px-2.5 text-sm font-bold text-[#203d36] hover:bg-[#e9eee5] sm:px-3">
+        <Link href="/services" className="torinome-frame inline-flex min-h-11 shrink-0 items-center whitespace-nowrap bg-[var(--tm-cream)] px-2.5 text-sm font-bold text-[var(--tm-ink)] hover:bg-[var(--tm-sage)] sm:px-3">
           <span className="sm:hidden">ご相談</span><span className="hidden sm:inline">ご相談・支援内容</span>
         </Link>
 
@@ -37,7 +37,7 @@ export function SiteHeader() {
             メニュー
           </summary>
           <nav
-            className="absolute right-0 mt-2 w-64 max-w-[calc(100vw_-_1.5rem)] rounded border border-[#aebeb3] bg-white p-2 shadow-lg"
+            className="absolute right-0 mt-2 w-64 max-w-[calc(100vw_-_1.5rem)] rounded border border-[#aebeb3] bg-[var(--tm-cream)] p-2 shadow-lg"
             aria-label="モバイルナビゲーション"
           >
             {primaryNavigation.map((item) => (

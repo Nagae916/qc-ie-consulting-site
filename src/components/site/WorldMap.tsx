@@ -63,10 +63,10 @@ export function WorldMap() {
   }
   return <section className={styles.world} aria-labelledby="process-board">
     <h2 className="pixel-heading" id="process-board">経営工学ワールドマップ <small>7拠点</small></h2>
-    <div className={styles.map}>
+    <div className={`torinome-frame ${styles.map}`}>
       <nav className={styles.atlas} aria-label="領域別クエスト一覧">
         {worldStations.map((station,i)=>{
-          const {box:[left,top,width,height],plate:[x,y,side],clip} = worldMapLayout[station.domainId];
+          const {box:[left,top,width,height],plate:[x,y],clip} = worldMapLayout[station.domainId];
           return <Fragment key={station.id}>
             <a className={styles.hitbox} id={"building-"+station.id} href={"/journeys/"+station.domainId}
               aria-label={`${i+1} ${station.name}：領域別クエスト一覧へ`} aria-controls={"panel-"+station.id}
@@ -74,7 +74,7 @@ export function WorldMap() {
               onPointerEnter={e=>{if(e.pointerType!=="touch") preview(i);}}
               onPointerLeave={endHover} onFocus={()=>preview(i)} onBlur={()=>setShowPlate(false)}
               style={{left:left+"%",top:top+"%",width:width+"%",height:height+"%"}}>
-              <span className={styles.plate} data-side={side} aria-hidden="true"
+              <span className={styles.plate} aria-hidden="true"
                 style={{left:((x-left)/width)*100+"%",top:((y-top)/height)*100+"%"}}>
                 <b>{i+1}</b> {station.name}
               </span>
@@ -94,11 +94,11 @@ export function WorldMap() {
         })}
       </div>
     </div>
-    {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={styles.window}
+    {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={`torinome-frame ${styles.window}`}
       role="tabpanel" id={"panel-"+s.id} aria-labelledby={"tab-"+s.id} tabIndex={0}>
       <div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
       <p>{s.summary}</p>
-      <div className={styles.notes}>{([["kyu","worry","キューの疑問",s.qComment],["ai","idea","アイの要点",s.iComment]] as const).map(([face,expression,label,note])=><div key={face}>
+      <div className={styles.notes}>{([["kyu","worry","キューの疑問",s.qComment],["ai","idea","アイの要点",s.iComment]] as const).map(([face,expression,label,note])=><div key={face} data-speaker={face}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={mascotExpression(face,expression)} width="48" height="48" alt="" loading="lazy" /><p><strong>{label}</strong>{note}</p></div>)}</div>
       <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>

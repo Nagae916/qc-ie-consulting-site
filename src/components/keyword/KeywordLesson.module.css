@@ -1,9 +1,9 @@
 .main {
-  --ink: #16382C;
+  --ink: var(--tm-ink);
   --quiet: #496164;
   --rule: #c2d0cb;
   --green: #20634e;
-  --paper: #F7F7EF;
+  --paper: var(--tm-paper);
   color: var(--ink);
   background-color: var(--paper);
 }
@@ -72,9 +72,7 @@
   margin-top: 1rem;
   padding: 1.4rem;
   border-block: 1px solid var(--rule);
-  background-color: #f3f7f4;
-  background-image: linear-gradient(#e1eae3 1px, transparent 1px), linear-gradient(90deg, #e1eae3 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-color: var(--tm-cream);
 }
 .track { display: flex; overflow: hidden; background: #d9e2df; }
 .track { height: 1.7rem; border: 1px solid #435c55; margin-bottom: 1rem; }
@@ -223,10 +221,10 @@
 .main[data-reading="column"] .crumbs[data-batch] li { display:block; flex:none; }
 .main[data-reading="column"] .crumbs[data-batch] li:last-child { flex:0 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .main[data-reading="column"] .crumbs[data-batch] li:nth-child(2)::before { content:"/"; }
-.sketch .conclusion { margin:var(--figure-gap) 0 0; color:#B91C1C; font-size:.85rem; line-height:1.55; font-weight:700; }
+.sketch .conclusion { margin:var(--figure-gap) 0 0; color:var(--tm-sepia); font-size:.85rem; line-height:1.55; font-weight:700; }
 .main[data-reading="column"] .sketch img { height:auto; }
 .atlas { display:grid; gap:.75rem; font-size:.9rem; }
-.atlas strong { color:#9e2a2b; }
+.atlas strong { color:var(--tm-ink); }
 .atlas > div { display:flex; align-items:baseline; gap:.65rem; }
 .atlas b { min-width:5em; font-size:.8rem; }
 .atlas ul { padding-inline-start:.7rem; border-inline-start:2px solid #afc0b2; display:flex; flex-wrap:wrap; gap:.25rem 1rem; list-style:none; }
