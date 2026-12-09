@@ -1,11 +1,12 @@
-import atlas from "../../../public/images/home/worldmap-v4-1/worldmap_v4_1_coords.json";
 import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { worldStations } from "@/data/world-stations";
 import { mascotExpression } from "@/lib/mascot-expression";
 import styles from "./WorldMap.module.css";
+import { worldMapLayout } from "./world-map-layout";
 
 export function WorldMap() {
   const [active, setActive] = useState(0);
+  const [showPlate, setShowPlate] = useState(false);
   const tabList = useRef<HTMLDivElement>(null);
   const pending = useRef<HTMLAnchorElement | null>(null);
 
@@ -15,7 +16,11 @@ export function WorldMap() {
       const link = document.getElementById(location.hash.slice(1));
       if (link instanceof HTMLButtonElement && tabList.current?.contains(link)) {
         const index = worldStations.findIndex(s => "tab-" + s.id === link.id);
-        if (index >= 0) { setActive(index); link.focus(); }
+        if (index >= 0) {
+          setActive(index);
+          const target = link.getClientRects().length ? link : document.getElementById("building-" + worldStations[index]!.id);
+          target?.focus();
+        }
         return;
       }
       if (!(link instanceof HTMLAnchorElement)) return;
@@ -33,6 +38,20 @@ export function WorldMap() {
     if (pending.current?.getClientRects().length) { pending.current.focus(); pending.current = null; }
   }, [active]);
 
+  function preview(index: number) {
+    setActive(index);
+    setShowPlate(true);
+  }
+
+  function endHover() {
+    // Restore the keyboard preview if a pointer briefly visited another building.
+    const focused = document.activeElement;
+    const index = focused?.matches("a:focus-visible") ?
+      worldStations.findIndex(s => "building-" + s.id === focused.id) : -1;
+    if (index >= 0) preview(index);
+    else setShowPlate(false);
+  }
+
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const n = worldStations.length;
     const next = event.key === "Home" ? 0 : event.key === "End" ? n-1 :
@@ -45,23 +64,32 @@ export function WorldMap() {
   return <section className={styles.world} aria-labelledby="process-board">
     <h2 className="pixel-heading" id="process-board">経営工学ワールドマップ <small>7拠点</small></h2>
     <div className={styles.map}>
-      {atlas.hubs.map(h=>{
-        const i=h.id-1, station=worldStations[i]!, box=h.hitbox_pct;
-        const props={type:"button" as const,tabIndex:-1,"aria-label":h.label,"aria-pressed":active===i,
-          "aria-controls":"panel-"+station.id,onClick:()=>setActive(i)};
-        return <Fragment key={station.id}>
-          <button {...props} className={styles.hitbox} style={{left:box.left+"%",top:box.top+"%",width:box.width+"%",height:box.height+"%"}}/>
-          <button {...props} className={styles.node} style={{left:h.node_pct.x+"%",top:h.node_pct.y+"%"}}/>
-        </Fragment>;
-      })}
+      <nav className={styles.atlas} aria-label="領域別クエスト一覧">
+        {worldStations.map((station,i)=>{
+          const {box:[left,top,width,height],plate:[x,y,side],clip} = worldMapLayout[station.domainId];
+          return <Fragment key={station.id}>
+            <a className={styles.hitbox} id={"building-"+station.id} href={"/journeys/"+station.domainId}
+              aria-label={`${i+1} ${station.name}：領域別クエスト一覧へ`} aria-controls={"panel-"+station.id}
+              data-preview={showPlate && active===i || undefined}
+              onPointerEnter={e=>{if(e.pointerType!=="touch") preview(i);}}
+              onPointerLeave={endHover} onFocus={()=>preview(i)} onBlur={()=>setShowPlate(false)}
+              style={{left:left+"%",top:top+"%",width:width+"%",height:height+"%"}}>
+              <span className={styles.plate} data-side={side} aria-hidden="true"
+                style={{left:((x-left)/width)*100+"%",top:((y-top)/height)*100+"%"}}>
+                <b>{i+1}</b> {station.name} →
+              </span>
+            </a>
+            <span aria-hidden="true" className={styles.colorLayer} style={{clipPath:clip}}/>
+          </Fragment>;
+        })}
+      </nav>
       <div className={styles.tabs} ref={tabList} role="tablist" aria-label="学びたい拠点">
-        {atlas.hubs.map(h=>{
-          const i=h.id-1, station=worldStations[i]!;
-          return <button key={station.id} type="button" role="tab" id={"tab-"+station.id} aria-label={h.label}
+        {worldStations.map((station,i)=>{
+          return <button key={station.id} type="button" role="tab" id={"tab-"+station.id} aria-label={`${i+1} ${station.name}`}
             aria-controls={"panel-"+station.id} aria-selected={active===i} tabIndex={active===i?0:-1}
             onClick={()=>setActive(i)} onKeyDown={e=>move(e,i)}
-            style={{"--x":h.label_pct.x+"%","--y":h.label_pct.y+"%","--sprite":`url("/images/home/worldmap-v4-1/mobile/${h.mobile_sprite}")`} as CSSProperties}>
-            <span><b>{h.id}</b> {h.label.slice(h.label.indexOf(" ")+1)}</span>
+            style={{"--sprite":`url("/images/home/worldmap-final/mobile/${station.domainId}.webp")`} as CSSProperties}>
+            <span><b>{i+1}</b> {station.name}</span>
           </button>;
         })}
       </div>

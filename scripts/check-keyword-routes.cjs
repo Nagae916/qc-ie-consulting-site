@@ -32,14 +32,14 @@ async function verify(){
       const doc=await document(href);
       for(const a of elements(doc,'a')){
         if(!a.href||!/^\/(?!\/)/.test(a.href))continue;
-        const u=new URL(a.href,base); if(u.pathname.startsWith('/guides/')||u.pathname==='/learn')targets.add(u.pathname+u.hash);
+        const u=new URL(a.href,base); if(u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
       }
     }
     for(const href of targets){
       const u=new URL(href,base), doc=await document(u.pathname);
       if(u.hash)assert.ok(doc.childNodes&&hasId(doc,decodeURIComponent(u.hash.slice(1))), 'missing anchor '+href);
     }
-    const homeBytes=fs.statSync(pages+'/index.json').size;assert.ok(homeBytes<=6000,'Home Page Data: '+homeBytes);
+    const homeBytes=fs.statSync(pages+'/index.json').size;assert.ok(homeBytes<2699,'Home Page Data must be below 2699 bytes: '+homeBytes);
     console.log(`HTTP/canonical OK: ${summaries.length} catalog entries, ${targets.size} destinations, ${cache.size} pages; home ${homeBytes} bytes`);
   }finally{server.closeAllConnections();await new Promise(ok=>server.close(ok));await app.close();}
 }
