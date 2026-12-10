@@ -35,7 +35,8 @@ export type ThemeDefinition = {
 };
 
 export const siteIdentity = {
-  name: "トリノメ 経営工学図解ラボ",
+  name: "TORINOME",
+  subtitle: "トリノメ ― 経営工学図解ラボ ―",
   domain: "n-ie-qclab.com",
   siteUrl: "https://n-ie-qclab.com",
   message: "経営工学の全体を、目で見て理解する。",

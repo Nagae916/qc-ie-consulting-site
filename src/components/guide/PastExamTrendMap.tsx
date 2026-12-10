@@ -398,7 +398,7 @@ export default function PastExamTrendMap() {
   }
 
   if (loadError) {
-    return <p className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{loadError}</p>;
+    return <p className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{loadError}</p>;
   }
 
   if (!data || !filtersReady) {

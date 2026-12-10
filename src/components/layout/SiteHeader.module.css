@@ -1,0 +1,19 @@
+.header { position:sticky; top:0; z-index:40; background:var(--tm-ink); color:var(--tm-cream); border-bottom:3px double var(--tm-gold); }
+.bar { display:flex; align-items:center; gap:.6rem; max-width:72rem; min-height:66px; margin:auto; padding:.45rem 1rem; }
+.brand { margin-right:auto; padding-left:3.25rem; background:url("/images/home/atlas-compass.svg") left center/2.75rem no-repeat; display:grid; width:fit-content; white-space:nowrap; }
+.brand strong { color:var(--tm-gold); font:700 1.85rem/1 Georgia,serif; }
+.brand span { font-size:.7rem; line-height:1.6; }
+.desktop { display:flex; gap:1.2rem; }
+.header nav a { color:var(--tm-cream); font-size:.9rem; font-weight:650; }
+.header nav a:is(:hover,[aria-current]) { color:var(--tm-gold); text-decoration:underline; text-underline-offset:.3em; }
+.cta,.menu summary { display:grid; place-items:center; min-height:44px; padding:.4rem .7rem; font-size:.85rem; font-weight:700; white-space:nowrap; }
+.cta { --frame-ink:var(--tm-gold); margin-left:.35rem; }
+.cta:hover,.menu summary:hover {color:var(--tm-gold);}
+.menu { position:relative; display:none; }
+.menu summary { list-style:none; border:1px solid var(--tm-gold); cursor:pointer; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu nav { position:absolute; right:0; top:calc(100% + .5rem); width:14rem; padding:.4rem; border:3px double var(--tm-gold); background:var(--tm-ink); }
+.menu nav a { display:block; padding:.65rem; }
+.header :is(a,summary):focus-visible { outline:2px solid var(--tm-gold); outline-offset:2px; }
+@media(max-width:1023px){ .desktop {display:none;} .menu {display:block;} }
+@media(max-width:599px){ .bar {gap:.4rem;padding-inline:.65rem;} .brand {padding-left:0;background:none;} .brand strong {font-size:1.6rem;} .brand span {font-size:.65rem;} .cta {margin-left:0;} }

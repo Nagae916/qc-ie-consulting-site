@@ -13,10 +13,11 @@ const supportLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#aebeb3] bg-[#203d36] text-[#faf9f4] [&_a]:underline [&_a]:underline-offset-4 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#dfbc62]">
+    <footer className="border-t border-[#aebeb3] bg-[var(--tm-ink)] text-[#faf9f4] [&_a]:underline [&_a]:underline-offset-4 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#dfbc62]">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" className="text-xl font-black text-white">{siteIdentity.name}</Link>
+          <Link href="/" className="font-serif text-2xl font-bold text-[var(--tm-gold)]">{siteIdentity.name}</Link>
+          <p className="text-sm text-[var(--tm-cream)]">{siteIdentity.subtitle}</p>
           <p className="mt-3 max-w-md text-sm leading-7 text-[#e8e5d9]">{siteIdentity.message}</p>
           <p className="mt-2 max-w-md text-sm leading-7 text-[#e8e5d9]">{siteIdentity.learningSummary}</p>
         </div>

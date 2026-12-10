@@ -19,7 +19,7 @@ const stories:Record<Kind,Story>={
     {name:"基準の分布",value:60,caption:"最大値を元に戻すと、三つの代表値は再び同じ位置にそろいます。"}
   ],conclusion:"最大値が60分から200分になると平均は40分から60分へ。中央値・最頻値は40分のまま。"}
 };
-const ink="#215c47", warm="#a65821", red="#903031";
+const ink="#215c47", warm="#a65821", red="#796019";
 function SafetyPlot({qty}:{qty:number}){
   const top=99-qty*.55;
   return <svg viewBox="0 0 320 131" role="img" aria-label="在庫量の推移と安全在庫の帯">

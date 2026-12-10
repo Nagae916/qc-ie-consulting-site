@@ -22,7 +22,7 @@ const stories:Record<Kind,Story>={
 const fmt=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:0});
 const order=(q:number)=>10000*5000/q, hold=(q:number)=>q*100/2, total=(q:number)=>order(q)+hold(q);
 const x=(q:number)=>14+(q-250)*282/2250, y=(cost:number)=>116-cost*90/220000;
-const series=[{label:"年間発注費",fn:order,color:"#215c47",dash:"5 3"},{label:"年間保管費",fn:hold,color:"#a65821"},{label:"年間総費用",fn:total,color:"#903031"}]
+const series=[{label:"年間発注費",fn:order,color:"#215c47",dash:"5 3"},{label:"年間保管費",fn:hold,color:"#a65821"},{label:"年間総費用",fn:total,color:"#796019"}]
   .map(row=>({...row,points:Array.from({length:91},(_,i)=>{const q=250+25*i;return x(q)+","+y(row.fn(q));}).join(" ")}));
 function CostPlot({q}:{q:number}){
   return <svg viewBox="0 0 320 164" role="img" aria-label="発注量に対する年間費用。赤い点は現在の総費用">

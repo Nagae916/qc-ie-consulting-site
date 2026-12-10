@@ -102,9 +102,9 @@ export default function InstagramFeed({ limit = 3, items, className }: Props) {
     return (
       <div
         style={{
-          border: '1px solid #fca5a5',
-          background: '#fee2e2',
-          color: '#7f1d1d',
+          border: '1px solid #C7AB68',
+          background: '#F3ECD8',
+          color: '#625032',
           padding: 12,
           borderRadius: 8,
         }}

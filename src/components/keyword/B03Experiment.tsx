@@ -11,8 +11,8 @@ export type B03Workbench =
 const ink = "#215c47";
 const inkLight = "#c9ddcf";
 const warm = "#a65821";
-const red = "#903031";
-const redLight = "#f3d9d9";
+const red = "#796019";
+const redLight = "#F0E7CF";
 const muted = "#85998a";
 const gridLine = "#d4dbd1";
 const bgBar = "#e3e8de";
@@ -508,7 +508,7 @@ function readRisk(t: number) {
           const r = Math.floor(cellIdx / 4);
           const c = cellIdx % 4;
           const cellScore = (r + 1) * (c + 1);
-          const fill = cellScore >= 9 ? "#f3d5d5" : cellScore >= 5 ? "#f6e7c4" : "#d4e6d8";
+          const fill = cellScore >= 9 ? "#F3E9CC" : cellScore >= 5 ? "#f6e7c4" : "#d4e6d8";
           const x = 76 + c * 54;
           const y = 40 + r * 28;
           return (
@@ -537,7 +537,7 @@ function readRisk(t: number) {
         <text x="95" y="170" fontSize="10">
           中(5-8)
         </text>
-        <rect x="148" y="162" width="9" height="8" fill="#f3d5d5" stroke="#c89a9a" />
+        <rect x="148" y="162" width="9" height="8" fill="#F3E9CC" stroke="#BAA774" />
         <text x="161" y="170" fontSize="10">
           高(9-16)
         </text>
@@ -581,7 +581,7 @@ function readRates(t: number) {
         <text x="304" y="13" textAnchor="end" fontSize="10">
           頻度 × 重さ 4象限マップ
         </text>
-        <rect x="42" y="28" width={splitX - 42} height={splitY - 28} fill="#f8eded" />
+        <rect x="42" y="28" width={splitX - 42} height={splitY - 28} fill="#F6F1E3" />
         <rect x={splitX} y={splitY} width={304 - splitX} height={136 - splitY} fill="#faf2e1" />
         <rect x="42" y={splitY} width={splitX - 42} height={136 - splitY} fill={inkLight} />
         <path d={`M${splitX} 28V136M42 ${splitY}H304`} stroke={muted} strokeDasharray="4 3" />

@@ -62,8 +62,8 @@ export function WorldMap() {
     document.getElementById("tab-" + worldStations[next]?.id)?.focus({preventScroll:true});
   }
   return <section className={styles.world} aria-labelledby="process-board">
-    <h2 className="pixel-heading" id="process-board">経営工学ワールドマップ <small>7拠点</small></h2>
     <div className={`torinome-frame ${styles.map}`}>
+      <h2 id="process-board" className={styles.cartouche}>ものづくりワールドマップ</h2>
       <nav className={styles.atlas} aria-label="領域別クエスト一覧">
         {worldStations.map((station,i)=>{
           const {box:[left,top,width,height],plate:[x,y],clip} = worldMapLayout[station.domainId];

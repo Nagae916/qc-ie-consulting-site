@@ -1,5 +1,5 @@
-import { siteIdentity } from "@/data/n-ie-lab";
-import { MascotPair } from "./MascotPair";
+import Link from "next/link";
+import atlas from "./AtlasFront.module.css";
 import { useEffect, type ReactNode } from "react";
 import { WorldMap } from "./WorldMap";
 import { DomainIcon } from "./DomainIcon";
@@ -51,14 +51,19 @@ export function HomeFrame({ children }: { children: ReactNode }) {
         history.replaceState(history.state, "", "#" + link.id);
       }
     }}>
-      <header className={styles.introduction}>
-        <div className={styles.shell}>
-          <div className={styles.heroText}><h1 id="workshop-title">{siteIdentity.message}</h1>
-          <p>品質・生産・データ活用の考え方を、図解と動くツールで学べるサイトです。製造業の現場で使う知識から、技術士やQC検定の資格学習まで、つながりを追いながら整理できます。</p>
-          </div>
-          <MascotPair />
-        </div>
-      </header>
+      <div aria-hidden="true" className={atlas.corners}><i/><i/><i/><i/></div>
+      <div className={styles.shell}>
+        <header className={atlas.intro}>
+          <div><h1 id="workshop-title">経営工学を「鳥の目」でつないでいく図解マップ。</h1>
+            <p>資格学習サポートから、実務の課題解決まで。</p></div>
+          <Link href="/about">▶ TORINOMEについて詳しく</Link>
+        </header>
+        <WorldMap />
+        <Link href="/roadmaps" className={`torinome-frame ${atlas.banner}`}>
+          <strong>▶ 資格マップ・合格ロードマップへ</strong>
+          <span>技術士・QC検定・統計検定・生産管理</span>
+        </Link>
+      </div>
       {children}
     </div>
   );
@@ -67,7 +72,6 @@ export function HomeFrame({ children }: { children: ReactNode }) {
 export function WorkshopMap({ fields }: { fields: HomeGlossaryField[] }) {
   return (
     <div className={styles.mapBand}><div className={styles.shell}>
-      <WorldMap />
       <details className={styles.legacy}><summary>従来の4工程別の用語と出典</summary>
         <ol className={styles.road}>
           {phases.map((phase, index) => (

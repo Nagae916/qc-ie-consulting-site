@@ -95,6 +95,29 @@ export default function HomePage({ contentItems, fields }: InferGetStaticPropsTy
       />
       <main id="main-content" className={styles.home}>
         <HomeFrame>
+          <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>
+            <h2 className="pixel-heading" id="home-updates">更新・発信</h2>
+            <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul className={styles.updates}>{contentItems.map(item => (
+              <li key={item.href}><time dateTime={item.publishedOn}>{item.publishedOn}</time><a href={item.href} title={item.title}>{item.title}</a></li>
+            ))}</ul><Link prefetch={false} href="/guides">すべてのガイドを見る</Link></div>
+              <section className={styles.media} aria-labelledby="home-media"><h3 id="home-media">SNS・外部メディア</h3>
+                {channels.map(([name, description]) => {
+                  const channel = socialChannels.find(c => c.name === name);
+                  if (!channel) return null;
+                  return <div className={styles.channel} key={name}>
+                    <h4 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={"/images/home/social-pixel-" + name.toLowerCase() + ".svg"} alt="" width={44} height={44} loading="lazy" />
+                      <strong>{name} <small>@{channel.handle}</small></strong>
+                    </a></h4><p>{description}</p>
+                    {name === "note" && <ul aria-label="noteの記事から">{featuredExternalArticles.slice(0, 2).map(item =>
+                      <li key={item.href}><time dateTime={item.publishedAt}>{item.publishedAt}</time> <a href={item.href} target="_blank" rel="noreferrer">{item.title}</a></li>
+                    )}</ul>}
+                  </div>;
+                })}
+              </section>
+            </div>
+          </div></section>
           <div className={styles.entryBand}><div className={styles.shell}>
             <form className={styles.search} action={indexPath + "#term-index"} method="get" role="search" aria-label="用語索引">
               <label htmlFor="home-query">キーワード検索</label>
@@ -137,29 +160,6 @@ export default function HomePage({ contentItems, fields }: InferGetStaticPropsTy
             <p className={styles.hubLinks}><Link id="open-learning" prefetch={false} href="/roadmaps">資格ロードマップ</Link><Link prefetch={false} href="/roadmaps#tes">TES（繊維製品品質管理士）</Link></p>
           </div></section>
 
-          <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>
-            <h2 className="pixel-heading" id="home-updates">更新・発信</h2>
-            <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul className={styles.updates}>{contentItems.map(item => (
-              <li key={item.href}><time dateTime={item.publishedOn}>{item.publishedOn}</time><a href={item.href} title={item.title}>{item.title}</a></li>
-            ))}</ul><Link prefetch={false} href="/guides">すべてのガイドを見る</Link></div>
-              <section className={styles.media} aria-labelledby="home-media"><h3 id="home-media">SNS・外部メディア</h3>
-                {channels.map(([name, description]) => {
-                  const channel = socialChannels.find(c => c.name === name);
-                  if (!channel) return null;
-                  return <div className={styles.channel} key={name}>
-                    <h4 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noreferrer">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={"/images/home/social-pixel-" + name.toLowerCase() + ".svg"} alt="" width={44} height={44} loading="lazy" />
-                      <strong>{name} <small>@{channel.handle}</small></strong>
-                    </a></h4><p>{description}</p>
-                    {name === "note" && <ul aria-label="noteの記事から">{featuredExternalArticles.slice(0, 2).map(item =>
-                      <li key={item.href}><time dateTime={item.publishedAt}>{item.publishedAt}</time> <a href={item.href} target="_blank" rel="noreferrer">{item.title}</a></li>
-                    )}</ul>}
-                  </div>;
-                })}
-              </section>
-            </div>
-          </div></section>
           <section className={styles.aboutBand} aria-labelledby="home-portfolio"><div className={styles.shell}>
             <div className={styles.byline}><div>
               <MascotPair decorative />

@@ -7,7 +7,7 @@ import { SiteMeta } from "@/components/site/SiteMeta";
 import { themes } from "@/data/n-ie-lab";
 
 const themeAccents = [
-  "border-rose-200",
+  "border-amber-200",
   "border-teal-200",
   "border-sky-200",
   "border-amber-200",

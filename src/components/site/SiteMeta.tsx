@@ -26,7 +26,7 @@ export function SiteMeta({
   noIndex = false,
   jsonLd,
 }: SiteMetaProps) {
-  const pageTitle = title ? `${title} | ${siteIdentity.name}` : siteIdentity.name;
+  const pageTitle = title ? `${title} | ${siteIdentity.name}` : `${siteIdentity.name} | ${siteIdentity.subtitle}`;
   const canonical = toAbsoluteUrl(path);
   const imageUrl = toAbsoluteUrl(image);
 

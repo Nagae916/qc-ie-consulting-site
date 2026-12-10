@@ -4,7 +4,8 @@
 
 :root {
   color-scheme: light;
-  --tm-paper: #F7F3E6;
+  --tm-paper: #F6F1E3;
+  --tm-vignette: radial-gradient(ellipse at center, transparent 45%, #6c56400d 100%);
   --tm-cream: #FCF9F0;
   --tm-ink: #1C3B2B;
   --tm-muted: #4A6252;
@@ -15,11 +16,11 @@
 
 body {
   @apply antialiased;
-  background: var(--tm-paper);
+  background: var(--tm-vignette) fixed, var(--tm-paper);
   color: var(--tm-ink);
 }
 
-main.min-h-screen, main.min-h-\[70vh\] { background-color: var(--tm-paper); }
+main.min-h-screen, main.min-h-\[70vh\] { background: var(--tm-vignette) fixed, var(--tm-paper); }
 main .bg-white { background-color: var(--tm-cream); }
 
 .torinome-frame {
