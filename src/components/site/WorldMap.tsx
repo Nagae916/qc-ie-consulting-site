@@ -7,7 +7,6 @@ import { worldMapLayout } from "./world-map-layout";
 
 export function WorldMap() {
   const [active, setActive] = useState(0);
-  const [showPlate, setShowPlate] = useState(false);
   const tabList = useRef<HTMLDivElement>(null);
   const pending = useRef<HTMLAnchorElement | null>(null);
 
@@ -39,18 +38,12 @@ export function WorldMap() {
     if (pending.current?.getClientRects().length) { pending.current.focus(); pending.current = null; }
   }, [active]);
 
-  function preview(index: number) {
-    setActive(index);
-    setShowPlate(true);
-  }
-
   function endHover() {
     // Restore the keyboard preview if a pointer briefly visited another building.
     const focused = document.activeElement;
     const index = focused?.matches("a:focus-visible") ?
       worldStations.findIndex(s => "building-" + s.id === focused.id) : -1;
-    if (index >= 0) preview(index);
-    else setShowPlate(false);
+    if (index >= 0) setActive(index);
   }
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -72,9 +65,9 @@ export function WorldMap() {
           return <Fragment key={station.id}>
             <a className={styles.hitbox} id={"building-"+station.id} href={"/journeys/"+station.domainId}
               aria-label={`${i+1} ${station.name}：領域別クエスト一覧へ`} aria-controls={"panel-"+station.id}
-              data-preview={showPlate && active===i || undefined}
-              onPointerEnter={e=>{if(e.pointerType!=="touch") preview(i);}}
-              onPointerLeave={endHover} onFocus={()=>preview(i)} onBlur={()=>setShowPlate(false)}
+              aria-current={active===i ? "true" : undefined}
+              onPointerEnter={e=>{if(e.pointerType!=="touch") setActive(i);}}
+              onPointerLeave={endHover} onFocus={()=>setActive(i)}
               style={{left:left+"%",top:top+"%",width:width+"%",height:height+"%"}}>
               <span className={styles.plate} aria-hidden="true"
                 style={{left:((x-left)/width)*100+"%",top:((y-top)/height)*100+"%"}}>
@@ -101,8 +94,8 @@ export function WorldMap() {
       <header className={styles.panelHead}><div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
       <p>{s.summary}</p></header>
       <div className={styles.notes}>
-        <DialogueTurn speaker="kyu" expression="worry">{s.qComment}</DialogueTurn>
-        <DialogueTurn speaker="ai" expression="idea">{s.iComment}</DialogueTurn>
+        <DialogueTurn speaker="kyu" costume={s.costume}>{s.qComment}</DialogueTurn>
+        <DialogueTurn speaker="ai" costume={s.costume}>{s.iComment}</DialogueTurn>
       </div>
       <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
       <div className={styles.actions}><a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
