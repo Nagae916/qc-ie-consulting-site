@@ -1,38 +1,48 @@
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
-import { DialogueTurn } from "@/components/site/DialogueTurn";
 import { learningAreas } from "@/data/n-ie-lab";
 import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
 
 export const getStaticProps: GetStaticProps<RoadmapHub> = async () => ({props:buildRoadmapHub()});
 
+function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
+  const goal = axes.find(axis => axis.certId === "pe-ie");
+  const routes = axes.filter(axis => axis !== goal);
+  return <nav className={styles.tree} aria-labelledby="skill-tree">
+    <h2 id="skill-tree">資格スキルツリー</h2>
+    <div className={styles.map}>
+      <ul className={styles.routes}>
+        {routes.map(axis => <li key={axis.certId} className={styles.branch}>
+          <div className={styles.route}>
+            <span className={styles.caption}>{axis.axis.replace(/軸$/, "ルート")}</span>
+            <div className={styles.routeMain}>
+              <a className={styles.node} href={"#"+axis.certId}><span aria-hidden="true">▶</span> {axis.shortTitle}</a>
+              <span className={styles.levels}>{axis.levels.map(s => s.level).join(" → ")}</span>
+            </div>
+            {axis.certId === "toukei-2" && <a className={styles.ds} href="#ds-preview">DS検定（準備中）</a>}
+          </div>
+        </li>)}
+      </ul>
+      {goal && <div className={styles.goal}>
+        <span className={styles.goalBadge}>GOAL</span>
+        <a className={styles.node} href={"#"+goal.certId}><span aria-hidden="true">▶</span> {goal.title}</a>
+        <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>
+      </div>}
+    </div>
+    <p className={styles.guide}>実務に近い基礎（3級）から始め、専門を深めて技術士（経営工学）へつなぐ全体マップです。各資格名から詳細へ移動できます。</p>
+  </nav>;
+}
 
 export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof getStaticProps>) {
-  const [current,setCurrent] = useState("");
-  useEffect(() => {
-    const read = () => setCurrent(location.hash.slice(1));
-    read();
-    window.addEventListener("hashchange",read);
-    return () => window.removeEventListener("hashchange",read);
-  },[]);
   return <>
     <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習の道のりをたどります。" />
     <main id="main-content" className={styles.page}>
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
-      <div className={'torinome-frame '+styles.window}>
-        <DialogueTurn speaker="kyu" expression="worry">資格の勉強を始めたいんだけど、いきなり2級や1級から受けてもいいのかな？どの資格から手をつければいいか迷っちゃうキュ…</DialogueTurn>
-        <DialogueTurn speaker="ai" expression="idea"><strong>まずは自分の実務に近い軸を選んで、基礎（3級レベル）から土台を固めるのが近道だよ。</strong> 受験する級が2級からでも、基本用語やデータの見方を飛ばすと応用でつまずきやすいんだ。各ステップの重要用語から現場の「道のり」へつなげて学んでいこう。</DialogueTurn>
-        <DialogueTurn speaker="kyu" expression="happy">なるほど！今の仕事に近い軸から始めて、基礎→応用へと一歩ずつ地図を広げていけばいいんだね！</DialogueTurn>
-      </div>
-      <nav className={styles.axes} aria-label="学習軸">
-        {axes.map(a=><a key={a.certId} className={current===a.certId?"torinome-frame":undefined} href={"#"+a.certId} aria-current={current===a.certId?"location":undefined}>
-          <span>0{a.number}</span>{a.shortTitle}</a>)}
-      </nav>
+      <SkillTree axes={axes} />
       <div className={styles.chapters}>
         {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis} />)}
         <section className={styles.preview} aria-labelledby="ds-preview">
