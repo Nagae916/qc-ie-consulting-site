@@ -11,8 +11,7 @@ export const getStaticProps: GetStaticProps<RoadmapHub> = async () => ({props:bu
 function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
   const goal = axes.find(axis => axis.certId === "pe-ie");
   const routes = axes.filter(axis => axis !== goal);
-  return <nav className={styles.tree} aria-labelledby="skill-tree">
-    <h2 id="skill-tree">資格スキルツリー</h2>
+  return <nav className={styles.tree} id="skill-tree" aria-label="資格別の進路">
     <div className={styles.map}>
       <ul className={styles.routes}>
         {routes.map(axis => <li key={axis.certId} className={styles.branch}>
@@ -32,7 +31,6 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
         <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>
       </div>}
     </div>
-    <p className={styles.guide}>実務に近い基礎（3級）から始め、専門を深めて技術士（経営工学）へつなぐ全体マップです。各資格名から詳細へ移動できます。</p>
   </nav>;
 }
 
@@ -51,15 +49,12 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
           <p>別資格の参考ガイド：<Link href={dsGuide.href}>{dsGuide.label}</Link></p>
         </section>
       </div>
-      <section className={styles.practice} aria-labelledby="practice-guides">
+      <section id="tes" className={styles.practice} aria-labelledby="practice-guides">
         <h2 id="practice-guides">実践演習・試験対策ガイド一覧</h2>
-        <ul>{learningAreas.map(area=><li key={area.href}><Link href={area.href}>{area.title}</Link></li>)}
+        <ul>{learningAreas.filter(area => area.href !== "/roadmaps#tes").map(area=><li key={area.href}><Link href={area.href}>{area.title}</Link></li>)}
           <li><Link href="/guides/engineer/practice">技術士の実践演習</Link></li>
           <li><Link href="/guides/engineer/learning-map">ものづくり全体の学習マップ</Link></li>
         </ul>
-        <h3 id="tes">TESの学習を、品質と評価へつなげる</h3>
-        <ul><li><Link href="/cases/third-party-testing-validity">外部試験結果の妥当性</Link></li>
-          <li><Link href="/guides/engineer/lca">LCA</Link></li><li><Link href="/guides/engineer/green-procurement">グリーン調達</Link></li></ul>
       </section>
       <Link className={styles.back} href="/themes">4テーマを見る</Link>
     </main>

@@ -8,8 +8,7 @@ export function SiteHeader() {
   const path = asPath.split(/[?#]/)[0];
   function current(href:string) {
     if (asPath === href || (path !== "/" && path === href.split("#")[0])) return "page";
-    if ((href === "/roadmaps" && /^\/guides\/(engineer|stat|qc|production)$/.test(path ?? "")) ||
-        (href === "/#home-practice" && /^\/(tools|cases)(\/|$)/.test(path ?? ""))) return "location";
+    if (href === "/roadmaps" && /^\/guides\/(engineer|stat|qc|production)$/.test(path ?? "")) return "location";
     return undefined;
   }
   const links = primaryNavigation.map(item =>
@@ -26,7 +25,7 @@ export function SiteHeader() {
       <details key={asPath} className={styles.menu}>
         <summary>メニュー</summary>
         <nav aria-label="モバイルナビゲーション" onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>
-          {links}<Link href="/themes">テーマハブ</Link><Link href="/contact">お問い合わせ</Link>
+          {links}
         </nav>
       </details>
     </div>

@@ -24,7 +24,7 @@ body {
 }
 
 main.min-h-screen, main.min-h-\[70vh\] { background: transparent; }
-main .bg-white { background-color: var(--tm-cream); }
+main .bg-white { background-color: rgba(252,249,240,.9); }
 
 .torinome-frame {
   position: relative;

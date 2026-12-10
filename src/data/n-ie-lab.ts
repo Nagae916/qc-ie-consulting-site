@@ -50,7 +50,6 @@ export const siteIdentity = {
 export const primaryNavigation = [
   { label: "キーワード索引", href: "/guides/engineer/keywords#term-index" },
   { label: "資格学習", href: "/roadmaps" },
-  { label: "ツール・ケース", href: "/#home-practice" },
   { label: "ラボについて", href: "/about" },
 ] as const;
 

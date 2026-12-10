@@ -5,7 +5,6 @@ import { socialChannels } from "@/data/site";
 
 const supportLinks = [
   { label: "テーマハブ", href: "/themes" },
-  { label: "相談できる内容", href: "/services" },
   { label: "お問い合わせ", href: "/contact" },
   { label: "参考資料", href: "/references" },
   { label: "ガイド一覧", href: "/guides" },
@@ -27,6 +26,7 @@ export function SiteFooter() {
             {primaryNavigation.map((item) => (
               <li key={item.href}><Link href={item.href} prefetch={false} className="hover:text-white">{item.label}</Link></li>
             ))}
+            <li><Link href="/services">ご相談・支援内容</Link></li>
           </ul>
         </nav>
         <nav aria-label="フッター補助リンク">
