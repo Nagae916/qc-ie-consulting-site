@@ -1,6 +1,6 @@
 .home {
   --ink:var(--tm-ink); --paper:var(--tm-paper); --text:var(--tm-ink); --muted:var(--tm-sepia); --rule:#bec4ae; --wash:var(--tm-sage);
-  position:relative; background:var(--tm-vignette) fixed,var(--paper); color:var(--text); font-family:system-ui,"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif; line-height:1.7;
+  position:relative; color:var(--text); font-family:system-ui,"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif; line-height:1.7;
 }
 .shell {max-width:72rem;margin-inline:auto;padding-inline:1rem;}
 .home :is(h1,h2,h3,h4) {color:var(--ink);font-family:inherit;line-height:1.35;font-weight:750;letter-spacing:0;}

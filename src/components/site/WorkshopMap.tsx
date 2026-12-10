@@ -1,6 +1,7 @@
 import Link from "next/link";
 import atlas from "./AtlasFront.module.css";
 import { useEffect, type ReactNode } from "react";
+import { AtlasCorners } from "./AtlasCorners";
 import { WorldMap } from "./WorldMap";
 import { DomainIcon } from "./DomainIcon";
 
@@ -44,19 +45,21 @@ export function HomeFrame({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div id="workshop" onClickCapture={event => {
+    <div className={atlas["atlas-page-frame"]} id="workshop" onClickCapture={event => {
       const link = event.target instanceof Element && event.target.closest("a");
       // The source history entry keeps focus recovery independent of the destination.
       if (link && link.id && !link.target && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         history.replaceState(history.state, "", "#" + link.id);
       }
     }}>
-      <div aria-hidden="true" className={atlas.corners}><i/><i/><i/><i/></div>
+      <AtlasCorners kind="page" />
       <div className={styles.shell}>
         <header className={atlas.intro}>
-          <div><h1 id="workshop-title">経営工学を「鳥の目」でつないでいく図解マップ。</h1>
-            <p>資格学習サポートから、実務の課題解決まで。</p></div>
-          <Link href="/about">▶ TORINOMEについて詳しく</Link>
+          <h1 id="workshop-title">経営工学を「鳥の目」でつないでいく図解マップ。</h1>
+          <div className={atlas.sublead}>
+            <p>資格学習サポートから、実務の課題解決まで。</p>
+            <Link href="/about">▶ TORINOMEについて詳しく</Link>
+          </div>
         </header>
         <WorldMap />
         <Link href="/roadmaps" className={`torinome-frame ${atlas.banner}`}>

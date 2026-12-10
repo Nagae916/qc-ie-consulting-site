@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <g opacity="0.88">
+    <!-- Outer concentric cartographic rings -->
+    <circle cx="90" cy="90" r="66" stroke="#6C5640" stroke-width="1.4" opacity="0.55"/>
+    <circle cx="90" cy="90" r="61" stroke="#6C5640" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
+    <circle cx="90" cy="90" r="46" stroke="#8C7352" stroke-width="1.0" opacity="0.45"/>
+    <!-- Intercardinal points (NE, SE, SW, NW) -->
+    <polygon points="90,90 128,52 98,90" fill="#B89444" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 128,52 90,82" fill="#E8CE78" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 128,128 90,98" fill="#B89444" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 128,128 98,90" fill="#E8CE78" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 52,128 82,90" fill="#B89444" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 52,128 90,98" fill="#E8CE78" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 52,52 90,82" fill="#B89444" stroke="#5A4632" stroke-width="0.9"/>
+    <polygon points="90,90 52,52 82,90" fill="#E8CE78" stroke="#5A4632" stroke-width="0.9"/>
+    <!-- Cardinal points (N, E, S, W) -->
+    <!-- North -->
+    <polygon points="90,20 100,90 90,90" fill="#5A4632"/>
+    <polygon points="90,20 80,90 90,90" fill="#EFE0B0" stroke="#5A4632" stroke-width="1"/>
+    <!-- South -->
+    <polygon points="90,160 80,90 90,90" fill="#5A4632"/>
+    <polygon points="90,160 100,90 90,90" fill="#EFE0B0" stroke="#5A4632" stroke-width="1"/>
+    <!-- East -->
+    <polygon points="160,90 90,100 90,90" fill="#5A4632"/>
+    <polygon points="160,90 90,80 90,90" fill="#EFE0B0" stroke="#5A4632" stroke-width="1"/>
+    <!-- West -->
+    <polygon points="20,90 90,80 90,90" fill="#5A4632"/>
+    <polygon points="20,90 90,100 90,90" fill="#EFE0B0" stroke="#5A4632" stroke-width="1"/>
+    <!-- Center medallion -->
+    <circle cx="90" cy="90" r="9" fill="#E2C15A" stroke="#4A3A28" stroke-width="1.4"/>
+    <circle cx="90" cy="90" r="3.5" fill="#4A3A28"/>
+    <!-- Cardinal labels -->
+    <text x="90" y="14" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#4A3A28">N</text>
+    <text x="90" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">S</text>
+    <text x="171" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">E</text>
+    <text x="9" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">W</text>
+  </g>
+</svg>

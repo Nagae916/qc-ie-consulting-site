@@ -5,7 +5,7 @@
   --green: #20634e;
   --paper: var(--tm-paper);
   color: var(--ink);
-  background: var(--tm-vignette) fixed, var(--paper);
+  background: transparent;
 }
 
 .sheet {

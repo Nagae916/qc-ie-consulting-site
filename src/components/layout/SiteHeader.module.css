@@ -1,4 +1,4 @@
-.header { position:sticky; top:0; z-index:40; background:var(--tm-ink); color:var(--tm-cream); border-bottom:3px double var(--tm-gold); }
+.header { position:sticky; top:0; z-index:40; background:var(--tm-ink); color:var(--tm-cream); border-bottom:2px solid #D9B452; box-shadow:0 4px 12px rgba(20,38,28,.25); }
 .bar { display:flex; align-items:center; gap:.6rem; max-width:72rem; min-height:66px; margin:auto; padding:.45rem 1rem; }
 .brand { margin-right:auto; padding-left:3.25rem; background:url("/images/home/atlas-compass.svg") left center/2.75rem no-repeat; display:grid; width:fit-content; white-space:nowrap; }
 .brand strong { color:var(--tm-gold); font:700 1.85rem/1 Georgia,serif; }
@@ -7,7 +7,8 @@
 .header nav a { color:var(--tm-cream); font-size:.9rem; font-weight:650; }
 .header nav a:is(:hover,[aria-current]) { color:var(--tm-gold); text-decoration:underline; text-underline-offset:.3em; }
 .cta,.menu summary { display:grid; place-items:center; min-height:44px; padding:.4rem .7rem; font-size:.85rem; font-weight:700; white-space:nowrap; }
-.cta { --frame-ink:var(--tm-gold); margin-left:.35rem; }
+.cta { --frame-ink:#d9b452; margin-left:.35rem; background:var(--atlas-metal); box-shadow:inset 0 0 0 1px #8a6920; }
+.cta:is(:hover,:focus-visible) {background:linear-gradient(165deg,#4a6252,#244a36 45%,#163022);}
 .cta:hover,.menu summary:hover {color:var(--tm-gold);}
 .menu { position:relative; display:none; }
 .menu summary { list-style:none; border:1px solid var(--tm-gold); cursor:pointer; }

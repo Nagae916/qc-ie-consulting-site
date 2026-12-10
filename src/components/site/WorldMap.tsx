@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { worldStations } from "@/data/world-stations";
+import { AtlasCorners } from "./AtlasCorners";
 import { DialogueTurn } from "./DialogueTurn";
 import styles from "./WorldMap.module.css";
 import { worldMapLayout } from "./world-map-layout";
@@ -62,7 +63,8 @@ export function WorldMap() {
     document.getElementById("tab-" + worldStations[next]?.id)?.focus({preventScroll:true});
   }
   return <section className={styles.world} aria-labelledby="process-board">
-    <div className={`torinome-frame ${styles.map}`}>
+    <div className={styles.map}>
+      <AtlasCorners kind="map" />
       <h2 id="process-board" className={styles.cartouche}>ものづくりワールドマップ</h2>
       <nav className={styles.atlas} aria-label="領域別クエスト一覧">
         {worldStations.map((station,i)=>{
@@ -94,17 +96,17 @@ export function WorldMap() {
         })}
       </div>
     </div>
-    {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={`torinome-frame ${styles.window}`}
+    {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={styles.window}
       role="tabpanel" id={"panel-"+s.id} aria-labelledby={"tab-"+s.id} tabIndex={0}>
-      <div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
-      <p>{s.summary}</p>
+      <header className={styles.panelHead}><div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
+      <p>{s.summary}</p></header>
       <div className={styles.notes}>
         <DialogueTurn speaker="kyu" expression="worry">{s.qComment}</DialogueTurn>
         <DialogueTurn speaker="ai" expression="idea">{s.iComment}</DialogueTurn>
       </div>
       <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
-      <a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
-      <a className="ml-3 inline-block" href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a>
+      <div className={styles.actions}><a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
+      <a href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a></div>
     </section>)}
   </section>;
 }

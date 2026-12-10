@@ -5,7 +5,7 @@
 :root {
   color-scheme: light;
   --tm-paper: #F6F1E3;
-  --tm-vignette: radial-gradient(ellipse at center, transparent 45%, #6c56400d 100%);
+  --atlas-metal: linear-gradient(180deg, #244A36, #163022);
   --tm-cream: #FCF9F0;
   --tm-ink: #1C3B2B;
   --tm-muted: #4A6252;
@@ -16,11 +16,14 @@
 
 body {
   @apply antialiased;
-  background: var(--tm-vignette) fixed, var(--tm-paper);
+  background-color: #EFE5CC;
+  background-image: radial-gradient(ellipse at center, rgba(255,250,235,.18), rgba(118,90,52,.16)), url("/images/ui/parchment-tile.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
   color: var(--tm-ink);
 }
 
-main.min-h-screen, main.min-h-\[70vh\] { background: var(--tm-vignette) fixed, var(--tm-paper); }
+main.min-h-screen, main.min-h-\[70vh\] { background: transparent; }
 main .bg-white { background-color: var(--tm-cream); }
 
 .torinome-frame {
