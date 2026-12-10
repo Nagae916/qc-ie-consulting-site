@@ -6,7 +6,7 @@ const path = require('path');
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 255 + standalonePaths.length + journeyCount;
+const EXPECTED_PRERENDER_ROUTES = 256 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -28,6 +28,7 @@ function main() {
 
   if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
   if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
+  if (!routes.includes('/roadmaps/pe-ie')) failures.push('missing PE roadmap');
   for (const slug of ['mttr', 'mtbf', 'mttf', 'availability']) {
     if (!routes.includes('/guides/qc/' + slug)) failures.push('missing reliability guide: ' + slug);
   }
@@ -60,7 +61,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 270 + standalonePaths.length + journeyCount,
+    staticPageBaseline: 271 + standalonePaths.length + journeyCount,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

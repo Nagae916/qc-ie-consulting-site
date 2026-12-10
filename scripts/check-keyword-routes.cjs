@@ -30,12 +30,12 @@ async function verify(){
     const legacy=await fetch(base+'/learn',{redirect:'manual'});
     assert.equal(legacy.status,301);
     assert.equal(new URL(legacy.headers.get('location'),base).href,base+'/roadmaps');
-    const hubs=['/','/roadmaps','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
+    const hubs=['/','/roadmaps','/roadmaps/pe-ie','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
     for(const href of hubs){
       const doc=await document(href);
       for(const a of elements(doc,'a')){
         if(!a.href||!/^\/(?!\/)/.test(a.href))continue;
-        const u=new URL(a.href,base); if(href==='/roadmaps'||u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
+        const u=new URL(a.href,base); if(href.startsWith('/roadmaps')||u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
       }
     }
     for(const href of targets){
@@ -47,6 +47,11 @@ async function verify(){
     const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
+    const pe = await document('/roadmaps/pe-ie');
+    assert.equal(elements(hubDoc,'a').filter(a=>a.href==='/roadmaps/pe-ie').length,2);
+    for(const id of ['foundation','written','essay','interview']){
+      assert.ok(hasId(pe,id) && elements(pe,'a').some(a=>a.href==='#'+id),'PE timeline '+id);
+    }
     assert.deepEqual(hub.axes.map(a=>a.certId),['pe-ie','qc-kentei','toukei-2','biz-career-production']);
     assert.deepEqual(hub.axes.map(a=>a.number),[1,2,3,4]);
     assert.deepEqual(hub.axes.map(a=>a.levels.length),[3,3,3,2]);

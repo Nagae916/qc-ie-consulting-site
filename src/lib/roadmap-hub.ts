@@ -1,6 +1,7 @@
 import { allGuides } from "contentlayer/generated";
 import { keywordsSummary } from "@/data/keywords-summary";
 import { questPath } from "@/data/keyword-journey";
+import { peSteps } from "@/data/pe-roadmap";
 import { roadmapPlan } from "@/data/roadmap-plan";
 import { displayTerm } from "@/data/term-hierarchy";
 import { journeys } from "./journeys";
@@ -16,13 +17,27 @@ function guideLink(key: string): Link {
   return {label:g.title, href:g.url};
 }
 
+function journeyLink(id:string) {
+  const j = journeys.find(journey => journey.id === id);
+  if (!j) throw new Error("Unknown roadmap journey: " + id);
+  return {label:j.title,href:questPath(j),domain:j.domain};
+}
+
+export function buildPeRoadmap() {
+  return peSteps.map(({terms,guides,journeys,...step}) => ({
+    ...step,
+    terms:terms.map(([id,label]) => {
+      const term = catalog.get(id);
+      if (!term) throw new Error("Missing PE roadmap keyword: " + id);
+      return {label,href:term.href};
+    }),
+    links:[...guides.map(guideLink), ...journeys.map(journeyLink)]
+  }));
+}
+
 function buildAxis({certId, axis, shortTitle, title, stages, guides:guideKeys}: typeof roadmapPlan[number], index:number) {
   const levels = stages.map(stage => {
-    const paths = stage.journeys.map(id => {
-      const j = journeys.find(journey => journey.id === id);
-      if (!j) throw new Error("Unknown roadmap journey: " + id);
-      return j;
-    });
+    const paths = stage.journeys.map(journeyLink);
     const pinned = stage.terms.map(ref => {
       const id = typeof ref === "string" ? ref : ref.termId;
       const term = catalog.get(id);
@@ -31,7 +46,7 @@ function buildAxis({certId, axis, shortTitle, title, stages, guides:guideKeys}: 
       return resolveFutureTerm({termId:id,label}, catalog);
     });
     return {level:stage.level,focus:stage.focus,terms:pinned,
-      paths:paths.map(j => ({label:j.title,href:questPath(j),domain:j.domain}))};
+      paths};
   });
   return {certId, axis, shortTitle, title, number:index+1, levels, guides:guideKeys.map(guideLink)};
 }

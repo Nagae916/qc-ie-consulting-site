@@ -26,8 +26,12 @@
 .searchForm input:focus-visible {outline:2px solid var(--tm-muted);outline-offset:-3px;}
 .header :is(a,summary,button):focus-visible { outline:2px solid var(--tm-gold); outline-offset:2px; }
 @media(max-width:1023px){ .desktop {display:none;} .menu {display:block;}
- .searchToggle {display:flex;}
- .searchForm {display:none;position:absolute;inset:100% 0 auto;width:100%;height:48px;border-radius:0;box-shadow:0 3px 8px #162b2033;}
+ .bar {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;}
+ .search {display:contents;}
+ .brand,.searchToggle,.cta,.menu {grid-row:1;}
+ .searchToggle {display:flex;grid-column:2;}
+ .cta {grid-column:3;} .menu {grid-column:4;}
+ .searchForm {display:none;grid-column:1/-1;grid-row:2;width:100%;height:48px;border-radius:0;box-shadow:0 3px 8px #162b2033;}
  .searchForm[data-open=true] {display:flex;}
  .searchForm input {font-size:1rem;}
  .searchForm button {width:48px;} }

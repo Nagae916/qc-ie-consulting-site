@@ -2,6 +2,7 @@ import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
+import { PeRoadmapLink, RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
 import { learningAreas } from "@/data/n-ie-lab";
 import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
@@ -29,6 +30,7 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
         <span className={styles.goalBadge}>GOAL</span>
         <a className={styles.node} href={"#"+goal.certId}><span aria-hidden="true">▶</span> {goal.title}</a>
         <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>
+        <PeRoadmapLink />
       </div>}
     </div>
   </nav>;
@@ -40,9 +42,10 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
     <main id="main-content" className={styles.page}>
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
+      <RoadmapDialogue />
       <SkillTree axes={axes} />
       <div className={styles.chapters}>
-        {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis} />)}
+        {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis}>{axis.certId === "pe-ie" && <PeRoadmapLink />}</RoadmapAxis>)}
         <section className={styles.preview} aria-labelledby="ds-preview">
           <small>準備中 ／ Coming Soon</small>
           <h2 id="ds-preview">DS検定（データサイエンティスト検定）</h2>

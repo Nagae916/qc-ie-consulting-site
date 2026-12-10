@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { DomainIcon } from "@/components/site/DomainIcon";
 import type { RoadmapAxisData } from "@/lib/roadmap-hub";
 import styles from "./RoadmapAxis.module.css";
 
-export function RoadmapAxis({axis:a, showHubLink=false}: {axis:RoadmapAxisData; showHubLink?:boolean}) {
+export function RoadmapAxis({axis:a, showHubLink=false, children}: {axis:RoadmapAxisData; showHubLink?:boolean; children?:ReactNode}) {
   return <section id={a.certId} tabIndex={-1} aria-labelledby={"title-"+a.certId} className={styles.axis}>
         <header className={styles.heading}><span className={styles.number}>{String(a.number).padStart(2,"0")}</span><h2 id={"title-"+a.certId}>{a.title}</h2><span className={styles.label}>{a.axis}</span></header>
         <ol className={styles.flow} style={ {gridTemplateColumns:`repeat(${a.levels.length}, minmax(0, 1fr))`} }>
@@ -15,6 +16,7 @@ export function RoadmapAxis({axis:a, showHubLink=false}: {axis:RoadmapAxisData; 
           </li>)}
         </ol>
         {a.guides.length>0&&<div className={styles.guides}><b>関連ガイド</b>{a.guides.map(g=><a key={g.href} href={g.href}>{g.label}</a>)}</div>}
+        {children}
         {showHubLink && <Link className={styles.hubLink} href="/roadmaps">全4軸の資格ロードマップ一覧を見る →</Link>}
       </section>;
 }
