@@ -1,5 +1,6 @@
 export default {
   "id": "term-013",
+  "featuredOnMap": true,
   "title": "アベイラビリティ",
   "category": "quality",
   "summary": "必要な時間のうち、設備を使える状態にあった時間の割合です。",

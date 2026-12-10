@@ -1,5 +1,6 @@
 export default {
   "id": "term-052",
+  "featuredOnMap": true,
   "title": "QC七つ道具",
   "category": "quality",
   "summary": "QC七つ道具を、現状把握、要因分析、品質改善、効果確認の観点から整理します。",

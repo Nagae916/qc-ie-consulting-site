@@ -1,5 +1,6 @@
 export default {
   "id": "safety-stock",
+  "featuredOnMap": true,
   "title": "安全在庫",
   "href": "/guides/engineer/safety-stock",
   "category": "production",

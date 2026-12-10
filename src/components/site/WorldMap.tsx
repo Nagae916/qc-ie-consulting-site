@@ -91,13 +91,12 @@ export function WorldMap() {
     </div>
     {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={styles.window}
       role="tabpanel" id={"panel-"+s.id} aria-labelledby={"tab-"+s.id} tabIndex={0}>
-      <header className={styles.panelHead}><div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
-      <p>{s.summary}</p></header>
+      <header className={styles.panelHead}><div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div></header>
       <div className={styles.notes}>
         <DialogueTurn speaker="kyu" costume={s.costume}>{s.qComment}</DialogueTurn>
         <DialogueTurn speaker="ai" costume={s.costume}>{s.iComment}</DialogueTurn>
       </div>
-      <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
+      <div className={styles.links}><span className={styles.keywordLabel}>代表的なキーワード：</span>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
       <div className={styles.actions}><a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
       <a href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a></div>
     </section>)}

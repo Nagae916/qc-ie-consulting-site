@@ -1,5 +1,6 @@
 export default {
   "id": "term-206",
+  "featuredOnMap": true,
   "title": "経済的発注量（EOQ）",
   "href": "/guides/engineer/eoq",
   "category": "production",

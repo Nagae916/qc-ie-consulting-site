@@ -1,5 +1,6 @@
 export default {
   "id": "customer-satisfaction",
+  "featuredOnMap": true,
   "title": "顧客満足（CS）",
   "href": "/guides/engineer/customer-satisfaction",
   "category": "quality",

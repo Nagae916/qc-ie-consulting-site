@@ -3,7 +3,7 @@ import atlas from "./AtlasFront.module.css";
 import { useEffect, type ReactNode } from "react";
 import { WorldMap } from "./WorldMap";
 
-import { glossaryIndexHref, indexPath } from "@/data/term-hierarchy";
+import { glossaryIndexHref } from "@/data/term-hierarchy";
 import { destinations, phases } from "@/data/workshop-phases";
 import styles from "./WorkshopMap.module.css";
 
@@ -45,11 +45,6 @@ export function HomeFrame({ children }: { children: ReactNode }) {
             <Link href="/about">▶ TORINOMEについて詳しく</Link>
           </div>
         </header>
-        <form className={atlas.search} action={indexPath + "#term-index"} method="get" role="search" aria-label="キーワード索引">
-          <label className="sr-only" htmlFor="home-query">キーワード検索</label>
-          <input id="home-query" type="search" name="q" maxLength={120} placeholder="キーワード検索（例：管理図、MTTR）" />
-          <button type="submit">検索</button>
-        </form>
         <WorldMap />
         <Link href="/roadmaps" className={`torinome-frame ${atlas.banner}`}>
           <strong>▶ 資格マップ・合格ロードマップへ</strong>
