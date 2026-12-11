@@ -3,7 +3,7 @@ import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
-import { PeRoadmapLink, RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
+import { RoadmapLink, RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
 import { learningAreas } from "@/data/n-ie-lab";
 import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
@@ -24,6 +24,7 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
               <a className={styles.node} href={"#"+axis.certId}><span aria-hidden="true">▶</span> {axis.shortTitle}</a>
               <span className={styles.levels}>{axis.levels.map(s => s.level).join(" → ")}</span>
             </div>
+            <RoadmapLink href={axis.detailHref} />
             {axis.certId === "toukei-2" && <a className={styles.ds} href="#ds-preview">DS検定（準備中）</a>}
           </div>
         </li>)}
@@ -34,7 +35,7 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
         <span className={styles.goalBadge}>GOAL</span>
         <a className={styles.node} href={"#"+goal.certId}><span aria-hidden="true">▶</span> {goal.title}</a>
         <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>
-        <PeRoadmapLink />
+        <RoadmapLink href={goal.detailHref} />
       </div>}
     </div>
   </nav>;
@@ -42,14 +43,14 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
 
 export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
-    <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習の道のりをたどります。" />
+    <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習ステップをたどります。" />
     <main id="main-content" className={styles.page}>
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
       <RoadmapDialogue />
       <SkillTree axes={axes} />
       <div className={styles.chapters}>
-        {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis}>{axis.certId === "pe-ie" && <PeRoadmapLink />}</RoadmapAxis>)}
+        {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis}><RoadmapLink href={axis.detailHref} /></RoadmapAxis>)}
         <section className={styles.preview} aria-labelledby="ds-preview">
           <small>準備中 ／ Coming Soon</small>
           <h2 id="ds-preview">DS検定（データサイエンティスト検定）</h2>

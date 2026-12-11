@@ -10,7 +10,7 @@
 .schedule > a {display:table;margin-top:.25rem;font-size:.8rem;color:#3e5545;}
 
 .return {background:#1c3b2b;color:#f6e6a8;border:3px double #d9b452;padding:.18rem .65rem;font-size:.88rem;font-weight:700;}
-.timeline ol,.cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;}
+.timeline ol,.cards {display:grid;grid-template-columns:repeat(var(--step-count,4),minmax(0,1fr));gap:1.5rem;}
 .timeline {margin:1.5rem 0;}
 .timeline li {position:relative;display:grid;}
 .timeline a {display:grid;place-items:center;grid-template-rows:auto 1fr auto;text-align:center;padding:.5rem .25rem;line-height:1.45;text-decoration:none;border-block:3px double #ae8f45;background:linear-gradient(110deg,#e9dbb6,#fcf8ec 30%,#f1e6cb);}

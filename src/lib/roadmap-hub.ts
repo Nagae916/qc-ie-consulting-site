@@ -1,3 +1,4 @@
+import { certificateRoadmaps, type CertificateSlug } from "@/data/certificate-roadmaps";
 import { allGuides } from "contentlayer/generated";
 import { keywordsSummary } from "@/data/keywords-summary";
 import { questPath } from "@/data/keyword-journey";
@@ -35,7 +36,7 @@ export function buildPeRoadmap() {
   }));
 }
 
-function buildAxis({certId, axis, shortTitle, title, stages, guides:guideKeys}: typeof roadmapPlan[number], index:number) {
+function buildAxis({slug, certId, axis, shortTitle, title, stages, guides:guideKeys}: typeof roadmapPlan[number], index:number) {
   const levels = stages.map(stage => {
     const paths = stage.journeys.map(journeyLink);
     const pinned = stage.terms.map(ref => {
@@ -48,7 +49,7 @@ function buildAxis({certId, axis, shortTitle, title, stages, guides:guideKeys}: 
     return {level:stage.level,focus:stage.focus,terms:pinned,
       paths};
   });
-  return {certId, axis, shortTitle, title, number:index+1, levels, guides:guideKeys.map(guideLink)};
+  return {detailHref:"/roadmaps/"+slug, certId, axis, shortTitle, title, number:index+1, levels, guides:guideKeys.map(guideLink)};
 }
 
 const examCertIds = {qc:"qc-kentei", stat:"toukei-2", engineer:"pe-ie", production:"biz-career-production"} as const;
@@ -65,3 +66,19 @@ export function buildRoadmapHub() {
 }
 export type RoadmapAxisData = ReturnType<typeof buildAxis>;
 export type RoadmapHub = ReturnType<typeof buildRoadmapHub>;
+
+export function buildCertificateRoadmap(slug: CertificateSlug) {
+  const {steps,...intro} = certificateRoadmaps[slug];
+  const plan = roadmapPlan.find(axis => axis.slug === slug);
+  if (!plan || plan.stages.length !== steps.length) throw new Error("Invalid roadmap levels: " + slug);
+  return {...intro, slug, steps:steps.map(({termIds,...step},index) => ({
+    ...step, id:"step-"+(index+1), badge:"STEP "+(index+1), scope:"",
+    terms:termIds.map(id => {
+      const term = catalog.get(id);
+      if (!term) throw new Error("Missing roadmap keyword: "+id);
+      return {label:displayTerm(term.title),href:term.href};
+    }),
+    links:[...plan.stages[index]!.journeys.map(journeyLink), ...plan.guides.map(guideLink),
+      ...(slug === "production" ? [{href:"/guides/production",label:"生産管理の資格ガイド"}] : [])]
+  }))};
+}

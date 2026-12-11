@@ -119,7 +119,7 @@ if (mode === 'ci') {
   const pageMatches = [...buildOutput.matchAll(/Generating static pages \((?:\d+\/)?(\d+)\)/g)];
   const pageCount = pageMatches.length ? Number(pageMatches.at(-1)[1]) : NaN;
   const quests=require('../src/data/.catalog/journeys.json');
-  const expectedPages=271+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
+  const expectedPages=274+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
   if (pageCount !== expectedPages) {
     console.error(`Expected ${expectedPages} generated static pages, received ${String(pageCount)}.`);
     process.exit(1);

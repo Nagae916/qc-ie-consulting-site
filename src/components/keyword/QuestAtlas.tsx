@@ -25,8 +25,8 @@ export function JourneyMap({ map }: { map: MapData }) {
       <p><span><b>入口：</b>{map.input}</span><i aria-hidden="true">→</i><span><b>ゴール：</b>{map.output}</span></p>
     </header>
     <aside className={s.dialogue} aria-label="キューとアイの案内">
-      <DialogueTurn speaker="kyu" costume={map.costume}>「{map.group}」って、何から始めればいい？</DialogueTurn>
-      <DialogueTurn speaker="ai" costume={map.costume}>{map.stages.every(v => !v.href) ? "教材は準備中だよ。" : "まずは「" + map.stages[0]!.label + "」から。"}目指すのは「{map.goal}」だよ。</DialogueTurn>
+      <DialogueTurn speaker="kyu" costume={map.costume}>「{map.group}」の学習ステップでは、何から押さえればいいかな？</DialogueTurn>
+      <DialogueTurn speaker="ai" costume={map.costume}>まずは「{map.input}」から順番に学んで、「{map.goal}」まで一本の線でつなげていこう。</DialogueTurn>
     </aside>
     <JourneyStage stages={map.stages} route={route} current={current} costume={map.costume}/>
     <section className={s.action} aria-labelledby="stage-title">
@@ -42,7 +42,7 @@ export function JourneyMap({ map }: { map: MapData }) {
       </div>
     </section>
     <section className={s.flow} aria-labelledby="flow-title">
-      <h2 id="flow-title">この道のりの流れ<small>（全{count}ステージ）</small></h2>
+      <h2 id="flow-title">この学習ステップの流れ<small>（全{count}ステージ）</small></h2>
       <ol>{map.stages.map((stage, i) =>
         <li key={i} className={i === current ? s.selectedRow : undefined}>
           <Link className={s.selectRow} shallow scroll={false} href={route + "?step=" + (i + 1)}

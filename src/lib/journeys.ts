@@ -3,7 +3,7 @@ import { worldStations } from "@/data/world-stations";
 import catalog from "@/data/.catalog/journeys.json";
 import {journeyMode,type KeywordJourney,type JourneyMini} from "@/data/keyword-journey";
 
-export const journeys = catalog as KeywordJourney[];
+export const journeys = (catalog as KeywordJourney[]).map(q => ({...q,title:q.group+" 学習ステップ"}));
 export function miniFor(href:string):JourneyMini|undefined {
   const q=journeys.find(q=>q.members.includes(href) || q.steps.some(s=>s.terms?.some(t=>t.href===href)));
   if (!q) return;

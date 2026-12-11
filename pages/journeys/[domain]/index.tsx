@@ -16,7 +16,7 @@ export const getStaticProps:GetStaticProps=({params})=>{
   return {props:{domain,cards}};
 };
 export default function DomainQuests({domain,cards}:{domain:Domain;cards:Card[]}){
-  const title=domains[domain]+"の道のり";
+  const title=domains[domain]+"の学習ステップ";
   return <main className={s.paper}><SiteMeta title={title} path={"/journeys/"+domain}/><div className={s.sheet}>
     <nav className={s.crumb}><Link href="/#process-board">← 経営工学ワールドマップ</Link></nav>
     <header className={s.heading}><div className={s.eyebrow}>領域別クエスト一覧</div><h1>{title}</h1></header>

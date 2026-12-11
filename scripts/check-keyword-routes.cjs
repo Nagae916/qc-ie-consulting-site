@@ -30,7 +30,7 @@ async function verify(){
     const legacy=await fetch(base+'/learn',{redirect:'manual'});
     assert.equal(legacy.status,301);
     assert.equal(new URL(legacy.headers.get('location'),base).href,base+'/roadmaps');
-    const hubs=['/','/roadmaps','/roadmaps/pe-ie','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
+    const hubs=['/','/roadmaps','/roadmaps/pe-ie','/roadmaps/qc','/roadmaps/statistics','/roadmaps/production','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
     for(const href of hubs){
       const doc=await document(href);
       for(const a of elements(doc,'a')){
@@ -65,7 +65,10 @@ async function verify(){
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
     const pe = await document('/roadmaps/pe-ie');
-    assert.equal(elements(hubDoc,'a').filter(a=>a.href==='/roadmaps/pe-ie').length,2);
+    for (const slug of ['pe-ie','qc','statistics','production']) {
+      const route='/roadmaps/'+slug;
+      assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,2,'hub links '+route);
+    }
     assert.ok(hasId(pe,'written'),'preserve previous written-exam anchor');
     for(const id of ['foundation','experience','essay','interview']){
       assert.ok(hasId(pe,id) && elements(pe,'a').some(a=>a.href==='#'+id),'PE timeline '+id);
