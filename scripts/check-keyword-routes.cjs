@@ -86,7 +86,14 @@ async function verify(){
     assert.deepEqual(hub.axes.map(a=>a.number),[1,2,3,4]);
     assert.deepEqual(hub.axes.map(a=>a.levels.length),[3,3,3,2]);
     assert.ok(hasId(hubDoc,'ds-preview'));
-    assert.equal(hub.dsGuide.href,'/guides/stat/ds-certification-roadmap');
+    const keywordLinks = new Set(summaries.map(term => term.href));
+    for (const {href} of elements(hubDoc,'a')) {
+      if (href?.startsWith('/guides')) assert.ok(href === index+'#term-index' || keywordLinks.has(href), 'Unexpected roadmap guide: '+href);
+    }
+    for (const slug of ['pe-ie','qc','statistics','production']) {
+      const {steps} = JSON.parse(fs.readFileSync(pages+'/roadmaps/'+slug+'.json')).pageProps;
+      for (const {links} of steps) assert.ok(links.length && links.every(link => link.href.startsWith('/journeys/')), slug+' learning steps');
+    }
     for(const [exam,certId] of Object.entries({qc:'qc-kentei',stat:'toukei-2',engineer:'pe-ie',production:'biz-career-production'})){
       const route='/guides/'+exam;
       const json=fs.readFileSync(pages+route+'.json');

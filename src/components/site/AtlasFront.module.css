@@ -13,7 +13,7 @@
 .corners i:nth-child(3) {bottom:0;left:0;transform:scaleY(-1);}
 .corners i:last-child {bottom:0;right:0;transform:scale(-1);}
 .intro {display:grid;justify-items:center;align-content:center;gap:.35rem;min-height:108px;padding:1rem 0 1.25rem;text-align:center;}
-.intro h1[id] {font:700 1.75rem/1.35 Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;color:var(--tm-ink);text-wrap:balance;}
+.intro h1[id] {font:700 1.75rem/1.35 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;color:var(--tm-ink);text-wrap:balance;}
 .sublead {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .75rem;color:#5A4935;font-size:.95rem;}
 /* Old guide fragments still open the matching process without a permanent home section. */
 .legacyTarget:not(:has(:target)) {display:none;}

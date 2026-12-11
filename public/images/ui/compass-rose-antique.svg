@@ -30,9 +30,9 @@
     <circle cx="90" cy="90" r="9" fill="#E2C15A" stroke="#4A3A28" stroke-width="1.4"/>
     <circle cx="90" cy="90" r="3.5" fill="#4A3A28"/>
     <!-- Cardinal labels -->
-    <text x="90" y="14" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#4A3A28">N</text>
-    <text x="90" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">S</text>
-    <text x="171" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">E</text>
-    <text x="9" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6C5640">W</text>
+    <text x="90" y="14" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#4A3A28">N</text>
+    <text x="90" y="176" text-anchor="middle" font-family="serif" font-size="11" font-weight="bold" fill="#6C5640">S</text>
+    <text x="171" y="94" text-anchor="middle" font-family="serif" font-size="11" font-weight="bold" fill="#6C5640">E</text>
+    <text x="9" y="94" text-anchor="middle" font-family="serif" font-size="11" font-weight="bold" fill="#6C5640">W</text>
   </g>
 </svg>

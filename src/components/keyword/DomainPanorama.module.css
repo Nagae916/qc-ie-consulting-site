@@ -36,11 +36,11 @@
   padding: .25em .7em;
   background: #102e24;
   color: #f1fae5;
-  font: 600 .8125rem/1.4 sans-serif;
+  font: 600 .8125rem/1.4 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums;
 }
 
 .field b {
   padding-right: .55em;
   border-right: 1px solid #78967d;
-  font: bold 1em/1 monospace;
+  font: bold 1em/1 monospace;font-variant-numeric:lining-nums tabular-nums;
 }

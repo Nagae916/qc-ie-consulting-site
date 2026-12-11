@@ -4,7 +4,6 @@ import Link from "next/link";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
 import { RoadmapLink, RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
-import { learningAreas } from "@/data/n-ie-lab";
 import { buildRoadmapHub, type RoadmapHub } from "@/lib/roadmap-hub";
 import styles from "./Roadmaps.module.css";
 
@@ -41,7 +40,7 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
   </nav>;
 }
 
-export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function Roadmaps({axes}: InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
     <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習ステップをたどります。" />
     <main id="main-content" className={styles.page}>
@@ -54,17 +53,9 @@ export default function Roadmaps({axes,dsGuide}: InferGetStaticPropsType<typeof 
         <section className={styles.preview} aria-labelledby="ds-preview">
           <small>準備中 ／ Coming Soon</small>
           <h2 id="ds-preview">DS検定（データサイエンティスト検定）</h2>
-          <p>別資格の参考ガイド：<Link href={dsGuide.href}>{dsGuide.label}</Link></p>
         </section>
       </div>
-      <section id="tes" className={styles.practice} aria-labelledby="practice-guides">
-        <h2 id="practice-guides">実践演習・試験対策ガイド一覧</h2>
-        <ul>{learningAreas.filter(area => area.href !== "/roadmaps#tes").map(area=><li key={area.href}><Link href={area.href}>{area.title}</Link></li>)}
-          <li><Link href="/guides/engineer/practice">技術士の実践演習</Link></li>
-          <li><Link href="/guides/engineer/learning-map">ものづくり全体の学習マップ</Link></li>
-        </ul>
-      </section>
-      <Link className={styles.back} href="/themes">4テーマを見る</Link>
+      <a className={styles.back} href="#skill-tree">資格別の進路へ戻る</a>
     </main>
   </>;
 }

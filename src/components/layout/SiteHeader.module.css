@@ -1,7 +1,7 @@
 .header { position:sticky; top:0; z-index:40; background:var(--tm-ink); color:var(--tm-cream); border-bottom:2px solid #D9B452; box-shadow:0 4px 12px rgba(20,38,28,.25); }
 .bar { display:flex; align-items:center; gap:.6rem; max-width:72rem; min-height:66px; margin:auto; padding:.45rem 1rem; }
 .brand { margin-right:auto; padding-left:3.25rem; background:url("/images/home/atlas-compass.svg") left center/2.75rem no-repeat; display:grid; width:fit-content; white-space:nowrap; }
-.brand strong { color:var(--tm-gold); font:700 1.85rem/1 Georgia,serif; }
+.brand strong { color:var(--tm-gold); font:700 1.85rem/1 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums; }
 .brand span { font-size:.7rem; line-height:1.6; }
 .desktop { display:flex; gap:1.2rem; }
 .header nav a { color:var(--tm-cream); font-size:.9rem; font-weight:650; }

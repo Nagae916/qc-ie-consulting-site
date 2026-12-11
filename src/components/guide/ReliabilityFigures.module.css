@@ -1,5 +1,5 @@
 .plate {margin:1.1rem 0 1.8rem;padding:1rem 0 .85rem;border-block:1px solid #acc0b5;color:#203d36}
-.message {margin:0 0 .75rem;font:700 1.12rem/1.5 "Yu Mincho","Hiragino Mincho ProN",serif}
+.message {margin:0 0 .75rem;font:700 1.12rem/1.5 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums}
 .states {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;text-align:center}
 .states svg {display:block;width:100%;max-width:8.5rem;margin:auto}
 .states span {display:block;font-size:1rem;font-weight:700;line-height:1.55}
@@ -8,7 +8,7 @@
 .interval {text-align:center;margin-top:.55rem;font-size:.9rem}
 .states svg {image-rendering:pixelated}
 .plate .mean {margin:.25rem 0 0;text-align:center;font-weight:700;line-height:1.5}
-.chart {margin:1rem 0;padding:.8rem 0;border-block:1px solid #acc0b5;color:#203d36;font-variant-numeric:tabular-nums}
+.chart {margin:1rem 0;padding:.8rem 0;border-block:1px solid #acc0b5;color:#203d36;font-variant-numeric:lining-nums tabular-nums}
 .chart figcaption {margin:0 0 .5rem;color:#38564c;font-size:.95rem}
 .band {position:relative;height:4rem}
 .band svg {position:absolute;inset:0;width:100%;height:100%;display:block}

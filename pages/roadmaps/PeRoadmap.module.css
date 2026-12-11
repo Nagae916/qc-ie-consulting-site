@@ -2,7 +2,7 @@
 .intro h1 {font-family:var(--guide-serif);text-wrap:balance;}
 .pills {display:flex;flex-wrap:wrap;gap:.4rem;}
 .schedule {line-height:1.8;padding:.55rem 0;border-block:1px solid #baaa86;font-size:.85rem;}
-.schedule h2 {font:700 1rem/1.5 var(--guide-serif);}
+.schedule h2 {font:700 1rem/1.5 var(--guide-serif);font-variant-numeric:lining-nums tabular-nums;}
 .schedule h2 span {display:inline-block;font-size:.83rem;}
 .schedule p {color:#5a4935;}
 .sessions > span {display:inline-block;white-space:nowrap;}
@@ -34,11 +34,11 @@
  box-shadow:inset 0 0 0 3px rgba(250,245,230,.9),inset 0 0 0 4.5px rgba(145,111,53,.52),0 8px 20px rgba(68,52,28,.12);
 }
 .timeline strong,.card h2,.body h3,.reviewGroup h3,.reviews h2 {font-family:var(--guide-serif);}
-.body {font-family:system-ui,"Yu Gothic",sans-serif;}
+.body {font-family:var(--torinome-sans);}
 .card header,.reviews header {background:var(--atlas-metal);color:#fcf9f0;border-block:1px solid #d9b452;}
 .card header {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem .65rem;padding:.65rem .9rem;}
 .card header b {white-space:nowrap;padding-right:.65rem;border-right:1px solid rgba(232,206,120,.45);color:#e8ce78;letter-spacing:.1em;font-size:.8rem;line-height:1.4;}
-.timeline em,.card h2 em {display:block;font:600 .8rem/1.5 system-ui,"Yu Gothic",sans-serif;}
+.timeline em,.card h2 em {display:block;font:600 .8rem/1.5 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums;}
 .timeline em:empty,.card h2 em:empty {display:none;}
 .card header[id] {scroll-margin-top:6rem;}
 .card h2 {font-weight:750;font-size:1.22rem;}
@@ -53,7 +53,7 @@
 .body ol li + li {border-top:1px dashed rgba(140,115,82,.35);}
 .body ol li::marker {color:#5a4935;}
 .timeline small,.timeline a > span,.card header b,.card header > span,.body ol li::marker,.schedule h2 span,.schedule ol,.schedule p {
- font-family:system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums;font-weight:650;
+ font-family:var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums;font-weight:650;
 }
 .pills a {display:block;padding:.1rem .6rem;border:1px solid #b59862;border-radius:999px;background:#efe4c8;font-size:.9rem;text-decoration:none;}
 .pills a:hover {border-color:#1c3b2b;text-decoration:underline;}
@@ -63,7 +63,7 @@
 .links a:is(:hover,:focus-visible),.reviewGroup a:is(:hover,:focus-visible) {text-decoration:underline;text-decoration-color:#ae8726;text-underline-offset:.23em;}
 .reviews {margin:2rem 0 1rem;}
 .reviews header {padding:.75rem 1rem;}
-.reviews h2 {font:700 1.25rem/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;}
+.reviews h2 {font:700 1.25rem/1.5 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;}
 .reviews header p {margin-top:.25rem;font-size:.92rem;}
 .reviewGroup {display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.5rem 1rem;align-items:baseline;margin:0 1rem;padding:.5rem 0;border-bottom:1px solid rgba(108,86,64,.28);}
 .reviewGroup h3 {font-weight:750;color:#4a6252;}

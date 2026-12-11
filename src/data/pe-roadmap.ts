@@ -7,7 +7,7 @@ export const peSteps = [
       { heading: "不明用語を図解で確実に潰す", detail: "適性科目（技術者倫理）と専門科目（経営工学）のわからない用語をTORINOMEで理解する" }
     ],
     terms:[["term-097","技術者倫理"],["term-019","MRP"],["term-045","標準化"],["term-052","QC七つ道具"]],
-    guides:["engineer/first-exam-roadmap"], journeys:["d2-2"]
+    journeys:["d2-2"]
   },
   {
     id:"experience", badge:"STEP 2", title:"業務の棚卸し", scope:"（申込書・経歴整理）", duration:"約1ヶ月",
@@ -17,7 +17,7 @@ export const peSteps = [
       { heading: "申請書を二次・口頭の土台として残す", detail: "期限までに確実に申請し、整理した業務経歴は二次筆記の具体例や口頭試験の軸として手元に残しておく" }
     ],
     terms:[["term-097","技術者倫理"],["hoshin-kanri","方針管理"],["term-039","ガバナンス"]],
-    guides:["engineer/how-to-study"], journeys:["d4-4"]
+    journeys:["d4-4"]
   },
   {
     id:"essay", badge:"STEP 3", title:"論述対策", scope:"（二次試験対策）", duration:"約8ヶ月",
@@ -27,7 +27,7 @@ export const peSteps = [
       { heading: "自分で骨子を書いてから復元論文と見比べる", detail: "自力で骨子・答案を作成したあとに下部の復元論文レビューと照合し、構成の甘さや論点の抜けを直す" }
     ],
     terms:[["term-074","FMEA"],["term-077","VE/VA"],["term-087","BCP"],["term-055","実験計画法"]],
-    guides:["engineer/answer-structure-guide","engineer/practice","engineer/2026-ii-2-2-answer-review"], journeys:["d3-2"]
+    journeys:["d3-2"]
   },
   {
     id:"interview", badge:"STEP 4", title:"口頭試験対策", scope:"", duration:"1〜2ヶ月",
@@ -37,6 +37,6 @@ export const peSteps = [
       { heading: "模擬面接で受け答えを仕上げる", detail: "対策講座や模擬面接を必ず受け、第三者からのフィードバックで説明の抜け漏れを潰す" }
     ],
     terms:[["term-097","技術者倫理"],["term-039","ガバナンス"],["term-067","CSR"]],
-    guides:[], journeys:["d7-4","d4-5"]
+    journeys:["d7-4","d4-5"]
   }
 ] as const;

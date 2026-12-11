@@ -5,7 +5,7 @@
   border-block: 1px solid var(--rule, #c2d0cb);
   background: transparent;
   color: var(--ink, #16382c);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.45;
 }
 

@@ -15,7 +15,6 @@ export function RoadmapAxis({axis:a, showHubLink=false, children}: {axis:Roadmap
             <div className={styles.paths}>{s.paths.map(q=><a href={q.href} key={q.href}><DomainIcon domain={q.domain} size={20}/>{q.label}</a>)}</div>
           </li>)}
         </ol>
-        {a.guides.length>0&&<div className={styles.guides}><b>関連ガイド</b>{a.guides.map(g=><a key={g.href} href={g.href}>{g.label}</a>)}</div>}
         {children}
         {showHubLink && <Link className={styles.hubLink} href="/roadmaps">全4軸の資格ロードマップ一覧を見る →</Link>}
       </section>;

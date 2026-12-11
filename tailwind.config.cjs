@@ -11,6 +11,7 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: { sans: ["var(--torinome-sans)"], serif: ["var(--torinome-serif)"] },
       colors: {
         brand: {
           50: "#eef9f2", // 例: 背景の淡いグリーン

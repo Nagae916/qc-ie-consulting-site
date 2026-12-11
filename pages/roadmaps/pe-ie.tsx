@@ -42,10 +42,6 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
             <li key={article.href}><Link href={article.href}>{article.title}</Link></li>
           )}</ul> : <small>順次追加予定</small>}
         </div>)}
-        <nav aria-label="技術士の演習とガイド" className={styles.reviewNav}>
-          <Link href="/guides/engineer/practice">技術士の過去問演習へ</Link>
-          <Link href="/guides/engineer">技術士ガイド一覧へ</Link>
-        </nav>
       </section>
       <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
     </main>

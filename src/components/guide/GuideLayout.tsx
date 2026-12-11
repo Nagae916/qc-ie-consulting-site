@@ -10,7 +10,7 @@ export function GuideLayout({
   intro?: string;
   children: React.ReactNode;
 }) {
-  const wrap: React.CSSProperties = { fontFamily: 'Noto Sans JP, system-ui, sans-serif', color: '#334155' };
+  const wrap: React.CSSProperties = { fontFamily: 'var(--torinome-sans)', color: '#334155' };
   const header: React.CSSProperties = { position: 'sticky', top: 0, zIndex: 10, background: '#fff', borderBottom: '1px solid #e5e7eb' };
   const headerInner: React.CSSProperties = { maxWidth: 1100, margin: '0 auto', padding: '12px 16px' };
   const main: React.CSSProperties = { maxWidth: 1100, margin: '0 auto', padding: 16 };

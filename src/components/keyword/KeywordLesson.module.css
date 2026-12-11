@@ -41,7 +41,7 @@
   font-size: .85rem;
 }
 .header h1 { font-size: 2.7rem; line-height: 1.25; font-weight: 850; margin: 0 0 .45rem; }
-.english { color: var(--green); font: 600 1.1rem/1.5 ui-monospace, monospace; }
+.english { color: var(--green); font: 600 1.1rem/1.5 ui-monospace, monospace;font-variant-numeric:lining-nums tabular-nums; }
 .meta { margin-top: .45rem; font-size: .87rem; color: var(--quiet); }
 .source { margin-top: .45rem; color: var(--quiet); font-size: .84rem; line-height: 1.6; }
 .definition { max-width: 52rem; font-size: 1.06rem; line-height: 1.85; }
@@ -83,8 +83,8 @@
 .legend { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
 .legend li, .flow li { min-width: 0; display: grid; align-content: start; position: relative; }
 .legend li { grid-template-columns: auto 1fr; align-items: baseline; gap: 0 .45em; }
-.legend li span { grid-column: 2; font-variant-numeric: tabular-nums; }
-.drawing small { font: 650 .79rem/1.6 ui-monospace, monospace; color: var(--quiet); }
+.legend li span { grid-column: 2; font-variant-numeric: lining-nums tabular-nums; }
+.drawing small { font: 650 .79rem/1.6 ui-monospace, monospace;font-variant-numeric:lining-nums tabular-nums; color: var(--quiet); }
 .legend small { border-bottom: 3px solid #5f7971; }
 .legend small[data-kind="run"] { border-color: #287256; }
 .legend small[data-kind="repair"] { border-color: #8d6724; border-bottom-style: dashed; }
@@ -190,7 +190,7 @@
 .main[data-reading="column"] .chapter h2.emblem {
   display:flex; align-items:center; gap:.75rem; padding:.65rem .3rem;
   background:transparent; color:#16382c; border:0; border-block:4px double currentColor;
-  font:800 1.65rem/1.3 system-ui,"Yu Gothic",sans-serif;
+  font:800 1.65rem/1.3 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums;
 }
 .exchange { container-type:inline-size; --figure-gap:12px; --exchange-gap:18px; }
 .perspective { display:flex; align-items:baseline; gap:.45rem; margin-bottom:1rem; font-size:clamp(.92rem,2.05cqi,1.04rem); line-height:1.6; font-weight:750; letter-spacing:0; }

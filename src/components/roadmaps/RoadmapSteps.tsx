@@ -38,7 +38,7 @@ export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step
             )}</ol>
             <h3>重要キーワード</h3>
             <ul className={styles.pills}>{s.terms.map(t=><li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}</ul>
-            <h3>関連する学習ステップ・ガイド</h3>
+            <h3>関連する学習ステップ</h3>
             <ul className={styles.links}>{s.links.map(l=><li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </div>
         </section>)}
