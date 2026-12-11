@@ -1,47 +1,54 @@
-import Image from "next/image";
 import Link from "next/link";
-import type {CSSProperties} from "react";
-import {journeyPosition,type JourneyMode,type JourneyStage as Step} from "@/data/keyword-journey";
-import {JourneyTermLinks} from "./JourneyTermLinks";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { AtlasCorners } from "@/components/site/AtlasCorners";
 import s from "./JourneyStage.module.css";
 
-type Asset = "first-step-boots";
-export function JourneyAsset({name,size}:{name:Asset;size:number}) {
-  return <Image unoptimized className={s.asset} src={"/images/journey/journey-"+name+".png"} alt="" width={size} height={size}/>;
+// Both the SVG and the node anchors use this coordinate system. Fold long routes
+// into a second row so that labels stay legible at the tablet breakpoint.
+function routeLayout(count: number) {
+  const rows = Math.ceil(count / 8);
+  const columns = Math.ceil(count / rows);
+  const height = 280 + (rows - 1) * 180;
+  const points = Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / columns), slot = i % columns;
+    const col = row % 2 ? columns - slot - 1 : slot;
+    const gap = Math.min(190, 880 / Math.max(1, columns - 1));
+    return { x: 500 + (col - (columns - 1) / 2) * gap,
+      y: 144 + row * 180 + 23 * Math.sin(col * 1.55), row };
+  });
+  let path = "";
+  points.forEach((p, i) => {
+    const prev = points[i - 1];
+    if (!prev) { path = `M ${p.x} ${p.y}`; return; }
+    const mid = (prev.x + p.x) / 2;
+    const bend = prev.row === p.row ? mid : prev.x + (prev.row % 2 ? -54 : 54);
+    path += ` C ${bend} ${prev.y}, ${bend} ${p.y}, ${p.x} ${p.y}`;
+  });
+  return { height, columns, points, path };
 }
 
-
-
-export function JourneyStage({steps,current,activeLabel,route,mode,portrait}:{steps:Step[];current:number;activeLabel:string;route:string;mode:JourneyMode;portrait:string}) {
-  const onRoute=current<steps.length;
-  // Long routes use successive flights instead of compressing the step labels.
-  const perFlight=Math.ceil(steps.length/Math.ceil(steps.length/6));
-  return <section className={s.route} aria-label="道のり">
-    <div className={s.progress}><strong>現在地：{onRoute?journeyPosition(current,steps.length,mode).hud:activeLabel}</strong>
-      <span className={s.dots} aria-hidden="true">{steps.map((_,i)=><i key={i} data-state={i===current?"current":onRoute && i<current?"done":undefined}/>)}</span>
+export function JourneyStage({stages, current, route, costume}: {
+  stages: readonly {label:string}[]; current:number; route:string; costume:string;
+}) {
+  const {height, columns, points, path} = routeLayout(stages.length);
+  return <section className={s.frame} aria-labelledby="map-title">
+    <AtlasCorners kind="map"/>
+    <h2 id="map-title" className={s.plate}>ステージマップ</h2>
+    <div className={s.landscape} style={{"--height": height + "px", "--label-width": (96 / columns) + "%"} as CSSProperties}>
+      <span className={s.ribbon}>進捗 {current + 1} / {stages.length}</span>
+      <svg className={s.route} aria-hidden="true" viewBox={`0 0 1000 ${height}`} preserveAspectRatio="none">
+        <path d={path} fill="none" stroke="#9C7C38" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
+      </svg>
+      <ol className={s.stages}>{stages.map((stage,i) => {
+        const p = points[i]!;
+        return <li key={i} style={{"--x": p.x / 10 + "%", "--y": p.y / height * 100 + "%"} as CSSProperties}>
+          <Link shallow scroll={false} href={route + "?step=" + (i + 1)} aria-current={i === current ? "step" : undefined}>
+            <span className={s.node}>{i + 1}</span><span className={s.label}>{stage.label}</span>
+            {i === current && <Image className={s.marker} src={`/images/cast/domains/kyu_domain_${costume}.png`} alt="" width={48} height={48} unoptimized/>}
+          </Link>
+        </li>;
+      })}</ol>
     </div>
-    {Array.from({length:Math.ceil(steps.length/perFlight)},(_,flight)=>{
-      const start=flight*perFlight, group=steps.slice(start,start+perFlight);
-      return <div className={s.flight} key={start}><div className={s.scenery} aria-hidden="true"/>
-        <ol className={s.stairs} start={start+1} aria-label="階段ステップマップ" style={{"--count":group.length} as CSSProperties}>{group.map((step,j)=>{
-          const i=start+j, here=i===current, goal=i===steps.length-1, done=onRoute && i<current;
-          const {badge}=journeyPosition(i,steps.length,mode);
-          return <li key={i} aria-current={here?"step":undefined} data-state={here?"current":goal?"goal":done?"done":"next"}
-            style={{"--rise":j} as CSSProperties}>
-            <div className={s.stone}>
-              <div className={s.summit}>{here && <span className={s.flag}>▶ <span>{badge} </span>今ここ</span>}
-                {here && <Image className={s.asset} src={portrait} width={34} height={34} alt=""/>}
-              </div>
-              <div className={s.face}><div className={s.stepNo}>{goal && mode!=="numbered"?<em>{badge}</em>:badge}{mode!=="units" && step.level && <> · {step.level}</>}
-                {done && <b aria-label="現在地より前">✓</b>}{goal && mode==="numbered" && <em>GOAL</em>}</div>
-                {step.terms?<><Link className={s.unitTitle} href={route+"?step="+(i+1)} shallow scroll={false}>{step.label}</Link>
-                  <small className={s.termNames}><JourneyTermLinks terms={step.terms}/></small></>:step.href?<Link href={here?step.href:route+"?step="+(i+1)} shallow={!here} scroll={here}>{step.label}</Link>:<span>{step.label}<small>準備中</small></span>}
-              </div>
-            </div>
-            {step.hazard && <span className={s.hazard}>◆ 難所：{step.hazard}</span>}
-          </li>;
-        })}</ol>
-      </div>;
-    })}
   </section>;
 }

@@ -1,3 +1,5 @@
+import summaries from "@/data/.catalog/summaries.json";
+import { worldStations } from "@/data/world-stations";
 import catalog from "@/data/.catalog/journeys.json";
 import {journeyMode,type KeywordJourney,type JourneyMini} from "@/data/keyword-journey";
 
@@ -11,4 +13,22 @@ export function miniFor(href:string):JourneyMini|undefined {
   if(core>=0) steps[core]={label:q.steps[core]!.label,href};
   const current=core<0?steps.findIndex(s=>s.href===href):core;
   return {id:q.id,domain:q.domain,title:q.title,steps,coreCount:q.steps.length,current,mode:journeyMode(q.steps)};
+}
+
+const summaryByHref = new Map(summaries.map(term => [term.href, term.summary]));
+export function buildStageMap(q: KeywordJourney) {
+  const station = worldStations.find(s => s.domainId === q.domain);
+  if (!station) throw new Error("Missing journey station: " + q.domain);
+  // Keep the one-based positions used by links back from keyword lessons, including skills.
+  const stages = [...q.steps, ...q.skills.filter(skill => skill.href && !q.steps.some(s => s.href === skill.href))];
+  return {
+    id: q.id, domain: q.domain, group: q.group, title: q.title, goal: q.goal,
+    input: q.input === "準備中" ? q.steps[0]!.label : q.input, output: q.output,
+    costume: station.costume, listHref: station.listHref,
+    stages: stages.map((s: typeof q.steps[number]) => ({
+      label: s.label, href: s.href,
+      description: s.description || summaryByHref.get(s.href ?? "") || (s.href ? q.goal : "このステージの解説は準備中です。"),
+      related: (s.terms ?? []).filter(t => t.href !== s.href)
+    }))
+  };
 }

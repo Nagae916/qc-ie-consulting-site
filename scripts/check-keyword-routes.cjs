@@ -42,6 +42,21 @@ async function verify(){
       const u=new URL(href,base), doc=await document(u.pathname);
       if(u.hash)assert.ok(doc.childNodes&&hasId(doc,decodeURIComponent(u.hash.slice(1))), 'missing anchor '+href);
     }
+    for (const q of require('../src/data/.catalog/journeys.json')) {
+      const url='/journeys/'+q.domain+'/'+q.id, doc=await document(url);
+      const stages=[...q.steps,...q.skills.filter(s=>s.href && !q.steps.some(t=>t.href===s.href))];
+      const links=elements(doc,'a');
+      assert.ok(hasId(doc,'map-title') && hasId(doc,'stage-title'),url);
+      assert.equal(links.filter(a=>a['aria-current']==='step').length,1,url);
+      for (const [i,stage] of stages.entries()) {
+        assert.ok(links.some(a=>a.href===url+'?step='+(i+1)),url+' stage '+(i+1));
+        for (const term of [stage,...(stage.terms ?? [])]) {
+          if (!term.href) continue;
+          const dest=new URL(term.href,base), target=await document(dest.pathname);
+          if (dest.hash) assert.ok(hasId(target,decodeURIComponent(dest.hash.slice(1))),term.href);
+        }
+      }
+    }
     const homeBytes=fs.statSync(pages+'/index.json').size;assert.ok(homeBytes<2699,'Home Page Data must be below 2699 bytes: '+homeBytes);
     const roadmapBytes=fs.statSync(pages+'/roadmaps.json').size;
     const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
