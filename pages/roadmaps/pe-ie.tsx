@@ -15,28 +15,29 @@ export const getStaticProps: GetStaticProps<{steps:ReturnType<typeof buildPeRoad
 const title = "技術士（経営工学部門）合格ロードマップ";
 export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
-    <SiteMeta title={title} path="/roadmaps/pe-ie" description="一次試験の土台固めから二次筆記・口頭試問まで、4段階の学習手順と重要用語、過去問演習をたどります。" />
+    <SiteMeta title={title} path="/roadmaps/pe-ie" description="一次試験の基礎固め、業務の棚卸し、論述対策、口頭試験対策の4ステップを、実際の復元論文とともにたどります。" />
     <main id="main-content" className={hub.page}>
       <nav aria-label="パンくず" className={hub.crumb}><Link href="/">トップ</Link> / <Link href="/roadmaps">資格ロードマップ</Link> / 技術士（経営工学部門）</nav>
       <header className={styles.intro}>
         <h1>{title}</h1>
-        <div className={styles.schedule}>
-          <div><strong>通算目安：約1年半〜2年（年1回）</strong><small>二次試験の受験資格を満たす場合の例</small></div>
-          <ol aria-label="受験スケジュール">{["11月 一次試験","翌年7月 二次筆記","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
-          <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">公式の試験案内・最新日程（日本技術士会） ↗</a>
-        </div>
       </header>
       <RoadmapDialogue management />
+      <section className={styles.schedule} aria-labelledby="exam-schedule">
+        <h2 id="exam-schedule">試験スケジュール例<span>（通算目安：約1年半〜2年・年1回）</span></h2>
+        <ol aria-label="受験スケジュール">{["11月 一次試験","翌年4月 二次申込","7月 二次筆記（直後に復元論文）","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
+        <p>※一次試験合格済み・JABEE修了の方は <a href="#experience">STEP 2</a> から始められます。</p>
+        <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">公式の試験案内・最新日程はこちら（日本技術士会） ↗</a>
+      </section>
       <nav aria-label="学習ステップ" className={styles.timeline}><ol>
         {steps.map((s,i)=><li key={s.id}>
-          <a href={"#"+s.id}><small>{s.badge}</small><strong>{s.title}</strong><span>{s.duration}</span></a>
+          <a href={"#"+s.id}><small>{s.badge}</small><strong>{s.title}<em>{s.scope}</em></strong><span>{s.duration}</span></a>
           {i<steps.length-1 && <svg aria-hidden="true" viewBox="0 0 24 14"><path d="M1 5h13V1l9 6-9 6V9H1z" fill="#e2c15a" stroke="#846523"/></svg>}
         </li>)}
       </ol></nav>
       <div className={styles.cards}>
         {steps.map(s=><section key={s.id} id={s.id} tabIndex={-1} aria-labelledby={s.id+"-title"} className={styles.card}>
           <AtlasCorners kind="plate" />
-          <header><b>{s.badge}</b><h2 id={s.id+"-title"}>{s.title}</h2><span>{s.duration}</span></header>
+          <header id={s.id === "essay" ? "written" : undefined}><b>{s.badge}</b><h2 id={s.id+"-title"}>{s.title}<em>{s.scope}</em></h2><span>目安：{s.duration}</span></header>
           <div className={styles.body}>
             <h3>勉強の進め方・手順</h3>
             <ol>{s.tasks.map(task=><li key={task}>{task}</li>)}</ol>
@@ -51,7 +52,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         <AtlasCorners kind="plate" />
         <header>
           <h2 id="answer-reviews">復元論文・過去問レビュー</h2>
-          <p>実際の答案構成・課題抽出・リスク整理の書き方を、年度・科目別の復元論文とレビューで学べます。</p>
+          <p>実際の受験答案から再現した復元論文とレビュー（トータルA判定：必須A／選択ⅡB・A／選択ⅢA）です。まずは自分で骨子を書いてから見比べてみてください。</p>
         </header>
         {reviews.map(group => <div className={styles.reviewGroup} key={group.label}>
           <h3>{group.label}</h3>

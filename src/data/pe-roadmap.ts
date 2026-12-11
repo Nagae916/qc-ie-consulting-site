@@ -1,26 +1,42 @@
 export const peSteps = [
   {
-    id:"foundation", badge:"STEP 1", title:"土台固め", duration:"1〜2ヶ月",
-    tasks:["試験区分（一次・二次筆記・口頭）と出題範囲の全体像を把握する","7領域の基本用語・経営工学の枠組みをマップで整理する","過去問を3〜5年分眺め、頻出テーマと出題傾向をつかむ"],
-    terms:[["term-019","MRP"],["term-045","標準化"],["term-099","線形計画法"],["term-052","QC七つ道具"]],
+    id:"foundation", badge:"STEP 1", title:"基礎固め", scope:"（一次試験対策）", duration:"2〜3ヶ月",
+    tasks:[
+      "まず過去問を解き、出題分野と傾向をつかむ（※理系全般の「基礎科目」は本サイト対象外のため、公式過去問・市販テキスト等で各自対策する）",
+      "自分に合ったテキストを1冊決め、学びや気づきを書き溜めて知識を一元化する",
+      "適性科目（技術者倫理）と専門科目（経営工学）の不明用語を、TORINOMEの図解・キーワード解説で確実に潰す"
+    ],
+    terms:[["term-097","技術者倫理"],["term-019","MRP"],["term-045","標準化"],["term-052","QC七つ道具"]],
     guides:["engineer/first-exam-roadmap"], journeys:["d2-2"]
   },
   {
-    id:"written", badge:"STEP 2", title:"必須・選択Ⅱ対策", duration:"2〜4ヶ月",
-    tasks:["選択科目（生産・物流／サービスマネジメント等）の頻出論点を整理する","課題抽出・解決策・リスク管理の「記述の型（骨子）」を作る","過去問の復元答案レビューを参考に、答案構成を繰り返し練習する"],
-    terms:[["term-074","FMEA"],["term-020","SCM"],["term-077","VE/VA"],["term-064","KPI"]],
-    guides:["engineer/answer-structure-guide","engineer/2026-ii-2-2-answer-review"], journeys:["d3-2"]
+    id:"experience", badge:"STEP 2", title:"業務の棚卸し", scope:"（申込書・経歴整理）", duration:"約1ヶ月",
+    tasks:[
+      "一次試験が終わったら早めに着手し、受験申込書の様式に沿ってこれまでの実務をコンパクトに書き出す",
+      "社内外の利害関係者との調整やリーダーシップなど、技術士コンピテンシーを体現した経験を中心に整理する",
+      "書き出した業務経験を、二次筆記の具体例や口頭試験の土台として使えるよう手元に残しておく"
+    ],
+    terms:[["hoshin-kanri","方針管理"],["term-064","KPI"],["term-020","SCM"],["term-067","CSR"]],
+    guides:["engineer/how-to-study"], journeys:["d4-4"]
   },
   {
-    id:"essay", badge:"STEP 3", title:"選択Ⅲ・論文演習", duration:"2〜3ヶ月",
-    tasks:["現場課題を品質・コスト・納期・安全・環境など多角的に分析する","解決策のトレードオフとリスク対策まで一貫した論文構成を鍛える","制限時間内に実戦形式で書き切る演習を積む"],
-    terms:[["term-087","BCP"],["hoshin-kanri","方針管理"],["term-055","実験計画法"],["customer-value","顧客価値"]],
-    guides:["engineer/practice","engineer/2026-iii-1-answer-review"], journeys:[]
+    id:"essay", badge:"STEP 3", title:"論述対策", scope:"（二次筆記試験：必須Ⅰ・選択Ⅱ・Ⅲ）", duration:"約8ヶ月",
+    tasks:[
+      "用語理解と結びつけやすい選択Ⅱ-1・Ⅱ-2から着手し、専門用語を実務の課題・解決策・メリデメと紐づけて整理する（※用語の羅列ではなく筋の通った論述を意識する）",
+      "テーマが広い必須Ⅰ・選択Ⅲへ進み、課題抽出→解決策→リスク・波及効果の骨子を作って制限時間内で書き切る演習を積む",
+      "自分で骨子や答案を書いたあとに、下部の復元論文レビューと見比べて構成の甘さや論点の抜けを修正する"
+    ],
+    terms:[["term-074","FMEA"],["term-077","VE/VA"],["term-087","BCP"],["term-055","実験計画法"]],
+    guides:["engineer/answer-structure-guide","engineer/practice","engineer/2026-ii-2-2-answer-review"], journeys:["d3-2"]
   },
   {
-    id:"interview", badge:"GOAL", title:"口頭試問対策", duration:"1〜2ヶ月",
-    tasks:["業務経歴票と詳細業務を「技術士コンピテンシー」視点で深掘りする","想定問答集を作成し、結論ファーストで簡潔に話す練習をする","技術者倫理・継続研さん・ガバナンスの基本観点を最終確認する"],
-    terms:[["term-097","技術者倫理"],["term-067","CSR"],["term-039","ガバナンス"]],
+    id:"interview", badge:"STEP 4", title:"口頭試験対策", scope:"", duration:"1〜2ヶ月",
+    tasks:[
+      "二次筆記試験が終わったら、記憶が鮮明なうちに必ず「復元論文」を作成して残しておく（最優先）",
+      "筆記合格発表を受けたら、技術士コンピテンシーと技術者倫理を再確認し、自身の業務経歴を簡潔に語れるよう整理する",
+      "対策講座や模擬面接を必ず受け、第三者からのフィードバックで受け答えの抜け漏れを仕上げる"
+    ],
+    terms:[["term-097","技術者倫理"],["term-039","ガバナンス"],["term-067","CSR"]],
     guides:[], journeys:["d7-4","d4-5"]
   }
 ] as const;

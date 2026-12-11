@@ -49,7 +49,8 @@ async function verify(){
     const hubDoc=await document('/roadmaps');
     const pe = await document('/roadmaps/pe-ie');
     assert.equal(elements(hubDoc,'a').filter(a=>a.href==='/roadmaps/pe-ie').length,2);
-    for(const id of ['foundation','written','essay','interview']){
+    assert.ok(hasId(pe,'written'),'preserve previous written-exam anchor');
+    for(const id of ['foundation','experience','essay','interview']){
       assert.ok(hasId(pe,id) && elements(pe,'a').some(a=>a.href==='#'+id),'PE timeline '+id);
     }
     assert.deepEqual(hub.axes.map(a=>a.certId),['pe-ie','qc-kentei','toukei-2','biz-career-production']);
