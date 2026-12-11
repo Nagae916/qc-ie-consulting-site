@@ -3,15 +3,16 @@ import Link from "next/link";
 import { RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { buildPeRoadmap } from "@/lib/roadmap-hub";
+import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
 import hub from "./Roadmaps.module.css";
 import styles from "./PeRoadmap.module.css";
 
-export const getStaticProps: GetStaticProps<{steps:ReturnType<typeof buildPeRoadmap>}> = async () => ({
-  props:{steps:buildPeRoadmap()}
+export const getStaticProps: GetStaticProps<{steps:ReturnType<typeof buildPeRoadmap>; reviews:ReturnType<typeof buildPeAnswerReviews>}> = async () => ({
+  props:{steps:buildPeRoadmap(), reviews:buildPeAnswerReviews()}
 });
 
 const title = "技術士（経営工学部門）合格ロードマップ";
-export default function PeRoadmap({steps}:InferGetStaticPropsType<typeof getStaticProps>) {
+export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
     <SiteMeta title={title} path="/roadmaps/pe-ie" description="一次試験の土台固めから二次筆記・口頭試問まで、4段階の学習手順と重要用語、過去問演習をたどります。" />
     <main id="main-content" className={hub.page}>
@@ -40,6 +41,22 @@ export default function PeRoadmap({steps}:InferGetStaticPropsType<typeof getStat
           </div>
         </section>)}
       </div>
+      <section className={styles.reviews} aria-labelledby="answer-reviews">
+        <header>
+          <h2 id="answer-reviews">復元論文・過去問レビュー</h2>
+          <p>実際の答案構成・課題抽出・リスク整理の書き方を、年度・科目別の復元論文とレビューで学べます。</p>
+        </header>
+        {reviews.map(group => <div className={styles.reviewGroup} key={group.label}>
+          <h3>{group.label}</h3>
+          {group.articles.length ? <ul>{group.articles.map(article =>
+            <li key={article.href}><Link href={article.href}>{article.title}</Link></li>
+          )}</ul> : <small>順次追加予定</small>}
+        </div>)}
+        <nav aria-label="技術士の演習とガイド" className={styles.reviewNav}>
+          <Link href="/guides/engineer/practice">技術士の過去問演習へ</Link>
+          <Link href="/guides/engineer">技術士ガイド一覧へ</Link>
+        </nav>
+      </section>
       <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
     </main>
   </>;
