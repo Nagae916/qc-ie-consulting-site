@@ -1,14 +1,14 @@
 .intro {text-align:center;}
 .intro h1 {font-family:var(--guide-serif);text-wrap:balance;}
 .pills {display:flex;flex-wrap:wrap;gap:.4rem;}
-.schedule {display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem 1.1rem;padding:.55rem 0;border-block:1px solid #baaa86;font-size:.85rem;}
+.schedule {display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.25rem 1.1rem;padding:.55rem 0;border-block:1px solid #baaa86;font-size:.85rem;}
 .schedule h2 {font:700 1rem/1.5 var(--guide-serif);}
 .schedule h2 span {display:inline-block;font-size:.83rem;}
 .schedule ol {display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .45rem;}
 .schedule li {white-space:nowrap;}
 .schedule li:not(:last-child)::after {content:"→";margin-left:.45rem;color:#806631;}
-.schedule p,.schedule > a {flex-basis:100%;font-size:.8rem;}
-.schedule p {color:#65543d;}.schedule > a {color:#3e5545;flex-basis:auto;margin-right:auto;}
+.schedule > a {grid-column:1/-1;justify-self:start;font-size:.8rem;color:#3e5545;}
+@media(max-width:1023px){.schedule {grid-template-columns:1fr;}}
 
 .return {background:#1c3b2b;color:#f6e6a8;border:3px double #d9b452;padding:.18rem .65rem;font-size:.88rem;font-weight:700;}
 .timeline ol,.cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;}
@@ -40,9 +40,11 @@
 .body h3 {border-bottom:1px solid rgba(108,86,64,.3);padding-bottom:.18rem;font-size:.94rem;font-weight:750;margin:.85rem 0 .25rem;}
 .body ol {list-style:none;counter-reset:task;}
 .body ol li {counter-increment:task;display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.5rem;align-items:baseline;padding:.38rem 0;}
+.body ol strong {display:block;font-weight:700;color:#1c3b2b;}
+.body ol p {margin:.15rem 0 0;color:#4a3f32;line-height:1.65;}
 .body ol li + li {border-top:1px dashed rgba(140,115,82,.35);}
-.body ol li::before {content:counter(task,decimal-leading-zero);text-align:center;border:1px solid #ad9051;border-radius:4px;background:#f6edd6;color:#58452a;font-size:.84rem;line-height:1.55;}
-.timeline small,.timeline span,.card header b,.card header span,.body ol li::before,.schedule h2 span,.schedule ol,.schedule p a {
+.body ol li::before {content:counter(task,decimal-leading-zero);text-align:center;border:1px solid rgba(108,86,64,.32);border-radius:4px;background:rgba(108,86,64,.10);color:#5a4935;font-size:.84rem;line-height:1.55;}
+.timeline small,.timeline span,.card header b,.card header span,.body ol li::before,.schedule h2 span,.schedule ol {
  font-family:system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums;font-weight:650;
 }
 .pills a {display:block;padding:.1rem .6rem;border:1px solid #b59862;border-radius:999px;background:#efe4c8;font-size:.9rem;text-decoration:none;}
@@ -64,6 +66,7 @@ a.return {display:table;margin:1.5rem auto 0;padding:.5rem .85rem;text-decoratio
 @media(prefers-reduced-motion:no-preference){:global(html):has(.timeline){scroll-behavior:smooth;}}
 @media(max-width:767px){
  .intro {text-align:left;}
+ .timeline em,.card h2 em {display:inline-block;}
  .cards,.timeline ol {grid-template-columns:minmax(0,1fr);}
  .timeline ol {gap:1rem;}.timeline a {grid-template: auto / 3.6rem minmax(0,1fr) auto;justify-items:start;text-align:left;padding:.5rem .75rem;}
  .timeline svg {width:1rem;top:100%;right:50%;transform:translate(50%,.18rem) rotate(90deg);}

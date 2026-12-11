@@ -25,8 +25,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
       <section className={styles.schedule} aria-labelledby="exam-schedule">
         <h2 id="exam-schedule">試験スケジュール例<span>（通算目安：約1年半〜2年・年1回）</span></h2>
         <ol aria-label="受験スケジュール">{["11月 一次試験","翌年4月 二次申込","7月 二次筆記（直後に復元論文）","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
-        <p>※一次試験合格済み・JABEE修了の方は <a href="#experience">STEP 2</a> から始められます。</p>
-        <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">公式の試験案内・最新日程はこちら（日本技術士会） ↗</a>
+        <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">▶ 公式の試験案内・最新日程はこちら（日本技術士会）</a>
       </section>
       <nav aria-label="学習ステップ" className={styles.timeline}><ol>
         {steps.map((s,i)=><li key={s.id}>
@@ -39,8 +38,10 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
           <AtlasCorners kind="plate" />
           <header id={s.id === "essay" ? "written" : undefined}><b>{s.badge}</b><h2 id={s.id+"-title"}>{s.title}<em>{s.scope}</em></h2><span>目安：{s.duration}</span></header>
           <div className={styles.body}>
-            <h3>勉強の進め方・手順</h3>
-            <ol>{s.tasks.map(task=><li key={task}>{task}</li>)}</ol>
+            <h3>学習の進め方</h3>
+            <ol>{s.tasks.map(({ heading, detail }) =>
+              <li key={heading}><div><strong>{heading}</strong><p>{detail}</p></div></li>
+            )}</ol>
             <h3>重要キーワード</h3>
             <ul className={styles.pills}>{s.terms.map(t=><li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}</ul>
             <h3>関連する道のり・ガイド</h3>
