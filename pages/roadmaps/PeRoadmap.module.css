@@ -5,9 +5,13 @@
 .schedule h2 {font:700 1rem/1.5 var(--guide-serif);}
 .schedule h2 span {display:inline-block;font-size:.83rem;}
 .schedule p {color:#5a4935;}
-.sessions > span {display:inline-block;}
+.sessions > span {display:inline-block;white-space:nowrap;}
 .sessions i {font-style:normal;}
-.phrase {display:inline-block;max-width:100%;}
+.phrase {display:inline-block;white-space:nowrap;}
+.theme {display:inline-block;max-width:100%;}
+.timeline[data-compact] strong,.cards[data-compact] :is(h2,.body ol strong) {word-break:auto-phrase;text-wrap:balance;}
+.cards[data-compact] h2 {font-size:1.125rem;line-height:1.5;}
+@media(max-width:359px){.phrase,.sessions > span {max-width:100%;white-space:normal;}}
 .schedule li {display:inline-block;margin-right:.45rem;white-space:nowrap;}
 .schedule li:not(:last-child)::after {content:"→";margin-left:.45rem;color:#806631;}
 .schedule > a {display:table;margin-top:.25rem;font-size:.8rem;color:#3e5545;}
@@ -21,7 +25,7 @@
 .timeline small {color:#5a4935;white-space:nowrap;font-size:.8rem;}
 .timeline[data-compact] a {grid-template-rows:auto 1fr;padding:.55rem .75rem;}
 @media(min-width:768px){.timeline[data-compact] li:nth-child(2):nth-last-child(3) svg {display:none;}}
-.timeline span,.card header span {font-size:.85rem;}
+.timeline a > span,.card header > span {font-size:.85rem;}
 .timeline svg {position:absolute;width:1.4rem;right:-1.45rem;top:50%;transform:translateY(-50%);}
 .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
 .card,.reviews {
@@ -38,7 +42,7 @@
 .timeline em:empty,.card h2 em:empty {display:none;}
 .card header[id] {scroll-margin-top:6rem;}
 .card h2 {font-weight:750;font-size:1.22rem;}
-.card header span {margin-left:auto;font-weight:700;}
+.card header > span {margin-left:auto;font-weight:700;}
 .body {padding:0 1rem 1rem;}
 .body h3::before {content:"";display:inline-block;width:.4rem;height:.4rem;margin:0 .5rem .12rem .1rem;background:#b69237;transform:rotate(45deg);}
 .body h3 {border-bottom:1px solid rgba(108,86,64,.3);padding-bottom:.18rem;font-size:.94rem;font-weight:750;margin:.85rem 0 .25rem;}
@@ -48,7 +52,7 @@
 .body ol p {margin:.15rem 0 0;color:#4a3f32;line-height:1.65;}
 .body ol li + li {border-top:1px dashed rgba(140,115,82,.35);}
 .body ol li::marker {color:#5a4935;}
-.timeline small,.timeline span,.card header b,.card header span,.body ol li::marker,.schedule h2 span,.schedule ol,.schedule p {
+.timeline small,.timeline a > span,.card header b,.card header > span,.body ol li::marker,.schedule h2 span,.schedule ol,.schedule p {
  font-family:system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums;font-weight:650;
 }
 .pills a {display:block;padding:.1rem .6rem;border:1px solid #b59862;border-radius:999px;background:#efe4c8;font-size:.9rem;text-decoration:none;}
@@ -68,16 +72,20 @@
 @media(max-width:599px){.reviewGroup {grid-template-columns:1fr;gap:0;}}
 a.return {display:table;margin:1.5rem auto 0;padding:.5rem .85rem;text-decoration:none;}
 @media(prefers-reduced-motion:no-preference){:global(html):has(.timeline){scroll-behavior:smooth;}}
+@media(min-width:768px) and (max-width:1100px){
+ .cards[data-compact] .card header {grid-template-columns:auto minmax(0,1fr);}
+ .cards[data-compact] .card header > span {grid-column:2;margin-left:0;}
+}
 @media(max-width:767px){
  .intro {text-align:left;}
  .timeline em,.card h2 em {display:inline-block;}
  .cards,.timeline ol {grid-template-columns:minmax(0,1fr);}
  .timeline ol {gap:1rem;}.timeline a {grid-template: auto / 3.6rem minmax(0,1fr) auto;justify-items:start;text-align:left;padding:.5rem .75rem;}
  .timeline[data-compact] a {grid-template:auto / max-content minmax(0,1fr);gap:.75rem;min-height:44px;}
- .timeline[data-compact] strong,.sessions ~ p,.sessions ~ a {word-break:auto-phrase;text-wrap:balance;}
+ .sessions ~ p,.sessions ~ a {word-break:auto-phrase;text-wrap:balance;}
  .sessions > span {display:block;}
  .sessions i {display:none;}
  .timeline svg {width:1rem;top:100%;right:50%;transform:translate(50%,.18rem) rotate(90deg);}
  .card header {grid-template-columns:auto minmax(0,1fr);row-gap:.15rem;}
- .card header span {grid-column:2;margin-left:0;}
+ .card header > span {grid-column:2;margin-left:0;}
 }

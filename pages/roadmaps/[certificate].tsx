@@ -19,7 +19,8 @@ export const getStaticProps: GetStaticProps<ReturnType<typeof buildCertificateRo
 };
 
 function SchedulePhrase({text}:{text:string}) {
-  return <>{text.split(/(?=（)/u).map(part => <span className={styles.phrase} key={part}>{part}</span>)}</>;
+  return <>{text.split(/(?<=／ )|(?=（)|(?<=目安学習期間：)/u).map(part =>
+    <span className={styles.phrase} key={part}>{part}</span>)}</>;
 }
 
 export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof getStaticProps>) {
@@ -36,8 +37,8 @@ export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof get
         <h2 id="exam-schedule">{p.schedule}</h2>
         {Array.isArray(p.dates) ? <p className={styles.sessions}>{p.dates.map((date,i) =>
           <span key={date}>{i > 0 && <i> ／ </i>}{date}</span>
-        )}</p> : <p>{p.dates}</p>}
-        {"eligibility" in p && <p>{p.eligibility}</p>}
+        )}</p> : <p><SchedulePhrase text={p.dates} /></p>}
+        {"eligibility" in p && <p><SchedulePhrase text={p.eligibility} /></p>}
         <p><SchedulePhrase text={p.estimate} /></p>
         <a href={p.officialUrl} target="_blank" rel="noopener noreferrer"><SchedulePhrase text={p.officialLabel} /></a>
       </section>
