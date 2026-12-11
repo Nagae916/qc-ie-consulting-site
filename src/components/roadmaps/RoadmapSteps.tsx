@@ -10,11 +10,11 @@ type Step = {
   terms:readonly Reference[]; links:readonly Reference[];
 };
 
-export function RoadmapSteps({steps}:{steps:readonly Step[]}) {
+export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step[]; compactTimeline?:boolean}) {
   return <>
-      <nav aria-label="学習ステップ" className={styles.timeline} style={{"--step-count":steps.length} as CSSProperties}><ol>
+      <nav aria-label="学習ステップ" className={styles.timeline} data-compact={compactTimeline || undefined} style={{"--step-count":compactTimeline && steps.length === 4 ? 2 : steps.length} as CSSProperties}><ol>
         {steps.map((s,i)=><li key={s.id}>
-          <a href={"#"+s.id}><small>{s.badge}</small><strong>{s.title}<em>{s.scope}</em></strong><span>{s.duration}</span></a>
+          <a href={"#"+s.id}><small>{s.badge}</small><strong>{s.title}<em>{s.scope}</em></strong>{!compactTimeline && <span>{s.duration}</span>}</a>
           {i<steps.length-1 && <svg aria-hidden="true" viewBox="0 0 24 14"><path d="M1 5h13V1l9 6-9 6V9H1z" fill="#e2c15a" stroke="#846523"/></svg>}
         </li>)}
       </ol></nav>

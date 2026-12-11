@@ -68,6 +68,15 @@ async function verify(){
     for (const slug of ['pe-ie','qc','statistics','production']) {
       const route='/roadmaps/'+slug;
       assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,2,'hub links '+route);
+      if (slug !== 'pe-ie') {
+        const detail = await document(route);
+        const anchors = elements(detail,'a').filter(a => /^#step-\d+$/.test(a.href));
+        assert.equal(anchors.length,slug === 'production' ? 4 : 3,route);
+        anchors.forEach((a,i) => {
+          assert.equal(a.href,'#step-'+(i+1));
+          assert.ok(hasId(detail,a.href.slice(1)),route+a.href);
+        });
+      }
     }
     assert.ok(hasId(pe,'written'),'preserve previous written-exam anchor');
     for(const id of ['foundation','experience','essay','interview']){

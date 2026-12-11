@@ -18,6 +18,10 @@ export const getStaticProps: GetStaticProps<ReturnType<typeof buildCertificateRo
   return {props:buildCertificateRoadmap(slug as CertificateSlug)};
 };
 
+function SchedulePhrase({text}:{text:string}) {
+  return <>{text.split(/(?=（)/u).map(part => <span className={styles.phrase} key={part}>{part}</span>)}</>;
+}
+
 export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
     <SiteMeta title={p.title} path={"/roadmaps/"+p.slug} description={p.ai} />
@@ -30,10 +34,14 @@ export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof get
       ]} />
       <section className={styles.schedule} aria-labelledby="exam-schedule">
         <h2 id="exam-schedule">{p.schedule}</h2>
-        <p>{p.dates}</p><p>{p.estimate}</p>
-        <a href={p.officialUrl} target="_blank" rel="noopener noreferrer">{p.officialLabel}</a>
+        {Array.isArray(p.dates) ? <p className={styles.sessions}>{p.dates.map((date,i) =>
+          <span key={date}>{i > 0 && <i> ／ </i>}{date}</span>
+        )}</p> : <p>{p.dates}</p>}
+        {"eligibility" in p && <p>{p.eligibility}</p>}
+        <p><SchedulePhrase text={p.estimate} /></p>
+        <a href={p.officialUrl} target="_blank" rel="noopener noreferrer"><SchedulePhrase text={p.officialLabel} /></a>
       </section>
-      <RoadmapSteps steps={p.steps} />
+      <RoadmapSteps steps={p.steps} compactTimeline />
       <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
     </main>
   </>;

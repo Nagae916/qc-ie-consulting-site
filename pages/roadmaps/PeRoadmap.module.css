@@ -5,6 +5,9 @@
 .schedule h2 {font:700 1rem/1.5 var(--guide-serif);}
 .schedule h2 span {display:inline-block;font-size:.83rem;}
 .schedule p {color:#5a4935;}
+.sessions > span {display:inline-block;}
+.sessions i {font-style:normal;}
+.phrase {display:inline-block;max-width:100%;}
 .schedule li {display:inline-block;margin-right:.45rem;white-space:nowrap;}
 .schedule li:not(:last-child)::after {content:"→";margin-left:.45rem;color:#806631;}
 .schedule > a {display:table;margin-top:.25rem;font-size:.8rem;color:#3e5545;}
@@ -16,6 +19,8 @@
 .timeline a {display:grid;place-items:center;grid-template-rows:auto 1fr auto;text-align:center;padding:.5rem .25rem;line-height:1.45;text-decoration:none;border-block:3px double #ae8f45;background:linear-gradient(110deg,#e9dbb6,#fcf8ec 30%,#f1e6cb);}
 .timeline a:is(:hover,:focus-visible) strong,.return:hover {text-decoration:underline;}
 .timeline small {color:#5a4935;white-space:nowrap;font-size:.8rem;}
+.timeline[data-compact] a {grid-template-rows:auto 1fr;padding:.55rem .75rem;}
+@media(min-width:768px){.timeline[data-compact] li:nth-child(2):nth-last-child(3) svg {display:none;}}
 .timeline span,.card header span {font-size:.85rem;}
 .timeline svg {position:absolute;width:1.4rem;right:-1.45rem;top:50%;transform:translateY(-50%);}
 .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
@@ -68,6 +73,10 @@ a.return {display:table;margin:1.5rem auto 0;padding:.5rem .85rem;text-decoratio
  .timeline em,.card h2 em {display:inline-block;}
  .cards,.timeline ol {grid-template-columns:minmax(0,1fr);}
  .timeline ol {gap:1rem;}.timeline a {grid-template: auto / 3.6rem minmax(0,1fr) auto;justify-items:start;text-align:left;padding:.5rem .75rem;}
+ .timeline[data-compact] a {grid-template:auto / max-content minmax(0,1fr);gap:.75rem;min-height:44px;}
+ .timeline[data-compact] strong,.sessions ~ p,.sessions ~ a {word-break:auto-phrase;text-wrap:balance;}
+ .sessions > span {display:block;}
+ .sessions i {display:none;}
  .timeline svg {width:1rem;top:100%;right:50%;transform:translate(50%,.18rem) rotate(90deg);}
  .card header {grid-template-columns:auto minmax(0,1fr);row-gap:.15rem;}
  .card header span {grid-column:2;margin-left:0;}
