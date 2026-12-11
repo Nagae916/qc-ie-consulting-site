@@ -42,7 +42,7 @@ export function JourneyStage({stages, current, route, costume}: {
       </svg>
       <ol className={s.stages}>{stages.map((stage,i) => {
         const p = points[i]!;
-        return <li key={i} style={{"--x": p.x / 10 + "%", "--y": p.y / height * 100 + "%"} as CSSProperties}>
+        return <li key={i} style={{"--row": Math.floor(i / 2) + 1, "--x": p.x / 10 + "%", "--y": p.y / height * 100 + "%"} as CSSProperties}>
           <Link shallow scroll={false} href={route + "?step=" + (i + 1)} aria-current={i === current ? "step" : undefined}>
             <span className={s.node}>{i + 1}</span><span className={s.label}>{stage.label}</span>
             {i === current && <Image className={s.marker} src={`/images/cast/domains/kyu_domain_${costume}.png`} alt="" width={48} height={48} unoptimized/>}

@@ -47,9 +47,11 @@ async function verify(){
       const stages=[...q.steps,...q.skills.filter(s=>s.href && !q.steps.some(t=>t.href===s.href))];
       const links=elements(doc,'a');
       assert.ok(hasId(doc,'map-title') && hasId(doc,'stage-title'),url);
-      assert.equal(links.filter(a=>a['aria-current']==='step').length,1,url);
+      assert.ok(hasId(doc,'flow-title'),url);
+      assert.deepEqual(links.filter(a=>a['aria-current']==='step').map(a=>a.href),Array(2).fill(url+'?step=1'),url);
       for (const [i,stage] of stages.entries()) {
-        assert.ok(links.some(a=>a.href===url+'?step='+(i+1)),url+' stage '+(i+1));
+        assert.ok(links.filter(a=>a.href===url+'?step='+(i+1)).length>=2,url+' stage '+(i+1));
+        if (stage.href) assert.ok(links.some(a=>a['aria-label']===stage.label+'を学ぶ' && new URL(a.href,base).href===new URL(stage.href,base).href),stage.href);
         for (const term of [stage,...(stage.terms ?? [])]) {
           if (!term.href) continue;
           const dest=new URL(term.href,base), target=await document(dest.pathname);

@@ -23,7 +23,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
       </header>
       <RoadmapDialogue management />
       <section className={styles.schedule} aria-labelledby="exam-schedule">
-        <h2 id="exam-schedule">試験スケジュール例<span>（年1回）：</span></h2>
+        <h2 id="exam-schedule">試験スケジュール例<span>（年1回）</span></h2>
         <ol aria-label="受験スケジュール">{["11月 一次試験","翌年4月 二次申込","7月 二次筆記（直後に復元論文）","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
         <p>通算学習期間の目安：約1年半〜2年</p>
         <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">▶ 公式の試験案内・最新日程はこちら（日本技術士会）</a>

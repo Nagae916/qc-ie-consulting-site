@@ -41,6 +41,19 @@ export function JourneyMap({ map }: { map: MapData }) {
         {current + 1 < count && <Link shallow scroll={false} href={route + "?step=" + (current + 2)}>次のステージへ →</Link>}
       </div>
     </section>
+    <section className={s.flow} aria-labelledby="flow-title">
+      <h2 id="flow-title">この道のりの流れ<small>（全{count}ステージ）</small></h2>
+      <ol>{map.stages.map((stage, i) =>
+        <li key={i} className={i === current ? s.selectedRow : undefined}>
+          <Link className={s.selectRow} shallow scroll={false} href={route + "?step=" + (i + 1)}
+            aria-current={i === current ? "step" : undefined} aria-label={`ステージ${i + 1}「${stage.label}」を選ぶ`}>
+            <span className={s.ordinal}>{i + 1}.</span><strong>{stage.label}</strong>
+          </Link>
+          <p>{stage.description}</p>
+          {stage.href ? <Link className={s.lesson} href={stage.href} aria-label={stage.label + "を学ぶ"}>学ぶ →</Link> : <span className={s.soon}>準備中</span>}
+        </li>
+      )}</ol>
+    </section>
     <nav className={s.back} aria-label="関連する学習入口">
       <Link href={map.listHref}>この領域のキーワード一覧へ</Link><Link href="/roadmaps">資格ロードマップへ戻る</Link>
     </nav>

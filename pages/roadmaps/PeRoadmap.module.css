@@ -2,10 +2,9 @@
 .intro h1 {font-family:var(--guide-serif);text-wrap:balance;}
 .pills {display:flex;flex-wrap:wrap;gap:.4rem;}
 .schedule {line-height:1.8;padding:.55rem 0;border-block:1px solid #baaa86;font-size:.85rem;}
-.schedule h2 {display:inline;font:700 1rem/1.5 var(--guide-serif);}
+.schedule h2 {font:700 1rem/1.5 var(--guide-serif);}
 .schedule h2 span {display:inline-block;font-size:.83rem;}
-.schedule ol {display:inline;}
-.schedule p {display:inline-block;color:#5a4935;}
+.schedule p {color:#5a4935;}
 .schedule li {display:inline-block;margin-right:.45rem;white-space:nowrap;}
 .schedule li:not(:last-child)::after {content:"→";margin-left:.45rem;color:#806631;}
 .schedule > a {display:table;margin-top:.25rem;font-size:.8rem;color:#3e5545;}
