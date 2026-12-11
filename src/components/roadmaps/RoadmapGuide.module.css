@@ -1,4 +1,4 @@
-a.action {display:inline-block;margin:.55rem .75rem .65rem;padding:.45rem .8rem;border:3px double #e2c15a;background:#1c3b2b;color:#fcf9f0;text-decoration:none;font-weight:700;font-size:.9rem;}
+a.action {display:inline-block;margin:.55rem .75rem .65rem;padding:.45rem .8rem;border:3px double #e2c15a;background:var(--atlas-metal);color:#fcf9f0;text-decoration:none;font-weight:700;font-size:.9rem;}
 a.action:hover {color:#f6e6a8;text-decoration:underline;}
 .dialogue {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:.75rem;margin:1rem 0;}
 .turn {display:flex;align-items:center;gap:.65rem;}

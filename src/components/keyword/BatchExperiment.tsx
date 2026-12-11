@@ -36,11 +36,11 @@ function demand(v:number){
   const sd=Math.sqrt(values.reduce((a,b)=>a+(b-avg)**2,0)/values.length),cv=sd/avg;
   const y=(n:number)=>107-n*.46;
   return {input:"月間需要の最大偏差",inputValue:v.toFixed(1)+" 個",output:"変動係数・ランク",outputValue:cv.toFixed(3)+" / "+(cv<.25?"X":cv<.5?"Y":"Z"),
-    graph:<svg viewBox="0 0 320 141" role="img" aria-label="6か月の需要と平均100個の基準線">
+    graph:<svg viewBox="0 0 320 141" role="img" aria-label="6ヶ月の需要と平均100個の基準線">
       <path d={`M14 ${y(avg)}h290`} stroke={warm} strokeDasharray="5 3"/>
       <polyline points={values.map((n,i)=>(14+58*i)+","+y(n)).join(" ")} fill="none" stroke={ink} strokeWidth="2"/>
       {values.map((n,i)=><circle key={i} cx={14+58*i} cy={y(n)} r="2.5" fill={ink}/>)}<Point x={304} y={y(values[5]!)}/>
-      <text x="14" y="126">1か月目</text><text x="115" y="126">破線：平均100個</text><text x="305" y="126" textAnchor="end">6か月目</text>
+      <text x="14" y="126">1ヶ月目</text><text x="115" y="126">破線：平均100個</text><text x="305" y="126" textAnchor="end">6ヶ月目</text>
     </svg>};
 }
 function center(v:number){

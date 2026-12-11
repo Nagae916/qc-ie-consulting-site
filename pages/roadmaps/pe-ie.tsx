@@ -1,3 +1,4 @@
+import { AtlasCorners } from "@/components/site/AtlasCorners";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
@@ -19,7 +20,11 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
       <nav aria-label="パンくず" className={hub.crumb}><Link href="/">トップ</Link> / <Link href="/roadmaps">資格ロードマップ</Link> / 技術士（経営工学部門）</nav>
       <header className={styles.intro}>
         <h1>{title}</h1>
-        <ul><li>目安学習期間：6〜12か月</li><li>試験の流れ：一次 → 二次筆記 → 口頭試問</li><li>位置づけ：総合・最上位</li></ul>
+        <div className={styles.schedule}>
+          <div><strong>通算目安：約1年半〜2年（年1回）</strong><small>二次試験の受験資格を満たす場合の例</small></div>
+          <ol aria-label="受験スケジュール">{["11月 一次試験","翌年7月 二次筆記","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
+          <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">公式の試験案内・最新日程（日本技術士会） ↗</a>
+        </div>
       </header>
       <RoadmapDialogue management />
       <nav aria-label="学習ステップ" className={styles.timeline}><ol>
@@ -30,6 +35,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
       </ol></nav>
       <div className={styles.cards}>
         {steps.map(s=><section key={s.id} id={s.id} tabIndex={-1} aria-labelledby={s.id+"-title"} className={styles.card}>
+          <AtlasCorners kind="plate" />
           <header><b>{s.badge}</b><h2 id={s.id+"-title"}>{s.title}</h2><span>{s.duration}</span></header>
           <div className={styles.body}>
             <h3>勉強の進め方・手順</h3>
@@ -42,6 +48,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         </section>)}
       </div>
       <section className={styles.reviews} aria-labelledby="answer-reviews">
+        <AtlasCorners kind="plate" />
         <header>
           <h2 id="answer-reviews">復元論文・過去問レビュー</h2>
           <p>実際の答案構成・課題抽出・リスク整理の書き方を、年度・科目別の復元論文とレビューで学べます。</p>

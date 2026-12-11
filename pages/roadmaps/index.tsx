@@ -1,3 +1,4 @@
+import { AtlasCorners } from "@/components/site/AtlasCorners";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { SiteMeta } from "@/components/site/SiteMeta";
@@ -16,6 +17,7 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
     <div className={styles.map}>
       <ul className={styles.routes}>
         {routes.map(axis => <li key={axis.certId} className={styles.branch}>
+          <i className={styles.junction} aria-hidden="true" />
           <div className={styles.route}>
             <span className={styles.caption}>{axis.axis.replace(/軸$/, "ルート")}</span>
             <div className={styles.routeMain}>
@@ -27,6 +29,8 @@ function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
         </li>)}
       </ul>
       {goal && <div className={styles.goal}>
+        <AtlasCorners kind="plate" />
+        <svg className={styles.arrowhead} aria-hidden="true" viewBox="0 0 20 16"><path d="M1 1 18 8 1 15l5-7z" fill="#d6b457" stroke="#806432"/><path d="m6 8 10 0" stroke="#806432"/></svg>
         <span className={styles.goalBadge}>GOAL</span>
         <a className={styles.node} href={"#"+goal.certId}><span aria-hidden="true">▶</span> {goal.title}</a>
         <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>

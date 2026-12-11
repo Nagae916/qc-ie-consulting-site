@@ -6,6 +6,7 @@
 .corners {position:absolute;pointer-events:none;}
 .pageCorners {inset:4px;z-index:-1;--ornament:url("/images/ui/page-corner-arabesque.svg");--size:112px;}
 .mapCorners {inset:-8px;z-index:3;--ornament:url("/images/ui/map-corner-bracket.svg");--size:46px;}
+.plateCorners {inset:-1px;z-index:1;--ornament:url("/images/ui/map-corner-bracket.svg");--size:var(--plate-corner-size,22px);}
 .corners i {position:absolute;width:var(--size);height:var(--size);background:var(--ornament) center/contain no-repeat;}
 .corners i:first-child {top:0;left:0;}
 .corners i:nth-child(2) {top:0;right:0;transform:scaleX(-1);}
