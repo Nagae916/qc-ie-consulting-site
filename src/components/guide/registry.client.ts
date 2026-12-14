@@ -113,8 +113,8 @@ export const GUIDE_COMPONENTS = {
   // /src/components/guide/AvailabilitySimulator.tsx（default）
   AvailabilitySimulator: dynamic(() => asDefault(import('./AvailabilitySimulator')), { ssr: false }),
 
-  // /src/components/guide/OCSimulator.tsx（default）
-  OCSimulator: dynamic(() => asDefault(import('./OCSimulator')), { ssr: false }),
+  // Keep the controls in the initial HTML without bundling Chart.js into MDX.
+  OCSimulator: dynamic(() => import('./OCSimulator')),
 
   // /src/components/guide/ChiSquareGuide.tsx（default）
   ChiSquareGuide: dynamic(() => asDefault(import('./ChiSquareGuide')), { ssr: false }),
