@@ -205,7 +205,12 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   }
   if(p.simulator!==undefined) simulator(p.simulator,at+".simulator");
   if(p.dialogueLead!==undefined || !p.dialogue?.every(pair=>checkText(pair.perspective))) textValue(p.dialogueLead,at+".dialogueLead");
-  list(p.dialogue,2,2,at+".dialogue");
+  const exchanges = p.inventory?.kind === "eoq" ? 1 : 2;
+  list(p.dialogue,exchanges,exchanges,at+".dialogue");
+  if (exchanges === 1) {
+    textValue(p.dialogue[0].perspective, at+".dialogue.perspective");
+    texts(p.dialogue[0].points!,3,3,at+".dialogue.points");
+  }
   for(const pair of p.dialogue) {
     if(pair.perspective!==undefined) textValue(pair.perspective,at+".dialogue.perspective");
     shape(pair,"perspective cueQuestion aiAnswer answerLink questionFigure answerFigure points questionConclusion",at+".dialogue");
@@ -226,7 +231,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
       assert.match(href,/^\/guides\/(qc|engineer|stat)\/[a-z0-9-]+$/,at+".dialogue.answerLink.href");
     }
   }
-  texts(p.dialogue.map(pair=>pair.cueQuestion),2,2,at+".dialogue.cueQuestion");
+  texts(p.dialogue.map(pair=>pair.cueQuestion),exchanges,exchanges,at+".dialogue.cueQuestion");
   list(p.quizzes,2,2,at+".quizzes");
   p.quizzes.forEach((q,i)=>platformQuiz(q,at+".quizzes["+i+"]"));
   texts(p.quizzes.map(q=>q.question),2,2,at+".quizzes.question");

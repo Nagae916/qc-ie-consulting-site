@@ -263,7 +263,9 @@ export default function GuidePage({
   const notes = [...new Map([...(selectedTerm?.relatedNotes ?? []), ...(guideNotes ?? [])].map(note => [note.url, note])).values()];
   const noteSection = notes.length ? <RelatedNotes notes={notes} /> : null;
   const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
-  const crumbs = term ? [
+  const crumbs = term && lessonPage?.lesson.inventory?.kind === "eoq" ? [
+    ["トップ","/"],["02 生産・工場","/journeys/production#keywords"],[term.label,term.href]
+  ] : term ? [
     ["ホーム","/"],["用語索引",indexHref()],
     [termCategories[term.category],glossaryIndexHref({category:term.category})],[displayTerm(term.label),term.href]
   ] : null;

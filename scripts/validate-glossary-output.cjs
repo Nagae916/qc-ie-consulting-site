@@ -83,21 +83,36 @@ async function main() {
     }
     if(lesson?.atlas && term.href===pathname){
       const rendered=html.get(pathname);
-      assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
+      const eoq = pathname === '/guides/engineer/eoq';
+      if (eoq) {
+        assert.ok(rendered.includes('aria-label="用語のつながり"') && rendered.includes('次の関連クエスト'));
+        for (const {nodes} of lesson.atlas) for (const {href} of nodes) {
+          assert.ok(rendered.includes('href="'+href+'"'),id+': missing quest '+href);
+          assert.ok(props.get(pathname).lessonPage.questDomains[href].domainId);
+        }
+        for (const label of ['02 生産・工場','公式と定義','Q* = 1,000個','① 交点 各5.0万円','② 最小 10.0万円','QUEST CLEAR チャレンジ']) {
+          assert.ok(rendered.includes(label),id+': missing '+label);
+        }
+        assert.equal(lesson.dialogue.length,1);
+        assert.ok(!/ピヨ|キュ[？！]/.test(rendered));
+        assert.equal((rendered.match(/type="radio"/g)||[]).length,6);
+      } else assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
       for(const group of lesson.atlas) for(const node of group.nodes) {
         const known = catalogByTitle.get(node.label.replace(/（準備中）$/u,''));
         if(known) assert.equal(node.href,known,id+': unresolved existing term '+node.label);
         if(node.href) { checkHref(node.href); assert.ok(!node.label.includes('準備中'),id+': resolved station'); }
         else assert.ok(node.label.endsWith('（準備中）'),id+': pending station');
       }
-      if(pathname==='/guides/engineer/eoq') assert.ok(rendered.includes('<a href="/guides/engineer/safety-stock" aria-label="安全在庫">'));
+      if(eoq) assert.ok(rendered.includes('href="/guides/engineer/safety-stock"'));
       for(const row of lesson.comparison??[]) if(row[4]!==null) checkHref(row[4]);
       const samePlot = lesson.inventory?.kind==='eoq' || ['safety-stock','coefficient-of-variation','boxplot-five-number','safety-risk-assessment','histogram','pareto-chart'].includes(lesson.workbench);
       if(samePlot) assert.ok(!rendered.includes('/images/keyword/'+lesson.diagram.asset+'.svg'),id+': no duplicated concept plot');
-      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>[pair.questionFigure.asset,pair.answerFigure.asset])])
+      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
-      assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,2,id+': discussion summaries');
+      if(eoq) for(const point of lesson.dialogue[0].points) {
+        for(const part of point.split('：')) assert.ok(rendered.includes(part),id+': missing key point');
+      } else assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,2,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');
     }
     assert.ok(Object.hasOwn(categories, term.category), id); categories[term.category]++; coverage.classifications++;
@@ -119,7 +134,10 @@ async function main() {
       const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
       for(const pair of lesson.dialogue) if(pair.questionConclusion)
         assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
-      for(const asset of ['kyu_worry','ai_idea']) assert.equal(rendered.split('src="/images/mascots/v4/'+asset+'.png"').length-1,lesson.dialogue.length,id+': dialogue sprites');
+      const sprites = pathname==='/guides/engineer/eoq'
+        ? ['kyu','ai'].map(name=>'cast/domains/'+name+'_domain_02_production')
+        : ['mascots/v4/kyu_worry','mascots/v4/ai_idea'];
+      for(const asset of sprites) assert.equal(rendered.split('src="/images/'+asset+'.png"').length-1,lesson.dialogue.length,id+': dialogue sprites');
       assert.ok(rendered.indexOf('aria-label="工程・関連資格"')<rendered.indexOf('aria-label="要点と図解"'),id+': header metadata');
     }
     coverage.maps++;

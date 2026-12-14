@@ -55,7 +55,8 @@ export async function pageLessons(pathname:string) {
     const source=lesson.platform;
     const p: KeywordPlatform | undefined = source && {
       ...source,
-      dialogue:[displayExchange(source.dialogue[0]),displayExchange(source.dialogue[1])],
+      dialogue: source.dialogue.length === 1 ? [displayExchange(source.dialogue[0])]
+        : [displayExchange(source.dialogue[0]),displayExchange(source.dialogue[1])],
     };
     const sketchSizes:Record<string,[number,number]> = {};
     for (const pair of p?.dialogue ?? []) for (const figure of [pair.questionFigure,pair.answerFigure]) {
@@ -87,6 +88,14 @@ export async function pageLessons(pathname:string) {
       prerequisites:linksFor(p.related.prerequisites),
       extensions:linksFor(p.related.extensions),
     }} : null;
+    if (lessonPage?.lesson.inventory?.kind === "eoq") {
+      const questDomains = Object.fromEntries(lessonPage.lesson.atlas!.flatMap(group => group.nodes.map(node => {
+        const entry = keywordsSummary.find(t => t.href === node.href);
+        if (!entry) throw new Error("Unknown EOQ quest: " + node.label);
+        return [entry.href, {domainId:entry.domainId, secondaryDomains:entry.secondaryDomains ?? []}];
+      })));
+      return {term,body:lesson.body,lessonPage:{...lessonPage,questDomains},journey};
+    }
     return {term,body:lesson.body,lessonPage,journey};
   }));
 }

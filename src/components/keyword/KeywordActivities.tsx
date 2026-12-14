@@ -28,7 +28,7 @@ export function AvailabilityExperiment({ simulator }: { simulator: Simulator }) 
   }}/><p className={styles.note}>{simulator.note}</p></>;
 }
 
-export function LessonQuestion({ quiz, number, lettered = false }: { quiz: TermQuiz; number: number; lettered?: boolean }) {
+export function LessonQuestion({ quiz, number, lettered = false, success = "正解" }: { quiz: TermQuiz; number: number; lettered?: boolean; success?: string }) {
   const id = useId();
   const [selected, setSelected] = useState<number | null>(null);
   const correct = selected === quiz.answerIndex;
@@ -47,7 +47,7 @@ export function LessonQuestion({ quiz, number, lettered = false }: { quiz: TermQ
       <div role="status" aria-atomic="true" className={styles.feedback} data-result={selected === null ? undefined : correct ? "correct" : "incorrect"}>
         {selected !== null && <>
           {correct && <HappyPair />}
-          <strong>{correct ? "正解" : "不正解"}</strong>
+          <strong>{correct ? success : "不正解"}</strong>
           {!correct && <p>正解は「{quiz.choices[quiz.answerIndex]}」です。</p>}
           <p><LessonText text={quiz.explanation}/></p>
         </>}

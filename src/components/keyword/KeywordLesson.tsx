@@ -19,6 +19,8 @@ import { AvailabilityExperiment, LessonQuestion } from "./KeywordActivities";
 import type { B03Workbench } from "./B03Experiment";
 import type { B04Workbench } from "./B04Experiment";
 import styles from "./KeywordLesson.module.css";
+import type { QuestDomains } from "./EoqLesson";
+const EoqLesson = dynamic(() => import("./EoqLesson"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
 const B04Experiment = dynamic(() => import("./B04Experiment"));
@@ -40,6 +42,7 @@ const isB04Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind i
 
 type LessonLink = { href: string; label: string };
 type Props = {
+  questDomains?: QuestDomains;
   journey?: JourneyMini;
   lesson: KeywordPlatform;
   term: TermDetail;
@@ -130,7 +133,11 @@ function Perspective({text}:{text:string}) {
 
 const simulationHeading = "数値シミュレーション例";
 
-export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children }: Props) {
+export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children, questDomains }: Props) {
+  if (lesson.inventory?.kind === "eoq") {
+    if (!questDomains) throw new Error("Missing EOQ quest domains");
+    return <EoqLesson lesson={lesson} term={term} journey={journey} questDomains={questDomains}>{children}</EoqLesson>;
+  }
   const domain = term.domainId;
   const trail = journey?.domain ?? domain;
   const domainName = trail && (({"design-qa":"設計・品保",data:"データ・統計",csr:"CSR・倫理"} as Partial<typeof domains>)[trail] ?? domains[trail]);
@@ -139,7 +146,6 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
   const { simulator } = lesson;
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
   const samePlot = simulator?.formulaId === "availability"
-    || lesson.inventory?.kind === "eoq"
     || lesson.workbench === "safety-stock"
     || lesson.workbench === "coefficient-of-variation"
     || lesson.workbench === "boxplot-five-number"
@@ -187,7 +193,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
         {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">
-          <InventoryExperiment experiment={lesson.inventory} />
+          <InventoryExperiment kind={lesson.inventory.kind} />
           <RelatedWords lesson={lesson} current={term.href} />
         </Chapter>}
         {simulator && <Chapter title={simulationHeading} id="計算と結果の読み方" headingId="chapter-02">
