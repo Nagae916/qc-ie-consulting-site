@@ -4,7 +4,7 @@ export type JourneyLink = {label:string; href:string|null};
 export type JourneyStage = JourneyLink & {terms?:JourneyLink[]; description?:string; hazard?:string|null; level?:string; rank?:string; sub?:string};
 export type KeywordJourney = {
   id:string; domain:DomainId; group:string; title:string; goal:string; input:string;
-  output:string; first:string; hazards:string[]; steps:JourneyStage[];
+  output:string; first:string; takeaway:string; steps:JourneyStage[];
   prerequisites:(JourneyLink & {level?:string; companion?:JourneyLink})[]; skills:JourneyLink[]; members:string[]; skillCount:number; lead:string;
 };
 export type JourneyMini = Pick<KeywordJourney,"id"|"domain"|"title"> & {steps:JourneyLink[]; coreCount:number; mode:JourneyMode; current:number};

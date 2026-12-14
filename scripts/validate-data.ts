@@ -292,7 +292,7 @@ const save=(name:string,data:unknown)=>{
   if(!fs.existsSync(file)||fs.readFileSync(file,"utf8")!==json) fs.writeFileSync(file,json);
 };
 type Ref = {id?:string|null;label:string;guide?:string;termId?:string};
-type Plan = {id:string;domain:Source["domainId"];group:string;goal:string;hazard:string;legacy:string[];
+type Plan = {id:string;domain:Source["domainId"];group:string;goal:string;takeaway:string;legacy:string[];
   detail?:{title:string;lead:string;input:string;output:string;first:string;hazards:string[];stages:(Ref&{description?:string;hazard:string|null;level:string;rank?:string;sub?:string;terms?:Ref[]})[];prereqs:(Ref & {companion?:Ref})[];skills?:Ref[]}};
 const plans:Plan[]=JSON.parse(fs.readFileSync("src/data/journey-plan.json","utf8"));
 assert.equal(plans.length,32);
@@ -321,6 +321,7 @@ const resolve=(ref:Ref)=>{
 };
 const journeys:KeywordJourney[]=plans.map(plan=>{
   assert.ok(Object.hasOwn(domains,plan.domain) && /^d[1-7]-[1-5]$/.test(plan.id));
+  assert.ok(typeof plan.takeaway === "string" && plan.takeaway.trim(), plan.id + ": missing journey takeaway");
   const members=[...plan.legacy.map(id=>{const r=byId.get(id);assert.ok(r && r.domainId===plan.domain,"invalid journey assignment "+id);return r;}),
     ...records.filter(r=>belongsTo(r,plan)).sort((a,b)=>a.number!-b.number!)];
   for(const r of members){assert.ok(!assigned.has(r.id),"duplicate journey assignment "+r.id);assigned.add(r.id);}
@@ -345,7 +346,7 @@ const journeys:KeywordJourney[]=plans.map(plan=>{
   const req=members[0]?.related.filter(e=>e.role==="prerequisite").map(e=>link(byId.get(e.id)!))??[];
   return {id:plan.id,domain:plan.domain,group:plan.group,title:d?.title??plan.group+"までの道のり",goal:plan.goal,
     input:d?.input??(req.map(s=>s.label).join("・")||members[0]?.title||"準備中"),output:d?.output??plan.goal,
-    first:d?.first??members[0]?.summary??"準備中",hazards:d?.hazards??[plan.hazard],
+    first:d?.first??members[0]?.summary??"準備中",takeaway:plan.takeaway,
     lead:d?.lead??plan.goal,skillCount:d?skills.length:missing.length,
     steps:core.length?core:[{label:plan.group,href:null}],skills:[...skills,...missing],prerequisites:d?.prereqs.map(ref=>{
       const item=resolve(ref),parts=/^(Lv\.\d+)\s+(.+)$/u.exec(item.label);

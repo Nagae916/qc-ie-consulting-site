@@ -11,7 +11,7 @@ import stations from "public/images/fields/stations.json";
 import s from "@/components/keyword/DomainHub.module.css";
 
 type Entry = Pick<KeywordSummary, "title" | "href">;
-type Step = Pick<KeywordJourney, "domain" | "id" | "group" | "goal"> & { count: number; hazard: string };
+type Step = Pick<KeywordJourney, "domain" | "id" | "group" | "goal" | "takeaway"> & { count: number };
 type Props = {
   domain: DomainId;
   costume: string;
@@ -37,8 +37,8 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
   const station = worldStations.find(item => item.domainId === params?.domain);
   if (!station) return { notFound: true };
   const { domainId: domain, costume } = station;
-  const steps = journeys.filter(q => q.domain === domain).map(({ id, group, goal, members, hazards }) => ({
-    domain, id, group, goal, count: members.length, hazard: hazards[0] ?? "",
+  const steps = journeys.filter(q => q.domain === domain).map(({ id, group, goal, members, takeaway }) => ({
+    domain, id, group, goal, takeaway, count: members.length,
   }));
   const collator = new Intl.Collator("ja", { numeric: true });
   const entries = keywordsSummary
@@ -109,7 +109,7 @@ export default function DomainQuests({ domain, costume, steps, primary, related 
               <div>
                 <h3>{step.group}</h3>
                 <p>{step.goal}</p>
-                {step.hazard && <p className={s.hazard}><strong>つまずきやすいポイント</strong>{step.hazard}</p>}
+                <p className={s.takeaway}><strong>このステップの要点</strong>{step.takeaway}</p>
               </div>
               <Link href={questPath(step)} aria-label={step.group + "のステップを見る →"}>ステップを見る →</Link>
             </div>
