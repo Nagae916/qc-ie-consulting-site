@@ -209,7 +209,10 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   list(p.dialogue,exchanges,exchanges,at+".dialogue");
   if (exchanges === 1) {
     textValue(p.dialogue[0].perspective, at+".dialogue.perspective");
-    texts(p.dialogue[0].points!,3,3,at+".dialogue.points");
+    texts(p.dialogue[0].points!,4,4,at+".dialogue.points");
+    for (const point of p.dialogue[0].points!) {
+      assert.match(point, /^[^：=]+：[^：=]*==[^：=]+==[^：=]*$/, at+".dialogue.points: expected title and one highlight");
+    }
   }
   for(const pair of p.dialogue) {
     if(pair.perspective!==undefined) textValue(pair.perspective,at+".dialogue.perspective");

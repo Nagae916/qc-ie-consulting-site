@@ -71,7 +71,8 @@ async function main() {
     const journey=props.get(pathname).lessonPage?.journey;
     if (href===pathname && (lesson?.simulator || lesson?.inventory || lesson?.workbench)) {
       const rendered=html.get(pathname);
-      assert.ok(rendered.includes('>数値シミュレーション例</h2>'),id+': rich heading');
+      const heading = lesson.inventory?.kind === 'eoq' ? '動く図解で理解する' : '数値シミュレーション例';
+      assert.ok(rendered.includes(heading+'</h2>'),id+': rich heading');
       assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
       assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
       assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
@@ -90,11 +91,18 @@ async function main() {
           assert.ok(rendered.includes('href="'+href+'"'),id+': missing quest '+href);
           assert.ok(props.get(pathname).lessonPage.questDomains[href].domainId);
         }
-        for (const label of ['02 生産・工場','公式と定義','Q* = 1,000個','① 交点 各5.0万円','② 最小 10.0万円','QUEST CLEAR チャレンジ']) {
-          assert.ok(rendered.includes(label),id+': missing '+label);
+        const text = rendered.replace(/<[^>]+>/g, '');
+        for (const label of ['02 生産・工場','03 物流・SCM','04 経営','ビジネスキャリア検定','中小企業診断士',
+          '公式と定義を確認する（JIS Z 8141 ／ Harrisモデル）','ここが最適発注量 Q* ＝ 1,000個！',
+          '① 年間発注費 ＝ 年間在庫保管費 ＝ 5.0万円','② 年間総費用（最小）＝ 10.0万円',
+          'キューの疑問：まとめ買いすれば一番安い？','ここが“トリノメ”！','QUEST CLEAR チャレンジ']) {
+          assert.ok(text.includes(label),id+': missing '+label);
         }
+        assert.ok(!rendered.match(/<header\b[^>]*>[^]*?<\/header>/g).some(header => header.includes('生産・出荷')));
+        assert.ok(text.indexOf(lesson.plainSummary) < text.indexOf('公式と定義を確認する'));
+        assert.ok(text.indexOf('公式と定義を確認する') < text.indexOf('キューの疑問'));
         assert.equal(lesson.dialogue.length,1);
-        assert.ok(!/ピヨ|キュ[？！]/.test(rendered));
+        assert.ok(text.includes('キュ？') && text.includes('ピヨ！') && text.includes('ピヨ。'));
         assert.equal((rendered.match(/type="radio"/g)||[]).length,6);
       } else assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
       for(const group of lesson.atlas) for(const node of group.nodes) {
@@ -111,7 +119,9 @@ async function main() {
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
       if(eoq) for(const point of lesson.dialogue[0].points) {
-        for(const part of point.split('：')) assert.ok(rendered.includes(part),id+': missing key point');
+        const [title,body] = point.split('：');
+        const [before,focus,after] = body.split('==');
+        assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing key point');
       } else assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,2,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');
     }

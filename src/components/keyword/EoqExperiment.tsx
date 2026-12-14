@@ -41,12 +41,12 @@ function CostPlot({ q, done }: { q: number; done: boolean }) {
       {[200,500,1000,1500,2000,2400].map(v => <span className={s.xTick} style={{left:x(v)}} key={v}>{v.toLocaleString("ja-JP")}</span>)}
       <div className={s.guide} style={{left:x(q)}}>
         <span className={s.marker} style={{bottom:y(total(q))}}>
-          {done && <b className={s.minimum}>② 最小 10.0万円</b>}
+          {done && <b className={s.minimum}>② 年間総費用（最小）<span>＝ 10.0万円</span></b>}
         </span>
         {done ? <>
-          <b className={s.optimum}>Q* = 1,000個</b>
+          <b className={s.optimum}>ここが最適発注量 Q* ＝ 1,000個！</b>
           <span className={s.marker} style={{bottom:y(order(q))}}>
-            <b className={s.intersection}>① 交点 各5.0万円</b>
+            <b className={s.intersection}>① 年間発注費 ＝ <span>年間在庫保管費 ＝ 5.0万円</span></b>
           </span>
         </> : curves.slice(0,2).map(line => <i key={line.name} style={{bottom:y(line.cost(q)),background:line.color}} />)}
       </div>
@@ -74,11 +74,11 @@ export function EoqExperiment() {
     </dl>
     <CostPlot q={q} done={done} />
     <div className={s.result} aria-live="polite">
-      <h3>ここがEOQ（最適発注量）！</h3>
-      <strong>最適発注量 Q* ＝ 1,000個（年10回発注）</strong>
+      <strong>✦ グラフの着地点（ここがポイント！）</strong>
+      <h3>ここが最適発注量 Q*（EOQ）<wbr />＝ 1,000個（年10回発注）</h3>
       <dl>
-        <div><dt>① 2つのコストが一致する交点</dt><dd>年間発注費（5.0万円）＝ 年間在庫保管費（5.0万円）</dd></div>
-        <div><dt>② 年間総費用が最小になる谷底</dt><dd>U字曲線の底 ＝ 年間総費用 10.0万円（小口・まとめ買いより2.5万円安い）</dd></div>
+        <div><dt>① 年間発注費＝年間在庫保管費</dt><dd>＝5.0万円</dd></div>
+        <div><dt>② 年間総費用</dt><dd>＝10.0万円（最小）</dd></div>
       </dl>
     </div>
   </div>;
