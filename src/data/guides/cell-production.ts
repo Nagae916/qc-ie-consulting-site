@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/cell-production",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "registeredOn": "2026-12-07",
   "number": 158,
   "summary": "ラーメン屋台の店主が、1人で麺を茹でてスープを注ぎ盛り付けまで完結させるような仕組み。",

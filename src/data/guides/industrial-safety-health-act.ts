@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/industrial-safety-health-act",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "summary": "職場で働く人の命と健康を守るため、会社が必ず守らなければならない「安全衛生の最低ルールブック」。",
   "registeredOn": "2026-12-03",
   "number": 443,

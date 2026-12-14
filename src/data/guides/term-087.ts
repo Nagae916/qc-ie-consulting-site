@@ -5,6 +5,7 @@ export default {
   "category": "production",
   "summary": "BCPについて、BIA、RTO、代替手段、訓練、BCMを整理し、技術士第二次試験 経営工学部門の答案作成に使える形でまとめます。",
   "domainId": "csr",
+  "secondaryDomains": ["logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/bcp",
   "index": {

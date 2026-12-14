@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "VMIを、供給側主導の在庫補充、情報共有、SCM全体最適の観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/vmi",
   "index": {

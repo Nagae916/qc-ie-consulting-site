@@ -21,7 +21,8 @@ try{
     readings[id]='けんしょうようご';
   }
   fs.writeFileSync(path.join(dir,'glossary-readings.json'),JSON.stringify(readings));
-  for(const secondaryDomains of [['production'],['unknown'],['data','data']]){
+  const invalidDomains = [['production'],['unknown'],['data','data'],['data','logistics','csr']];
+  for(const secondaryDomains of invalidDomains){
     save({...sample,secondaryDomains});run(/invalid secondaryDomains/);
   }
   save(sample);
@@ -155,5 +156,5 @@ try{
   for(const [change,error] of [[{category:null},/category\/domainId/],[{domainId:'unmapped'},/category\/domainId/],[{title:'アベイラビリティ'},/duplicate title/],[{id:'term-013'},/ID mismatch/],[{related:[{id:'missing',role:'next',reason:'理由'}]},/invalid related term/]]){
     fs.writeFileSync(file(sample.id),'export default '+JSON.stringify({...sample,...change})+';\n');run(error);
   }
-  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8+invalidNotes.length+1+3)+' invalid records rejected.');
+  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8+invalidNotes.length+1+invalidDomains.length)+' invalid records rejected.');
 }finally{fs.rmSync(root,{recursive:true,force:true});}

@@ -247,7 +247,7 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
   assert.ok(checkText(r.title)&&checkText(r.summary)&&!/[\r\n]/.test(r.summary),file+": missing title or one-line summary");
   assert.ok(["quality","production","data","csr"].includes(r.category)&&Object.hasOwn(domains,r.domainId),file+": invalid category/domainId");
   if (r.secondaryDomains !== undefined) {
-    assert.ok(allowed(r.secondaryDomains, Object.keys(domains).filter(d=>d!==r.domainId), 0, 6), file+": invalid secondaryDomains");
+    assert.ok(allowed(r.secondaryDomains, Object.keys(domains).filter(d=>d!==r.domainId), 0, 2), file+": invalid secondaryDomains");
   }
   const reading = readings[r.id];
   if (reading !== undefined || !/^[A-Za-z]/.test(r.title.normalize("NFKC"))) {

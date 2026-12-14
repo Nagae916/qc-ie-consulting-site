@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/kansei-quality",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 323,
   "summary": "スペック表の数字には出にくいけれど、「なんだか好き！また使いたい！」と思わせる五感の心地よさが感性品質です。",

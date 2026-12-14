@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/subcontracting",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 217,
   "summary": "「自分たちで作る（内製）」か「プロに頼む（外注）」かの見極めと管理のこと。",

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/procurement-strategy",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 215,
   "summary": "工場ごとにバラバラに買うか（分散購買）、本社でまとめて大量買いして値引きを引き出すか（集中購買）の戦略選び。",

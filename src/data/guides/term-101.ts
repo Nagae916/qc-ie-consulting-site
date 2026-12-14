@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "ブルウィップ効果を、サプライチェーン上流に需要変動が増幅して伝わる現象として、情報共有・平準化・在庫配置の観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/bullwhip-effect",
   "index": {

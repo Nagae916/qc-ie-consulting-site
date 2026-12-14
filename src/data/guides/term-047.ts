@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "OEEを、設備停止、性能低下、品質損失を可視化し、生産性改善に活用する指標として整理します。",
   "domainId": "production",
+  "secondaryDomains": ["data"],
   "registeredOn": null,
   "href": "/guides/engineer/oee",
   "index": {

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/xyz-analysis",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "data"],
   "registeredOn": "2026-12-07",
   "number": 211,
   "summary": "ABC分析が「売上や金額の大きさ」を見るのに対し、XYZ分析は「売れ方の安定度（予測しやすさ）」を見ます。",

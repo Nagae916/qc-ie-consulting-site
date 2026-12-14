@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "モーダルシフトを、物流効率化、脱炭素、ドライバー不足、SCM設計の観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["csr"],
   "registeredOn": null,
   "href": "/guides/engineer/modal-shift",
   "index": {

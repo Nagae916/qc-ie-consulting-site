@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/cycle-counting",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 214,
   "summary": "期末に工場を丸ごと止めて全員で徹夜する「一斉大掃除」ではなく、毎日の通常業務の合間に少しずつ棚をチェックしていく「こまめな毎日掃除」。",

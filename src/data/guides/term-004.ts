@@ -5,6 +5,7 @@ export default {
   "category": "quality",
   "summary": "顧客要求を設計品質へ展開する",
   "domainId": "design-qa",
+  "secondaryDomains": ["customer-service"],
   "registeredOn": null,
   "href": "/guides/engineer/qfd",
   "index": {

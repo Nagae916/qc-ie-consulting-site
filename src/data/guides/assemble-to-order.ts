@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/assemble-to-order",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "summary": "共通パーツだけ先に用意しておき、注文に合わせて最後だけ組み立てる「短納期×カスタムのいいとこ取り」。",
   "registeredOn": "2026-12-03",
   "number": 155,

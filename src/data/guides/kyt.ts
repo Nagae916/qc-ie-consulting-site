@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/kyt",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-07",
   "number": 446,
   "summary": "作業の前に「もしここで滑ったら？」「指を挟んだら？」と先回りして危険を想像するのがKYT、現場で「スイッチ切、ヨシ！」と指差し＋声出しで脳を目覚めさせるのが指差呼称。",

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/hoshin-kanri",
   "category": "quality",
   "domainId": "management",
+  "secondaryDomains": ["design-qa"],
   "summary": "社長の目標をそのまま現場へ丸投げせず、上位の「ねらい」と現場の「実行案」をキャッチボールで擦り合わせて組織全体を同じ方向へ動かす仕組み。",
   "registeredOn": "2026-12-03",
   "number": 256,

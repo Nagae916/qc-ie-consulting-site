@@ -5,6 +5,7 @@ export default {
   "category": "production",
   "summary": "原価管理を、コスト構造、改善効果、標準原価、投資判断の観点から整理します。",
   "domainId": "management",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/cost-management",
   "index": {

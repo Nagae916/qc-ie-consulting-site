@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "故障したら交換する製品で、使い始めてから最初に故障するまでの時間の平均です。",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/qc/mttf",
   "index": {

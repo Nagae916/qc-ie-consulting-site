@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/fishbone-diagram",
   "category": "data",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 394,
   "summary": "右端に「困っている結果（不良や遅れ）」を置き、左から「人・機械・材料・方法（4M）」の大骨に沿って「なぜ起きた？」を魚の骨のように書き出す原因整理マップ。",

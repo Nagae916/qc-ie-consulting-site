@@ -4,6 +4,7 @@ export default {
   "category": "data",
   "summary": "実験計画法を、要因効果の効率的評価、品質改善、工程条件最適化の観点から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/design-of-experiments",
   "index": {

@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "ABC分析を、重点品目を選び管理資源を集中するための在庫・購買・物流管理手法として整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "data"],
   "registeredOn": null,
   "href": "/guides/engineer/abc-analysis",
   "index": {

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/inventory-days",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "management"],
   "registeredOn": "2026-12-09",
   "number": 212,
   "summary": "「いま倉庫にある在庫は、あと何日分の売上に当たるか？」を日数で直感的に表したモノサシ。",

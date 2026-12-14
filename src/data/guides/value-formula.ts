@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/value-formula",
   "category": "quality",
   "domainId": "design-qa",
+  "secondaryDomains": ["customer-service"],
   "registeredOn": "2026-12-09",
   "number": 114,
   "summary": "お客さまが感じる「価値」は、安さだけでもスゴさだけでも決まりません。「どれだけ役に立つか（機能）」を「いくらかかるか（コスト）」で割ったコスパの式。",

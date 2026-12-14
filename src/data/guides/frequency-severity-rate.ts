@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/frequency-severity-rate",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 449,
   "summary": "労働時間を揃えて、「どれくらい頻繁に起きているか（度数率）」と「1回のケガがどれくらい重いか（強度率）」の2つのモノサシで安全レベルを測ります。",

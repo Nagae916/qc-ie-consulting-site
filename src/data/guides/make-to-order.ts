@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/make-to-order",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "summary": "注文が入ってから作り始めるため、完成品の売れ残りゼロ＆カスタム対応に強い「注文制作スタイル」。",
   "registeredOn": "2026-12-03",
   "number": 154,

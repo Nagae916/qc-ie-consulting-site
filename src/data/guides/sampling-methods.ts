@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/sampling-methods",
   "category": "data",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "summary": "現場の条件やコストに合わせて「偏りを防ぎつつ、ムダなく代表を選ぶ」ための取り方の型。",
   "registeredOn": "2026-12-03",
   "number": 386,

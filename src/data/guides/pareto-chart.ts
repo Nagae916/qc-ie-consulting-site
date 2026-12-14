@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/pareto-chart",
   "category": "data",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 393,
   "summary": "「全部を少しずつ直す」のではなく、「全体の大半を占める上位1〜2個の大ボスから叩く！」ための優先順位グラフ。",

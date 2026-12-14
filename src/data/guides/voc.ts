@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/voc",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 326,
   "summary": "お客さまが漏らす「ここが使いにくい」「こんな機能があったら助かるな」という生の声の宝庫。",

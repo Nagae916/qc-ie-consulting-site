@@ -4,7 +4,6 @@ export default {
   "category": "quality",
   "summary": "修復して使い続ける設備について、故障に至るまでの稼働時間を故障件数で割った平均です。",
   "domainId": "design-qa",
-  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/qc/mtbf",
   "index": {

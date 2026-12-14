@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/tqm",
   "category": "quality",
   "domainId": "management",
+  "secondaryDomains": ["design-qa"],
   "summary": "品質を品保部門だけの仕事にせず、経営から営業・開発・現場まで全員で回し続ける「会社まるごとの品質経営」。",
   "registeredOn": "2026-12-03",
   "number": 255,

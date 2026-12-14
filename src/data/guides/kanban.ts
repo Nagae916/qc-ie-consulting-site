@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/kanban",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "registeredOn": "2026-12-09",
   "number": 160,
   "summary": "スーパーの棚で牛乳が1本売れたら、その空いた札を見てバックヤードから1本だけ補充する仕組みを工場に応用したもの。",

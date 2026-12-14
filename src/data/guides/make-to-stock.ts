@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/make-to-stock",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "summary": "注文を待たずに需要を見込んで先に完成品を作っておく「即納・量産型」の生産スタイル。",
   "registeredOn": "2026-12-03",
   "number": 153,

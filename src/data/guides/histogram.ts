@@ -4,6 +4,7 @@ export default {
   "href": "/guides/stat/histogram",
   "category": "data",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 392,
   "summary": "たくさんの測定値を「背の順の棒グラフ」に並べ直して、データの山のかたちを見える化するグラフ。",

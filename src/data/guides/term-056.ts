@@ -4,6 +4,7 @@ export default {
   "category": "data",
   "summary": "DXについて、単なるIT導入ではなく、業務・ビジネスモデル変革、データドリブン、運用定着の観点から技術士答案に使える形で整理します。",
   "domainId": "data",
+  "secondaryDomains": ["management"],
   "registeredOn": null,
   "href": "/guides/engineer/dx",
   "index": {

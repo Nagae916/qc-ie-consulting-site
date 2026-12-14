@@ -5,6 +5,7 @@ export default {
   "category": "quality",
   "summary": "必要な時間のうち、設備を使える状態にあった時間の割合です。",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/qc/availability",
   "index": {

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/poka-yoke",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 163,
   "summary": "「気をつけよう！」という精神論に頼らず、電子レンジの扉が開くと加熱が止まる仕組みや、向きが違うと挿せないコネクタのように、「間違えようとしても間違えられない」ようにする現場の知恵袋です。",

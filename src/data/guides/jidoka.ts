@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/jidoka",
   "category": "production",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 161,
   "summary": "普通の「自動化」は異常があっても止まらず不良品を量産し続けてしまいます。",

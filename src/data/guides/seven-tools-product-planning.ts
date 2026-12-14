@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/seven-tools-product-planning",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 325,
   "summary": "「売れる新商品」を運任せにせず、お客さまの本音探しからアイデア出し、試作品の優劣チェックまでを7つの道具でつなぐ企画のフルコース。",

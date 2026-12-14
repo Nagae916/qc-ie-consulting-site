@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "標準化を、属人化防止、品質安定、改善の基準、DX基盤の観点から整理します。",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/standardization",
   "relatedNotes": [{

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/ohs-management",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "summary": "事故が起きてから謝るのではなく、危険の芽（ハザード）を先回りで潰し続ける「組織ぐるみの安全システム」。",
   "registeredOn": "2026-12-03",
   "number": 442,

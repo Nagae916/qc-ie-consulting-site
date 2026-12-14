@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "MRPを、MPS・BOM・在庫情報・リードタイムを用いて資材所要量を計画する仕組みとして整理します。",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/mrp",
   "index": {

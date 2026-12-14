@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "JITを、必要なものを必要な時に必要な量だけ供給する生産方式として、在庫削減・平準化・リードタイム短縮の観点から整理します。",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/jit",
   "index": {

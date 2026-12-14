@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "在庫最適化を、欠品と過剰在庫のバランス、需給調整、レジリエンスの観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "data"],
   "registeredOn": null,
   "href": "/guides/engineer/inventory-optimization",
   "index": {

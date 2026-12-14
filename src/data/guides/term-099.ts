@@ -4,6 +4,7 @@ export default {
   "category": "data",
   "summary": "線形計画法と混合整数計画（MIP）を、意思決定変数、目的関数、制約条件、整数条件の関係から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["production", "logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/linear-programming",
   "index": {

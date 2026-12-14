@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "CAPAを、真因分析、再発防止、予防的改善、QMSの実効性の観点から整理します。",
   "domainId": "design-qa",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/capa",
   "index": {

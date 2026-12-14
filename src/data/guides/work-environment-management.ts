@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/work-environment-management",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 452,
   "summary": "暑すぎる工場、暗すぎる検査台、耳が痛くなる騒音、有機溶剤のニオイなど、「働く場所の空気や光や音そのもの」を測ってきれいに整えること。",

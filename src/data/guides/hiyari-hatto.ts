@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/hiyari-hatto",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-07",
   "number": 445,
   "summary": "「あぶないっ！」と冷や汗をかいた体験を個人の胸にしまわず、職場みんなで共有して対策する活動。",

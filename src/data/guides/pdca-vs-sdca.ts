@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/pdca-vs-sdca",
   "category": "quality",
   "domainId": "management",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-07",
   "number": 259,
   "summary": "PDCAは「坂道を上ってレベルアップする動き」、SDCAは「せっかく上った坂から転げ落ちないように歯止めをかける動き」。",

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/must-be-quality",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "summary": "できていても褒められないが、1つでも欠けた瞬間に信頼を失う「減点方式の絶対ライン」。",
   "registeredOn": "2026-12-03",
   "number": 318,

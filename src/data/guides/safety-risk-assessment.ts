@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/safety-risk-assessment",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 447,
   "summary": "作業前に「どこが危ないか」「もし起きたらどれくらい大けがするか」を点数化して、危険度の高いところから物理的に潰していく安全の予防注射です。",

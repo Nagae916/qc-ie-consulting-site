@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/iso-9001",
   "category": "quality",
   "domainId": "management",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-09",
   "number": 261,
   "summary": "「良い製品そのものの規格」ではなく、「良い製品やサービスを毎回ブレずに生み出し続ける『会社の仕組み』の国際基準」。",

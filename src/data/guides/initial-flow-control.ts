@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/initial-flow-control",
   "category": "quality",
   "domainId": "design-qa",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-07",
   "number": 108,
   "summary": "新製品の量産スタート直後は、試作では出なかった思わぬ不具合が起きやすい「いちばん危ない時期」。",

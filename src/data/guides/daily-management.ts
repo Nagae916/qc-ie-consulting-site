@@ -4,6 +4,7 @@ export default {
   "href": "/guides/qc/daily-management",
   "category": "quality",
   "domainId": "management",
+  "secondaryDomains": ["design-qa"],
   "summary": "毎日当たり前の品質・納期・安全をブレずに守り抜き、異常が出たらすぐ直して標準を強くする「現場の土台づくり」。",
   "registeredOn": "2026-12-03",
   "number": 257,

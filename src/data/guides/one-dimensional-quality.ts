@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/one-dimensional-quality",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": "2026-12-07",
   "number": 320,
   "summary": "「良ければ良いほど嬉しく、悪ければ悪いほどガッカリする」という、いちばん素直な比例関係の品質。",

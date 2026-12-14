@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/attractive-quality",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "summary": "なくても怒られないが、あると「これ欲しかった！」と感動して選ばれる「加点方式のキラー価値」。",
   "registeredOn": "2026-12-03",
   "number": 319,

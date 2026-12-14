@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/kano-model",
   "category": "quality",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "summary": "品質を良くすれば必ず満足度が比例して上がるとは限らない――「欠けると怒られる品質」と「あると感動される品質」を切り分ける地図。",
   "registeredOn": "2026-12-03",
   "number": 317,

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/global-sourcing",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-09",
   "number": 216,
   "summary": "世界じゅうから安くて良い部品を探すのが「グローバル調達」。でも1か国・1社だけに頼り切ると、災害や地政学リスクで一瞬にして工場が止まります。",

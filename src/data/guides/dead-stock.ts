@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/dead-stock",
   "category": "production",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "management"],
   "registeredOn": "2026-12-09",
   "number": 213,
   "summary": "冷蔵庫の奥で賞味期限が切れかけている食材が「滞留在庫」、完全に腐って食べられなくなった食材が「不動在庫」。",
