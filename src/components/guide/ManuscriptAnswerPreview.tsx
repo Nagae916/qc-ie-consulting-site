@@ -32,7 +32,7 @@ export default function ManuscriptAnswerPreview({
     status === '適正'
       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
       : status === '超過'
-        ? 'border-rose-200 bg-rose-50 text-rose-800'
+        ? 'border-amber-200 bg-amber-50 text-amber-800'
         : 'border-amber-200 bg-amber-50 text-amber-800';
 
   return (
@@ -56,7 +56,7 @@ export default function ManuscriptAnswerPreview({
       </div>
 
       {isOverTargetPages && (
-        <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold leading-7 text-rose-800">
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold leading-7 text-amber-800">
           {targetPages}枚答案の想定範囲を超えています。改行数または本文量を調整してください。
         </p>
       )}

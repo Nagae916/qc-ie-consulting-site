@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "新QC七つ道具を、言語データ、関係整理、計画立案、問題解決の観点から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/new-qc-seven-tools",
   "index": {

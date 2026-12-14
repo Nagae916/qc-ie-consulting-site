@@ -64,7 +64,7 @@ export default function PSIQuiz({ items }: { items?: Question[] }) {
                 className={`mt-3 rounded-md border-l-4 p-3 text-sm ${
                   verdict === "correct"
                     ? "border-l-emerald-500 bg-emerald-50 text-emerald-800"
-                    : "border-l-red-500 bg-red-50 text-red-800"
+                    : "border-l-amber-500 bg-amber-50 text-amber-800"
                 }`}
               >
                 {verdict === "correct" ? "正解！" : `不正解。正解は「${q.choices[q.answer]}」です。`}

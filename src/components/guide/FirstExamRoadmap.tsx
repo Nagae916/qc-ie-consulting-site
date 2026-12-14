@@ -201,7 +201,7 @@ export default function FirstExamRoadmap() {
       </section>
 
       <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-        <h2 className="text-2xl font-bold">3か月合格体験記について</h2>
+        <h2 className="text-2xl font-bold">3ヶ月合格体験記について</h2>
         <p className="mt-3 text-sm leading-7 text-slate-700">
           第一次試験の合格体験記、使用教材、学習順、やらなくてよかった勉強については、noteで整理予定です。サイトでは学習範囲と二次試験への接続を中心に整理します。
         </p>

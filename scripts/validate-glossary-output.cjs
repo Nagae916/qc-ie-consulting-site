@@ -12,16 +12,36 @@ const priorityUrl = '/guides/engineer/keyword-priority-100';
 
 async function main() {
   const indexData = fs.readFileSync(pathFor(indexUrl, '.json'));
+  const {parse:parseHtml} = require('parse5');
+  const home = parseHtml(fs.readFileSync(path.join(root,'index.html'),'utf8'));
+  const fieldTabs = [], homeAnchors=new Set();
+  function collectTabs(node) {
+    const attrs = Object.fromEntries((node.attrs || []).map(a=>[a.name,a.value]));
+    if(attrs.id) homeAnchors.add(attrs.id);
+    if(attrs.role==='tab' && attrs.id?.startsWith('tab-')) fieldTabs.push(attrs);
+    for(const child of node.childNodes || []) collectTabs(child);
+  }
+  collectTabs(home);
+  const stations = require('../public/images/fields/stations.json');
+  for(const domain of Object.keys(require('../src/data/domains.json'))) {
+    const field = stations[domain];
+    assert.ok(field && fieldTabs[Number(field.number)-1]?.id==='tab-'+field.id,domain+': field/map mismatch');
+    assert.ok(fieldTabs[Number(field.number)-1]['aria-label'].includes(field.name),domain+': outdated field name');
+    for(const ext of ['webp','png']) assert.ok(fs.statSync('public/images/fields/'+domain+'.'+ext).size>0);
+  }
   assert.ok(indexData.length < 128000, 'Glossary index Page Data must be below 128,000 bytes');
   if (indexData.length > 120000) console.warn('Glossary index exceeds planning threshold of 120,000 bytes.');
   const { termIndex } = JSON.parse(indexData).pageProps;
+  assert.ok(!('lessonPage' in JSON.parse(indexData).pageProps), 'Index must not ship individual lesson data');
   const legacyIds = new Set(Object.values(ids));
   const entries = new Map(termIndex.map(row => [row[0], row]));
+  const catalogByTitle = new Map(require('../src/data/.catalog/summaries.json').map(t=>[t.title,t.href]));
   assert.equal(entries.size, termIndex.length, 'Duplicate glossary IDs');
 
   const html = new Map(), props = new Map();
-  function checkHref(href) {
-    assert.ok(href.startsWith('/guides/'), href);
+  function checkHref(href, certId) {
+    if (certId) assert.ok(href==='/roadmaps#'+certId || href==='/roadmaps/'+certId, href);
+    else assert.ok(href.startsWith('/guides/'), href);
     const [pathname, fragment] = href.split('#');
     if (!html.has(pathname)) html.set(pathname, fs.readFileSync(pathFor(pathname, '.html'), 'utf8'));
     const contents = html.get(pathname);
@@ -30,6 +50,12 @@ async function main() {
   }
 
   const coverage = { classifications:0, themeTags:0, processTags:0, levels:0, maps:0, quizzes:0 };
+  for(const q of require('../src/data/.catalog/journeys.json')){
+    for(const entry of [...q.steps,...q.steps.flatMap(s=>s.terms??[]),...q.prerequisites,...q.skills])if(entry.href)checkHref(entry.href);
+    for(const url of ['/journeys/'+q.domain,'/journeys/'+q.domain+'/'+q.id]){
+      assert.ok(fs.readFileSync(pathFor(url,'.html'),'utf8').includes('rel="canonical" href="https://n-ie-qclab.com'+url+'"'),url);
+    }
+  }
   const categories = { quality:0, production:0, data:0, csr:0 };
   const details = new Map(), byHref = new Map();
   for (const id of legacyIds) assert.ok(entries.has(id), id + ' missing from index');
@@ -41,6 +67,39 @@ async function main() {
     if (!props.has(pathname)) props.set(pathname, JSON.parse(fs.readFileSync(pathFor(pathname, '.json'), 'utf8')).pageProps);
     const term = props.get(pathname).pageTerms.find(row => row.termId === id);
     assert.equal(term?.href, href, id);
+    const lesson=props.get(pathname).lessonPage?.lesson;
+    const journey=props.get(pathname).lessonPage?.journey;
+    if (href===pathname && (lesson?.simulator || lesson?.inventory || lesson?.workbench)) {
+      const rendered=html.get(pathname);
+      assert.ok(rendered.includes('>数値シミュレーション例</h2>'),id+': rich heading');
+      assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
+      assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
+      assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
+    }
+    if(journey && href===pathname){
+      assert.ok([term.domainId,...(term.secondaryDomains??[])].includes(journey.domain),id+': journey outside assigned domains');
+      assert.ok(journey.steps[journey.current]?.href===href,id+': journey missing current step');
+      for(const step of journey.steps) if(step.href) checkHref(step.href);
+    }
+    if(lesson?.atlas && term.href===pathname){
+      const rendered=html.get(pathname);
+      assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
+      for(const group of lesson.atlas) for(const node of group.nodes) {
+        const known = catalogByTitle.get(node.label.replace(/（準備中）$/u,''));
+        if(known) assert.equal(node.href,known,id+': unresolved existing term '+node.label);
+        if(node.href) { checkHref(node.href); assert.ok(!node.label.includes('準備中'),id+': resolved station'); }
+        else assert.ok(node.label.endsWith('（準備中）'),id+': pending station');
+      }
+      if(pathname==='/guides/engineer/eoq') assert.ok(rendered.includes('<a href="/guides/engineer/safety-stock" aria-label="安全在庫">'));
+      for(const row of lesson.comparison??[]) if(row[4]!==null) checkHref(row[4]);
+      const samePlot = lesson.inventory?.kind==='eoq' || ['safety-stock','coefficient-of-variation','boxplot-five-number','safety-risk-assessment','histogram','pareto-chart'].includes(lesson.workbench);
+      if(samePlot) assert.ok(!rendered.includes('/images/keyword/'+lesson.diagram.asset+'.svg'),id+': no duplicated concept plot');
+      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>[pair.questionFigure.asset,pair.answerFigure.asset])])
+        assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
+      assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
+      assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,2,id+': discussion summaries');
+      assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');
+    }
     assert.ok(Object.hasOwn(categories, term.category), id); categories[term.category]++; coverage.classifications++;
     assert.ok(term.themeTags.length >= 1 && term.themeTags.length <= 3, id); coverage.themeTags++;
     assert.ok(term.processTags.length >= 1 && term.processTags.length <= 4, id); coverage.processTags++;
@@ -52,6 +111,17 @@ async function main() {
     assert.ok(term.related.length >= (legacyIds.has(id)?3:1) && term.related.length <= 4, id);
     assert.equal(new Set(term.related.map(edge => edge.href)).size, term.related.length, id);
     assert.ok(term.related.every(edge => edge.reason.trim()), id);
+    assert.ok(term.certifications?.every(c=>c.certId && c.label),id+': structured certifications');
+    for(const cert of term.certifications) if(cert.href) checkHref(cert.href,cert.certId);
+    if(lesson && href===pathname) {
+      const rendered=html.get(pathname);
+      assert.ok(!rendered.includes('<summary>結論</summary>'),id+': conclusions are visible without interaction');
+      const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+      for(const pair of lesson.dialogue) if(pair.questionConclusion)
+        assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
+      for(const asset of ['kyu_worry','ai_idea']) assert.equal(rendered.split('src="/images/mascots/v4/'+asset+'.png"').length-1,lesson.dialogue.length,id+': dialogue sprites');
+      assert.ok(rendered.indexOf('aria-label="工程・関連資格"')<rendered.indexOf('aria-label="要点と図解"'),id+': header metadata');
+    }
     coverage.maps++;
     details.set(id, term);
   }
@@ -62,6 +132,55 @@ async function main() {
       assert.ok(target && target.termId !== term.termId, term.href + ' -> ' + edge.href);
       if(legacyIds.has(term.termId) && legacyIds.has(target.termId)) assert.ok(target.related.some(back=>back.href===term.href), term.href+' <-> '+edge.href);
     }
+  }
+
+  for (const [pathname,rich] of [['/guides/qc/availability',true],['/guides/qc/mttf',false]]) {
+    const page = props.get(pathname).lessonPage;
+    assert.ok(page, pathname + ': missing platform lesson');
+    assert.equal(Boolean(page.lesson.simulator), rich);
+    for (const link of [...page.links.prerequisites,...page.links.extensions]) checkHref(link.href);
+    if(page.tree) for(const r of page.tree.routes) for(const link of [...r.sources,...r.targets]) checkHref(link.href);
+    {
+      assert.ok(!page.unit, 'column template uses breadcrumbs alone');
+      assert.deepEqual(page.lesson.skillTree.routes.map(r=>[r.sources,r.targets]), [
+        [['term-009'],['term-012']], [['term-009'],['term-011','term-010']], [['term-011','term-010'],['term-013']],
+      ]);
+      assert.equal(page.tree.current,pathname);
+      assert.ok(homeAnchors.has('process-board'),'missing world map heading');
+    }
+    const rendered = html.get(pathname);
+    assert.equal((rendered.match(/<h1\b/g)||[]).length,1);
+    assert.equal(rendered.includes('>学習記録</h2>'),false,pathname+': record UI');
+    for(const letter of ['A','B','C']) assert.equal(rendered.split('<span>'+letter+'.</span>').length-1,2,pathname+': quiz letters');
+    if(rich) {
+      assert.equal(page.lesson.comparison.length,4);
+      for(const row of page.lesson.comparison) checkHref(row[4]);
+      assert.ok(rendered.includes('関連ワードをチェック</h3>') && rendered.includes('いま学んでいる用語</small>'));
+    }
+    const headings=[...rendered.matchAll(/<h2 id="(?:chapter-\d+|glossary-related)"[^>]*>([\s\S]*?)<\/h2>/g)].map(match=>match[1].replace(/<[^>]+>/g,""));
+    assert.equal((rendered.match(/<h2\b[^>]*><svg\b/g)||[]).length,2,pathname+': two section emblems');
+    const checkIcons = [...rendered.matchAll(/<li>(<svg\b[^>]*viewBox="0 0 16 16"[^>]*>[\s\S]*?<\/svg>)<span>/g)];
+    assert.equal(checkIcons.length,rich?4:3,pathname+': review icons');
+    assert.equal((rendered.match(/<\/dl><div[^>]*><h4>ここがポイント！<\/h4>/g)||[]).length,rich?2:1,pathname+': summaries follow the dialogue');
+    for (const [,svg] of checkIcons) {
+      for (const attr of ['aria-hidden="true"','shape-rendering="crispEdges"','fill="#1A1A1A"','fill="#F97316"']) assert.ok(svg.includes(attr),pathname+': '+attr);
+    }
+    if(rich) {
+      assert.deepEqual(page.lesson.quizzes[0].choices,['80%','90%','95%']);
+      assert.deepEqual(page.lesson.simulator.presets.map(({mtbf,mttr})=>[mtbf,mttr]),[[90,10],[180,10],[90,5]]);
+      assert.ok(rendered.includes('href="/guides/qc/oee"') && rendered.includes('設備総合効率（OEE）</a>'));
+    }
+    assert.ok(rendered.includes('ここが”トリノメ”！') && rendered.includes('要点と図解'));
+    if(page.lesson.dialogueLead) assert.ok(rendered.includes(page.lesson.dialogueLead));
+    else for(const pair of page.lesson.dialogue) assert.ok(rendered.replace(/<[^>]+>/g,"").includes(pair.perspective));
+    assert.equal(page.lesson.dialogue.length,2);
+    assert.deepEqual(headings,[...(rich?['数値シミュレーション例']:[]),'ここが”トリノメ”！','確認クイズ','関連用語（スキルツリー）'],pathname+': unnumbered lesson chapters');
+    for(const name of ['キュー','アイ']) assert.equal((rendered.match(new RegExp(name+'</dt>','g'))||[]).length,2);
+    assert.equal((rendered.match(/type="radio"/g)||[]).length,6,pathname+': two SSR quizzes');
+    assert.equal((rendered.match(/type="range"/g)||[]).length,0);
+    const anchors=['使用シーン','図で理解する','計算と結果の読み方','関連用語','glossary-related'];
+    if(rich) anchors.push('availability-concept-title','availability-practice','次に見るページ');
+    for(const anchor of anchors) checkHref(pathname+'#'+anchor);
   }
 
   const [{ unified }, { default: parse }, { default: gfm }, { toString }] = await Promise.all([

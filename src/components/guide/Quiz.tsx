@@ -136,7 +136,7 @@ function MCQView({ item, index }: { item: MCQItemSingle | MCQItemMulti; index: n
           className="note"
           style={{
             borderLeft: '4px solid',
-            borderLeftColor: verdict === 'correct' ? '#10b981' : '#ef4444',
+            borderLeftColor: verdict === 'correct' ? '#10b981' : '#916D17',
             background: '#f9fafb',
             marginTop: 8,
             padding: '8px 10px',

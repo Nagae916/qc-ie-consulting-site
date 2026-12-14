@@ -8,7 +8,6 @@ type SiteMetaProps = {
   title?: string;
   description?: string;
   path?: string;
-  image?: string;
   type?: "website" | "article";
   noIndex?: boolean;
   jsonLd?: JsonLdValue;
@@ -17,18 +16,29 @@ type SiteMetaProps = {
 const toAbsoluteUrl = (value: string) =>
   value.startsWith("http") ? value : `${siteIdentity.siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
 
+export function SiteSocialCard() {
+  const imageUrl = toAbsoluteUrl("/images/og-torinome.png");
+  return (
+    <Head>
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={imageUrl} />
+    </Head>
+  );
+}
+
 export function SiteMeta({
   title,
   description = siteIdentity.description,
   path = "/",
-  image = "/images/home/n-ie-lab-manufacturing-hero.jpg",
   type = "website",
   noIndex = false,
   jsonLd,
 }: SiteMetaProps) {
-  const pageTitle = title ? `${title} | ${siteIdentity.name}` : siteIdentity.name;
+  const pageTitle = title ? `${title} | ${siteIdentity.name}` : `${siteIdentity.name} | ${siteIdentity.subtitle}`;
   const canonical = toAbsoluteUrl(path);
-  const imageUrl = toAbsoluteUrl(image);
 
   return (
     <Head>
@@ -42,11 +52,8 @@ export function SiteMeta({
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={imageUrl} />
-      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={imageUrl} />
       {jsonLd ? (
         <script
           type="application/ld+json"

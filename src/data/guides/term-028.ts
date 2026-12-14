@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "SKU管理を、品目数増加、在庫精度、物流作業負荷、品揃え最適化の観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/sku-management",
   "index": {

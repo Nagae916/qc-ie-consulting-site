@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "レジリエンスについて、災害、需要急変、地政学リスク、サイバー攻撃に対して止まりにくく早く復旧する能力として整理します。",
   "domainId": "csr",
+  "secondaryDomains": ["logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/resilience",
   "index": {

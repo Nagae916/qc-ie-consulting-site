@@ -8,9 +8,12 @@ import "@/styles/globals.css";      // Tailwind 等のグローバル
 import "katex/dist/katex.min.css";  // 数式（KaTeX）
 import "@/styles/guide.css";        // ガイド統一様式（QAカード等）
 
+import { AtlasCorners } from "@/components/site/AtlasCorners";
+import atlas from "@/components/site/AtlasFront.module.css";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteSocialCard } from "@/components/site/SiteMeta";
 
 // ページごとのレイアウト（getLayout）に対応する型
 export type NextPageWithLayout = NextPage & {
@@ -26,8 +29,12 @@ export default function MyApp({ Component, pageProps }: AppPropsWithLayout) {
 
   return (
     <ErrorBoundary>
+      <SiteSocialCard />
       <SiteHeader />
-      {Component.getLayout ? Component.getLayout(page) : page}
+      <div className={atlas["atlas-page-frame"]}>
+        <AtlasCorners kind="page" />
+        {Component.getLayout ? Component.getLayout(page) : page}
+      </div>
       <SiteFooter />
     </ErrorBoundary>
   );

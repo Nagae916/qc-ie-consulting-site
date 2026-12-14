@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "内部監査を、QMSの実効性確認、改善提案、品質不正防止、ガバナンスの観点から整理します。",
   "domainId": "design-qa",
+  "secondaryDomains": ["management"],
   "registeredOn": null,
   "href": "/guides/engineer/internal-audit",
   "index": {

@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "在庫回転率を、資金効率、在庫水準、SCM改善の評価指標として整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production", "management"],
   "registeredOn": null,
   "href": "/guides/engineer/inventory-turnover",
   "index": {

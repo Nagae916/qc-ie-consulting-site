@@ -1,4 +1,5 @@
 import {useEffect,useState} from "react";
+import Link from "next/link";
 import {fields,themes,indexPath,indexHref,displayTerm,termCategories,themeTags,processTags,indexValue,indexMaskMatches,learningFilters,type LearningFilter,type TermIndexItem,type Field} from "@/data/term-hierarchy";
 import {hasProgress,useGlossaryProgress} from "./glossary-progress";
 import styles from "./Glossary.module.css";
@@ -48,6 +49,7 @@ export default function WorkshopTermIndex({entries}:{entries:TermIndexItem[]}) {
   const active=[fields[field as Field],themes[theme]?.name,termCategories[category as keyof typeof termCategories],themeTags[tag as keyof typeof themeTags],processTags[process as keyof typeof processTags],q].filter(Boolean);
   return <section id="term-index" aria-labelledby="index-title" className={styles.index}>
     <h2 id="index-title" className={styles.sectionTitle+" pixel-heading"}>用語索引</h2>
+    <Link href="/glossary" className="inline-block py-2 font-bold underline underline-offset-4">五十音・英数字順で探す →</Link>
     <div className={styles.progress}>
       <label htmlFor="glossary-progress">あなたの定着度：{ready?understood:"—"} / 全{entries.length}語</label>
       <progress id="glossary-progress" value={ready?understood:undefined} max={entries.length || 1}/>

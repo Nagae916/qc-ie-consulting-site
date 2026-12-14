@@ -93,7 +93,7 @@ const scenarios: Scenario[] = [
 
 const groupColor = {
   A: '#2563eb',
-  B: '#dc2626',
+  B: '#916D17',
 };
 
 export default function ANCOVAAdjustmentExplorer() {
@@ -147,7 +147,7 @@ export default function ANCOVAAdjustmentExplorer() {
           </svg>
           <div className="mt-3 flex gap-4 text-xs font-semibold text-slate-600">
             <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-blue-600" />A群</span>
-            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-red-600" />B群</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#916D17]" />B群</span>
           </div>
         </div>
         <SummaryCard title="調整後比較" value={scenario.adjustedDiff} body="共変量をそろえた条件で群間差を見ます。" />

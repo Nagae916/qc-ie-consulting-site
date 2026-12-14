@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "QMS再構築について、定義・特徴・問題点・対策・応用例・今後の展望を整理し、技術士第二次試験 経営工学部門の答案作成に使える形でまとめます。",
   "domainId": "design-qa",
+  "secondaryDomains": ["management"],
   "registeredOn": null,
   "href": "/guides/engineer/qms-reconstruction",
   "index": {

@@ -1,0 +1,17 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font: 600 .78rem/1.6 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.badges a[href] {
+  color: var(--tm-ink);
+  background: var(--tm-sage);
+  border: 1px solid #9aa994;
+  border-radius: 4px;
+  padding: 2px 8px;
+  text-decoration: none;
+}
+.badges a + a[href] { background: #f6ebcb; border-color: #ba9b5b; }
+.badges a[href]:is(:focus-visible, :hover) { border-color: var(--tm-ink); text-decoration: underline; }

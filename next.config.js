@@ -2,6 +2,7 @@
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: __dirname,
 
   // 231件超のMDXを8GB級の開発環境でも安定して生成できるよう、ビルドワーカーを抑える。
   experimental: {
@@ -25,6 +26,13 @@ const baseConfig = {
 
   // MD/MDX はページ化せず Contentlayer 経由で読むため、拡張子は TS/TSX のみに限定
   pageExtensions: ['ts', 'tsx'],
+
+  async redirects() {
+    return [
+      { source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true },
+      { source: '/learn', destination: '/roadmaps', statusCode: 301 },
+    ];
+  },
 
   async rewrites() {
     return [

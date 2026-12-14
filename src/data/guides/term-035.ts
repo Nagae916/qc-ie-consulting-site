@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "物流2024年問題について、労働時間規制、荷待ち、荷役、共同配送、モーダルシフト、CLO、DXを整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["csr"],
   "registeredOn": null,
   "href": "/guides/engineer/logistics-2024",
   "index": {

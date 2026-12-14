@@ -35,7 +35,8 @@ export type ThemeDefinition = {
 };
 
 export const siteIdentity = {
-  name: "トリノメ 経営工学図解ラボ",
+  name: "TORINOME",
+  subtitle: "トリノメ ― 経営工学図解ラボ ―",
   domain: "n-ie-qclab.com",
   siteUrl: "https://n-ie-qclab.com",
   message: "経営工学の全体を、目で見て理解する。",
@@ -48,8 +49,7 @@ export const siteIdentity = {
 
 export const primaryNavigation = [
   { label: "キーワード索引", href: "/guides/engineer/keywords#term-index" },
-  { label: "資格学習", href: "/learn" },
-  { label: "ツール・ケース", href: "/#home-practice" },
+  { label: "資格学習", href: "/roadmaps" },
   { label: "ラボについて", href: "/about" },
 ] as const;
 
@@ -406,7 +406,7 @@ export const supportingInformationAreas = [
     title: "資格学習",
     supportingLabel: "資格から知識を探す",
     description: "資格の出題範囲を、品質・生産・データ・改善の知識へつなげます。",
-    href: "/learn",
+    href: "/roadmaps",
     topics: ["技術士〈経営工学〉", "QC検定", "統計検定・DS発展", "生産管理関連", "周辺資格"],
   },
   {
@@ -463,7 +463,7 @@ export const learningAreas = [
   {
     title: "TES",
     description: "繊維製品の品質、評価、ものづくりを関連テーマから深めます。",
-    href: "/learn#tes",
+    href: "/roadmaps#tes",
   },
 ] as const;
 

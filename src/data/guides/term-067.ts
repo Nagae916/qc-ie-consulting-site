@@ -4,6 +4,7 @@ export default {
   "category": "csr",
   "summary": "CSRを、社会的責任、説明責任、取引先配慮、持続可能性の観点から整理します。",
   "domainId": "csr",
+  "secondaryDomains": ["management"],
   "registeredOn": null,
   "href": "/guides/engineer/csr",
   "index": {

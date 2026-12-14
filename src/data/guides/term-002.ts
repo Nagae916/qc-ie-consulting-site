@@ -5,6 +5,7 @@ export default {
   "category": "quality",
   "summary": "顧客の言葉で表した、製品に求められる品質。",
   "domainId": "customer-service",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/qfd#required-quality",
   "index": {

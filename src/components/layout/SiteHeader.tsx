@@ -1,66 +1,66 @@
+import { useEffect, useRef, useState } from "react";
+import { indexPath } from "@/data/term-hierarchy";
 import Link from "next/link";
-
+import { useRouter } from "next/router";
 import { primaryNavigation, siteIdentity } from "@/data/n-ie-lab";
+import styles from "./SiteHeader.module.css";
+
+function SearchIcon() {
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>;
+}
+
+function HeaderSearch({ closeMenu }: { closeMenu: () => void }) {
+  const [open, setOpen] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+
+  return <div className={styles.search} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }} onKeyDown={event => {
+    if (open && event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      toggle.current?.focus();
+    }
+  }}>
+    <button type="button" className={styles.searchToggle} ref={toggle} aria-label="キーワード検索" aria-controls="header-search" aria-expanded={open}
+      onClick={() => { closeMenu(); setOpen(!open); }}><SearchIcon /></button>
+    <form id="header-search" className={styles.searchForm} data-open={open}
+      action={indexPath + "#term-index"} method="get" role="search" aria-label="キーワード索引">
+      <input ref={input} aria-label="検索する用語" type="search" name="q" placeholder="用語を検索…" maxLength={120} />
+      <button type="submit" aria-label="検索を実行" title="検索を実行"><SearchIcon /></button>
+    </form>
+  </div>;
+}
 
 export function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-[#aebeb3] bg-white [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#854722]">
-      <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
-        <Link href="/" className="mr-auto shrink-0 text-[#203d36] hover:text-teal-800">
-          <span className="flex items-center gap-1 sm:gap-2 whitespace-nowrap font-[Arial,sans-serif] text-sm font-extrabold leading-tight min-[375px]:text-base sm:text-xl">
-            <span aria-hidden="true" className="flex -skew-x-12 items-end gap-[3px]">
-              <i className="h-3 w-1 bg-[#165e58]" /><i className="h-[18px] w-1 bg-[#52656a]" /><i className="h-[22px] w-1 bg-[#aa8331]" />
-            </span>{siteIdentity.name}
-          </span>
-          <span className="hidden text-[10px] leading-4 text-[#4e655c] min-[375px]:block sm:text-xs">{siteIdentity.learningSummary}</span>
-        </Link>
-
-        <nav className="hidden items-center gap-1 text-sm lg:flex" aria-label="主要ナビゲーション">
-          {primaryNavigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              prefetch={false}
-              className="rounded-md px-3 py-2 font-semibold text-slate-700 hover:bg-slate-100 hover:text-teal-700"
-            >
-              {item.label}
-            </Link>
-          ))}
+  const menu = useRef<HTMLDetailsElement>(null);
+  const { asPath } = useRouter();
+  const path = asPath.split(/[?#]/)[0];
+  function current(href:string) {
+    if (asPath === href || (path !== "/" && path === href.split("#")[0])) return "page";
+    if (href === "/roadmaps" && /^\/guides\/(engineer|stat|qc|production)$/.test(path ?? "")) return "location";
+    return undefined;
+  }
+  const links = primaryNavigation.map(item =>
+    <Link key={item.href} href={item.href} prefetch={false} aria-current={current(item.href)}>{item.label}</Link>);
+  return <header className={styles.header}>
+    <div className={styles.bar}>
+      <Link className={styles.brand} href="/">
+        <strong>{siteIdentity.name}</strong><span>{siteIdentity.subtitle}</span>
+      </Link>
+      <nav className={styles.desktop} aria-label="主要ナビゲーション">{links}</nav>
+      <HeaderSearch key={asPath} closeMenu={() => { if (menu.current) menu.current.open = false; }} />
+      <Link href="/services" className={`torinome-frame ${styles.cta}`}>
+        <span className="sm:hidden">ご相談</span><span className="hidden sm:inline">ご相談・支援内容</span>
+      </Link>
+      <details ref={menu} key={"menu-" + asPath} className={styles.menu}>
+        <summary>メニュー</summary>
+        <nav aria-label="モバイルナビゲーション" onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>
+          {links}
         </nav>
-
-        <Link href="/services" className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded border border-[#537367] px-2.5 text-sm font-bold text-[#203d36] hover:bg-[#e9eee5] sm:px-3">
-          <span className="sm:hidden">ご相談</span><span className="hidden sm:inline">ご相談・支援内容</span>
-        </Link>
-
-        <details className="relative shrink-0 lg:hidden">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center whitespace-nowrap rounded border border-[#537367] px-2.5 text-sm font-bold text-[#203d36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#854722] [&::-webkit-details-marker]:hidden">
-            メニュー
-          </summary>
-          <nav
-            className="absolute right-0 mt-2 w-64 max-w-[calc(100vw_-_1.5rem)] rounded border border-[#aebeb3] bg-white p-2 shadow-lg"
-            aria-label="モバイルナビゲーション"
-          >
-            {primaryNavigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={false}
-                className="block rounded-md px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-teal-700"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="mt-2 border-t border-slate-100 pt-2">
-              <Link href="/themes" className="block rounded-md px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">
-                テーマハブ
-              </Link>
-              <Link href="/contact" className="block rounded-md px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">
-                お問い合わせ
-              </Link>
-            </div>
-          </nav>
-        </details>
-      </div>
-    </header>
-  );
+      </details>
+    </div>
+  </header>;
 }

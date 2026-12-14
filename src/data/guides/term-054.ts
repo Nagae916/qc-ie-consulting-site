@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "工程能力を、規格を満たす能力、Cp/Cpk、ばらつき管理、品質改善の観点から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["design-qa", "production"],
   "registeredOn": null,
   "href": "/guides/engineer/process-capability",
   "index": {

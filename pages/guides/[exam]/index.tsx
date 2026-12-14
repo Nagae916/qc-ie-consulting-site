@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
+import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import type { Guide } from "contentlayer/generated";
 import { SiteMeta } from "@/components/site/SiteMeta";
@@ -177,6 +179,7 @@ type Card = {
 type ExamIndexProps = {
   exam: ExamKey;
   guides: Card[];
+  roadmap: RoadmapAxisData;
 };
 
 export const getStaticProps: GetStaticProps<ExamIndexProps> = async ({ params }) => {
@@ -226,10 +229,10 @@ export const getStaticProps: GetStaticProps<ExamIndexProps> = async ({ params })
       };
     });
 
-  return { props: { exam, guides: uniqByHref<Card>(guidesEnriched) }, revalidate: 1800 };
+  return { props: { exam, guides: uniqByHref<Card>(guidesEnriched), roadmap:buildExamRoadmap(exam) }, revalidate: 1800 };
 };
 
-export default function ExamIndex({ exam, guides }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticPropsType<typeof getStaticProps>) {
   const themeGuides = guides.filter((guide) => guide.classification === "guide");
   const learningRoutes = guides.filter((guide) => guide.classification === "learning-route");
   const tools = guides.filter((guide) => guide.classification === "tool");
@@ -338,6 +341,7 @@ export default function ExamIndex({ exam, guides }: InferGetStaticPropsType<type
             <AuxiliaryLinks title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
           </section>
         )}
+        <div className="mt-12"><RoadmapAxis axis={roadmap} showHubLink /></div>
       </main>
     </>
   );

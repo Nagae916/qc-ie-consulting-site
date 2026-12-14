@@ -92,8 +92,7 @@ export type FeedKey = "news" | "blog" | "note" | "instagram" | "x";
 
 /**
  * 共通APIエンドポイント生成。
- * - limit のほか、任意のクエリ（例：{ user: "nieqc_0713" }）も付与可能。
- * - 例）feedApiPath("note", 6, { user: "nieqc_0713" })
+ * - limit のほか、任意のクエリも付与可能。例：feedApiPath("note", 6, { user: SNS_ID })
  */
 export function feedApiPath(
   key: FeedKey,

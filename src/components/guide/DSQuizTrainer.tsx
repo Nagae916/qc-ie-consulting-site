@@ -164,7 +164,7 @@ export default function DSQuizTrainer() {
                   : correctChoice
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                     : answeredThisChoice
-                      ? 'border-rose-300 bg-rose-50 text-rose-900'
+                      ? 'border-amber-300 bg-amber-50 text-amber-900'
                       : 'border-slate-200 bg-slate-50 text-slate-600';
 
               return (
@@ -183,8 +183,8 @@ export default function DSQuizTrainer() {
           </div>
 
           {selectedIndex !== null ? (
-            <div className={`mt-5 rounded-xl border p-4 ${selectedCorrect ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-rose-50'}`}>
-              <p className={`text-base font-bold ${selectedCorrect ? 'text-emerald-800' : 'text-rose-800'}`}>
+            <div className={`mt-5 rounded-xl border p-4 ${selectedCorrect ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`}>
+              <p className={`text-base font-bold ${selectedCorrect ? 'text-emerald-800' : 'text-amber-800'}`}>
                 {selectedCorrect ? '正解です' : '不正解です'}
               </p>
               <p className="mt-3 text-sm leading-7 text-slate-700">{currentQuestion.explanation}</p>

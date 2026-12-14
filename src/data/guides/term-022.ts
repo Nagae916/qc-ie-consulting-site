@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "デカップリングポイントを、見込生産と受注生産の境界、在庫配置、短納期対応の観点から整理します。",
   "domainId": "logistics",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/decoupling-point",
   "index": {

@@ -3,11 +3,47 @@
 @tailwind utilities;
 
 :root {
+  --torinome-serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "BIZ UDPMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --torinome-sans: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   color-scheme: light;
+  --tm-paper: #F6F1E3;
+  --atlas-metal: linear-gradient(180deg, #244A36, #163022);
+  --tm-cream: #FCF9F0;
+  --tm-ink: #1C3B2B;
+  --tm-muted: #4A6252;
+  --tm-sepia: #6C5640;
+  --tm-gold: #E2C15A;
+  --tm-sage: #E4EFE0;
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 antialiased;
+  @apply antialiased;
+  font-family: var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  background-color: #EFE5CC;
+  background-image: radial-gradient(ellipse at center, rgba(255,250,235,.18), rgba(118,90,52,.16)), url("/images/ui/parchment-tile.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
+  color: var(--tm-ink);
+}
+
+main.min-h-screen, main.min-h-\[70vh\] { background: transparent; }
+main .bg-white { background-color: rgba(252,249,240,.9); }
+
+.torinome-frame {
+  position: relative;
+  border: 3px double var(--frame-ink, var(--tm-ink));
+}
+.torinome-frame::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 3;
+  pointer-events: none;
+  --corner: linear-gradient(var(--tm-gold), var(--tm-gold));
+  background: var(--corner) top left, var(--corner) top right, var(--corner) bottom left, var(--corner) bottom right;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
 
 a,
@@ -96,7 +132,7 @@ summary {
   }
 
   .case-diagram__items li:nth-child(4) {
-    @apply border-rose-300;
+    @apply border-amber-300;
   }
 
   .case-diagram__index {

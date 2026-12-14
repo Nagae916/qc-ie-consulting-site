@@ -126,8 +126,8 @@
 }
 
 .guide-quiz__choices button.is-wrong {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: #916D17;
+  background: #FCF9F0;
 }
 
 .guide-quiz__answer {

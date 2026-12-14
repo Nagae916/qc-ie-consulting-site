@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { HappyPair } from '../keyword/LessonMascot';
 
 type QuizQuestion = {
   level?: 'basic' | 'standard';
@@ -13,9 +14,10 @@ type QuizQuestion = {
 type Props = {
   title?: string;
   questions: QuizQuestion[];
+  keyword?: boolean;
 };
 
-export default function GuideQuiz({ title = '今回の復習クイズ', questions }: Props) {
+export default function GuideQuiz({ title = '今回の復習クイズ', questions, keyword=false }: Props) {
   const [selected, setSelected] = useState<Record<number, number>>({});
 
   return (
@@ -65,6 +67,7 @@ export default function GuideQuiz({ title = '今回の復習クイズ', question
               </div>
               <div aria-live="polite">{answered ? (
                 <div className={correct ? 'guide-quiz__answer is-correct' : 'guide-quiz__answer is-wrong'}>
+                  {keyword && correct && <HappyPair />}
                   <strong>{correct ? '正解です' : 'もう一歩です'}</strong>
                   <p>{q.explanation}</p>
                 </div>
@@ -76,3 +79,5 @@ export default function GuideQuiz({ title = '今回の復習クイズ', question
     </section>
   );
 }
+
+export function EmbeddedKeywordQuiz(props: Props) { return <GuideQuiz {...props} keyword />; }

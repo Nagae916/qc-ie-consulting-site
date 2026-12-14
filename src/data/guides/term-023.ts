@@ -4,6 +4,7 @@ export default {
   "category": "production",
   "summary": "リードタイム短縮について、工程滞留、段取時間、情報伝達遅れ、TOC、SMED、ERP/MES/WMS連携を整理します。",
   "domainId": "production",
+  "secondaryDomains": ["logistics"],
   "registeredOn": null,
   "href": "/guides/engineer/lead-time-reduction",
   "index": {

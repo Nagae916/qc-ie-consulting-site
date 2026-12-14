@@ -1,3 +1,5 @@
+import { NOTE_PROFILE_URL, SNS_ID, SOCIAL_PROFILES } from "./social";
+
 export type LearningPillar = {
   key: string;
   title: string;
@@ -157,20 +159,20 @@ export const labTools: LabTool[] = [
 export const socialChannels: SocialChannel[] = [
   {
     name: "note",
-    handle: "nieqc_0713",
-    href: "https://note.com/nieqc_0713",
+    handle: SNS_ID,
+    href: SOCIAL_PROFILES.note,
     purpose: "考え方、経験談、キャリア形成を深く残す場所",
   },
   {
     name: "Instagram",
-    handle: "n.ieqclab",
-    href: "https://www.instagram.com/n.ieqclab",
+    handle: SNS_ID,
+    href: SOCIAL_PROFILES.Instagram,
     purpose: "図解、短い学習メモ、保存したくなる要点を届ける場所",
   },
   {
     name: "X",
-    handle: "n_ieqclab",
-    href: "https://twitter.com/n_ieqclab",
+    handle: SNS_ID,
+    href: SOCIAL_PROFILES.X,
     purpose: "日々の気づき、更新通知、公的情報の速報的な整理を流す場所",
   },
 ];
@@ -178,13 +180,13 @@ export const socialChannels: SocialChannel[] = [
 export const featuredExternalArticles: ExternalArticle[] = [
   {
     title: "値決めは経営である。～物価高の時代に、私たちはどう価格と向き合うか～",
-    href: "https://note.com/nieqc_0713/n/n1d602ad08b19",
+    href: `${NOTE_PROFILE_URL}/n/n1d602ad08b19`,
     publishedAt: "2026-01-05",
     channel: "note",
   },
   {
     title: "技術士（経営工学・サービスマネジメント）二次試験に効く「情報ソースマップ」",
-    href: "https://note.com/nieqc_0713/n/na3b4c49db1f1",
+    href: `${NOTE_PROFILE_URL}/n/na3b4c49db1f1`,
     publishedAt: "2025-12-13",
     channel: "note",
   },

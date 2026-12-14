@@ -502,7 +502,7 @@ export const DS_CERTIFICATION_QUESTIONS: DSQuestion[] = [
     area: 'データサイエンス',
     category: '前処理',
     skill: '外れ値確認',
-    question: '月次売上データで1か月だけ極端に大きい値がある。分析前の対応として最も適切なものはどれか。',
+    question: '月次売上データで1ヶ月だけ極端に大きい値がある。分析前の対応として最も適切なものはどれか。',
     choices: ['入力ミス、特需、キャンペーンなど外れ値の背景を確認する', '必ず削除してから分析する', '必ず最小値に置き換える', '外れ値は可視化では確認できない'],
     answerIndex: 0,
     explanation:

@@ -1,7 +1,9 @@
-import { DomainIcon } from "./DomainIcon";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { worldStations } from "@/data/world-stations";
+import { AtlasCorners } from "./AtlasCorners";
+import { DialogueTurn } from "./DialogueTurn";
 import styles from "./WorldMap.module.css";
+import { worldMapLayout } from "./world-map-layout";
 
 export function WorldMap() {
   const [active, setActive] = useState(0);
@@ -12,6 +14,15 @@ export function WorldMap() {
     // A returning browser may have discarded React state. Read the original link's panel.
     function restore() {
       const link = document.getElementById(location.hash.slice(1));
+      if (link instanceof HTMLButtonElement && tabList.current?.contains(link)) {
+        const index = worldStations.findIndex(s => "tab-" + s.id === link.id);
+        if (index >= 0) {
+          setActive(index);
+          const target = link.getClientRects().length ? link : document.getElementById("building-" + worldStations[index]!.id);
+          target?.focus();
+        }
+        return;
+      }
       if (!(link instanceof HTMLAnchorElement)) return;
       const index = worldStations.findIndex(s => "panel-" + s.id === link.closest('[role="tabpanel"]')?.id);
       if (index < 0) return;
@@ -27,69 +38,67 @@ export function WorldMap() {
     if (pending.current?.getClientRects().length) { pending.current.focus(); pending.current = null; }
   }, [active]);
 
-  // Keep the tab in view without moving the page or stealing focus from a map pin.
-  function revealTab(index: number) {
-    const strip = tabList.current;
-    const chip = strip?.children[index];
-    if (!strip || !chip) return;
-    const bounds = strip.getBoundingClientRect(), rect = chip.getBoundingClientRect();
-    if (rect.left < bounds.left + 4) strip.scrollLeft += rect.left - bounds.left - 4;
-    else if (rect.right > bounds.right - 4) strip.scrollLeft += rect.right - bounds.right + 4;
-  }
-  useEffect(() => { revealTab(active); }, [active]);
-
-  function selectPin(index: number, pin: HTMLButtonElement) {
-    setActive(index);
-    revealTab(index);
-    requestAnimationFrame(() => {
-      const panel = document.getElementById(pin.getAttribute("aria-controls") ?? "");
-      if (!panel) return;
-      const headerBottom = document.querySelector("body header")?.getBoundingClientRect().bottom ?? 0;
-      const delta = Math.min(panel.getBoundingClientRect().bottom + 8 - window.innerHeight,
-        pin.getBoundingClientRect().top - Math.max(0,headerBottom) - 8);
-      if (delta > 0) window.scrollBy({top:delta,behavior:"instant"});
-    });
+  function endHover() {
+    // Restore the keyboard preview if a pointer briefly visited another building.
+    const focused = document.activeElement;
+    const index = focused?.matches("a:focus-visible") ?
+      worldStations.findIndex(s => "building-" + s.id === focused.id) : -1;
+    if (index >= 0) setActive(index);
   }
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const n = worldStations.length;
     const next = event.key === "Home" ? 0 : event.key === "End" ? n-1 :
-      event.key === "ArrowRight" ? (index+1)%n : event.key === "ArrowLeft" ? (index+n-1)%n : -1;
+      event.key === "ArrowDown" ? Math.min(index+2,n-1) : event.key === "ArrowUp" ? Math.max(index-2,0) : event.key === "ArrowRight" ? (index+1)%n : event.key === "ArrowLeft" ? (index+n-1)%n : -1;
     if (next < 0) return;
     event.preventDefault();
     setActive(next);
     document.getElementById("tab-" + worldStations[next]?.id)?.focus({preventScroll:true});
   }
   return <section className={styles.world} aria-labelledby="process-board">
-    <h2 className="pixel-heading" id="process-board">経営工学ワールドマップ <small>7拠点</small></h2>
     <div className={styles.map}>
-      <picture>
-        <source media="(max-width: 600px)" srcSet="/images/home/world-atlas-768.webp" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/home/world-atlas-1376.webp" width="1376" height="768" loading="lazy" alt="上段は設計・工場・物流、下段は経営・顧客・データ・CSR。一本道でつながる七つの拠点" />
-      </picture>
-      {worldStations.map((s,i)=><button key={s.id} type="button" className={styles.pin}
-        style={{left:s.xPercent+"%",top:s.yPercent+"%"}} aria-label={s.name} aria-pressed={active===i} aria-controls={"panel-"+s.id}
-        onClick={event=>selectPin(i,event.currentTarget)} data-row={s.yPercent > 50 ? "lower" : "upper"} data-side={s.xPercent < 30 ? "west" : s.xPercent > 70 ? "east" : "center"}>
-        <span className={styles.number}>{i+1}</span>
-        {active===i && <span aria-hidden="true" className={styles.pinLabel}>{i+1}. {s.shortName}</span>}
-      </button>)}
-    </div>
-    <div className={styles.tabs} ref={tabList} role="tablist" aria-label="学びたい拠点">
-      {worldStations.map((s,i)=><button key={s.id} type="button" role="tab" aria-label={(i+1)+" "+s.name} id={"tab-"+s.id} aria-controls={"panel-"+s.id}
-        aria-selected={active===i} tabIndex={active===i?0:-1} onClick={()=>setActive(i)} onKeyDown={e=>move(e,i)}>
-        <DomainIcon domain={s.domainId} size={18}/>
-        <span><b>{i+1}</b> {s.shortName}</span></button>)}
+      <AtlasCorners kind="map" />
+      <h2 id="process-board" className={styles.cartouche}>ものづくりワールドマップ</h2>
+      <nav className={styles.atlas} aria-label="領域別クエスト一覧">
+        {worldStations.map((station,i)=>{
+          const {box:[left,top,width,height],plate:[x,y],clip} = worldMapLayout[station.domainId];
+          return <Fragment key={station.id}>
+            <a className={styles.hitbox} id={"building-"+station.id} href={"/journeys/"+station.domainId}
+              aria-label={`${i+1} ${station.name}：領域別クエスト一覧へ`} aria-controls={"panel-"+station.id}
+              aria-current={active===i ? "true" : undefined}
+              onPointerEnter={e=>{if(e.pointerType!=="touch") setActive(i);}}
+              onPointerLeave={endHover} onFocus={()=>setActive(i)}
+              style={{left:left+"%",top:top+"%",width:width+"%",height:height+"%"}}>
+              <span className={styles.plate} aria-hidden="true"
+                style={{left:((x-left)/width)*100+"%",top:((y-top)/height)*100+"%"}}>
+                <b>{i+1}</b> {station.name}
+              </span>
+            </a>
+            <span aria-hidden="true" className={styles.colorLayer} style={{clipPath:clip}}/>
+          </Fragment>;
+        })}
+      </nav>
+      <div className={styles.tabs} ref={tabList} role="tablist" aria-label="学びたい拠点">
+        {worldStations.map((station,i)=>{
+          return <button key={station.id} type="button" role="tab" id={"tab-"+station.id} aria-label={`${i+1} ${station.name}`}
+            aria-controls={"panel-"+station.id} aria-selected={active===i} tabIndex={active===i?0:-1}
+            onClick={()=>setActive(i)} onKeyDown={e=>move(e,i)}
+            style={{"--sprite":`url("/images/home/worldmap-final/mobile/${station.domainId}.webp")`} as CSSProperties}>
+            <span><b>{i+1}</b> {station.name}</span>
+          </button>;
+        })}
+      </div>
     </div>
     {worldStations.map((s,i)=><section key={s.id} hidden={active!==i} className={styles.window}
       role="tabpanel" id={"panel-"+s.id} aria-labelledby={"tab-"+s.id} tabIndex={0}>
-      <div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div>
-      <p>{s.summary}</p>
-      <div className={styles.notes}>{[["q","キューの疑問",s.qComment],["i","アイの要点",s.iComment]].map(([face,label,note])=><div key={face}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={"/images/home/torinome-"+face+"-clear.webp"} width="48" height="48" alt="" loading="lazy" /><p><strong>{label}</strong>{note}</p></div>)}</div>
-      <div className={styles.links}>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
-      <a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
+      <header className={styles.panelHead}><div className={styles.windowTitle}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3></div></header>
+      <div className={styles.notes}>
+        <DialogueTurn speaker="kyu" costume={s.costume}>{s.qComment}</DialogueTurn>
+        <DialogueTurn speaker="ai" costume={s.costume}>{s.iComment}</DialogueTurn>
+      </div>
+      <div className={styles.links}><span className={styles.keywordLabel}>代表的なキーワード：</span>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
+      <div className={styles.actions}><a id={"list-"+s.id} href={"/journeys/"+s.domainId+"#keywords"}>この領域のキーワード一覧へ →</a>
+      <a href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a></div>
     </section>)}
   </section>;
 }

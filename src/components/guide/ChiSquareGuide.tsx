@@ -110,7 +110,7 @@ export default function ChiSquareGuide() {
                       className="w-24 border rounded px-2 py-1"
                     />
                     {showExpected && (
-                      <div className="text-xs text-rose-600 mt-1">
+                      <div className="text-xs text-amber-600 mt-1">
                         期待 {get2D(exp, i, j, 0).toFixed(2)}
                       </div>
                     )}

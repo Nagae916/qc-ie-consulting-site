@@ -4,7 +4,9 @@ const fs = require('fs');
 const path = require('path');
 
 const standalonePaths = require('../src/data/.catalog/standalone.json');
-const EXPECTED_PRERENDER_ROUTES = 253 + standalonePaths.length;
+const journeyPaths = require('../src/data/.catalog/journeys.json');
+const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
+const EXPECTED_PRERENDER_ROUTES = 260 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -25,12 +27,17 @@ function main() {
   const pageData = {};
 
   if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
+  if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
+  if (!routes.includes('/glossary')) failures.push('missing glossary');
+  for (const slug of ['pe-ie','qc','statistics','production']) {
+    if (!routes.includes('/roadmaps/'+slug)) failures.push('missing roadmap: '+slug);
+  }
   for (const slug of ['mttr', 'mtbf', 'mttf', 'availability']) {
     if (!routes.includes('/guides/qc/' + slug)) failures.push('missing reliability guide: ' + slug);
   }
   if (routes.includes(DRAFT_ROUTE)) failures.push(`draft route generated=${DRAFT_ROUTE}`);
 
-  for (const slug of REVIEW_SLUGS) {
+  for (const slug of [...REVIEW_SLUGS, 'keyword-priority-100']) {
     const route = `/guides/engineer/${slug}`;
     const file = path.join(process.cwd(), '.next', 'server', 'pages', 'guides', 'engineer', `${slug}.json`);
     if (!routes.includes(route)) failures.push(`missing route=${route}`);
@@ -38,6 +45,8 @@ function main() {
       failures.push(`missing page data=${route}`);
       continue;
     }
+    const props = JSON.parse(fs.readFileSync(file, 'utf8')).pageProps;
+    if ('body' in props.guide || !props.mdxCode) failures.push(`unexpected MDX payload=${route}`);
     const bytes = fs.statSync(file).size;
     pageData[route] = bytes;
     if (bytes >= PAGE_DATA_LIMIT) failures.push(`page data ${route}=${bytes}`);
@@ -55,7 +64,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 270 + standalonePaths.length,
+    staticPageBaseline: 275 + standalonePaths.length + journeyCount,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

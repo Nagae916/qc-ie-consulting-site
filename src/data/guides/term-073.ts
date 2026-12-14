@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "デザインレビューを、設計品質、リスク抽出、量産準備、部門横断レビューの観点から整理します。",
   "domainId": "design-qa",
+  "secondaryDomains": ["customer-service"],
   "registeredOn": null,
   "href": "/guides/engineer/design-review",
   "index": {

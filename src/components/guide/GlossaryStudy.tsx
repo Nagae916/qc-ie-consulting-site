@@ -1,15 +1,16 @@
 import type { TermDetail } from "@/data/term-hierarchy";
 import { displayTerm, indexHref } from "@/data/term-hierarchy";
+import { KeywordConnections } from "../keyword/KeywordConnections";
 import GuideQuiz from "./GuideQuiz";
 import { hasProgress, toggleProgress, useGlossaryProgress } from "./glossary-progress";
 import styles from "./Glossary.module.css";
 
-export default function GlossaryStudy({term}:{term:TermDetail}) {
+export default function GlossaryStudy({term,recordOnly=false}:{term:TermDetail;recordOnly?:boolean}) {
   const {progress,ready}=useGlossaryProgress();
   const {quiz,related,externalLinks}=term;
   const external=[["noteの詳細解説",externalLinks?.note],["SNSの要点図解",externalLinks?.sns]] as const;
   return <div className={styles.study}>
-    {quiz && <GuideQuiz questions={[{
+    {!recordOnly && quiz && <GuideQuiz keyword questions={[{
       level:"basic",question:quiz.question,choices:quiz.choices,answer:quiz.answerIndex,explanation:quiz.explanation,
     }]}/>}
     <section aria-label={displayTerm(term.label)+"の学習記録"}>
@@ -20,15 +21,10 @@ export default function GlossaryStudy({term}:{term:TermDetail}) {
         <button type="button" disabled={!ready} aria-pressed={hasProgress(progress,term.termId,"review")} onClick={()=>toggleProgress(term.termId,"review")}>あとで復習</button>
       </div>
     </section>
-    {related.length>0 && <section id={term.tier==="core100"?"関連用語":undefined} aria-labelledby="glossary-related">
-      <h2 id="glossary-related" className={styles.sectionTitle}>関連用語マップ</h2>
-      <ul className={styles.related}>
-        {related.map(r=><li key={r.href}>
-          <a href={r.href}>{r.label}</a>
-          <p>{r.reason}</p>
-        </li>)}
-      </ul>
-    </section>}
+    {!recordOnly && <KeywordConnections term={term} />}
+    {!recordOnly && related.length > 0 && <details><summary>関連用語の解説</summary><ul className={styles.related}>
+      {related.map(r => <li key={r.href}><strong>{r.label}</strong><p>{r.reason}</p></li>)}
+    </ul></details>}
     {external.some(([,href])=>href) && <section aria-labelledby="glossary-external">
       <h2 id="glossary-external" className={styles.sectionTitle}>もう少し深く読む</h2>
       <ul>{external.flatMap(([label,href])=>href?[<li key={label}><a href={href}>{label}</a></li>]:[])}</ul>

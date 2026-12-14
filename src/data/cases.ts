@@ -274,7 +274,7 @@ export const caseStudies: CaseStudy[] = [
         href: "/themes/quality",
       },
       {
-        title: "N-IE Labについて",
+        title: "トリノメについて",
         description: "実務課題を判断と成果物へ変える、サイトの考え方を確認します。",
         href: "/about",
       },
@@ -502,7 +502,7 @@ export const caseStudies: CaseStudy[] = [
         href: "/themes/quality",
       },
       {
-        title: "N-IE Labについて",
+        title: "トリノメについて",
         description: "実務課題を判断と成果物へ変える、サイトの考え方を確認します。",
         href: "/about",
       },

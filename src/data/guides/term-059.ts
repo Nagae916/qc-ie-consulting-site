@@ -4,6 +4,7 @@ export default {
   "category": "data",
   "summary": "データドリブンを、事実に基づく意思決定、DX、KPI管理、データ品質の観点から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["management"],
   "registeredOn": null,
   "href": "/guides/engineer/data-driven",
   "index": {

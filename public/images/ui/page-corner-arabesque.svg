@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <g stroke="#8C7352" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer frame corner lines -->
+    <path d="M10 170 L10 10 L170 10" stroke-width="1.6" opacity="0.72"/>
+    <path d="M16 156 L16 16 L156 16" stroke-width="0.9" opacity="0.48"/>
+    <!-- Main diagonal floral stem & central curl -->
+    <path d="M16 16 C30 22, 42 30, 52 52 C42 42, 30 30, 16 16 Z" fill="#8C7352" fill-opacity="0.14" stroke-width="1.2"/>
+    <!-- Upper horizontal baroque scroll -->
+    <path d="M22 22 C44 16, 66 20, 82 32 C92 40, 90 54, 78 56 C68 58, 62 49, 66 41 C70 35, 78 36, 80 42" stroke-width="1.5" opacity="0.78"/>
+    <path d="M80 28 C98 18, 122 18, 140 28 C148 32, 148 42, 140 44 C133 46, 129 39, 133 34" stroke-width="1.2" opacity="0.65"/>
+    <path d="M116 20 C126 14, 142 14, 158 18" stroke-width="1.0" opacity="0.5"/>
+    <!-- Left vertical baroque scroll (mirrored harmony) -->
+    <path d="M22 22 C16 44, 20 66, 32 82 C40 92, 54 90, 56 78 C58 68, 49 62, 41 66 C35 70, 36 78, 42 80" stroke-width="1.5" opacity="0.78"/>
+    <path d="M28 80 C18 98, 18 122, 28 140 C32 148, 42 148, 44 140 C46 133, 39 129, 34 133" stroke-width="1.2" opacity="0.65"/>
+    <path d="M20 116 C14 126, 14 142, 18 158" stroke-width="1.0" opacity="0.5"/>
+    <!-- Inner filigree curl & botanical leaves -->
+    <path d="M46 46 C60 54, 62 72, 48 76 C38 78, 34 68, 42 62" stroke-width="1.15" opacity="0.62"/>
+    <path d="M46 46 C54 60, 72 62, 76 48 C78 38, 68 34, 62 42" stroke-width="1.15" opacity="0.62"/>
+    <!-- Delicate leaves -->
+    <path d="M56 26 C64 20, 74 20, 78 26 C70 30, 62 30, 56 26 Z" fill="#8C7352" fill-opacity="0.22" stroke-width="0.9"/>
+    <path d="M26 56 C20 64, 20 74, 26 78 C30 70, 30 62, 26 56 Z" fill="#8C7352" fill-opacity="0.22" stroke-width="0.9"/>
+    <path d="M98 22 C106 16, 115 17, 119 22 C111 26, 103 26, 98 22 Z" fill="#8C7352" fill-opacity="0.18" stroke-width="0.8"/>
+    <path d="M22 98 C16 106, 17 115, 22 119 C26 111, 26 103, 22 98 Z" fill="#8C7352" fill-opacity="0.18" stroke-width="0.8"/>
+    <!-- Corner diamond jewel & dots -->
+    <path d="M16 16 L24 16 L24 24 L16 24 Z" fill="#E2C15A" fill-opacity="0.45" stroke="#8C7352" stroke-width="1.0"/>
+    <circle cx="38" cy="38" r="2.2" fill="#8C7352" fill-opacity="0.55" stroke="none"/>
+    <circle cx="96" cy="40" r="1.6" fill="#8C7352" fill-opacity="0.45" stroke="none"/>
+    <circle cx="40" cy="96" r="1.6" fill="#8C7352" fill-opacity="0.45" stroke="none"/>
+  </g>
+</svg>

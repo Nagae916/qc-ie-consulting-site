@@ -4,8 +4,14 @@ export default {
   "category": "quality",
   "summary": "標準化を、属人化防止、品質安定、改善の基準、DX基盤の観点から整理します。",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/standardization",
+  "relatedNotes": [{
+    "title": "「品質は、ルールから生まれる」～品質管理のプロが解説する社内標準化のすべて～",
+    "description": "なぜ社内ルールが必要なのかを現場目線で整理した解説記事（note）",
+    "url": "/n/ncfb284e875c1"
+  }],
   "index": {
     "field": "quality",
     "theme": "qms",

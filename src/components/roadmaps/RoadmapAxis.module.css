@@ -1,0 +1,32 @@
+.axis { margin:0 auto; width:100%; border:1px solid var(--tm-muted); background:rgba(250,245,230,.86); max-width:70rem; color:var(--tm-ink); line-height:1.65; scroll-margin-top:5.25rem; }
+.heading { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.75rem; padding:.85rem 1rem; color:var(--tm-cream); background:var(--tm-ink); }
+.number { display:grid; place-items:center; width:2.4rem; height:2.4rem; background:var(--tm-gold); color:var(--tm-ink); font:800 1.15rem/1 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums; }
+.heading h2 { color:inherit; margin:0; font-size:1.5rem; font-weight:800; line-height:1.35; }
+.label { color:var(--tm-sage); font-weight:650; font-size:.85rem; }
+.axis small { color:var(--tm-sepia); }
+.flow { display:grid; gap:.8rem; list-style:none; padding:1rem; margin:0; }
+.stage { display:flex; flex-direction:column; min-width:0; padding:1rem; color:#4a3f32; border-top:3px solid var(--tm-muted); overflow-wrap:anywhere; }
+.stage:last-child { border-top-color:var(--tm-gold); }
+.step { display:flex; justify-content:space-between; align-items:center; }
+.step b { background:var(--tm-sage); padding:.15rem .5rem; }
+.stage:last-child .step b { background:var(--tm-gold); }
+.stage h3 { margin:.5rem 0 .2rem; font-size:1.25rem; font-weight:750; }
+.stage h4 { font-size:.85rem; font-weight:750; color:var(--tm-muted); margin:.8rem 0 .2rem; }
+.nodes { display:grid; gap:.25rem; list-style:none; padding:0; margin:0 0 .75rem; }
+.nodes small { font-size:.75rem; white-space:nowrap; }
+.paths { margin-top:auto; padding-top:.6rem; border-top:1px solid var(--tm-muted); }
+.paths a { display:flex; align-items:center; gap:.4rem; margin:.25rem 0; font-size:.87rem; }
+.guides { display:flex; align-items:baseline; flex-wrap:wrap; gap:.5rem 1rem; padding:.25rem 1rem 1rem; font-size:.9rem; }
+.guides b { color:var(--tm-muted); font-weight:700; }
+.axis a { text-decoration:underline; text-underline-offset:.2em; }
+.axis :is(a,summary):focus-visible { outline:2px solid var(--tm-ink); outline-offset:2px; }
+.step b { font:700 .8rem/1.4 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums; }
+.hubLink { display:inline-block; margin:0 1rem 1rem; font-weight:700; }
+@media(max-width:767px){
+ .flow {display:flex;flex-direction:column;}
+ .heading {grid-template-columns:auto minmax(0,1fr);gap:.2rem .65rem;}
+ .heading h2 {font-size:1.2rem;}
+ .number {grid-row:span 2;}
+ .label {grid-column:2;}
+ .flow {padding:.7rem;}
+}

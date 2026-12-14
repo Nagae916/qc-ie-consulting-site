@@ -5,6 +5,7 @@ export default {
   "category": "csr",
   "summary": "技術者倫理を、公衆の安全、説明責任、品質不正防止、持続可能性の観点から整理します。",
   "domainId": "csr",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/engineer/engineering-ethics",
   "index": {

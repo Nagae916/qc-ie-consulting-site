@@ -1,0 +1,706 @@
+[
+  {
+    "id": "d1-1",
+    "domain": "design-qa",
+    "group": "品質概念・企画設計（QFD/VE/DR）",
+    "goal": "顧客要求を過不足なく設計仕様へ翻訳する",
+    "hazard": "設計品質と適合品質の混同",
+    "legacy": [
+      "term-003",
+      "term-004",
+      "term-005",
+      "term-018",
+      "term-069",
+      "term-070",
+      "term-072",
+      "term-073"
+    ]
+  },
+  {
+    "id": "d1-2",
+    "domain": "design-qa",
+    "group": "信頼性・安全設計・FMEA/FTA",
+    "goal": "故障の芽を上流で潰し安全性を数値で担保する",
+    "hazard": "直列・並列信頼度の計算ミス",
+    "legacy": [
+      "term-009",
+      "term-011",
+      "term-074",
+      "term-075"
+    ]
+  },
+  {
+    "id": "d1-3",
+    "domain": "design-qa",
+    "group": "品質工学（タグチメソッド）",
+    "goal": "外乱に強いロバストな設計条件を見つける",
+    "hazard": "SN比と感度の2段階設計",
+    "legacy": [
+      "term-076"
+    ]
+  },
+  {
+    "id": "d1-4",
+    "domain": "design-qa",
+    "group": "検査・計測管理",
+    "goal": "生産者危険・消費者危険を抑えた抜取設計",
+    "hazard": "OC曲線の読み解き",
+    "legacy": []
+  },
+  {
+    "id": "d1-5",
+    "domain": "design-qa",
+    "group": "プロセス保証・QMS",
+    "goal": "変化点と再発防止が自律的に回る仕組み",
+    "hazard": "形骸化した是正処置",
+    "legacy": [
+      "term-015",
+      "term-037",
+      "term-038",
+      "term-040",
+      "term-042",
+      "term-043",
+      "term-044",
+      "term-046",
+      "term-096"
+    ]
+  },
+  {
+    "id": "d2-1",
+    "domain": "production",
+    "group": "生産方式・トヨタ生産方式（TPS）",
+    "goal": "MTS/ATO/MTO/ETOとJITでムダなく流す",
+    "hazard": "多品種化での完成品在庫膨張",
+    "legacy": [
+      "term-048",
+      "term-049",
+      "term-050"
+    ]
+  },
+  {
+    "id": "d2-2",
+    "domain": "production",
+    "group": "生産計画・工程管理（MRP/TOC）",
+    "goal": "ボトルネック基準で納期と仕掛を最適化",
+    "hazard": "局所最適の罠（TOC）",
+    "legacy": [
+      "term-006",
+      "term-007",
+      "term-019",
+      "term-023",
+      "term-071",
+      "term-094",
+      "term-100"
+    ]
+  },
+  {
+    "id": "d2-3",
+    "domain": "production",
+    "group": "作業管理・IE・レイアウト",
+    "goal": "標準時間とライン編成で生産性を引き上げる",
+    "hazard": "編成効率とタクトのズレ",
+    "legacy": [
+      "term-098"
+    ]
+  },
+  {
+    "id": "d2-4",
+    "domain": "production",
+    "group": "段取・現場管理（5S・標準化）",
+    "goal": "SMEDと5Sで多品種小ロットの土台を作る",
+    "hazard": "内段取と外段取の分離不足",
+    "legacy": [
+      "term-045",
+      "term-016",
+      "term-051"
+    ]
+  },
+  {
+    "id": "d2-5",
+    "domain": "production",
+    "group": "設備管理・保全・稼働指標",
+    "goal": "MTBF/MTTR/アベイラビリティ/OEEを底上げ",
+    "hazard": "同じ99%でもチョコ停でOEE低下",
+    "legacy": [
+      "term-014",
+      "term-010",
+      "term-012",
+      "term-013",
+      "term-047"
+    ]
+  },
+  {
+    "id": "d3-1",
+    "domain": "logistics",
+    "group": "在庫管理・発注理論",
+    "goal": "在庫最適化：現段階の最適在庫量で運用する",
+    "hazard": "発注費と保管費の板挟み・発注残見落とし",
+    "legacy": [
+      "term-022",
+      "term-024",
+      "term-025",
+      "term-027",
+      "term-028"
+    ],
+    "detail": {
+      "title": "在庫最適化までの道のり",
+      "lead": "欠品ロスと保管コストの板挟みを解消し、現場で回る発注ルールを組み立てる",
+      "input": "需要予測・出荷実績・調達リードタイム・品目特性（コスト・バラつき）",
+      "output": "品目ごとの発注ルールと目標在庫量が決まり、欠品と過剰在庫を抑えて現場が回る状態",
+      "first": "まずは主力1品目の「1日平均出荷数」と「発注してから届く日数」をメモし、EOQシミュレーターで発注量を変えたときの総費用を動かしてみる。",
+      "hazards": [
+        "まとめ買いで発注費を下げると保管費が急増するトレードオフの理解",
+        "定期発注でカバー期間（T＋L）と発注残（入荷待ち）を引き忘れるミス"
+      ],
+      "stages": [
+        {
+          "label": "在庫の置き場所を決める",
+          "id": "term-022",
+          "terms": [
+            {
+              "label": "デカップリングポイント",
+              "id": "term-022"
+            }
+          ],
+          "level": "Lv.1",
+          "hazard": null
+        },
+        {
+          "label": "品目の優先度を仕分ける",
+          "id": "term-027",
+          "terms": [
+            {
+              "label": "ABC分析",
+              "id": "term-027"
+            },
+            {
+              "label": "XYZ分析",
+              "id": "xyz-analysis"
+            },
+            {
+              "label": "SKU管理",
+              "id": "term-028"
+            }
+          ],
+          "level": "Lv.2",
+          "hazard": "コストのせめぎ合い"
+        },
+        {
+          "label": "適正な在庫量を見積もる",
+          "id": "term-206",
+          "terms": [
+            {
+              "label": "経済的発注量（EOQ）",
+              "id": "term-206"
+            },
+            {
+              "label": "安全在庫",
+              "id": "safety-stock"
+            }
+          ],
+          "level": "Lv.3",
+          "hazard": null
+        },
+        {
+          "label": "発注ルールを使い分ける",
+          "id": "reorder-point",
+          "terms": [
+            {
+              "label": "定量発注方式",
+              "id": "reorder-point"
+            },
+            {
+              "label": "定期発注方式",
+              "id": "periodic-review"
+            }
+          ],
+          "level": "Lv.4",
+          "hazard": "二重発注と変動対応"
+        },
+        {
+          "label": "在庫最適化で現場を回す",
+          "id": "term-024",
+          "terms": [
+            {
+              "label": "在庫最適化",
+              "id": "term-024"
+            },
+            {
+              "label": "在庫回転率",
+              "id": "term-025"
+            }
+          ],
+          "level": "Lv.MAX",
+          "hazard": null
+        }
+      ],
+      "prereqs": [
+        {
+          "label": "Lv.1 需要の平均とバラつき（標準偏差）",
+          "guide": "/guides/stat/variance-standard-deviation",
+          "id": null
+        },
+        {
+          "label": "Lv.1 調達リードタイム（発注〜納品日数）",
+          "id": "term-023"
+        },
+        {
+          "label": "Lv.2 ABC分析・SKU管理",
+          "id": "term-027",
+          "companion": {
+            "label": "SKU管理",
+            "id": "term-028"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d3-2",
+    "domain": "logistics",
+    "group": "調達・購買・SCM計画",
+    "goal": "S&OPと需給調整でブルウィップ効果を抑える",
+    "hazard": "情報遅延による過剰発注連鎖",
+    "legacy": [
+      "term-020",
+      "term-021",
+      "term-029",
+      "term-060",
+      "term-088",
+      "term-093",
+      "term-101",
+      "term-102"
+    ]
+  },
+  {
+    "id": "d3-3",
+    "domain": "logistics",
+    "group": "倉庫・荷役・マテハン",
+    "goal": "WMSとユニットロードで庫内作業を最小化",
+    "hazard": "ピッキング動線のムダ",
+    "legacy": [
+      "term-030",
+      "term-033",
+      "term-061"
+    ]
+  },
+  {
+    "id": "d3-4",
+    "domain": "logistics",
+    "group": "輸配送・物流DX・2024年問題",
+    "goal": "TMS・モーダルシフト・共同配送で輸送力確保",
+    "hazard": "積載率低下と待機時間ロス",
+    "legacy": [
+      "term-031",
+      "term-032",
+      "term-034",
+      "term-035",
+      "term-036",
+      "term-092"
+    ]
+  },
+  {
+    "id": "d4-1",
+    "domain": "management",
+    "group": "TQM・品質経営・ISO",
+    "goal": "方針管理と日常管理の両輪で全社改善を回す",
+    "hazard": "一方通行ノルマ配り・SDCA不在",
+    "legacy": [
+      "term-041"
+    ],
+    "detail": {
+      "title": "全社で回る品質経営（TQM）までの道のり",
+      "lead": "品質を品保任せにせず、経営方針と現場の日常管理を連動させて継続改善を回す",
+      "input": "経営理念・中長期目標・現場の工程データ・顧客クレーム・監査結果",
+      "output": "部門別の方針展開計画・標準化された日常管理（SDCA）・定期レビュー体制",
+      "first": "自部署の業務を「毎日守るべき定常業務（日常管理）」と「今期大きく変えたい重点1テーマ（方針管理）」の2箱に書き分けてみる。",
+      "hazards": [
+        "数値目標だけ上から降ろし、達成するための「方策」をすり合わせない失敗",
+        "日常管理がグラグラなまま方針テーマだけ増やして現場がパンクする現象"
+      ],
+      "stages": [
+        {
+          "label": "品質の捉え方",
+          "id": null,
+          "description": "製品不良だけでなく「仕事の質・経営の質」全体が品質であることを知る。",
+          "level": "Lv.1",
+          "rank": "見習い推進員",
+          "sub": "品質の捉え方",
+          "hazard": null
+        },
+        {
+          "label": "TQM",
+          "id": "term-255",
+          "description": "全員参加・全部門連携で顧客満足を目指す全体フレームを掴む。",
+          "level": "Lv.2",
+          "rank": "全体俯瞰の旅人",
+          "sub": "STEP 1・B01",
+          "hazard": "押し付け方針の罠"
+        },
+        {
+          "label": "方針管理",
+          "id": "hoshin-kanri",
+          "description": "トップのねらいと現場の方策をキャッチボールで擦り合わせて重点課題を突破する。",
+          "level": "Lv.3",
+          "rank": "方針の伝令師",
+          "sub": "STEP 2・B01",
+          "hazard": null
+        },
+        {
+          "label": "日常管理",
+          "id": "daily-management",
+          "description": "SDCAで標準を維持し、異常処置とPDCAで現場の水準を階段状に押し上げる。",
+          "level": "Lv.4",
+          "rank": "標準の守護者",
+          "sub": "STEP 3・B01",
+          "hazard": "維持と変革の混同"
+        },
+        {
+          "label": "KPI・BSC連動",
+          "id": "term-066",
+          "description": "方針の進捗を先行指標（プロセス）と結果指標で可視化し期中に軌道修正する。",
+          "level": "Lv.5",
+          "rank": "戦略の軍師",
+          "sub": "STEP 4・既存",
+          "hazard": null
+        },
+        {
+          "label": "全社で回る品質経営",
+          "id": "term-037",
+          "description": "方針管理と日常管理が車の両輪として回り、組織の実行力が定着した状態！",
+          "level": "Lv.MAX",
+          "rank": "品質経営グランドマスター",
+          "sub": "GOAL",
+          "hazard": null
+        }
+      ],
+      "prereqs": [
+        {
+          "label": "Lv.1 標準化と作業標準の基本",
+          "id": "term-045"
+        },
+        {
+          "label": "Lv.1 PDCAサイクルの4段階",
+          "guide": "/guides/engineer/pdca",
+          "id": null
+        },
+        {
+          "label": "Lv.2 後工程はお客様の考え方",
+          "id": null
+        }
+      ],
+      "skills": [
+        {
+          "label": "TQM（総合的品質管理）",
+          "id": "term-255"
+        },
+        {
+          "label": "方針管理",
+          "id": "hoshin-kanri"
+        },
+        {
+          "label": "日常管理（SDCAとPDCA）",
+          "id": "daily-management"
+        },
+        {
+          "label": "バランススコアカード・KPI",
+          "id": "term-066"
+        },
+        {
+          "label": "QMS再構築・内部監査",
+          "id": "term-037"
+        }
+      ]
+    }
+  },
+  {
+    "id": "d4-2",
+    "domain": "management",
+    "group": "原価管理・管理会計・投資評価",
+    "goal": "損益分岐点と原価企画で利益を生み出す",
+    "hazard": "固定費と変動費の切り分け",
+    "legacy": [
+      "term-077",
+      "term-078",
+      "term-079",
+      "term-080"
+    ]
+  },
+  {
+    "id": "d4-3",
+    "domain": "management",
+    "group": "経営戦略・KPI・財務",
+    "goal": "BSCとKPIツリーで戦略を現場行動へ落とす",
+    "hazard": "結果指標ばかりで先行指標がない",
+    "legacy": [
+      "term-064",
+      "term-065",
+      "term-066",
+      "term-095"
+    ]
+  },
+  {
+    "id": "d4-4",
+    "domain": "management",
+    "group": "プロジェクト管理・業務改革",
+    "goal": "WBSとクリティカルパスで納期と品質を両立",
+    "hazard": "クリティカルパスの見落とし",
+    "legacy": []
+  },
+  {
+    "id": "d4-5",
+    "domain": "management",
+    "group": "ガバナンス・組織・リスク管理",
+    "goal": "品質不正を防ぎ透明な意思決定を維持する",
+    "hazard": "現場の異常隠蔽バイアス",
+    "legacy": [
+      "term-039"
+    ]
+  },
+  {
+    "id": "d5-1",
+    "domain": "customer-service",
+    "group": "顧客価値・要求品質・UX企画",
+    "goal": "品質二元論で当たり前を守り魅力的品質を企画",
+    "hazard": "不満ゼロ＝大満足の錯覚",
+    "legacy": [
+      "term-001",
+      "term-002"
+    ],
+    "detail": {
+      "title": "選ばれる品質企画（品質二元論）までの道のり",
+      "lead": "顧客の不満を消す軸と感動を生む軸を切り分け、設計仕様（QFD）へ翻訳する",
+      "input": "顧客の声（VOC）・利用現場の行動観察・過去クレーム・競合ベンチマーク",
+      "output": "当たり前／一元的／魅力的の品質分類・優先投資配分・品質展開表（QFD）",
+      "first": "自社製品（または身近なアプリ）の機能を5つ書き出し、「ないと怒る（当たり前）」「あると感動する（魅力的）」の2つに仕分けてみる。",
+      "hazards": [
+        "アンケートに出ない当たり前品質を見落として発売直後に炎上する失敗",
+        "当たり前品質に過剰コストを投じ、肝心の魅力的品質へ資源が回らない罠"
+      ],
+      "stages": [
+        {
+          "label": "顧客の声を知る",
+          "id": "term-001",
+          "description": "アンケートに書かれる要望と、声に出ない暗黙の期待があることを知る。",
+          "level": "Lv.1",
+          "rank": "見習い企画員",
+          "sub": "顧客の声を知る",
+          "hazard": null
+        },
+        {
+          "label": "要求品質",
+          "id": "term-002",
+          "description": "お客様の生の言葉を整理し、製品が満たすべき要求品質へ構造化する。",
+          "level": "Lv.2",
+          "rank": "要求の翻訳者",
+          "sub": "STEP 1・既存",
+          "hazard": null
+        },
+        {
+          "label": "品質二元論",
+          "id": "kano-model",
+          "description": "物理的充足度と顧客満足度の非線形な関係（狩野モデル）を2軸で捉える。",
+          "level": "Lv.3",
+          "rank": "二元論の設計士",
+          "sub": "STEP 2・B01",
+          "hazard": "二元論の落とし穴"
+        },
+        {
+          "label": "当たり前品質",
+          "id": "must-be-quality",
+          "description": "欠けると即クレームだが過剰投資しても満足が上がらない絶対ラインを押さえる。",
+          "level": "Lv.4",
+          "rank": "信頼の防壁士",
+          "sub": "STEP 3・B01",
+          "hazard": null
+        },
+        {
+          "label": "魅力的品質",
+          "id": "attractive-quality",
+          "description": "行動観察から潜在ニーズを掘り起こし、選ばれる加点価値を設計する。",
+          "level": "Lv.5",
+          "rank": "価値の創造師",
+          "sub": "STEP 4・B01",
+          "hazard": "品質の陳腐化"
+        },
+        {
+          "label": "QFDで設計仕様へ",
+          "id": "term-004",
+          "description": "当たり前の土台を守りつつ魅力的品質を設計特性へ展開できる状態に到達！",
+          "level": "Lv.MAX",
+          "rank": "顧客価値アーキテクト",
+          "sub": "GOAL",
+          "hazard": null
+        }
+      ],
+      "prereqs": [
+        {
+          "label": "Lv.1 顧客要求（VOC）の収集基本",
+          "id": "term-001"
+        },
+        {
+          "label": "Lv.1 設計品質と適合品質の違い",
+          "id": "conformance-quality"
+        },
+        {
+          "label": "Lv.2 ターゲット顧客と価格帯の前提",
+          "id": null
+        }
+      ],
+      "skills": [
+        {
+          "label": "要求品質の整理",
+          "id": "term-002"
+        },
+        {
+          "label": "品質二元論（狩野モデル）",
+          "id": "kano-model"
+        },
+        {
+          "label": "当たり前品質の抜け漏れ防止",
+          "id": "must-be-quality"
+        },
+        {
+          "label": "魅力的品質の潜在ニーズ発掘",
+          "id": "attractive-quality"
+        },
+        {
+          "label": "品質機能展開（QFD）",
+          "id": "term-004"
+        }
+      ]
+    }
+  },
+  {
+    "id": "d5-2",
+    "domain": "customer-service",
+    "group": "マーケティング・価格・需要予測",
+    "goal": "定性・定量予測で市場需要を読み解く",
+    "hazard": "過去トレンドの外挿ミス",
+    "legacy": []
+  },
+  {
+    "id": "d5-3",
+    "domain": "customer-service",
+    "group": "営業・CRM・顧客KPI",
+    "goal": "LTVとチャーン率から継続価値を最大化する",
+    "hazard": "新規獲得偏重の落とし穴",
+    "legacy": []
+  },
+  {
+    "id": "d5-4",
+    "domain": "customer-service",
+    "group": "サービス品質・クレーム・保守サポート",
+    "goal": "SLAとクレーム対応で信頼を回復・強化する",
+    "hazard": "一次対応の遅れによる炎上",
+    "legacy": [
+      "term-026"
+    ]
+  },
+  {
+    "id": "d6-1",
+    "domain": "data",
+    "group": "記述統計・QC七つ道具",
+    "goal": "手元データを可視化し偏りなく標本を取る",
+    "hazard": "系統抽出の周期同期・外れ値見落とし",
+    "legacy": [
+      "term-052",
+      "term-053"
+    ]
+  },
+  {
+    "id": "d6-2",
+    "domain": "data",
+    "group": "確率分布・信頼性統計",
+    "goal": "正規・ポアソン・ワイブル分布で現象をモデル化",
+    "hazard": "分布の前提取り違え",
+    "legacy": []
+  },
+  {
+    "id": "d6-3",
+    "domain": "data",
+    "group": "推定・検定・実験計画法",
+    "goal": "偶然か実力かを統計的に見極め最適条件を発見",
+    "hazard": "p値の誤解釈・多重比較",
+    "legacy": [
+      "term-017",
+      "term-055"
+    ]
+  },
+  {
+    "id": "d6-4",
+    "domain": "data",
+    "group": "SPC（管理図・工程能力）・多変量解析",
+    "goal": "管理図・Cp/Cpk・主成分分析で工程と変数を制御",
+    "hazard": "固有値問題と主成分の解釈",
+    "legacy": [
+      "term-008",
+      "term-054"
+    ]
+  },
+  {
+    "id": "d6-5",
+    "domain": "data",
+    "group": "OR最適化・AI・デジタル基盤",
+    "goal": "数理最適化とMES/DXで意思決定を高度化",
+    "hazard": "データ品質不足のままAI導入",
+    "legacy": [
+      "term-056",
+      "term-057",
+      "term-058",
+      "term-059",
+      "term-062",
+      "term-063",
+      "term-090",
+      "term-099"
+    ]
+  },
+  {
+    "id": "d7-1",
+    "domain": "csr",
+    "group": "労働安全衛生・人・働き方",
+    "goal": "安衛法を土台にISO 45001で労災を未然防止",
+    "hazard": "精神論頼み・現場不参加のルール",
+    "legacy": [
+      "term-091"
+    ]
+  },
+  {
+    "id": "d7-2",
+    "domain": "csr",
+    "group": "環境管理・脱炭素・循環型経済",
+    "goal": "LCAとScope1-3で環境負荷を定量削減する",
+    "hazard": "サプライチェーン排出の見落とし",
+    "legacy": [
+      "term-081",
+      "term-082",
+      "term-083",
+      "term-084",
+      "term-085"
+    ]
+  },
+  {
+    "id": "d7-3",
+    "domain": "csr",
+    "group": "製品安全・知財・BCP・セキュリティ",
+    "goal": "PL法・BCPで事業継続と顧客安全を守り抜く",
+    "hazard": "単一サプライヤー依存リスク",
+    "legacy": [
+      "term-086",
+      "term-087",
+      "term-089"
+    ]
+  },
+  {
+    "id": "d7-4",
+    "domain": "csr",
+    "group": "CSR・技術者倫理・AI倫理",
+    "goal": "社会からの信頼を損なわない技術判断を貫く",
+    "hazard": "利益優先による安全基準の妥協",
+    "legacy": [
+      "term-067",
+      "term-068",
+      "term-097"
+    ]
+  }
+]

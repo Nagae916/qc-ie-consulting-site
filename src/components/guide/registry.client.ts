@@ -8,10 +8,10 @@ const MachineInterval = dynamic(() => import('./MachineInterval'));
 const WorkshopLight = dynamic(() => import('./MachineInterval').then(module => module.Bulb));
 const TermExample = dynamic(() => import('./TermExample'));
 import TermLink from './TermLink';
-import GuideQuiz from './GuideQuiz';
+const GuideQuiz = dynamic(() => import('./GuideQuiz'));
 import EngineeringLearningMap from './EngineeringLearningMap';
 import IssueDecompositionMatrix from './IssueDecompositionMatrix';
-import AnswerStructureBuilder from './AnswerStructureBuilder';
+const AnswerStructureBuilder = dynamic(() => import('./AnswerStructureBuilder'));
 import FirstExamRoadmap from './FirstExamRoadmap';
 import SecondExamRoadmap from './SecondExamRoadmap';
 import StatLearningMap from './StatLearningMap';
@@ -113,8 +113,8 @@ export const GUIDE_COMPONENTS = {
   // /src/components/guide/AvailabilitySimulator.tsx（default）
   AvailabilitySimulator: dynamic(() => asDefault(import('./AvailabilitySimulator')), { ssr: false }),
 
-  // /src/components/guide/OCSimulator.tsx（default）
-  OCSimulator: dynamic(() => asDefault(import('./OCSimulator')), { ssr: false }),
+  // Keep the controls in the initial HTML without bundling Chart.js into MDX.
+  OCSimulator: dynamic(() => import('./OCSimulator')),
 
   // /src/components/guide/ChiSquareGuide.tsx（default）
   ChiSquareGuide: dynamic(() => asDefault(import('./ChiSquareGuide')), { ssr: false }),

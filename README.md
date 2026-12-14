@@ -1,6 +1,6 @@
-# N-IE Lab
+# トリノメ 経営工学図解ラボ
 
-N-IE Labは、品質、生産、データ、改善のつながりを経営工学の視点から読み解く、製造業の実務者向けサイトです。Next.js、TypeScript、Contentlayer2、MDXで構成し、Vercelで静的生成を中心に配信します。
+トリノメ 経営工学図解ラボは、品質、生産、データ、改善のつながりを経営工学の視点から読み解く、製造業の実務者向けサイトです。Next.js、TypeScript、Contentlayer2、MDXで構成し、Vercelで静的生成を中心に配信します。
 
 ## 必要な環境
 

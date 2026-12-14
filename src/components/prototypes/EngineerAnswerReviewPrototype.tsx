@@ -191,7 +191,7 @@ function EditorialLab() {
               問われているのは用語の暗記だけではありません。特性要因図が何を整理する手法か、4Mをどう使い、具体的なサービス品質の問題へどう当てはめるかまでが対象です。
             </p>
             <p className="mt-5 border-l-2 border-amber-500 pl-4 text-sm leading-7 text-slate-600">
-              本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はN-IE Lab独自であり、公式採点や合否を保証するものではありません。
+              本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はトリノメ独自であり、公式採点や合否を保証するものではありません。
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
               <Link className="text-teal-800 underline decoration-teal-300 underline-offset-4" href="/guides/engineer/answer-structure-guide#6-選択科目ⅱ-1で使う骨子">Ⅱ-1答案型を確認する</Link>
@@ -374,10 +374,10 @@ function EditorialLabPlus() {
             <p className="mt-7 text-sm font-bold leading-7 text-slate-800">図で終わらず、原因候補をどのデータで確かめるかまで一文で示します。</p>
             <AnswerBlock
               variant="reference"
-              title="N-IE Lab参考解答"
+              title="トリノメの参考解答"
               subtitle="REFERENCE"
               heading="復元答案の直接性を残し、検証まで補う"
-              note="試験後の検討を反映したN-IE Lab独自の参考解答です。公式採点や合格を保証するものではありません。"
+              note="試験後の検討を反映したトリノメ独自の参考解答です。公式採点や合格を保証するものではありません。"
             >
               <div className="space-y-3 text-sm leading-6 text-slate-700">
                 {referenceAnswer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -428,7 +428,7 @@ function GuidedWorkbook() {
           <CheckNote title="ここで確認">
             用語の定義だけでなく、手法の役割、4Mの使い方、具体的な問題への適用までが問われています。
           </CheckNote>
-          <p className="mt-6 text-sm leading-7 text-slate-600">本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はN-IE Lab独自のものです。</p>
+          <p className="mt-6 text-sm leading-7 text-slate-600">本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はトリノメ独自のものです。</p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
             <Link className="text-teal-800 underline decoration-teal-300 underline-offset-4" href="/guides/engineer/answer-structure-guide#6-選択科目ⅱ-1で使う骨子">Ⅱ-1答案型を確認する</Link>
             <a className="text-slate-600 underline decoration-slate-300 underline-offset-4" href="https://www.engineer.or.jp/c_topics/011/attached/attach_11985_2.pdf">公式問題を確認する</a>
@@ -799,7 +799,7 @@ function AnswerFrameList({ variant }: { variant: PrototypeVariant }) {
 function ReferenceAnswer({ variant }: { variant: PrototypeVariant }) {
   return (
     <section className={`mt-12 border-l-2 border-teal-600 pl-5 md:pl-7 ${variant === "b" ? "bg-white py-1 pr-4 sm:pr-6" : ""}`} aria-labelledby={`reference-answer-${variant}`}>
-      <p className="text-xs font-black tracking-[0.14em] text-teal-800">N-IE LAB 参考解答</p>
+      <p className="text-xs font-black tracking-[0.14em] text-teal-800">トリノメの参考解答</p>
       <h3 id={`reference-answer-${variant}`} className="mt-2 text-xl font-bold text-slate-950">復元答案の直接性を残し、検証まで補う</h3>
       <p className="mt-2 text-xs leading-6 text-slate-500">試験後の検討を反映した参考解答・569字。唯一の正解ではありません。</p>
       <div className="mt-6 space-y-4 text-sm leading-7 text-slate-700">

@@ -3,6 +3,7 @@ import NewsFeed from "@/components/feeds/NewsFeed";
 import NoteFeed from "@/components/feeds/NoteFeed";
 import InstagramFeed from "@/components/feeds/InstagramFeed";
 import XTimeline from "@/components/feeds/XTimeline";
+import { SNS_ID } from "@/data/social";
 
 // .env の NEXT_PUBLIC_X_EMBED_MODE を読んで表示モードを決める
 const embedMode =
@@ -32,10 +33,10 @@ export default function HomeFeeds() {
 
         {/* X（Twitter）：環境変数でモード切替／最新3件 */}
         <div className="rounded-xl bg-white p-5 shadow-sm flex flex-col min-h-[640px]">
-          <h3 className="font-semibold mb-3">X（Twitter）@n_ieqclab</h3>
+          <h3 className="font-semibold mb-3">X（Twitter）@{SNS_ID}</h3>
           <div className="flex-1 min-h-[600px]">
             <XTimeline
-              username="n_ieqclab"
+              username={SNS_ID}
               limit={3}
               height={600}
               theme="light"

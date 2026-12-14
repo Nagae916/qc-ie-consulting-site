@@ -2,7 +2,7 @@
 
 ## 役割
 
-- N-IE Labは再利用できるKnowledgeの正本とする。
+- トリノメは再利用できるKnowledgeの正本とする。
 - noteは学習経験、背景、問いを文章で伝える。
 - XとInstagramは発見と更新通知の入口にする。
 - 同じ本文を複数媒体へ複製しない。
@@ -11,7 +11,7 @@
 
 トップのnote記事は `src/data/site.ts` の `featuredExternalArticles` で最大2件を管理する。更新時は、公開ページでタイトル、URL、公開日を確認し、確認できた記事だけを登録する。見出しは「noteの記事から」とし、常に最新であることを保証しない。
 
-SNSプロフィールは同ファイルの `socialChannels` を正本とする。プロフィールURLの変更時は、トップ、About、フッターの3箇所を個別修正せず、このデータだけを更新する。
+SNSの共通IDとプロフィールURLは `src/data/social.ts` を正本とする。トップ下部・About・Contact・フッターは同じ `socialChannels` を参照し、note記事へのリンクは `NOTE_PROFILE_URL` と記事IDを組み合わせる。
 
 ## 確認項目
 
