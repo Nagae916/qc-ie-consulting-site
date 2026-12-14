@@ -25,6 +25,14 @@ export const getStaticPaths: GetStaticPaths = () => ({
   fallback: false,
 });
 
+// Keep the heading order independent of the collator's default script order.
+function indexKey(term: KeywordSummary) {
+  const name = term.title.normalize("NFKC");
+  if (/^[0-9]/.test(name)) return { group: 1, key: name };
+  if (/^[A-Za-z]/.test(name)) return { group: 2, key: name };
+  return { group: 0, key: term.reading ?? name };
+}
+
 export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
   const station = worldStations.find(item => item.domainId === params?.domain);
   if (!station) return { notFound: true };
@@ -32,11 +40,17 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
   const steps = journeys.filter(q => q.domain === domain).map(({ id, group, goal, members, hazards }) => ({
     domain, id, group, goal, count: members.length, hazard: hazards[0] ?? "",
   }));
+  const collator = new Intl.Collator("ja", { numeric: true });
+  const entries = keywordsSummary
+    .filter(term => term.domainId === domain || term.secondaryDomains?.includes(domain))
+    .map(term => ({ term, ...indexKey(term) }))
+    .sort((a, b) => a.group - b.group || collator.compare(a.key, b.key)
+      || collator.compare(a.term.title, b.term.title));
   const primary: Entry[] = [];
   const related: Entry[] = [];
-  for (const { title, href, domainId, secondaryDomains } of keywordsSummary) {
-    if (domainId === domain) primary.push({ title, href });
-    else if (secondaryDomains?.includes(domain)) related.push({ title, href });
+  for (const { term: { title, href, domainId } } of entries) {
+    const list = domainId === domain ? primary : related;
+    list.push({ title, href });
   }
   return { props: { domain, costume, steps, primary, related } };
 };
