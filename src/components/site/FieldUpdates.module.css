@@ -1,66 +1,51 @@
-.updates {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 2.5rem;
+.updates, .entry {
   max-width: 72rem;
-  padding: 2.5rem 1rem;
+  padding: 2rem 1rem;
   margin-inline: auto;
-  color: #1c3b2b;
-  font: 1rem/1.7 var(--torinome-sans);
+  color: var(--tm-ink);
+  font: 1rem/1.5 var(--torinome-sans);
   font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
-.updates section > :is(h1,h2) {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
+.updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.updates section > :is(h1,h2), .entry h1 {
   margin: 0;
   padding-bottom: .6rem;
-  border-bottom: 3px double #9c7c38;
+  border-bottom: 3px double var(--tm-sepia);
   font: 700 1.38rem/1.45 var(--torinome-serif);
-  color: #1c3b2b;
+  color: var(--tm-ink);
   scroll-margin-top: 7rem;
 }
 .updates section > :is(h1,h2)::before {
-  content: "";
-  flex: 0 0 .7rem;
-  height: .7rem;
-  transform: rotate(45deg);
-  background: #e2c15a;
-  border: 2px solid #1c3b2b;
-  outline: 1px solid #b59556;
+  content: "◆"; color: var(--tm-gold); margin-right: .6rem; font-size: .9em;
 }
-.updates article, .news li {
-  padding-block: 1rem;
-  border-bottom: 1px solid rgba(108,86,64,.3);
+.updates ul { list-style: none; padding: 0; margin: 0; }
+.updates li { border-bottom: 1px solid #6c56404d; scroll-margin-top: 7rem; }
+.news li { padding-block: .6rem; }
+.updates time, .source, .entry time { font-size: .82rem; font-weight: 600; color: var(--tm-sepia); }
+.source, .terms { display: flex; align-items: baseline; gap: .12rem .6rem; flex-wrap: wrap; }
+.source { margin-bottom: .12rem; }
+.terms { font-size: .82rem; font-weight: 500; }
+.terms a, .updates .diary, .news .headline, .updates .more, .entry a {
+  color: var(--tm-ink); font-weight: 650; text-decoration: none;
 }
-.updates article :is(h2,h3) {
-  margin: .2rem 0;
-  font: 700 1.1rem/1.55 var(--torinome-serif);
-  text-wrap: pretty;
-}
-.updates article p { margin: .25rem 0; color: #433829; font-size: .94rem; }
-.updates time, .source { font-size: .82rem; font-weight: 600; color: #685137; }
-.source { display: flex; gap: .2rem .8rem; flex-wrap: wrap; margin-bottom: .2rem; }
-.news ul { list-style: none; padding: 0; margin: 0; }
-.news .headline, .updates .more { color: #1c3b2b; font-weight: 700; text-decoration: none; }
-.news .headline:hover, .updates .more:hover { text-decoration: underline; text-underline-offset: .2em; }
-.headline span { color: #795d24; }
-.terms { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
-.terms a {
-  border: 1px solid #b59862;
-  border-radius: 999px;
-  padding: .18rem .75rem;
-  font-size: .84rem;
-  font-weight: 600;
-  background: #f2e8cf;
-  color: #1c3b2b;
-  text-decoration: none;
-}
-.terms a:hover { background: #1c3b2b; color: #fcf9f0; }
-.updates .more { display: block; padding-block: .8rem; text-align: right; font-size: .92rem; }
+.updates a:hover, .entry a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.headline { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem; text-wrap: pretty; }
+.headline span { color: var(--tm-sepia); }
+.diary span { text-wrap: balance; }
+.updates .diary { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .8rem; padding: .85rem 0; }
+.updates .more { display: block; padding-block: .75rem; text-align: right; font-size: .9rem; }
+.entry { max-width: 45rem; padding: 3rem 1.5rem; }
+.entry article { margin-top: 2rem; }
+.entry h1 { font-size: 1.65rem; margin-top: .35rem; text-wrap: pretty; }
+.entry p { margin: 1.25rem 0; line-height: 2; white-space: pre-line; }
+.entry .terms { font-size: .95rem; padding-block: 1rem; border-top: 1px solid #6c564059; }
 @media (max-width: 900px) {
-  .updates { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; }
+  .updates { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .updates section > :is(h1,h2) { font-size: 1.15rem; }
-  .updates article :is(h2,h3) { font-size: 1.04rem; }
+  .updates .diary { grid-template-columns: 1fr; gap: .15rem; padding: .65rem 0; }
 }

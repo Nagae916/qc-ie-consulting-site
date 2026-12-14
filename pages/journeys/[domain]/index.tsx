@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import { DialogueTurn } from "@/components/site/DialogueTurn";
 import { SiteMeta } from "@/components/site/SiteMeta";
-import { keywordsSummary, type DomainId, type KeywordSummary } from "@/data/keywords-summary";
+import { keywordsSummary, sortedKeywords, type DomainId, type KeywordSummary } from "@/data/keywords-summary";
 import { worldStations } from "@/data/world-stations";
 import { questPath, type KeywordJourney } from "@/data/keyword-journey";
 import { journeys } from "@/lib/journeys";
@@ -25,14 +25,6 @@ export const getStaticPaths: GetStaticPaths = () => ({
   fallback: false,
 });
 
-// Keep the heading order independent of the collator's default script order.
-function indexKey(term: KeywordSummary) {
-  const name = term.title.normalize("NFKC");
-  if (/^[0-9]/.test(name)) return { group: 1, key: name };
-  if (/^[A-Za-z]/.test(name)) return { group: 2, key: name };
-  return { group: 0, key: term.reading ?? name };
-}
-
 export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
   const station = worldStations.find(item => item.domainId === params?.domain);
   if (!station) return { notFound: true };
@@ -40,15 +32,11 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
   const steps = journeys.filter(q => q.domain === domain).map(({ id, group, goal, members, takeaway }) => ({
     domain, id, group, goal, takeaway, count: members.length,
   }));
-  const collator = new Intl.Collator("ja", { numeric: true });
-  const entries = keywordsSummary
-    .filter(term => term.domainId === domain || term.secondaryDomains?.includes(domain))
-    .map(term => ({ term, ...indexKey(term) }))
-    .sort((a, b) => a.group - b.group || collator.compare(a.key, b.key)
-      || collator.compare(a.term.title, b.term.title));
+  const entries = sortedKeywords(keywordsSummary.filter(term =>
+    term.domainId === domain || term.secondaryDomains?.includes(domain)));
   const primary: Entry[] = [];
   const related: Entry[] = [];
-  for (const { term: { title, href, domainId } } of entries) {
+  for (const { title, href, domainId } of entries) {
     const list = domainId === domain ? primary : related;
     list.push({ title, href });
   }

@@ -45,7 +45,7 @@ export type TermDetail = TermRow & {quiz?:TermQuiz; related:ResolvedRelation[]; 
   certifications?: { certId: import("./keyword-platform").CertId; label:string; href:string|null }[]};
 export type TermIndexItem = [
   id:string, label:string, href:string, aliases:string[],
-  legacyFields:number, legacyTheme:number, category:number, tags:number, processes:number,
+  legacyFields:number, legacyTheme:number, category:number, tags:number, processes:number, domain:import("./keywords-summary").DomainId,
 ];
 const keys = {
   legacyFields:Object.keys(fields), legacyTheme:Object.keys(themes),
@@ -61,9 +61,9 @@ export function indexMaskMatches(kind:"legacyFields"|"tags"|"processes",bits:num
   const i=indexValue(kind,key);
   return i>=0 && Boolean(bits & (1 << i));
 }
-export const toIndexItem = (t:TermRow):TermIndexItem =>
+export const toIndexItem = (t:TermRow, domain:import("./keywords-summary").DomainId):TermIndexItem =>
   [t.termId,t.label,t.href,t.aliases,mask("legacyFields",[...(t.field?[t.field]:[]),...(t.secondary??[])]),
-    indexValue("legacyTheme",t.theme??""),indexValue("category",t.category),mask("tags",t.themeTags),mask("processes",t.processTags)];
+    indexValue("legacyTheme",t.theme??""),indexValue("category",t.category),mask("tags",t.themeTags),mask("processes",t.processTags),domain];
 export const indexPath = "/guides/engineer/keywords";
 export const learningFilters = { all: "すべて", unlearned: "未学習", review: "復習" } as const;
 export type LearningFilter = keyof typeof learningFilters;

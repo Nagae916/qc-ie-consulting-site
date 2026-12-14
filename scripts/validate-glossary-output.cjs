@@ -37,6 +37,11 @@ async function main() {
   const entries = new Map(termIndex.map(row => [row[0], row]));
   const catalogByTitle = new Map(require('../src/data/.catalog/summaries.json').map(t=>[t.title,t.href]));
   assert.equal(entries.size, termIndex.length, 'Duplicate glossary IDs');
+  for (const domain of Object.keys(stations)) {
+    const hub = JSON.parse(fs.readFileSync(pathFor('/journeys/' + domain, '.json'), 'utf8')).pageProps;
+    const links = termIndex.filter(row => row[9] === domain).map(row => row[2]);
+    assert.deepEqual(links, hub.primary.map(term => term.href), domain + ': search and hub order differ');
+  }
 
   const html = new Map(), props = new Map();
   function checkHref(href, certId) {

@@ -1,3 +1,4 @@
+import updates from "@/data/.catalog/updates.json";
 import { standalonePaths } from "@/data/keywords-summary";
 import type { GetServerSideProps } from "next";
 import { allGuides } from "contentlayer/generated";
@@ -59,6 +60,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const entries: Array<{ path: string; lastmod?: string }> = [
     ...staticRoutes.map((path) => ({ path })),
+    ...updates.notes.map(({ id, publishDate }) => ({ path: "/notes/" + id, lastmod: publishDate })),
     ...themes.map((theme) => ({ path: `/themes/${theme.slug}` })),
     ...caseStudies.map((study) => ({ path: `/cases/${study.slug}`, lastmod: `${study.updatedAt}T00:00:00.000Z` })),
     ...labTools.filter((tool) => tool.href.startsWith("/tools/")).map((tool) => ({ path: tool.href })),

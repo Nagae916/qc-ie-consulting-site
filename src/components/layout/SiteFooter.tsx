@@ -11,7 +11,7 @@ const sections = [
       { label: "用語索引", href: "/glossary" },
       { label: "キーワード検索", href: "/guides/engineer/keywords#term-index" },
       { label: "資格ロードマップ", href: "/roadmaps" },
-      { label: "気づきメモ・ニュース", href: "/notes" },
+      { label: "運営者の日記・ニュース", href: "/notes" },
     ],
   },
   {

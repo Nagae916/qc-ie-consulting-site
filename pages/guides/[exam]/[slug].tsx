@@ -2,9 +2,9 @@ import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import dynamic from "next/dynamic";
 import termStyle from "@/components/guide/TermGuide.module.css";
-import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, toIndexItem, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
+import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
-import { indexRows, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
+import { buildTermIndex, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
 import { pageLessons } from "@/lib/keyword-detail";
 import { resolveRelatedNotes, type RelatedNote } from "@/lib/related-notes";
 import { NOTE_PROFILE_URL } from "@/data/social";
@@ -205,8 +205,9 @@ export const getStaticProps: GetStaticProps<{
     return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:body ? await mdToHtml(body) : null,pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
-  // The EOQ lesson replaces the legacy study guide, including its quiz.
-  const replaced = primary?.lessonPage?.lesson.inventory?.kind === "eoq";
+  // The search index and EOQ lesson replace their original MDX.
+  const isIndex = guide.url === "/guides/engineer/keywords";
+  const replaced = isIndex || primary?.lessonPage?.lesson.inventory?.kind === "eoq";
   const mdxCode = replaced ? null : (guide as { body?: { code?: string } })?.body?.code ?? null;
   const html = replaced || mdxCode ? null : await mdToHtml(guide.body.raw);
   const guideDates = guide as {
@@ -227,11 +228,10 @@ export const getStaticProps: GetStaticProps<{
     publishedUrls,
   );
 
-  const isIndex = guide.url==="/guides/engineer/keywords";
   const guideNotes = resolveRelatedNotes((guide as {relatedNotes?: unknown}).relatedNotes, NOTE_PROFILE_URL, pathname);
   const {title,exam,slug,description,layout,version,_raw} = guide;
   const pageGuide: GuidePageData = {title,exam,slug,description:description??"",layout:layout??"",version,_raw:{flattenedPath:_raw.flattenedPath}};
-  const indexProps = isIndex ? {termIndex:indexRows.map(toIndexItem)} : pageTerms.length ? {pageTerms} : {};
+  const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
   return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
@@ -301,6 +301,13 @@ export default function GuidePage({
     },
   ];
 
+  if (termIndex) {
+    return <main id="main-content">
+      <SiteMeta title="キーワード検索" path={url} description="経営工学の用語を名称・略称や7つの領域から検索できます。" />
+      <WorkshopTermIndex entries={termIndex} />
+    </main>;
+  }
+
   if (lessonPage && pageTerm) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
@@ -361,17 +368,15 @@ export default function GuidePage({
         {guideMeta.version ? <span className="ml-2">v{String(guideMeta.version)}</span> : null}
       </div>
 
-      {termIndex && <WorkshopTermIndex entries={termIndex} />}
-      {termIndex && <details className="mt-6"><summary className="cursor-pointer font-bold">技術士学習の既存テーマ別・答案用途別一覧</summary><article className="prose mt-4 max-w-none"><MDX components={components} /></article></details>}
-      {!termIndex && <article className={`prose prose-neutral mt-6 max-w-none ${(lessonLayout || term?.theme==="reliability") ? termStyle.lesson : ""} ${guideMeta.layout==="glossary" ? termStyle.glossary : ""}`}>
+      <article className={`prose prose-neutral mt-6 max-w-none ${(lessonLayout || term?.theme==="reliability") ? termStyle.lesson : ""} ${guideMeta.layout==="glossary" ? termStyle.glossary : ""}`}>
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
-      </article>}
+      </article>
 
       {term && <GlossaryStudy key={term.termId} term={term} />}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}
 
-      {!term && !termIndex && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
+      {!term && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
     </main>
   );
 }

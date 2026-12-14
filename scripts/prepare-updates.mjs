@@ -39,7 +39,7 @@ const news = read("data/industry-news.json").sort(latest).slice(0, maxItems).map
 });
 
 // Only the bounded public snapshot is imported by the home bundle.
-fs.writeFileSync(catalog + "home-updates.json", JSON.stringify({ notes: notes.slice(0, 3), news: news.slice(0, homeItems) }));
+fs.writeFileSync(catalog + "home-updates.json", JSON.stringify({ notes: notes.slice(0, 3).map(({ id, title, publishDate }) => ({ id, title, publishDate })), news: news.slice(0, homeItems) }));
 fs.writeFileSync(catalog + "updates.json", JSON.stringify({ notes, news }));
 if (process.argv.includes("--record")) {
   fs.writeFileSync("data/published-note-ids.json", JSON.stringify(notes.map(n => n.id), null, 2) + "\n");

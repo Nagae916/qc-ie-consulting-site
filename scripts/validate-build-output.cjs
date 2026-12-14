@@ -52,7 +52,6 @@ function main() {
   const failures = [];
   const pageData = {};
 
-  if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
   if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
   if (!routes.includes('/glossary')) failures.push('missing glossary');
   if (!routes.includes('/notes')) failures.push('missing field notes');
@@ -61,6 +60,12 @@ function main() {
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
   const published = readJson('data/field-notes.json').filter(note => note.publishDate <= today)
     .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
+  if (routes.length !== EXPECTED_PRERENDER_ROUTES + published.length) failures.push(`prerenderRoutes=${routes.length}`);
+  for (const {id, body} of published) {
+    if (!routes.includes('/notes/' + id) || readJson('.next/server/pages/notes/' + id + '.json').pageProps.note.body !== body) {
+      failures.push('missing or incorrect diary entry: ' + id);
+    }
+  }
   const noteIds = entries => entries.map(note => note.id).join(',');
   if (noteIds(archive.notes) !== noteIds(published) ||
       noteIds(home.notes) !== noteIds(published.slice(0, 3))) failures.push('field note order or visibility');
@@ -104,7 +109,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 276 + standalonePaths.length + journeyCount,
+    staticPageBaseline: 276 + standalonePaths.length + journeyCount + published.length,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

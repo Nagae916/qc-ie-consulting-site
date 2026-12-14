@@ -3,13 +3,13 @@ import { SiteMeta } from "@/components/site/SiteMeta";
 import updates from "@/data/.catalog/updates.json";
 
 export function getStaticProps() {
-  return { props: updates };
+  return { props: { news: updates.news, notes: updates.notes.map(({ id, title, publishDate }) => ({ id, title, publishDate })) } };
 }
 
-export default function NotesPage(props: typeof updates) {
+export default function NotesPage(props: ReturnType<typeof getStaticProps>["props"]) {
   return <>
-    <SiteMeta title="サイト運営者の気づきメモ" path="/notes"
-      description="品質管理・生産管理の現場で役立つ気づきメモと経営工学・品質ニュースを、関連する用語の図解とともに紹介します。" />
+    <SiteMeta title="運営者の日記" path="/notes"
+      description="品質管理・生産管理の現場での気づきを綴る運営者の日記と、経営工学・品質ニュースの一覧です。" />
     <main id="main-content">
       <FieldUpdates {...props} archive />
     </main>
