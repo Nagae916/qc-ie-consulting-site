@@ -2,11 +2,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const { parse } = require('parse5');
 
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 261 + standalonePaths.length + journeyCount;
+const EXPECTED_PRERENDER_ROUTES = 260 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -18,6 +19,31 @@ const DRAFT_ROUTE = '/guides/engineer/production-modes';
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), file), 'utf8'));
+}
+
+function checkGuideMarkup(routes, failures) {
+  const destinations = new Set(routes);
+  for (const { source, destination } of readJson('.next/routes-manifest.json').redirects) {
+    if (destinations.has(destination)) destinations.add(source);
+  }
+  for (const route of routes.filter(url => url.startsWith('/guides/'))) {
+    const html = fs.readFileSync(`.next/server/pages${route}.html`, 'utf8');
+    const doc = parse(html, { sourceCodeLocationInfo: true });
+    function visit(node) {
+      // MDX emits explicit closing tags. An implied paragraph breaks React hydration.
+      if (node.tagName === 'p' && !node.sourceCodeLocation?.endTag) {
+        failures.push(`unexpected paragraph repair: ${route}`);
+      }
+      if (node.tagName === 'a') {
+        const href = node.attrs.find(a => a.name === 'href')?.value;
+        if (href?.startsWith('/guides/') && !destinations.has(href.split(/[?#]/)[0])) {
+          failures.push(`missing guide: ${route} -> ${href}`);
+        }
+      }
+      for (const child of node.childNodes ?? []) visit(child);
+    }
+    visit(doc);
+  }
 }
 
 function main() {
@@ -48,6 +74,8 @@ function main() {
     if (!routes.includes('/guides/qc/' + slug)) failures.push('missing reliability guide: ' + slug);
   }
   if (routes.includes(DRAFT_ROUTE)) failures.push(`draft route generated=${DRAFT_ROUTE}`);
+  if (routes.includes('/guides/stat/xxx')) failures.push('stat template published');
+  checkGuideMarkup(routes, failures);
 
   for (const slug of [...REVIEW_SLUGS, 'keyword-priority-100']) {
     const route = `/guides/engineer/${slug}`;

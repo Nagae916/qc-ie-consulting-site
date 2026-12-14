@@ -88,12 +88,10 @@
 .columns h3 {border-bottom:2px solid #819d8d;padding-bottom:.55rem;}
 .columns li {padding:.6rem 0;border-bottom:1px solid var(--rule);}
 .columns li small,.columns time {display:block;font-size:.8rem;color:var(--muted);}
-.columns >div >a {display:inline-block;margin-top:.7rem;}
 .columns >div {align-self:start;}
-.columns .updates li {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.65rem;padding:.28rem 0;line-height:1.45;}
-.updates time {font-variant-numeric:lining-nums tabular-nums;}
-.updates a {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.updates a:focus-visible {white-space:normal;}
+.columns .updates li {display:grid;grid-template-columns:minmax(0,9em) auto;align-items:baseline;gap:.65rem;padding:0;line-height:1.45;}
+.updates a {padding:.65rem 0;font-weight:700;}
+.updates a:hover,.updates a:focus-visible {text-decoration:underline;text-underline-offset:.2em;}
 .channel {padding:.6rem 0;border-bottom:1px solid var(--rule);}
 .channel h4 a {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;}
 .channel small {color:var(--muted);font-weight:500;}

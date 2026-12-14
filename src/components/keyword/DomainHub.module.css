@@ -33,10 +33,7 @@
   position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   gap: .75rem 1.25rem; padding: 1.65rem 2rem; text-align: center;
 }
-.area {
-  padding: .15rem .65rem; background: var(--tm-gold); color: var(--tm-ink);
-  font-weight: 750; font-size: .9rem; white-space: nowrap;
-}
+.ending { display: inline-block; white-space: nowrap; }
 .hero h1, .page h2, .step h3 { font-family: var(--torinome-serif); font-weight: 700; line-height: 1.5; text-wrap: balance; }
 .hero h1 { font-size: 1.85rem; }
 .hero p { border-left: 1px solid #e2c15a80; padding-left: 1.25rem; font-size: .92rem; }
@@ -105,7 +102,7 @@
   .back { display: block; text-align: center; font-size: .85rem; }
   .hero { flex-direction: column; padding: 1.1rem .6rem; gap: .4rem; }
   .hero h1 { font-size: 1.3rem; }
-  .area, .hero p { font-size: .8rem; }
+  .hero p { font-size: .8rem; }
   .dialogue { margin: 1.35rem 0 1.65rem; }
   .dialogue [data-speaker] p { padding: .82rem; }
   .page h2 { font-size: 1.05rem; padding-inline: .65rem; }

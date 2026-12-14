@@ -85,15 +85,14 @@ export default function DomainQuests({ domain, costume, steps, primary, related 
 
     <header className={s.hero}>
       <AtlasCorners kind="plate" />
-      <span className={s.area}>エリア {number}</span>
       <h1>{title}</h1>
       <p>学習ステップ {steps.length}件 ／ 収録キーワード {primary.length + related.length}語</p>
     </header>
     <aside className={s.dialogue} aria-label="キューとアイの案内">
       <DialogueTurn speaker="kyu" costume={costume}>「{name}」のエリアに来たキュ！ここでは何から順番に学べばいいキュ？</DialogueTurn>
       <DialogueTurn speaker="ai" costume={costume}>
-        <strong>まずは下の「学習ステップ」から気になるテーマを1つ選んで進めるのがおすすめピヨ！</strong><br />
-        用語を一覧で探したいときは、ページ下の収録キーワードも活用してみてピヨ。
+        <strong>まずは下の「学習ステップ」から気になるテーマを1つ選んで進めるのがおすすめ<span className={s.ending}>ピヨ！</span></strong><br />
+        用語を一覧で探したいときは、ページ下の収録キーワードも活用してみて<span className={s.ending}>ピヨ。</span>
       </DialogueTurn>
     </aside>
 

@@ -55,7 +55,7 @@ const TOPICS: Level2Topic[] = [
     questionPatterns: ['散布図読取', '相関の向き判断', '相関と因果の区別'],
     commonMistakes: ['相関を因果と解釈する', '外れ値による相関の変化を見落とす', '非線形関係を相関係数だけで判断する'],
     relatedGuides: [
-      { label: '相関と因果', href: '/guides/stat/correlation-causation' },
+      { label: '相関と因果（疑似相関）', href: '/guides/stat/spurious-correlation' },
       { label: '散布図', href: '/guides/stat/scatterplot' },
     ],
   },
@@ -172,7 +172,6 @@ const TOPICS: Level2Topic[] = [
     questionPatterns: ['回帰出力読解', '係数解釈', '決定係数判断'],
     commonMistakes: ['係数の単位を無視する', '決定係数を因果の強さと解釈する', '多重共線性を見落とす'],
     relatedGuides: [
-      { label: '回帰分析', href: '/guides/stat/regression-analysis' },
       { label: '単回帰分析', href: '/guides/stat/simple-linear-regression' },
       { label: '重回帰分析', href: '/guides/stat/multiple-regression' },
     ],
