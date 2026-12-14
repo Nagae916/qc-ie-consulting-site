@@ -86,9 +86,23 @@ async function main() {
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
       if (eoq) {
-        assert.ok(rendered.includes('aria-label="用語のつながり"') && rendered.includes('次の関連クエスト'));
-        for (const {nodes} of lesson.atlas) for (const {href} of nodes) {
-          assert.ok(rendered.includes('href="'+href+'"'),id+': missing quest '+href);
+        const tree = rendered.match(/<nav aria-label="用語のつながり">[\s\S]*?<\/nav>/)?.[0];
+        const steps = rendered.match(/<nav [^>]*aria-label="学習ステップの前後移動">[\s\S]*?<\/nav>/)?.[0];
+        assert.ok(tree && rendered.includes('関連キーワード（スキルツリー）'));
+        assert.ok(tree.includes('aria-current="page"') && tree.includes('関連・対比'));
+        assert.ok(steps && rendered.indexOf(tree) < rendered.indexOf(steps));
+        assert.ok(!rendered.includes('<summary>経済的発注量スタディガイド</summary>'));
+        const {current, domain, id:journeyId} = journey;
+        for (const url of [`/journeys/${domain}/${journeyId}?step=${current+1}`,
+          journey.steps[current-1].href, journey.steps[current+1].href]) {
+          assert.ok(steps.includes('href="'+url+'"'),id+': missing journey link '+url);
+        }
+        for (const {nodes} of lesson.atlas) for (const {href,label} of nodes) {
+          if (!href) {
+            assert.ok(label.endsWith('（準備中）') && tree.includes(label));
+            continue;
+          }
+          assert.ok(tree.includes('href="'+href+'"'),id+': missing quest '+href);
           assert.ok(props.get(pathname).lessonPage.questDomains[href].domainId);
         }
         const text = rendered.replace(/<[^>]+>/g, '');

@@ -205,8 +205,10 @@ export const getStaticProps: GetStaticProps<{
     return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:body ? await mdToHtml(body) : null,pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
-  const mdxCode = (guide as { body?: { code?: string } })?.body?.code ?? null;
-  const html = mdxCode ? null : await mdToHtml(guide.body.raw);
+  // The EOQ lesson replaces the legacy study guide, including its quiz.
+  const replaced = primary?.lessonPage?.lesson.inventory?.kind === "eoq";
+  const mdxCode = replaced ? null : (guide as { body?: { code?: string } })?.body?.code ?? null;
+  const html = replaced || mdxCode ? null : await mdToHtml(guide.body.raw);
   const guideDates = guide as {
     publishedAt?: unknown;
     updatedAtAuto?: unknown;

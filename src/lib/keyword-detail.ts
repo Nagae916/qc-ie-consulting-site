@@ -89,7 +89,7 @@ export async function pageLessons(pathname:string) {
       extensions:linksFor(p.related.extensions),
     }} : null;
     if (lessonPage?.lesson.inventory?.kind === "eoq") {
-      const questDomains = Object.fromEntries(lessonPage.lesson.atlas!.flatMap(group => group.nodes.map(node => {
+      const questDomains = Object.fromEntries(lessonPage.lesson.atlas!.flatMap(group => group.nodes.filter(node => node.href).map(node => {
         const entry = keywordsSummary.find(t => t.href === node.href);
         if (!entry) throw new Error("Unknown EOQ quest: " + node.label);
         return [entry.href, {domainId:entry.domainId, secondaryDomains:entry.secondaryDomains ?? []}];
