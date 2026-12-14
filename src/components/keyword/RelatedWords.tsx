@@ -36,6 +36,14 @@ function Reading({row,headings}:{row:Row;headings?:KeywordPlatform["tableHeading
     summary=headings[3]+"："+third;
     input="特定した危険源とリスク評価";
     scene=second;
+  } else if (headings[0]==="分布の形状タイプ") {
+    summary=first+" ／ "+headings[2]+"："+second;
+    input="計量値データ・規格線（LSL/USL）";
+    scene=third;
+  } else if (headings[0]==="評価軸・関連手法") {
+    summary=headings[3]+"："+third;
+    input=first;
+    scene=second;
   }
   return <><p>{summary}</p><dl>{[["インプット",input],["活用シーン",scene]].map(([label,value])=>
     <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>;
@@ -46,10 +54,11 @@ export function RelatedWords({lesson,current}:{lesson:KeywordPlatform;current:st
   const own=rows.filter(row=>row[4]===current || (lesson.workbench==="mean-median-mode" && row[4]===null));
   const others=rows.filter(row=>!own.includes(row));
   const priorityMode=lesson.tableHeadings?.[0]==="対策の優先順位";
+  const showOwnLabel=own.length>1 || lesson.tableHeadings?.[0]==="分布の形状タイプ";
   return <section className={styles.words} aria-label="関連ワードをチェック">
     <h3>関連ワードをチェック</h3><ul>
       {!!own.length && <li data-current aria-current="page"><h4>{lesson.term}<small>いま学んでいる用語</small></h4>
-        {own.map(row=><div key={row[0]}>{own.length>1 && <strong>{row[0]}</strong>}<Reading row={row} headings={lesson.tableHeadings}/></div>)}</li>}
+        {own.map(row=><div key={row[0]}>{showOwnLabel && <strong>{row[0]}</strong>}<Reading row={row} headings={lesson.tableHeadings}/></div>)}</li>}
       {others.map(row=>{
         const title=priorityMode ? row[0]+"："+row[1] : row[0];
         return <li key={row[0]}><h4>{row[4] ? <Link href={row[4]}><span aria-hidden="true">↗</span> {title}</Link> : title}</h4>
