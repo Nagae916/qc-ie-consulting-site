@@ -10,6 +10,11 @@
 
 `npm run validate:data` で軽量な要約・索引用行・新規SSGパスを再生成する。生成先 `src/data/.catalog/` は編集しない。サーバー側の入口は `keywords-summary.ts`、個別ページの詳細読込は `keyword-detail.ts`。旧Phase 1の分割ファイルは新しい登録先ではない。
 
+## 五十音索引と副領域
+
+- 日本語・数字で始まる見出しには `src/data/glossary-readings.json` に ID とひらがなの読みを登録する。英字始まりはタイトルから自動分類する。数字始まりは 0-9 に載せ、読みの行からも参照する。
+- `secondaryDomains` は任意の領域ID配列。主領域と重複する値、未定義の値、重複値は不可。領域ごとの一覧には主・副の両方から同じURLで掲載する。`unified_group` は主・副のいずれか1つの学習ステップにのみ対応させる。パンくずは元の学習経路を維持する。
+
 ## 構造化した用語ページ（platform）
 
 `platform` は用語レコードの任意項目。型は `src/data/keyword-platform.ts` の `KeywordPlatform`。未指定なら旧形式のままでよく、不完全な platform や null を代わりに置かない。既存の独立した MDX には元の href のまま追加できるが、見出し（#付きURL）には追加しない。domainId は親レコードを引き継ぎ、platform に重ねて書かない。構造化本文は要約・索引に含めない。

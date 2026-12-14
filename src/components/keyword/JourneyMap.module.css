@@ -1,3 +1,8 @@
+.keywords {scroll-margin-top:6rem}
+.keywords h2 {font:700 1.25rem/1.5 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums}
+.keywords ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.5rem;margin-top:1rem}
+.keywords li {display:flex;align-items:center;gap:.5rem;background:#fcf9f0cc;border:1px solid #b59862;border-radius:5px;padding:.7rem .85rem}
+.keywords small {white-space:nowrap;background:#efe4c8;color:#59462f;padding:2px 6px;border-radius:3px}
 .paper{background-color:var(--tm-paper);color:#16382c;min-height:80vh}
 .sheet{max-width:66rem;margin:auto;padding:28px 20px 60px;line-height:1.55}
 .sheet a,.mini a{color:#164c38;text-decoration:underline;text-underline-offset:3px}

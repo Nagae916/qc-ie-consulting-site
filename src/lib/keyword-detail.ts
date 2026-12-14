@@ -21,6 +21,14 @@ const byId = new Map(keywordsSummary.map(term=>[term.id,term]));
 // Older atlas rows store a display label instead of an ID. Only an exact catalog
 // title is safe to promote; explicit IDs always take precedence.
 const byTitle = new Map(keywordsSummary.map(term => [term.title, term.id]));
+function displayExchange(pair: KeywordPlatform["dialogue"][number]) {
+  const months = /([0-9０-９])か月/gu;
+  return {
+    ...pair,
+    cueQuestion: pair.cueQuestion.replace(months, "$1ヶ月"),
+    aiAnswer: pair.aiAnswer.replace(months, "$1ヶ月"),
+  };
+}
 const byPage=new Map<string,typeof indexRows>();
 for(const row of indexRows){
   const path=row.href.split("#")[0]!;
@@ -44,7 +52,11 @@ export async function pageLessons(pathname:string) {
       if(!entry) throw new Error(row.termId+": unknown linked keyword "+id);
       return {href:entry.href,label:displayTerm(entry.title)};
     });
-    const p=lesson.platform;
+    const source=lesson.platform;
+    const p: KeywordPlatform | undefined = source && {
+      ...source,
+      dialogue:[displayExchange(source.dialogue[0]),displayExchange(source.dialogue[1])],
+    };
     const sketchSizes:Record<string,[number,number]> = {};
     for (const pair of p?.dialogue ?? []) for (const figure of [pair.questionFigure,pair.answerFigure]) {
       if (!figure || sketchSizes[figure.asset]) continue;

@@ -55,11 +55,11 @@ export default function AboutPage() {
             <SectionHeading title="扱う領域" description="経営工学を軸に、担当部門を越えてものづくりを見ます。" />
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {themes.map((theme) => (
-                <Link key={theme.slug} href={`/themes/${theme.slug}`} className="rounded-lg border border-slate-200 p-4 hover:border-teal-500">
+                <article key={theme.slug} className="rounded-lg border border-slate-200 p-4">
                   <h2 className="font-bold">{theme.title}</h2>
                   <p className="mt-1 text-sm font-semibold text-teal-800">{theme.supportingLabel}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{theme.description}</p>
-                </Link>
+                </article>
               ))}
             </div>
           </div>
@@ -70,10 +70,13 @@ export default function AboutPage() {
           <ul className="mt-6 grid gap-3 text-base leading-8 text-slate-700">
             {workingPrinciples.map((item) => <li key={item} className="border-l-4 border-slate-300 pl-4">{item}</li>)}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/cases" className="rounded-md bg-slate-950 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800">ケースを見る</Link>
-            <Link href="/services" className="rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-teal-500">相談できる内容を見る</Link>
-          </div>
+          <nav aria-label="学びと相談の入口" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-bold text-[var(--tm-ink)] underline underline-offset-4">
+            <Link href="/#process-board">7領域のワールドマップ</Link>
+            <Link href="/roadmaps">資格学習</Link>
+            <Link href="/glossary">五十音・英数字の用語索引</Link>
+            <Link href="/services">相談できる内容</Link>
+            <Link href="/contact">お問い合わせ</Link>
+          </nav>
         </section>
       </main>
     </>

@@ -35,6 +35,7 @@ async function main() {
   assert.ok(!('lessonPage' in JSON.parse(indexData).pageProps), 'Index must not ship individual lesson data');
   const legacyIds = new Set(Object.values(ids));
   const entries = new Map(termIndex.map(row => [row[0], row]));
+  const catalogByTitle = new Map(require('../src/data/.catalog/summaries.json').map(t=>[t.title,t.href]));
   assert.equal(entries.size, termIndex.length, 'Duplicate glossary IDs');
 
   const html = new Map(), props = new Map();
@@ -76,7 +77,7 @@ async function main() {
       assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
     }
     if(journey && href===pathname){
-      assert.equal(journey.domain,term.domainId);
+      assert.ok([term.domainId,...(term.secondaryDomains??[])].includes(journey.domain),id+': journey outside assigned domains');
       assert.ok(journey.steps[journey.current]?.href===href,id+': journey missing current step');
       for(const step of journey.steps) if(step.href) checkHref(step.href);
     }
@@ -84,6 +85,8 @@ async function main() {
       const rendered=html.get(pathname);
       assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
       for(const group of lesson.atlas) for(const node of group.nodes) {
+        const known = catalogByTitle.get(node.label.replace(/（準備中）$/u,''));
+        if(known) assert.equal(node.href,known,id+': unresolved existing term '+node.label);
         if(node.href) { checkHref(node.href); assert.ok(!node.label.includes('準備中'),id+': resolved station'); }
         else assert.ok(node.label.endsWith('（準備中）'),id+': pending station');
       }

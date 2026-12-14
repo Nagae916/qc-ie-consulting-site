@@ -70,7 +70,7 @@ export default {
           },
           {
             "label": "商品企画七つ道具（P7）",
-            "termId": "product-planning-seven-tools"
+            "termId": "seven-tools-product-planning"
           }
         ]
       },

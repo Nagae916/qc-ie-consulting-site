@@ -4,6 +4,7 @@ export default {
   "category": "quality",
   "summary": "故障した設備の機能を戻すのに要した修復時間を、完了した修復の件数で割った平均です。",
   "domainId": "production",
+  "secondaryDomains": ["design-qa"],
   "registeredOn": null,
   "href": "/guides/qc/mttr",
   "index": {

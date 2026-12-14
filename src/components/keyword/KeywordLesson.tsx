@@ -132,7 +132,8 @@ const simulationHeading = "数値シミュレーション例";
 
 export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children }: Props) {
   const domain = term.domainId;
-  const domainName = domain && (lesson.atlas ? ({"design-qa":"設計・品保",data:"データ・統計",csr:"CSR・倫理"} as Partial<typeof domains>)[domain] ?? domains[domain] : domains[domain]);
+  const trail = journey?.domain ?? domain;
+  const domainName = trail && (({"design-qa":"設計・品保",data:"データ・統計",csr:"CSR・倫理"} as Partial<typeof domains>)[trail] ?? domains[trail]);
   const availability = term.termId === "term-013";
   const single = !!lesson.dialogue[0].perspective;
   const { simulator } = lesson;
@@ -151,7 +152,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
       <div className={styles.sheet}>
         <nav aria-label="パンくずリスト" className={styles.crumbs} data-batch={lesson.atlas ? true : undefined}>
           {!single && <small>学習上の現在地</small>}
-          {lesson.atlas && domain ? <ol><li><Link href="/">トップ</Link></li><li><Link href={domainMapHref(domain)}>{domainName}</Link></li><li aria-current="page">{lesson.term}</li></ol> : <ol><li><Link href="/">経営工学</Link></li>
+          {lesson.atlas && trail ? <ol><li><Link href="/">トップ</Link></li><li><Link href={domainMapHref(trail)}>{domainName}</Link></li><li aria-current="page">{lesson.term}</li></ol> : <ol><li><Link href="/">経営工学</Link></li>
             <li><Link href={glossaryIndexHref()}>用語索引</Link></li>
             <li><Link href={glossaryIndexHref({ category: term.category })}>{termCategories[term.category]}</Link></li>
             {term.theme && themes[term.theme] && <li><Link href={indexHref(term.field, term.theme)}>{themes[term.theme]?.name}</Link></li>}

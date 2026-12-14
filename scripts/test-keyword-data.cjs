@@ -14,10 +14,17 @@ try{
   for(const name of ['domains.json','certifications.json','domain-chapters.json','glossary-term-ids.json','journey-plan.json'])fs.copyFileSync('src/data/'+name,path.join(dir,name));
   fs.cpSync('public/images/keyword',path.join(root,'public/images/keyword'),{recursive:true});
   const initial=fs.readdirSync(path.join(dir,'guides')).length;
+  const readings = require('../src/data/glossary-readings.json');
   const sample={id:'fixture-001',title:'検証用語1',category:'production',domainId:'production',registeredOn:'2026-01-01',summary:'追加例を既存教材に接続する。',href:'/guides/engineer/fixture-001',index:{tier:'extended',level:'基礎',themeTags:['planning'],processTags:['ship'],aliases:[]},body:'工程を記録して比較します。',related:[{id:'term-013',role:'companion',reason:'設備の記録を読み比べます。'}]};
   for(let n=0;n<Math.max(1,500-initial);n++){
     const id='fixture-'+String(n+1).padStart(3,'0');save({...sample,id,title:'検証用語'+(n+1),href:'/guides/engineer/'+id});
+    readings[id]='けんしょうようご';
   }
+  fs.writeFileSync(path.join(dir,'glossary-readings.json'),JSON.stringify(readings));
+  for(const secondaryDomains of [['production'],['unknown'],['data','data']]){
+    save({...sample,secondaryDomains});run(/invalid secondaryDomains/);
+  }
+  save(sample);
   const quiz={question:'Which measure?',choices:['A','B','C'],answerIndex:0,explanation:'A measures operating time.'};
   const platform={
     term:'Fixture',english:'Availability',formalDefinition:'Fraction of time available.',plainSummary:'Can it run?',
@@ -148,5 +155,5 @@ try{
   for(const [change,error] of [[{category:null},/category\/domainId/],[{domainId:'unmapped'},/category\/domainId/],[{title:'アベイラビリティ'},/duplicate title/],[{id:'term-013'},/ID mismatch/],[{related:[{id:'missing',role:'next',reason:'理由'}]},/invalid related term/]]){
     fs.writeFileSync(file(sample.id),'export default '+JSON.stringify({...sample,...change})+';\n');run(error);
   }
-  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8+invalidNotes.length+1)+' invalid records rejected.');
+  console.log('Catalog fixtures OK: '+summaries.length+' rows; legacy and platform projections; '+(invalidPlatform.length+invalidBasic.length+8+invalidNotes.length+1+3)+' invalid records rejected.');
 }finally{fs.rmSync(root,{recursive:true,force:true});}

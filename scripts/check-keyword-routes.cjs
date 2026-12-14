@@ -27,6 +27,20 @@ async function verify(){
       return cache.get(pathname);
     }
     const targets=new Set(summaries.map(s=>s.href));
+    const glossary=await document('/glossary');
+    const {groups}=JSON.parse(fs.readFileSync(pages+'/glossary.json','utf8')).pageProps;
+    assert.deepEqual(groups.flatMap(g=>g.entries.map(t=>t.href)).sort(),[...targets].sort(),'one glossary row per term');
+    for(const {href} of elements(glossary,'a')){
+      if(href?.startsWith('#'))assert.ok(hasId(glossary,decodeURIComponent(href.slice(1))),href);
+    }
+    for(const domain of Object.keys(require('../src/data/domains.json'))){
+      const url='/journeys/'+domain;
+      const doc=await document(url);
+      assert.ok(hasId(doc,'keywords'),url);
+      const expected=summaries.filter(t=>t.domainId===domain||t.secondaryDomains?.includes(domain));
+      const actual=elements(doc,'a').map(a=>a.href).filter(href=>targets.has(href));
+      assert.deepEqual(actual.sort(),expected.map(t=>t.href).sort(),url+' domain membership');
+    }
     const legacy=await fetch(base+'/learn',{redirect:'manual'});
     assert.equal(legacy.status,301);
     assert.equal(new URL(legacy.headers.get('location'),base).href,base+'/roadmaps');

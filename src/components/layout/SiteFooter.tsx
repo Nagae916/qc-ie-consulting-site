@@ -16,7 +16,7 @@ export function SiteFooter() {
         <nav aria-label="サイトを使う">
           <h2 className="font-serif text-lg font-bold text-[var(--tm-gold)]">サイトを使う</h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-            {[...primaryNavigation, { label: "ご相談・支援内容", href: "/services" }, { label: "お問い合わせ", href: "/contact" }].map(item => (
+            {[...primaryNavigation, { label: "用語索引（五十音・英数字）", href: "/glossary" }, { label: "ご相談・支援内容", href: "/services" }, { label: "お問い合わせ", href: "/contact" }].map(item => (
               <li key={item.href}><Link href={item.href} prefetch={false} className="inline-block py-1 underline-offset-4 hover:text-[var(--tm-gold)] hover:underline">{item.label}</Link></li>
             ))}
           </ul>

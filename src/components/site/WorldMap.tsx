@@ -97,7 +97,7 @@ export function WorldMap() {
         <DialogueTurn speaker="ai" costume={s.costume}>{s.iComment}</DialogueTurn>
       </div>
       <div className={styles.links}><span className={styles.keywordLabel}>代表的なキーワード：</span>{s.keywords.map((k,j)=><a id={"word-"+s.id+"-"+j} key={k.href} href={k.href}>{k.label}</a>)}</div>
-      <div className={styles.actions}><a id={"list-"+s.id} href={s.listHref}>この領域のキーワード一覧へ →</a>
+      <div className={styles.actions}><a id={"list-"+s.id} href={"/journeys/"+s.domainId+"#keywords"}>この領域のキーワード一覧へ →</a>
       <a href={"/journeys/"+s.domainId}>領域別クエスト一覧へ →</a></div>
     </section>)}
   </section>;

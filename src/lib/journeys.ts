@@ -24,7 +24,7 @@ export function buildStageMap(q: KeywordJourney) {
   return {
     id: q.id, domain: q.domain, group: q.group, title: q.title, goal: q.goal,
     input: q.input === "準備中" ? q.steps[0]!.label : q.input, output: q.output,
-    costume: station.costume, listHref: station.listHref,
+    costume: station.costume, listHref: "/journeys/"+station.domainId+"#keywords",
     stages: stages.map((s: typeof q.steps[number]) => ({
       label: s.label, href: s.href,
       description: s.description || summaryByHref.get(s.href ?? "") || (s.href ? q.goal : "このステージの解説は準備中です。"),

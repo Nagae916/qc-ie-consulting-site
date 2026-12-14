@@ -61,7 +61,7 @@ export default {
         "nodes": [
           {
             "label": "ヒストグラム（度数分布表）",
-            "termId": "histogram-frequency-table"
+            "termId": "histogram"
           },
           {
             "label": "層別",

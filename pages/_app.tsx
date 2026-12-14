@@ -13,6 +13,7 @@ import atlas from "@/components/site/AtlasFront.module.css";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteSocialCard } from "@/components/site/SiteMeta";
 
 // ページごとのレイアウト（getLayout）に対応する型
 export type NextPageWithLayout = NextPage & {
@@ -28,6 +29,7 @@ export default function MyApp({ Component, pageProps }: AppPropsWithLayout) {
 
   return (
     <ErrorBoundary>
+      <SiteSocialCard />
       <SiteHeader />
       <div className={atlas["atlas-page-frame"]}>
         <AtlasCorners kind="page" />

@@ -23,6 +23,7 @@ for (const file of walk("content/guides")) {
   resolveRelatedNotes(checkFile(file).data.relatedNotes, NOTE_PROFILE_URL, file);
 }
 const domains=JSON.parse(fs.readFileSync("src/data/domains.json","utf8"));
+const readings: Record<string,string> = JSON.parse(fs.readFileSync("src/data/glossary-readings.json","utf8"));
 const certifications=JSON.parse(fs.readFileSync("src/data/certifications.json","utf8"));
 const chapters:Record<string,{id:string;label:string}[]>=JSON.parse(fs.readFileSync("src/data/domain-chapters.json","utf8"));
 for(const [domain,steps] of Object.entries(chapters)){
@@ -245,6 +246,13 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
   assert.ok(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id)&&file===r.id+".ts",file+": ID mismatch");
   assert.ok(checkText(r.title)&&checkText(r.summary)&&!/[\r\n]/.test(r.summary),file+": missing title or one-line summary");
   assert.ok(["quality","production","data","csr"].includes(r.category)&&Object.hasOwn(domains,r.domainId),file+": invalid category/domainId");
+  if (r.secondaryDomains !== undefined) {
+    assert.ok(allowed(r.secondaryDomains, Object.keys(domains).filter(d=>d!==r.domainId), 0, 6), file+": invalid secondaryDomains");
+  }
+  const reading = readings[r.id];
+  if (reading !== undefined || !/^[A-Za-z]/.test(r.title.normalize("NFKC"))) {
+    assert.ok(reading && /^[ぁ-ゖ][ぁ-ゖー]*$/u.test(reading), file+": missing or invalid glossary reading");
+  }
   assert.ok(r.registeredOn===null?legacy[r.title]===r.id:typeof r.registeredOn==="string"&&/^\d{4}-\d\d-\d\d$/.test(r.registeredOn)&&new Date(r.registeredOn).toISOString().slice(0,10)===r.registeredOn,file+": registration date");
   assert.ok(/^\/guides\/(qc|engineer|stat)\/[a-z0-9-]+(?:#[^\s?#/]+)?$/u.test(r.href),file+": invalid destination");
   assert.ok(allowed(r.index.themeTags,["qms","methods","planning","logistics","economics","digital","risk","sustainability"],1,3)&&allowed(r.index.processTags,["plan","design","ship","service"],1,4),file+": invalid tags");
@@ -266,8 +274,10 @@ for(const r of records) {
   assert.ok(Array.isArray(r.related)&&r.related.length>=1&&r.related.length<=4&&new Set(r.related.map(e=>e.id)).size===r.related.length,r.id+": related terms");
   for(const e of r.related) assert.ok(byId.has(e.id)&&r.id!==e.id&&checkText(e.reason)&&["prerequisite","companion","next"].includes(e.role),r.id+": invalid related term "+e.id);
 }
-const summaries=records.map(({id,title,category,summary,domainId,registeredOn,href})=>({id,title,category,summary,domainId,registeredOn,href}));
-const rows=records.map(({id:termId,title:label,category,domainId,href,index})=>({...index,termId,label,href,category,domainId}));
+const summaries=records.map(({id,title,category,summary,domainId,secondaryDomains,registeredOn,href})=>
+  ({id,title,reading:readings[id],category,summary,domainId,secondaryDomains,registeredOn,href}));
+const rows=records.map(({id:termId,title:label,category,domainId,secondaryDomains,href,index})=>
+  ({...index,termId,label,href,category,domainId,secondaryDomains}));
 const save=(name:string,data:unknown)=>{
   fs.mkdirSync(out,{recursive:true});
   const file=path.join(out,name+".json"), json=JSON.stringify(data)+"\n";
@@ -280,10 +290,13 @@ const plans:Plan[]=JSON.parse(fs.readFileSync("src/data/journey-plan.json","utf8
 assert.equal(plans.length,32);
 assert.equal(new Set(plans.map(p=>p.id)).size,plans.length);
 const assigned=new Set<string>(), numbers=new Set<number>();
+// A term has one learning path, even when it is listed in several domains.
+const belongsTo = (r:Source, plan:Plan) => r.unified_group === plan.group &&
+  (r.domainId === plan.domain || r.secondaryDomains?.includes(plan.domain));
 for(const r of records.filter(r=>r.number!==undefined || r.unified_group!==undefined)){
   assert.ok(typeof r.number==="number" && Number.isSafeInteger(r.number) && r.number>0 && !numbers.has(r.number),r.id+": invalid or duplicate number");
   numbers.add(r.number);
-  assert.ok(plans.some(p=>p.domain===r.domainId && p.group===r.unified_group),r.id+": unknown unified_group");
+  assert.equal(plans.filter(p=>belongsTo(r,p)).length,1,r.id+": unknown or ambiguous unified_group");
 }
 const link=(r:Source)=>({label:r.title,href:r.href});
 const resolve=(ref:Ref)=>{
@@ -301,7 +314,7 @@ const resolve=(ref:Ref)=>{
 const journeys:KeywordJourney[]=plans.map(plan=>{
   assert.ok(Object.hasOwn(domains,plan.domain) && /^d[1-7]-[1-5]$/.test(plan.id));
   const members=[...plan.legacy.map(id=>{const r=byId.get(id);assert.ok(r && r.domainId===plan.domain,"invalid journey assignment "+id);return r;}),
-    ...records.filter(r=>r.domainId===plan.domain && r.unified_group===plan.group).sort((a,b)=>a.number!-b.number!)];
+    ...records.filter(r=>belongsTo(r,plan)).sort((a,b)=>a.number!-b.number!)];
   for(const r of members){assert.ok(!assigned.has(r.id),"duplicate journey assignment "+r.id);assigned.add(r.id);}
   const d=plan.detail;
   const core:KeywordJourney["steps"]=d?.stages.map(s=>({

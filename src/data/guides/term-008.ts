@@ -5,6 +5,7 @@ export default {
   "category": "quality",
   "summary": "管理図を、工程安定性、異常検知、ばらつき管理、品質改善の観点から整理します。",
   "domainId": "data",
+  "secondaryDomains": ["production"],
   "registeredOn": null,
   "href": "/guides/engineer/control-chart",
   "index": {

@@ -9,7 +9,7 @@ export const roadmapPlan: Axis[] = [
     { level: "口頭試問", focus: "業務経歴の整理・技術者倫理・総合的なエンジニアリング視点", terms: ["term-097","term-067","term-039"], journeys: ["d7-4","d4-5"] },
   ] },
   { slug: "qc", certId: "qc-kentei", shortTitle: "QC検定", axis: "品質管理軸", title: "QC検定（品質管理検定）", stages: [
-    { level: "3級", focus: "品質管理の基本・QC7つ道具・基礎統計", terms: ["term-052","mean-median-mode","variance-std-dev",{termId:"histogram-frequency-table",label:"ヒストグラム（度数分布表）"}], journeys: ["d6-1"] },
+    { level: "3級", focus: "品質管理の基本・QC7つ道具・基礎統計", terms: ["term-052","mean-median-mode","variance-std-dev","histogram"], journeys: ["d6-1"] },
     { level: "2級", focus: "統計的手法（検定・推定・分散分析・管理図・抜取検査）・実践TQM", terms: ["term-017","term-008","term-255"], journeys: ["d6-4","d1-4"] },
     { level: "1級", focus: "高度な統計手法・実験計画法・信頼性工学・品質経営", terms: ["term-055","term-009","hoshin-kanri"], journeys: ["d1-2","d4-1"] },
   ] },

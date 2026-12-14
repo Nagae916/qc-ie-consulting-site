@@ -5,7 +5,10 @@ import standalone from "./.catalog/standalone.json";
 import type domains from "./domains.json";
 import type {TermCategory, TermRow} from "./term-hierarchy";
 export type DomainId = keyof typeof domains;
-export type KeywordSummary = {id:string; title:string; category:TermCategory; summary:string; domainId:DomainId; registeredOn:string|null; href:string};
+export type KeywordSummary = {
+  id:string; title:string; reading?:string; category:TermCategory; summary:string;
+  domainId:DomainId; secondaryDomains?:DomainId[]; registeredOn:string|null; href:string;
+};
 export const keywordsSummary = summaries as KeywordSummary[];
 export const indexRows = rows as TermRow[];
 export const standalonePaths = standalone as string[];

@@ -71,7 +71,7 @@ export default {
         "nodes": [
           {
             "label": "すり合わせ設計",
-            "termId": "integral-design"
+            "termId": "integral-architecture"
           },
           {
             "label": "DFM/DFA",

@@ -4,6 +4,7 @@ export default {
   "href": "/guides/engineer/heinrichs-law",
   "category": "csr",
   "domainId": "csr",
+  "secondaryDomains": ["production"],
   "registeredOn": "2026-12-07",
   "number": 444,
   "summary": "大事故はある日突然ゼロから起きるのではなく、「あぶない！」「ヒヤッとした」という小さなサインが何百回も積み重なった末に起きます。",
