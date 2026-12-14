@@ -1,0 +1,66 @@
+.updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  max-width: 72rem;
+  padding: 2.5rem 1rem;
+  margin-inline: auto;
+  color: #1c3b2b;
+  font: 1rem/1.7 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.updates section > :is(h1,h2) {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  padding-bottom: .6rem;
+  border-bottom: 3px double #9c7c38;
+  font: 700 1.38rem/1.45 var(--torinome-serif);
+  color: #1c3b2b;
+  scroll-margin-top: 7rem;
+}
+.updates section > :is(h1,h2)::before {
+  content: "";
+  flex: 0 0 .7rem;
+  height: .7rem;
+  transform: rotate(45deg);
+  background: #e2c15a;
+  border: 2px solid #1c3b2b;
+  outline: 1px solid #b59556;
+}
+.updates article, .news li {
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(108,86,64,.3);
+}
+.updates article :is(h2,h3) {
+  margin: .2rem 0;
+  font: 700 1.1rem/1.55 var(--torinome-serif);
+  text-wrap: pretty;
+}
+.updates article p { margin: .25rem 0; color: #433829; font-size: .94rem; }
+.updates time, .source { font-size: .82rem; font-weight: 600; color: #685137; }
+.source { display: flex; gap: .2rem .8rem; flex-wrap: wrap; margin-bottom: .2rem; }
+.news ul { list-style: none; padding: 0; margin: 0; }
+.news .headline, .updates .more { color: #1c3b2b; font-weight: 700; text-decoration: none; }
+.news .headline:hover, .updates .more:hover { text-decoration: underline; text-underline-offset: .2em; }
+.headline span { color: #795d24; }
+.terms { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.terms a {
+  border: 1px solid #b59862;
+  border-radius: 999px;
+  padding: .18rem .75rem;
+  font-size: .84rem;
+  font-weight: 600;
+  background: #f2e8cf;
+  color: #1c3b2b;
+  text-decoration: none;
+}
+.terms a:hover { background: #1c3b2b; color: #fcf9f0; }
+.updates .more { display: block; padding-block: .8rem; text-align: right; font-size: .92rem; }
+@media (max-width: 900px) {
+  .updates { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; }
+  .updates section > :is(h1,h2) { font-size: 1.15rem; }
+  .updates article :is(h2,h3) { font-size: 1.04rem; }
+}

@@ -1,6 +1,8 @@
 import { MascotPair } from "@/components/site/MascotPair";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { HomeFrame } from "@/components/site/WorkshopMap";
+import { FieldUpdates } from "@/components/site/FieldUpdates";
+import updates from "@/data/.catalog/home-updates.json";
 import styles from "@/components/site/WorkshopMap.module.css";
 import Link from "next/link";
 import { allGuides, type Guide } from "contentlayer/generated";
@@ -69,6 +71,7 @@ export default function HomePage({ contentItems }: InferGetStaticPropsType<typeo
       />
       <main id="main-content" className={styles.home}>
         <HomeFrame>
+          <FieldUpdates {...updates} />
           <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>
             <h2 className="pixel-heading" id="home-updates">更新・発信</h2>
             <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul className={styles.updates}>{contentItems.map(item => (

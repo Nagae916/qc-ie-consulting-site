@@ -6,7 +6,7 @@ const path = require('path');
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 260 + standalonePaths.length + journeyCount;
+const EXPECTED_PRERENDER_ROUTES = 261 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -29,6 +29,18 @@ function main() {
   if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
   if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
   if (!routes.includes('/glossary')) failures.push('missing glossary');
+  if (!routes.includes('/notes')) failures.push('missing field notes');
+  const home = readJson('src/data/.catalog/home-updates.json');
+  const archive = readJson('.next/server/pages/notes.json').pageProps;
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+  const published = readJson('data/field-notes.json').filter(note => note.publishDate <= today)
+    .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
+  const noteIds = entries => entries.map(note => note.id).join(',');
+  if (noteIds(archive.notes) !== noteIds(published) ||
+      noteIds(home.notes) !== noteIds(published.slice(0, 3))) failures.push('field note order or visibility');
+  if (home.news.length !== Math.min(readJson('data/news-config.json').homeItems, archive.news.length)) {
+    failures.push('home news count');
+  }
   for (const slug of ['pe-ie','qc','statistics','production']) {
     if (!routes.includes('/roadmaps/'+slug)) failures.push('missing roadmap: '+slug);
   }
@@ -64,7 +76,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 275 + standalonePaths.length + journeyCount,
+    staticPageBaseline: 276 + standalonePaths.length + journeyCount,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,
