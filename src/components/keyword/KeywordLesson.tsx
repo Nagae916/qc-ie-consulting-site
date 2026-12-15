@@ -20,7 +20,8 @@ import type { B04Workbench } from "./B04Experiment";
 import styles from "./KeywordLesson.module.css";
 import { DefinitionFormula, PointSummary, QuestQuestion } from "./LessonQuest";
 import quest from "./EoqLesson.module.css";
-const EoqLesson = dynamic(() => import("./EoqLesson"));
+import { EoqFormula, EoqHint } from "./EoqLesson";
+const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExperiment));
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
@@ -140,16 +141,14 @@ function Perspective({text}:{text:string}) {
 const simulationHeading = "数値シミュレーション例";
 
 export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes, children }: Props) {
-  if (lesson.inventory?.kind === "eoq") {
-    return <EoqLesson lesson={lesson} term={term} journey={journey}>{children}</EoqLesson>;
-  }
+  const eoq = lesson.inventory?.kind === "eoq";
   const domain = term.domainId;
   const station = domain && stations[domain];
   const availability = term.termId === "term-013";
   const repair = lesson.workbench === "mttr";
   const { simulator } = lesson;
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
-  const samePlot = simulator?.formulaId === "availability"
+  const samePlot = eoq || simulator?.formulaId === "availability"
     || lesson.workbench === "safety-stock"
     || lesson.workbench === "coefficient-of-variation"
     || lesson.workbench === "boxplot-five-number"
@@ -190,13 +189,13 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       </header>
       <div role="note" aria-label="要点と図解" id="図で理解する">
         <p className={quest.lead}><LessonText text={lesson.plainSummary}/></p>
-        <DefinitionFormula lesson={lesson}>
+        {eoq ? <EoqFormula lesson={lesson} /> : <DefinitionFormula lesson={lesson}>
           {lesson.diagram.kind === "illustration" && lesson.diagram.formula &&
             <p className={styles.formula}><strong>{lesson.diagram.lead}</strong>{lesson.diagram.formula}</p>}
           {availability && <div id="availability-concept-title" className={styles.memoExplanation}>
             <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <strong>{lesson.diagram.formula}</strong>}
           </div>}
-        </DefinitionFormula>
+        </DefinitionFormula>}
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair ? {id:"計算と結果の読み方"} : {})}>
@@ -207,15 +206,17 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
             : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
         <RelatedWords lesson={lesson} current={term.href} />
       </Chapter>}
-      {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">
-        <InventoryExperiment kind={lesson.inventory.kind} />
-        <RelatedWords lesson={lesson} current={term.href} />
+      {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator" {...(eoq ? {id:"計算と結果の読み方"} : {})}>
+        {lesson.inventory.kind === "eoq" ? <EoqExperiment /> : <>
+          <InventoryExperiment kind={lesson.inventory.kind} />
+          <RelatedWords lesson={lesson} current={term.href} />
+        </>}
       </Chapter>}
       {simulator && <Chapter title={simulationHeading} id="計算と結果の読み方" headingId="chapter-02">
         <AvailabilityExperiment simulator={simulator} />
         <RelatedWords lesson={lesson} current={term.href} />
       </Chapter>}
-      <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
+      <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair || eoq ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
         <div id="使用シーン">
           {lesson.dialogue.map((pair, i) => {
             return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02") : undefined}>
@@ -242,7 +243,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       </Chapter>}
       <Chapter title="QUEST CLEAR チャレンジ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
         <div className={quest.quiz}>
-          {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} />)}
+          {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} hint={eoq ? <EoqHint /> : undefined} />)}
         </div>
       </Chapter>
       <KeywordConnections term={term} lesson={lesson} journey={journey} />

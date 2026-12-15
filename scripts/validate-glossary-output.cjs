@@ -76,7 +76,7 @@ async function main() {
     const journey=props.get(pathname).lessonPage?.journey;
     if (href===pathname && (lesson?.simulator || lesson?.inventory || lesson?.workbench)) {
       const rendered=html.get(pathname);
-      const heading = lesson.inventory?.kind === 'eoq' ? '動く図解で理解する' : '数値シミュレーション例';
+      const heading = '数値シミュレーション例';
       assert.ok(rendered.includes(heading+'</h2>'),id+': rich heading');
       assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
       assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
@@ -161,13 +161,22 @@ async function main() {
         for (const label of ['02 生産・工場','03 物流・SCM','04 経営',
           '定義・公式を確認する','ここが最適発注量 Q* ＝ 1,000個！',
           '① 年間発注費 ＝ 年間在庫保管費 ＝ 5.0万円','② 年間総費用（最小）＝ 10.0万円',
-          'キューの疑問：まとめ買いすれば一番安い？','ここが“トリノメ”！','QUEST CLEAR チャレンジ']) {
+          'ここが“トリノメ”！','実務での使いどころ','QUEST CLEAR チャレンジ']) {
           assert.ok(text.includes(label),id+': missing '+label);
         }
         assert.ok(!rendered.match(/<header\b[^>]*>[^]*?<\/header>/g).some(header => header.includes('生産・出荷')));
         assert.ok(text.indexOf(lesson.plainSummary) < text.indexOf('定義・公式を確認する'));
-        assert.ok(text.indexOf('定義・公式を確認する') < text.indexOf('キューの疑問'));
-        assert.equal(lesson.dialogue.length,1);
+        assert.ok(!text.includes('キューの疑問：'));
+        assert.ok(text.indexOf('定義・公式を確認する') < text.indexOf('数値シミュレーション例'));
+        const chapters = [...rendered.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)]
+          .map(match => match[1].replace(/<[^>]+>/g, '').trim()).filter(label => label.startsWith('◆'));
+        assert.deepEqual(chapters, ['◆ 数値シミュレーション例','◆ ここが“トリノメ”！','◆ 実務での使いどころ',
+          '◆ QUEST CLEAR チャレンジ','◆ 関連キーワード（スキルツリー）']);
+        assert.equal(lesson.dialogue.length,2);
+        for (const pair of lesson.dialogue) {
+          for (const line of [pair.perspective, pair.cueQuestion, pair.aiAnswer, ...pair.points])
+            assert.ok(text.includes(line), id+': missing '+line);
+        }
         assert.ok(text.includes('キュ？') && text.includes('ピヨ！') && text.includes('ピヨ。'));
         assert.equal((rendered.match(/type="radio"/g)||[]).length,6);
       }
@@ -184,11 +193,12 @@ async function main() {
       for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
-      if(eoq) for(const point of lesson.dialogue[0].points) {
+      if(eoq) for(const point of lesson.practice) {
         const [title,body] = point.split('：');
         const [before,focus,after] = body.split('==');
         assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing key point');
-      } else assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,lesson.dialogue.filter(pair=>pair.points).length,id+': discussion summaries');
+      }
+      assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,lesson.dialogue.filter(pair=>pair.points).length,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');
     }
     assert.ok(Object.hasOwn(categories, term.category), id); categories[term.category]++; coverage.classifications++;
@@ -212,9 +222,7 @@ async function main() {
       const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
       for(const pair of lesson.dialogue) if(pair.questionConclusion)
         assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
-      const sprites = pathname==='/guides/engineer/eoq'
-        ? ['kyu','ai'].map(name=>'cast/domains/'+name+'_domain_02_production')
-        : ['mascots/v4/kyu_worry','cast/ai_facing_left/ai_04_magnifying_glass'];
+      const sprites = ['mascots/v4/kyu_worry','cast/ai_facing_left/ai_04_magnifying_glass'];
       const summaries = (rendered.match(/<h[34]>ここがポイント！<\/h[34]>/g) || []).length;
       assert.ok(summaries > 0, id+': teacher summary');
       assert.equal((rendered.match(/<details id="definition-formula"[^>]*><summary>定義・公式を確認する<\/summary>/g)||[]).length,1,id+': definition toggle');

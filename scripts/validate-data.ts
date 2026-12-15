@@ -220,13 +220,13 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   }
   if(p.simulator!==undefined) simulator(p.simulator,at+".simulator");
   if(p.dialogueLead!==undefined || !p.dialogue?.every(pair=>checkText(pair.perspective))) textValue(p.dialogueLead,at+".dialogueLead");
-  const exchanges = p.inventory?.kind === "eoq" ? 1 : 2;
+  const exchanges = 2;
   list(p.dialogue,exchanges,exchanges,at+".dialogue");
-  if (exchanges === 1) {
-    textValue(p.dialogue[0].perspective, at+".dialogue.perspective");
-    texts(p.dialogue[0].points!,4,4,at+".dialogue.points");
-    for (const point of p.dialogue[0].points!) {
-      assert.match(point, /^[^：=]+：[^：=]*==[^：=]+==[^：=]*$/, at+".dialogue.points: expected title and one highlight");
+  if (p.inventory?.kind === "eoq") {
+    assert.ok(p.practice, at+".practice");
+    for (const pair of p.dialogue) {
+      textValue(pair.perspective, at+".dialogue.perspective");
+      texts(pair.points!,2,2,at+".dialogue.points");
     }
   }
   for(const pair of p.dialogue) {

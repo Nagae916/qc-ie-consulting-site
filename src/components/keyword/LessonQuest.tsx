@@ -7,11 +7,9 @@ import { LessonText } from "./LessonText";
 import styles from "./KeywordLesson.module.css";
 import s from "./EoqLesson.module.css";
 
-export function PointSummary({ children, heading: Heading = "h4" }: {
-  children: ReactNode; heading?: "h3" | "h4";
-}) {
+export function PointSummary({ children }: { children: ReactNode }) {
   return <div className={styles.checklist}>
-    <Heading>ここがポイント！</Heading>
+    <h4>ここがポイント！</h4>
     <LessonMascot name="ai" expression="pointing" size={96} />
     {children}
   </div>;

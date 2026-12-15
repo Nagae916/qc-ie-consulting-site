@@ -55,8 +55,7 @@ export async function pageLessons(pathname:string) {
     const source=lesson.platform;
     const p: KeywordPlatform | undefined = source && {
       ...source,
-      dialogue: source.dialogue.length === 1 ? [displayExchange(source.dialogue[0])]
-        : [displayExchange(source.dialogue[0]),displayExchange(source.dialogue[1])],
+      dialogue: [displayExchange(source.dialogue[0]), displayExchange(source.dialogue[1])],
     };
     const sketchSizes:Record<string,[number,number]> = {};
     for (const pair of p?.dialogue ?? []) for (const figure of [pair.questionFigure,pair.answerFigure]) {

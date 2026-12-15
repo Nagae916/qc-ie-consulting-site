@@ -1,47 +1,8 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
 import type { KeywordPlatform } from "@/data/keyword-platform";
-import { DefinitionFormula, DefinitionLink, JourneyNav, PointSummary, QuestQuestion, QuestTree } from "./LessonQuest";
-import type { TermDetail } from "@/data/term-hierarchy";
-import type { JourneyMini } from "@/data/keyword-journey";
-import { JourneyMiniBar } from "./JourneyMap";
-import { DomainBadges } from "./DomainBadges";
-import { EoqExperiment } from "./EoqExperiment";
-import s from "./EoqLesson.module.css";
+import { DefinitionFormula, DefinitionLink } from "./LessonQuest";
 
-type Props = {
-  term: TermDetail;
-  lesson: KeywordPlatform;
-  journey: JourneyMini | undefined;
-  children?: ReactNode;
-};
-
-function Guide({ name }: { name: "kyu" | "ai" }) {
-  return <dt aria-label={name === "kyu" ? "キュー" : "アイ"}>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`/images/cast/domains/${name}_domain_02_production.png`} width="96" height="96" alt="" />
-  </dt>;
-}
-
-export default function EoqLesson({ lesson, term, journey, children }: Props) {
-  const pair = lesson.dialogue[0];
-  const [answer, detail] = pair.aiAnswer.split("\n");
-  const domainUrl = "/journeys/production#keywords";
-  return <main className={s.page} id="main-content">
-    <nav className={s.crumb} aria-label="パンくずリスト">
-      <Link href="/">トップ</Link> / <Link href={domainUrl}>02 生産・工場</Link> / <span aria-current="page">{lesson.term}</span>
-    </nav>
-    {journey && <div className={s.route}><JourneyMiniBar journey={journey} currentHref={term.href} /></div>}
-
-    <header className={s.hero}>
-      <div><h1>{lesson.term}</h1><p lang="en">{lesson.english}</p></div>
-      <div className={s.meta}>
-        {term.domainId && <DomainBadges domainId={term.domainId} secondaryDomains={term.secondaryDomains ?? []} />}
-      </div>
-    </header>
-    <p className={s.lead} id="図で理解する" role="note" aria-label="要点と図解">{lesson.plainSummary}</p>
-
-    <div id="eoq-formula">
+export function EoqFormula({ lesson }: { lesson: KeywordPlatform }) {
+  return <div id="eoq-formula">
     <DefinitionFormula lesson={lesson}>
       <dl>
         <div><dt>D</dt><dd>年間需要量（10,000個）</dd></div>
@@ -49,51 +10,9 @@ export default function EoqLesson({ lesson, term, journey, children }: Props) {
         <div><dt>H</dt><dd>1個あたりの年間保管費（100円）</dd></div>
       </dl>
     </DefinitionFormula>
-    </div>
+  </div>;
+}
 
-    <section id="使用シーン">
-      <h2 className={s.band} id="chapter-01"><span aria-hidden="true">◆</span> {pair.perspective}</h2>
-      <dl className={s.cast} id="chapter-02">
-        <div><Guide name="kyu" /><dd>{pair.cueQuestion}</dd></div>
-        <div><Guide name="ai" /><dd><strong>{answer}</strong><br />{detail}</dd></div>
-      </dl>
-    </section>
-
-    <section id="計算と結果の読み方">
-      <h2 className={s.band} id="inventory-simulator"><span aria-hidden="true">◆</span> 動く図解で理解する</h2>
-      <EoqExperiment />
-    </section>
-
-    <section>
-      <h2 className={s.band}><span aria-hidden="true">◆</span> ここが“トリノメ”！</h2>
-      <PointSummary heading="h3">
-      <ol className={s.points}>
-        {pair.points?.map((point, i) => {
-          const [title, body = ""] = point.split("：");
-          const [before, focus, after] = body.split("==");
-          return <li key={title}><h3><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
-        })}
-      </ol>
-      </PointSummary>
-    </section>
-
-    <section>
-      <h2 className={s.band} id="chapter-03"><span aria-hidden="true">◆</span> QUEST CLEAR チャレンジ</h2>
-      <div className={s.quiz}>
-        {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i+1}
-          hint={<p>惜しいキュ！上の<a href="#inventory-simulator">『動く図解』</a>／<DefinitionLink>『公式と定義』</DefinitionLink>を見直してみてキュ！</p>} />)}
-      </div>
-    </section>
-
-    <section id="関連用語">
-      <h2 className={s.band} id="glossary-related"><span aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
-      <QuestTree lesson={lesson} currentHref={term.href} />
-      {journey && <JourneyNav journey={journey} />}
-      <nav className={s.returns} aria-label="用語の探索に戻る">
-        <Link href={domainUrl}>← 生産・工場のキーワード一覧へ</Link>
-        <Link href="/#process-board">トップの7領域マップへ戻る</Link>
-      </nav>
-    </section>
-    {children}
-  </main>;
+export function EoqHint() {
+  return <p>惜しいキュ！上の<a href="#inventory-simulator">『動く図解』</a>／<DefinitionLink>『公式と定義』</DefinitionLink>を見直してみてキュ！</p>;
 }

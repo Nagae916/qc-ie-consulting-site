@@ -49,7 +49,7 @@ export type KeywordPlatform = {
     | { kind: "mean-bars"; segments: (Segment & { value: number })[]; unit: string; meanLabel?: string; axisLabel: string }
   );
   dialogueLead?: string;
-  dialogue: [Exchange] | [Exchange, Exchange];
+  dialogue: [Exchange, Exchange];
   quizzes: [TermQuiz, TermQuiz];
   practice?: string[];
   related: { prerequisites: string[]; extensions: string[] };
