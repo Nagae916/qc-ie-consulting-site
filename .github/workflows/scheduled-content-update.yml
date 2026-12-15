@@ -1,0 +1,47 @@
+name: Scheduled content update
+
+on:
+  schedule:
+    # Monday, Thursday and Saturday, 07:00 JST
+    - cron: "0 22 * * 0,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-content-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Refresh news and detect newly due notes
+        id: refresh
+        run: |
+          node scripts/validate-data.ts
+          node scripts/fetch-industry-news.mjs
+          node scripts/prepare-updates.mjs --record
+          if ! git diff --quiet -- data/industry-news.json data/published-note-ids.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify production build
+        if: steps.refresh.outputs.changed == 'true'
+        run: npm run check:ci
+      - name: Publish validated snapshots
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/industry-news.json data/published-note-ids.json
+          git commit -m "chore: refresh industry news and scheduled notes" -- data/industry-news.json data/published-note-ids.json
+          git push origin HEAD:main

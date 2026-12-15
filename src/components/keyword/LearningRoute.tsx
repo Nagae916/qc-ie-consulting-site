@@ -108,7 +108,7 @@ export function SkillTree({tree}:{tree:Tree}) {
       const words = lines.map(({text,small},i) => <text key={i} className={small ? styles.subLabel : undefined}
         y={4+(i-(lines.length-1)/2)*linePitch}>{text}</text>);
       return <g key={keyOf(n)} transform={`translate(${x} ${y})`}>
-        {current ? <g className={styles.here} aria-current="page" aria-label={n.label}>{words}</g>
+        {current ? <g className={styles.here} aria-current="page" aria-label={n.label}><rect x={-w/2} y={-h/2} width={w} height={h}/>{words}</g>
           : !n.href ? <g className={styles.pending} aria-label={n.label}>{words}</g> : <a href={n.href} aria-label={n.label}><rect x={-w/2} y={-h/2} width={w} height={h}/>{words}</a>}
       </g>;
     }))}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>消滅性対策：予約・価格調整・シフト平準化 ／ 無形性対策：写真・SLA・保証で見える化</title>
+  <rect x="1" y="2" width="154" height="128" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <rect x="1" y="2" width="154" height="34" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
+  <text x="78" y="25" font-size="16" font-weight="700" fill="#F2E8CF">消滅性対策：</text>
+  <text x="78" y="65" font-size="16" font-weight="700" fill="#1C3B2B">予約・価格調整・</text>
+  <text x="78" y="89" font-size="16" font-weight="700" fill="#1C3B2B">シフト平準化</text>
+  <rect x="165" y="2" width="154" height="128" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <rect x="165" y="2" width="154" height="34" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
+  <text x="242" y="25" font-size="16" font-weight="700" fill="#F2E8CF">無形性対策：</text>
+  <text x="242" y="65" font-size="16" font-weight="700" fill="#1C3B2B">写真・SLA・</text>
+  <text x="242" y="89" font-size="16" font-weight="700" fill="#1C3B2B">保証で</text>
+  <text x="242" y="112" font-size="16" font-weight="700" fill="#1C3B2B">見える化</text>
+</svg>

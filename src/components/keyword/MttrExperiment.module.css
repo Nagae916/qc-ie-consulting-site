@@ -1,0 +1,38 @@
+.experiment { font-family: var(--torinome-sans); font-variant-numeric: lining-nums tabular-nums; }
+.metrics {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  background: #f2e8cf88; margin: 1.25rem 0; padding-block: .85rem;
+}
+.metrics div { padding-inline: .7rem; display: grid; align-content: space-between; }
+.metrics div + div { border-left: 1px solid var(--rule); }
+.metrics dt { font-size: .86rem; line-height: 1.5; font-weight: 650; text-wrap: balance; }
+.metrics dd { font-size: 1.6rem; font-weight: 750; white-space: nowrap; }
+.experiment[data-state="finished"] .metrics dd {
+  justify-self: start; background: linear-gradient(transparent 72%, #e2c15a88 72%, #e2c15a88 90%, transparent 90%);
+}
+.chart svg { display: block; height: 1.75rem; width: 100%; }
+.legend, .chart p { display: flex; gap: 1rem; align-items: center; font-size: .92rem; }
+.legend { justify-content: center; color: #4a6252; }
+.legend span::before {
+  content: ""; display: inline-block; vertical-align: middle; margin-right: .4rem;
+  width: 1rem; height: .7rem; background: #1c3b2b;
+}
+.legend span + span::before { background: #6c5640; }
+.chart p { margin: .9rem 0 .25rem; }
+.chart strong { margin-left: auto; font-size: 1.1rem; }
+.saving { height: 2.6rem; text-align: right; padding-top: .45rem; }
+.saving strong { padding: .2rem .65rem; color: #e2c15a; background: #1c3b2b; }
+.result { min-height: 4.5rem; }
+.result p { font-weight: 650; border-left: 4px solid #e2c15a; padding: .6rem .8rem; background: #e2c15a33; }
+@media (max-width: 640px) {
+  .experiment header { flex-wrap: wrap; }
+  .experiment header strong { flex-basis: 100%; }
+  .metrics { grid-template-columns: minmax(0, 1fr); padding: .2rem .4rem; margin-block: .8rem; }
+  .metrics div { display: flex; align-items: center; justify-content: space-between; padding: .35rem .15rem; gap: .4rem; }
+  .metrics div + div { border-left: none; border-top: 1px solid var(--rule); }
+  .metrics dd { font-size: 1.2rem; }
+  .metrics dt, .chart p { font-size: .82rem; }
+  .chart p { gap: .5rem; flex-wrap: wrap; }
+  .chart strong { font-size: 1rem; }
+  .result { font-size: .9rem; min-height: 7.6rem; }
+}

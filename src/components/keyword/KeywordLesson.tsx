@@ -2,23 +2,27 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UnitSteps, type Tree, type Unit } from "./LearningRoute";
+import { UnitSteps, type Unit } from "./LearningRoute";
 import { KeywordConnections } from "./KeywordConnections";
-import { KeywordMetaBar } from "./KeywordMetaBar";
 import { LessonMascot } from "./LessonMascot";
 import { RelatedWords } from "./RelatedWords";
 import { MeanBars } from "./MeanBars";
 import { LessonText } from "./LessonText";
 import { JourneyMiniBar } from "./JourneyMap";
 import type { JourneyMini } from "@/data/keyword-journey";
-import domains from "@/data/domains.json";
+import stations from "../../../public/images/fields/stations.json";
+import { DomainBadges } from "./DomainBadges";
 import type { DialogueFigure, KeywordPlatform } from "@/data/keyword-platform";
-import { glossaryIndexHref, indexHref, termCategories, themes, type TermDetail } from "@/data/term-hierarchy";
-import { DomainPanorama, domainMapHref } from "./DomainPanorama";
-import { AvailabilityExperiment, LessonQuestion } from "./KeywordActivities";
+import type { TermDetail } from "@/data/term-hierarchy";
+import { AvailabilityExperiment } from "./KeywordActivities";
 import type { B03Workbench } from "./B03Experiment";
 import type { B04Workbench } from "./B04Experiment";
 import styles from "./KeywordLesson.module.css";
+import { DefinitionFormula, PointSummary, QuestQuestion } from "./LessonQuest";
+import quest from "./EoqLesson.module.css";
+import { EoqFormula, EoqHint } from "./EoqLesson";
+const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExperiment));
+const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
 const B04Experiment = dynamic(() => import("./B04Experiment"));
@@ -45,28 +49,27 @@ type Props = {
   term: TermDetail;
   links: { prerequisites: LessonLink[]; extensions: LessonLink[] };
   unit?: Unit;
-  tree?: Tree;
   sketchSizes:Record<string,[number,number]>;
   children?: ReactNode;
 };
 
-function Chapter({ title, emblem, lead, id, headingId, children }: {
-  title: string; emblem?: boolean; lead?: string | undefined; id?: string; headingId: string; children: ReactNode;
+function Chapter({ title, lead, id, headingId, children }: {
+  title: string; lead?: string | undefined; id?: string; headingId: string; children: ReactNode;
 }) {
   return (
-    <section id={id} className={styles.chapter} aria-labelledby={headingId}>
-      <div><h2 id={headingId} className={emblem ? styles.emblem : undefined}>{emblem && <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="currentColor" shapeRendering="crispEdges">
-        <path fillRule="evenodd" d="M11 4h10v2h4v3h2v4h1v6h-1v4h-2v3h-4v2H11v-2H7v-3H5v-4H4v-6h1V9h2V6h4z M11 6v2H8v3H6v10h2v3h3v2h10v-2h3v-3h2V11h-2V8h-3V6z"/>
-        <path d="M15 0h2v10h-2zM15 22h2v10h-2zM0 15h10v2H0zM22 15h10v2H22z"/>
-        <path fillRule="evenodd" d="M15 9h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2H9v-2h2v-2h2v-2h2z M15 12v2h-2v4h2v2h2v-2h2v-4h-2v-2z"/>
-      </svg>}{title}</h2>{lead && <p className={styles.dialogueLead}>{lead}</p>}</div>
-      <div className={styles.chapterBody}>{children}</div>
+    <section id={id} aria-labelledby={headingId}>
+      <h2 id={headingId} className={quest.band}><span aria-hidden="true">◆</span> {title}</h2>
+      {lead && <p className={styles.dialogueLead}>{lead}</p>}
+      {children}
     </section>
   );
 }
 
 function Diagram({ diagram, availability }: { diagram: KeywordPlatform["diagram"]; availability: boolean }) {
-  if(diagram.kind==="illustration") return <figure><figcaption>{diagram.lead}</figcaption><Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.lead} width={360} height={216} unoptimized /></figure>;
+  if (diagram.kind === "illustration") return <figure>
+    {!diagram.formula && <figcaption>{diagram.lead}</figcaption>}
+    <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={360} height={216} unoptimized />
+  </figure>;
   const timeline = diagram.kind === "timeline";
   return (
     <figure>
@@ -91,22 +94,29 @@ function Diagram({ diagram, availability }: { diagram: KeywordPlatform["diagram"
 
 function ReviewCheckIcon() {
   return <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" shapeRendering="crispEdges">
-    <rect x="1" y="3" width="12" height="12" fill="#1A1A1A" />
-    <rect x="3" y="5" width="8" height="8" fill="#FFFFFF" />
-    <path fill="#F97316" d="M3 8h2v2h2V8h2V6h2V4h2V1h2v5h-2v2h-2v2H9v2H7v1H5v-2H3z" />
+    <rect x="1" y="3" width="12" height="12" fill="#1C3B2B" />
+    <rect x="3" y="5" width="8" height="8" fill="#F2E8CF" />
+    <path fill="#E2C15A" d="M3 8h2v2h2V8h2V6h2V4h2V1h2v5h-2v2h-2v2H9v2H7v1H5v-2H3z" />
   </svg>;
 }
 
 function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[number,number]; conclusion?:string|undefined}) {
   return <dd className={styles.sketch}><Image src={`/images/keyword/${figure.asset}.svg`}
-    alt={figure.alt} width={size[0]} height={size[1]} style={{maxWidth:size[0]}} unoptimized />{conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
+    alt={figure.alt} width={size[0]} height={size[1]} unoptimized />
+    {figure.caption && <p className={styles.caption}>{figure.caption}</p>}
+    {conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
 }
 
 function ExchangePoints({items}:{items:string[]}) {
-  return <div className={styles.checklist}>
-    <h4>ここがポイント！</h4>
+  return <PointSummary>
     <ul>{items.map(item=><li key={item}><ReviewCheckIcon /><span><LessonText text={item}/></span></li>)}</ul>
-  </div>;
+  </PointSummary>;
+}
+
+function Speech({ text }: { text: string }) {
+  return <>{text.split(/((?:ピヨ|キュ)[。！？!?])/u).map((part, i) => i % 2
+    ? <span className={styles.ending} key={i}>{part}</span>
+    : <LessonText key={i} text={part} />)}</>;
 }
 
 function DialogueText({ text, link }: { text: string; link?: LessonLink | undefined }) {
@@ -115,10 +125,10 @@ function DialogueText({ text, link }: { text: string; link?: LessonLink | undefi
   const rest = text.slice(lead.length);
   function inline(part: string) {
     const at = link ? part.indexOf(link.label) : -1;
-    if (!link || at < 0) return <LessonText text={part} />;
-    return <><LessonText text={part.slice(0, at)} /><a className={styles.answerLink} href={link.href}>{link.label}</a><LessonText text={part.slice(at + link.label.length)} /></>;
+    if (!link || at < 0) return <Speech text={part} />;
+    return <><Speech text={part.slice(0, at)} /><a className={styles.answerLink} href={link.href}>{link.label}</a><Speech text={part.slice(at + link.label.length)} /></>;
   }
-  return <><strong className={styles.dialogueLeadSentence}>{inline(lead)}</strong>
+  return <><strong>{inline(lead)}</strong>
     {rest.trim() && <span className={styles.dialogueSupport}>{inline(rest.trimStart())}</span>}</>;
 }
 
@@ -130,16 +140,15 @@ function Perspective({text}:{text:string}) {
 
 const simulationHeading = "数値シミュレーション例";
 
-export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children }: Props) {
+export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes, children }: Props) {
+  const eoq = lesson.inventory?.kind === "eoq";
   const domain = term.domainId;
-  const trail = journey?.domain ?? domain;
-  const domainName = trail && (({"design-qa":"設計・品保",data:"データ・統計",csr:"CSR・倫理"} as Partial<typeof domains>)[trail] ?? domains[trail]);
+  const station = domain && stations[domain];
   const availability = term.termId === "term-013";
-  const single = !!lesson.dialogue[0].perspective;
+  const repair = lesson.workbench === "mttr";
   const { simulator } = lesson;
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
-  const samePlot = simulator?.formulaId === "availability"
-    || lesson.inventory?.kind === "eoq"
+  const samePlot = eoq || simulator?.formulaId === "availability"
     || lesson.workbench === "safety-stock"
     || lesson.workbench === "coefficient-of-variation"
     || lesson.workbench === "boxplot-five-number"
@@ -147,75 +156,98 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
     || lesson.workbench === "histogram"
     || lesson.workbench === "pareto-chart";
   return (
-    <main className={styles.main} data-reading={single ? "column" : undefined}>
-      {domain && <DomainPanorama domain={domain} />}
-      <div className={styles.sheet}>
-        <nav aria-label="パンくずリスト" className={styles.crumbs} data-batch={lesson.atlas ? true : undefined}>
-          {!single && <small>学習上の現在地</small>}
-          {lesson.atlas && trail ? <ol><li><Link href="/">トップ</Link></li><li><Link href={domainMapHref(trail)}>{domainName}</Link></li><li aria-current="page">{lesson.term}</li></ol> : <ol><li><Link href="/">経営工学</Link></li>
-            <li><Link href={glossaryIndexHref()}>用語索引</Link></li>
-            <li><Link href={glossaryIndexHref({ category: term.category })}>{termCategories[term.category]}</Link></li>
-            {term.theme && themes[term.theme] && <li><Link href={indexHref(term.field, term.theme)}>{themes[term.theme]?.name}</Link></li>}
-            <li aria-current="page">{lesson.term}</li></ol>}
-        </nav>
-        {journey && <JourneyMiniBar journey={journey} currentHref={term.href}/>}
-        {unit && domain && <UnitSteps unit={unit} domain={domains[domain]} />}
-        <header className={styles.header}>
-          <div className={styles.identity}>
-            <h1>{lesson.term}</h1>
-            <KeywordMetaBar term={term} />
-            <p className={styles.english} lang="en">{lesson.english}</p>
-            {lesson.reading && <p className={styles.meta}>読み：{lesson.reading}</p>}
-            {!!lesson.alias?.length && <p className={styles.meta}>別名：{lesson.alias.join("、")}</p>}
-          </div>
-          <div><p className={styles.definition}><LessonText text={lesson.formalDefinition}/></p>
-            {lesson.definitionSource && <p className={styles.source}>{lesson.definitionSource}</p>}
-          </div>
-          <div role="note" aria-label="要点と図解" className={styles.memo} id="図で理解する">
-            <p><LessonText text={lesson.plainSummary}/></p>
-            {!samePlot ? <Diagram diagram={lesson.diagram} availability={availability} /> : availability && <div id="availability-concept-title" className={styles.memoExplanation}>
-              <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <p>{lesson.diagram.formula}</p>}
-            </div>}
-          </div>
-        </header>
-        {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator">
-          {isB04Workbench(lesson.workbench)
-            ? <B04Experiment key={lesson.workbench} kind={lesson.workbench} />
-            : isB03Workbench(lesson.workbench)
-              ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
-              : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
-          <RelatedWords lesson={lesson} current={term.href} />
-        </Chapter>}
-        {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator">
-          <InventoryExperiment experiment={lesson.inventory} />
-          <RelatedWords lesson={lesson} current={term.href} />
-        </Chapter>}
-        {simulator && <Chapter title={simulationHeading} id="計算と結果の読み方" headingId="chapter-02">
-          <AvailabilityExperiment simulator={simulator} />
-          <RelatedWords lesson={lesson} current={term.href} />
-        </Chapter>}
-        <Chapter emblem={single} title="ここが”トリノメ”！" lead={lesson.dialogueLead} id={simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
-          <div id="使用シーン">
-            {lesson.dialogue.map((pair, i) => {
-              return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (simulator ? "chapter-03" : "chapter-02") : undefined}>
-                {pair.perspective && <Perspective text={pair.perspective} />}
-                <dl className={styles.dialogue}>
-                  <div><dt><LessonMascot name="kyu" expression="worry" />キュー</dt>
-                    <dd><DialogueText text={pair.cueQuestion} /></dd>{pair.questionFigure && <Sketch figure={pair.questionFigure} size={sketchSizes[pair.questionFigure.asset]!} conclusion={pair.questionConclusion} />}</div>
-                  <div><dt><LessonMascot name="ai" expression="idea" />アイ</dt>
-                    <dd><DialogueText text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} size={sketchSizes[pair.answerFigure.asset]!} />}</div>
-                </dl>
-                {pair.points && <ExchangePoints items={pair.points} />}
-              </div>;
-            })}
-          </div>
-        </Chapter>
-        <Chapter emblem={single} title="確認クイズ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
-          {lesson.quizzes.map((quiz, i) => <LessonQuestion key={i} quiz={quiz} number={i + 1} lettered={single} />)}
-        </Chapter>
-        <KeywordConnections term={term} tree={tree} groups={lesson.atlas} />
-        {children}
+    <main className={`${quest.page} ${styles.lesson}`} id="main-content" data-term={term.termId}>
+      {/* Recolor warm warning ink only in legacy illustrations. Preserve source SVGs and transparency. */}
+      <svg aria-hidden="true" width="0" height="0" className={styles.palette}>
+        <defs>
+          <filter id="lesson-sepia" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="
+              0 .66 0 0 .35
+              0 .72 0 0 .26
+              0 .68 0 0 .17
+              22 -22 0 0 -.35" />
+            <feComposite in2="SourceGraphic" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+      <nav className={quest.crumb} aria-label="パンくずリスト">
+        <Link href="/">トップ</Link> / {station && <><Link href={`/journeys/${domain}#keywords`}>{station.number} {station.name}</Link> / </>}
+        <span aria-current="page">{lesson.term}</span>
+      </nav>
+      {journey && <div className={quest.route}><JourneyMiniBar journey={journey} currentHref={term.href}/></div>}
+      {unit && station && <UnitSteps unit={unit} domain={station.name} />}
+      <header className={quest.hero}>
+        <div>
+          <h1>{lesson.term}</h1>
+          <p lang="en">{lesson.english}</p>
+          {lesson.reading && <small>読み：{lesson.reading}</small>}
+          {!!lesson.alias?.length && <small>別名：{lesson.alias.join("、")}</small>}
+        </div>
+        <div className={quest.meta}>
+          {domain && <DomainBadges domainId={domain} secondaryDomains={term.secondaryDomains ?? []} />}
+        </div>
+      </header>
+      <div role="note" aria-label="要点と図解" id="図で理解する">
+        <p className={quest.lead}><LessonText text={lesson.plainSummary}/></p>
+        {eoq ? <EoqFormula lesson={lesson} /> : <DefinitionFormula lesson={lesson}>
+          {lesson.diagram.kind === "illustration" && lesson.diagram.formula &&
+            <p className={styles.formula}><strong>{lesson.diagram.lead}</strong>{lesson.diagram.formula}</p>}
+          {availability && <div id="availability-concept-title" className={styles.memoExplanation}>
+            <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <strong>{lesson.diagram.formula}</strong>}
+          </div>}
+        </DefinitionFormula>}
+        {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} />}
       </div>
+      {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair ? {id:"計算と結果の読み方"} : {})}>
+        {lesson.workbench === "mttr" ? <MttrExperiment /> : isB04Workbench(lesson.workbench)
+          ? <B04Experiment key={lesson.workbench} kind={lesson.workbench} />
+          : isB03Workbench(lesson.workbench)
+            ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
+            : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
+        <RelatedWords lesson={lesson} current={term.href} />
+      </Chapter>}
+      {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator" {...(eoq ? {id:"計算と結果の読み方"} : {})}>
+        {lesson.inventory.kind === "eoq" ? <EoqExperiment /> : <>
+          <InventoryExperiment kind={lesson.inventory.kind} />
+          <RelatedWords lesson={lesson} current={term.href} />
+        </>}
+      </Chapter>}
+      {simulator && <Chapter title={simulationHeading} id="計算と結果の読み方" headingId="chapter-02">
+        <AvailabilityExperiment simulator={simulator} />
+        <RelatedWords lesson={lesson} current={term.href} />
+      </Chapter>}
+      <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair || eoq ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
+        <div id="使用シーン">
+          {lesson.dialogue.map((pair, i) => {
+            return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02") : undefined}>
+              {pair.perspective && <Perspective text={pair.perspective} />}
+              <dl className={`${quest.cast} ${styles.dialogue}`}>
+                <div><dt><LessonMascot size={88} name="kyu" expression="worry" />キュー</dt>
+                  <dd><DialogueText text={pair.cueQuestion} /></dd>{pair.questionFigure && <Sketch figure={pair.questionFigure} size={sketchSizes[pair.questionFigure.asset]!} conclusion={pair.questionConclusion} />}</div>
+                <div><dt><LessonMascot size={88} name="ai" expression="magnifying" />アイ</dt>
+                  <dd><DialogueText text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} size={sketchSizes[pair.answerFigure.asset]!} />}</div>
+              </dl>
+              {pair.points && <ExchangePoints items={pair.points} />}
+            </div>;
+          })}
+        </div>
+      </Chapter>
+      {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice">
+        <ol className={quest.points}>
+          {lesson.practice.map((item, i) => {
+            const [title, ...body] = item.split("：");
+            const [before, focus, after] = body.join("：").split("==");
+            return <li key={title}><h3 id={lesson.practiceAnchors?.[i]}><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
+          })}
+        </ol>
+      </Chapter>}
+      <Chapter title="QUEST CLEAR チャレンジ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
+        <div className={quest.quiz}>
+          {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} hint={eoq ? <EoqHint /> : undefined} />)}
+        </div>
+      </Chapter>
+      <KeywordConnections term={term} lesson={lesson} journey={journey} />
+      {children}
     </main>
   );
 }

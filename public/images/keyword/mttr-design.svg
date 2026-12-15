@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 134" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
+  <path fill="#6C5640" d="M3 15H163V119H3Z"/>
+  <path d="M168 67h23l-7-7m7 7-7 7" fill="none" stroke="#6C5640" stroke-width="3"/>
+  <path fill="#1C3B2B" d="M197 15H357V119H197Z"/>
+  <g fill="#F2E8CF">
+    <text x="83" y="47" font-size="19">設計</text>
+    <text x="277" y="47" font-size="19">保全現場</text>
+    <text x="83" y="77">（作るだけ）</text>
+    <text x="277" y="77">（狭くて工具が<tspan x="277" dy="20">入らない…）</tspan></text>
+  </g>
+</svg>

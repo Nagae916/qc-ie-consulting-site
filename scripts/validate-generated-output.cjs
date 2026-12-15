@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const EXPECTED_DOCUMENTS = 243;
-const EXPECTED_PUBLISHED = 242;
+const EXPECTED_DOCUMENTS = 242;
+const EXPECTED_PUBLISHED = 241;
 const EXPECTED_EXAM_QUESTIONS = 130;
 const REVIEW_URLS = [
   '/guides/engineer/2026-required-i-2-answer-review',

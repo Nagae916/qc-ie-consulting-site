@@ -49,11 +49,18 @@ function texts(values: string[], min: number, max: number, at: string, unique=tr
   if(unique) assert.equal(new Set(values.map(v=>v.trim())).size,values.length,at+": duplicate entry");
 }
 function platformQuiz(q: TermQuiz, at: string) {
-  shape(q,"question choices answerIndex explanation",at);
+  shape(q,"question choices answerIndex explanation choiceFeedback",at);
   textValue(q.question,at+".question");
   textValue(q.explanation,at+".explanation");
   texts(q.choices,3,3,at+".choices");
   assert.ok(Number.isInteger(q.answerIndex) && q.answerIndex>=0 && q.answerIndex<3,at+".answerIndex");
+  if (q.choiceFeedback !== undefined) {
+    list(q.choiceFeedback,3,3,at+".choiceFeedback");
+    q.choiceFeedback.forEach((value,index) => {
+      if (index === q.answerIndex) assert.equal(value,null,at+": use explanation for the correct answer");
+      else textValue(value,at+".choiceFeedback["+index+"]");
+    });
+  }
 }
 function simulator(s: NonNullable<KeywordPlatform["simulator"]>, at: string) {
   shape(s,"formulaId parameters presets guide note",at);
@@ -92,8 +99,26 @@ function validateFutureId(id:unknown, at:string) {
 }
 function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyMap<string,Source>) {
   const at=id+".platform";
-  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas",at);
-  if(p.workbench!==undefined){
+  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource definitionComparisons plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice practiceAnchors",at);
+  if (p.definitionComparisons !== undefined) {
+    list(p.definitionComparisons,2,6,at+".definitionComparisons");
+    for (const row of p.definitionComparisons) texts(row,2,2,at+".definitionComparisons");
+  }
+  if (p.practiceAnchors !== undefined) {
+    texts(p.practiceAnchors,1,p.practice?.length ?? 0,at+".practiceAnchors");
+    const page = recordsById.get(id)!.href;
+    const hrefs = new Set([...recordsById.values()].map(term => term.href));
+    for (const anchor of p.practiceAnchors) {
+      assert.ok(hrefs.has(page+"#"+anchor), at+".practiceAnchors: unknown fragment "+anchor);
+    }
+  }
+  if (p.practice !== undefined) {
+    texts(p.practice,4,4,at+".practice");
+    for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
+  }
+  if(p.workbench==="mttr"){
+    assert.ok(id==="term-010" && !p.inventory && !p.simulator && p.practice,at+".workbench");
+  }else if(p.workbench!==undefined){
     assert.ok(["safety-stock","xyz-analysis","mean-median-mode","kanban","variance-std-dev","coefficient-of-variation","boxplot-five-number","safety-risk-assessment","frequency-severity-rate","histogram","pareto-chart"].includes(p.workbench) && p.workbench===id && !p.simulator && !p.inventory && p.comparison,at+".workbench");
     texts(p.tableHeadings!,4,4,at+".tableHeadings");
   }
@@ -179,7 +204,9 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   }
   const d=p.diagram, diagramAt=at+".diagram";
   if(d.kind==="illustration"){
-    shape(d,"kind lead asset",diagramAt);
+    shape(d,"kind lead asset alt formula",diagramAt);
+    if (d.alt !== undefined) textValue(d.alt,diagramAt+".alt");
+    if (d.formula !== undefined) textValue(d.formula,diagramAt+".formula");
     textValue(d.lead,diagramAt+".lead");
     assert.ok(/^[a-z0-9-]+$/.test(d.asset) && fs.existsSync(path.join("public/images/keyword",d.asset+".svg")),diagramAt+".asset");
   }else{
@@ -205,7 +232,15 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   }
   if(p.simulator!==undefined) simulator(p.simulator,at+".simulator");
   if(p.dialogueLead!==undefined || !p.dialogue?.every(pair=>checkText(pair.perspective))) textValue(p.dialogueLead,at+".dialogueLead");
-  list(p.dialogue,2,2,at+".dialogue");
+  const exchanges = 2;
+  list(p.dialogue,exchanges,exchanges,at+".dialogue");
+  if (p.inventory?.kind === "eoq") {
+    assert.ok(p.practice, at+".practice");
+    for (const pair of p.dialogue) {
+      textValue(pair.perspective, at+".dialogue.perspective");
+      texts(pair.points!,2,2,at+".dialogue.points");
+    }
+  }
   for(const pair of p.dialogue) {
     if(pair.perspective!==undefined) textValue(pair.perspective,at+".dialogue.perspective");
     shape(pair,"perspective cueQuestion aiAnswer answerLink questionFigure answerFigure points questionConclusion",at+".dialogue");
@@ -213,7 +248,8 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     if (pair.points !== undefined) texts(pair.points,1,8,at+".dialogue.points");
     for(const figure of [pair.questionFigure,pair.answerFigure]) {
       if(figure===undefined) continue;
-      shape(figure,"asset alt",at+".dialogue.figure");
+      shape(figure,"asset alt caption",at+".dialogue.figure");
+      if (figure.caption !== undefined) textValue(figure.caption,at+".dialogue.figure.caption");
       textValue(figure.alt,at+".dialogue.figure.alt");
       assert.ok(typeof figure.asset==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(figure.asset) && fs.existsSync(path.join("public/images/keyword",figure.asset+".svg")),at+".dialogue.figure.asset: unknown illustration");
     }
@@ -226,7 +262,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
       assert.match(href,/^\/guides\/(qc|engineer|stat)\/[a-z0-9-]+$/,at+".dialogue.answerLink.href");
     }
   }
-  texts(p.dialogue.map(pair=>pair.cueQuestion),2,2,at+".dialogue.cueQuestion");
+  texts(p.dialogue.map(pair=>pair.cueQuestion),exchanges,exchanges,at+".dialogue.cueQuestion");
   list(p.quizzes,2,2,at+".quizzes");
   p.quizzes.forEach((q,i)=>platformQuiz(q,at+".quizzes["+i+"]"));
   texts(p.quizzes.map(q=>q.question),2,2,at+".quizzes.question");
@@ -284,7 +320,7 @@ const save=(name:string,data:unknown)=>{
   if(!fs.existsSync(file)||fs.readFileSync(file,"utf8")!==json) fs.writeFileSync(file,json);
 };
 type Ref = {id?:string|null;label:string;guide?:string;termId?:string};
-type Plan = {id:string;domain:Source["domainId"];group:string;goal:string;hazard:string;legacy:string[];
+type Plan = {id:string;domain:Source["domainId"];group:string;goal:string;takeaway:string;legacy:string[];
   detail?:{title:string;lead:string;input:string;output:string;first:string;hazards:string[];stages:(Ref&{description?:string;hazard:string|null;level:string;rank?:string;sub?:string;terms?:Ref[]})[];prereqs:(Ref & {companion?:Ref})[];skills?:Ref[]}};
 const plans:Plan[]=JSON.parse(fs.readFileSync("src/data/journey-plan.json","utf8"));
 assert.equal(plans.length,32);
@@ -313,6 +349,7 @@ const resolve=(ref:Ref)=>{
 };
 const journeys:KeywordJourney[]=plans.map(plan=>{
   assert.ok(Object.hasOwn(domains,plan.domain) && /^d[1-7]-[1-5]$/.test(plan.id));
+  assert.ok(typeof plan.takeaway === "string" && plan.takeaway.trim(), plan.id + ": missing journey takeaway");
   const members=[...plan.legacy.map(id=>{const r=byId.get(id);assert.ok(r && r.domainId===plan.domain,"invalid journey assignment "+id);return r;}),
     ...records.filter(r=>belongsTo(r,plan)).sort((a,b)=>a.number!-b.number!)];
   for(const r of members){assert.ok(!assigned.has(r.id),"duplicate journey assignment "+r.id);assigned.add(r.id);}
@@ -337,7 +374,7 @@ const journeys:KeywordJourney[]=plans.map(plan=>{
   const req=members[0]?.related.filter(e=>e.role==="prerequisite").map(e=>link(byId.get(e.id)!))??[];
   return {id:plan.id,domain:plan.domain,group:plan.group,title:d?.title??plan.group+"までの道のり",goal:plan.goal,
     input:d?.input??(req.map(s=>s.label).join("・")||members[0]?.title||"準備中"),output:d?.output??plan.goal,
-    first:d?.first??members[0]?.summary??"準備中",hazards:d?.hazards??[plan.hazard],
+    first:d?.first??members[0]?.summary??"準備中",takeaway:plan.takeaway,
     lead:d?.lead??plan.goal,skillCount:d?skills.length:missing.length,
     steps:core.length?core:[{label:plan.group,href:null}],skills:[...skills,...missing],prerequisites:d?.prereqs.map(ref=>{
       const item=resolve(ref),parts=/^(Lv\.\d+)\s+(.+)$/u.exec(item.label);

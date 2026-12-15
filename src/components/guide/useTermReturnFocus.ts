@@ -25,6 +25,8 @@ export function useTermReturnFocus(path:string){
       const match=marker.exec(location.hash);
       if(!match)return;
       const a=links().filter(l=>key(l)===match[2])[Number(match[1])];
+      const group=a?.closest<HTMLDetailsElement>("#term-index details");
+      if(group && !group.open)group.open=true;
       if(a && a.getClientRects().length){a.focus();a.scrollIntoView({block:"nearest"});}
     }
     restore();

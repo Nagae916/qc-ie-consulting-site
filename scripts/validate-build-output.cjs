@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { parse } = require('parse5');
 
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
@@ -20,15 +21,57 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), file), 'utf8'));
 }
 
+function checkGuideMarkup(routes, failures) {
+  const destinations = new Set(routes);
+  for (const { source, destination } of readJson('.next/routes-manifest.json').redirects) {
+    if (destinations.has(destination)) destinations.add(source);
+  }
+  for (const route of routes.filter(url => url.startsWith('/guides/'))) {
+    const html = fs.readFileSync(`.next/server/pages${route}.html`, 'utf8');
+    const doc = parse(html, { sourceCodeLocationInfo: true });
+    function visit(node) {
+      // MDX emits explicit closing tags. An implied paragraph breaks React hydration.
+      if (node.tagName === 'p' && !node.sourceCodeLocation?.endTag) {
+        failures.push(`unexpected paragraph repair: ${route}`);
+      }
+      if (node.tagName === 'a') {
+        const href = node.attrs.find(a => a.name === 'href')?.value;
+        if (href?.startsWith('/guides/') && !destinations.has(href.split(/[?#]/)[0])) {
+          failures.push(`missing guide: ${route} -> ${href}`);
+        }
+      }
+      for (const child of node.childNodes ?? []) visit(child);
+    }
+    visit(doc);
+  }
+}
+
 function main() {
   const prerender = readJson('.next/prerender-manifest.json');
   const routes = Object.keys(prerender.routes);
   const failures = [];
   const pageData = {};
 
-  if (routes.length !== EXPECTED_PRERENDER_ROUTES) failures.push(`prerenderRoutes=${routes.length}`);
   if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
   if (!routes.includes('/glossary')) failures.push('missing glossary');
+  if (!routes.includes('/notes')) failures.push('missing field notes');
+  const home = readJson('src/data/.catalog/home-updates.json');
+  const archive = readJson('.next/server/pages/notes.json').pageProps;
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+  const published = readJson('data/field-notes.json').filter(note => note.publishDate <= today)
+    .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
+  if (routes.length !== EXPECTED_PRERENDER_ROUTES + published.length) failures.push(`prerenderRoutes=${routes.length}`);
+  for (const {id, body} of published) {
+    if (!routes.includes('/notes/' + id) || readJson('.next/server/pages/notes/' + id + '.json').pageProps.note.body !== body) {
+      failures.push('missing or incorrect diary entry: ' + id);
+    }
+  }
+  const noteIds = entries => entries.map(note => note.id).join(',');
+  if (noteIds(archive.notes) !== noteIds(published) ||
+      noteIds(home.notes) !== noteIds(published.slice(0, 3))) failures.push('field note order or visibility');
+  if (home.news.length !== Math.min(readJson('data/news-config.json').homeItems, archive.news.length)) {
+    failures.push('home news count');
+  }
   for (const slug of ['pe-ie','qc','statistics','production']) {
     if (!routes.includes('/roadmaps/'+slug)) failures.push('missing roadmap: '+slug);
   }
@@ -36,6 +79,8 @@ function main() {
     if (!routes.includes('/guides/qc/' + slug)) failures.push('missing reliability guide: ' + slug);
   }
   if (routes.includes(DRAFT_ROUTE)) failures.push(`draft route generated=${DRAFT_ROUTE}`);
+  if (routes.includes('/guides/stat/xxx')) failures.push('stat template published');
+  checkGuideMarkup(routes, failures);
 
   for (const slug of [...REVIEW_SLUGS, 'keyword-priority-100']) {
     const route = `/guides/engineer/${slug}`;
@@ -64,7 +109,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 275 + standalonePaths.length + journeyCount,
+    staticPageBaseline: 276 + standalonePaths.length + journeyCount + published.length,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

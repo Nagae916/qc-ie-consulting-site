@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 332" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>事業・供給パフォーマンスの時間経過。レジリエントな組織（実線）は外乱発生後に落ち込みが浅く、短期間で平常水準へ回復し、さらに学習して改善水準へ到達。脆弱な組織（破線）は大きく急落し、復旧まで長期間停滞して顧客離脱や機会損失が拡大。</title>
+  <path d="M13 15h25" stroke="#1C3B2B" stroke-width="3.6" fill="none"/>
+  <text x="122" y="20" font-size="15" font-weight="700" fill="#1C3B2B">レジリエントな組織</text>
+  <path d="M224 15h28" stroke="#6C5640" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="301" y="20" font-size="15" font-weight="700" fill="#6C5640">脆弱な組織</text>
+  <path d="M33 40v171h315m-6-4 6 4-6 4M29 46l4-6 4 6" stroke="#4A6252" stroke-width="1.5" fill="none"/>
+  <text transform="translate(16 125) rotate(-90)" font-size="13" font-weight="700" fill="#1C3B2B">事業・供給パフォーマンス</text>
+  <text x="304" y="232" font-size="14" font-weight="700" fill="#1C3B2B">時間経過</text>
+  <path d="M94 58v150" stroke="#E2C15A" stroke-width="2" fill="none"/>
+  <text x="94" y="50" font-size="14" font-weight="700" fill="#6C5640">外乱発生</text>
+  <path d="M35 86H342" stroke="#6C5640" stroke-width="0.7" fill="none"/>
+  <path d="M94 86C101 154 106 185 141 185H218C283 185 288 117 341 95" fill="none" stroke="#6C5640" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M35 86H94C105 86 104 130 135 130S178 86 205 86C246 86 256 56 298 56H341" stroke="#1C3B2B" stroke-width="3.8" fill="none"/>
+  <circle cx="135" cy="130" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="135" y="135" font-size="14" font-weight="700" fill="#1C3B2B">1</text>
+  <circle cx="205" cy="86" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="205" y="91" font-size="14" font-weight="700" fill="#1C3B2B">2</text>
+  <circle cx="298" cy="56" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="298" y="61" font-size="14" font-weight="700" fill="#1C3B2B">3</text>
+  <text x="192" y="168" font-size="13" font-weight="700" fill="#6C5640">長期間停滞</text>
+  <text x="272" y="109" font-size="13" font-weight="700" fill="#6C5640">平常水準</text>
+  <rect x="2" y="242" width="356" height="88" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <circle cx="25" cy="259" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="25" y="264" font-size="14" font-weight="700" fill="#1C3B2B">1</text>
+  <text x="46" y="264" font-size="15" text-anchor="start" font-weight="700" fill="#1C3B2B">吸収（落ち込みを抑える）</text>
+  <circle cx="25" cy="286" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="25" y="291" font-size="14" font-weight="700" fill="#1C3B2B">2</text>
+  <text x="46" y="291" font-size="15" text-anchor="start" font-weight="700" fill="#1C3B2B">回復（素早く戻す）</text>
+  <circle cx="25" cy="313" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="1.4"/>
+  <text x="25" y="318" font-size="14" font-weight="700" fill="#1C3B2B">3</text>
+  <text x="46" y="318" font-size="15" text-anchor="start" font-weight="700" fill="#1C3B2B">適応（次の危機に強くなる）</text>
+</svg>

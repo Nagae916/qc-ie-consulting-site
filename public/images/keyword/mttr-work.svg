@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
+  <path fill="#1C3B2B" d="M8 38H352V82H8Z"/>
+  <text x="180" y="67" font-size="20" fill="#F2E8CF">修理作業そのもの（30分）</text>
+  <path stroke="#6C5640" d="M8 90v12m344-12v12M8 96h344"/>
+</svg>

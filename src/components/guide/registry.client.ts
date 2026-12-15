@@ -36,11 +36,7 @@ import ProblemMatrix from './ProblemMatrix';
 import {
   AnswerBlock,
   AnswerSections,
-  ArticleContents,
-  LearningArticleHeader,
-  LearningChapter,
-  LearningNextLinks,
-  RelatedReadingList,
+  ReviewSteps,
 } from './EditorialLearning';
 
 /**
@@ -95,13 +91,9 @@ export const GUIDE_COMPONENTS = {
   AnswerWorksheetGuide,
   AnswerFrameGuide,
   ProblemMatrix,
-  LearningArticleHeader,
-  ArticleContents,
-  LearningChapter,
+  ReviewSteps,
   AnswerBlock,
   AnswerSections,
-  LearningNextLinks,
-  RelatedReadingList,
   // ファイルパスをコメントで明記し、人的ミスを予防
 
   // /src/components/guide/Quiz.tsx（named export: Quiz）

@@ -34,12 +34,15 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         <AtlasCorners kind="plate" />
         <header>
           <h2 id="answer-reviews">復元論文・過去問レビュー</h2>
-          <p>実際の受験答案から再現した復元論文とレビュー（トータルA判定：必須A／選択ⅡB・A／選択ⅢA）です。まずは自分で骨子を書いてから見比べてみてください。</p>
+          <p>条件・制約を読み、キーワードのつながりを図で整理します。自分で骨子を書いてから、本番復元答案と見比べてください。</p>
         </header>
         {reviews.map(group => <div className={styles.reviewGroup} key={group.label}>
           <h3>{group.label}</h3>
           {group.articles.length ? <ul>{group.articles.map(article =>
-            <li key={article.href}><Link href={article.href}>{article.title}</Link></li>
+            <li key={article.href}>
+              <Link href={article.href}>{article.title}</Link>
+              {article.result && <strong>{article.result}</strong>}
+            </li>
           )}</ul> : <small>順次追加予定</small>}
         </div>)}
       </section>

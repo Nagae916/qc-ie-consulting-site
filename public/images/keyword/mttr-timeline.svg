@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
+  <path d="M5 43H355" stroke="#6C5640" stroke-width="2"/>
+  <path fill="#1C3B2B" d="M4 27H79V60H4Z M280 27H356V60H280Z"/>
+  <path fill="#6C5640" d="M81 27H278V60H81Z"/>
+  <text x="80" y="17" font-size="14">故障発生</text>
+  <path fill="#E2C15A" stroke="#6C5640" d="M80 20l6 7-6 7-6-7z M279 20l6 7-6 7-6-7z"/>
+  <g fill="#F2E8CF" font-size="14">
+    <text x="41" y="49">稼働中</text>
+    <text x="180" y="49">修復時間：ここがMTTR</text>
+    <text x="318" y="49">稼働再開</text>
+  </g>
+  <path d="M80 61v16m199-16v16M81 70H278" stroke="#6C5640" stroke-width="1.5"/>
+  <path fill="#6C5640" d="M81 70l9-5v10z M278 70l-9-5v10z"/>
+  <path d="M180 72v21M59 101H301M59 101v12M180 101v12M301 101v12" fill="none" stroke="#6C5640"/>
+  <g fill="#E2C15A" stroke="#6C5640">
+    <circle cx="59" cy="119" r="13"/><circle cx="180" cy="119" r="13"/><circle cx="301" cy="119" r="13"/>
+  </g>
+  <text x="59" y="125">1</text><text x="180" y="125">2</text><text x="301" y="125">3</text>
+  <g font-size="16">
+    <text x="59" y="158">異常検知・<tspan x="59" dy="22">原因特定</tspan></text>
+    <text x="180" y="158">部品交換・<tspan x="180" dy="22">修理</tspan></text>
+    <text x="301" y="158">動作確認・<tspan x="301" dy="22">再稼働</tspan></text>
+  </g>
+  <path d="M111 164h17l-6-6m6 6-6 6M232 164h17l-6-6m6 6-6 6" fill="none" stroke="#6C5640" stroke-width="2"/>
+</svg>

@@ -1,0 +1,65 @@
+.updates, .entry {
+  max-width: 72rem;
+  padding: 2rem 1rem;
+  margin-inline: auto;
+  color: var(--tm-ink);
+  font: 1rem/1.5 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.updates section > :is(h1,h2), .entry h1 {
+  margin: 0;
+  padding-bottom: .6rem;
+  border-bottom: 3px double var(--tm-sepia);
+  font: 700 1.38rem/1.45 var(--torinome-serif);
+  color: var(--tm-ink);
+  scroll-margin-top: 7rem;
+}
+.updates section > :is(h1,h2)::before {
+  content: "◆"; color: var(--tm-gold); margin-right: .6rem; font-size: .9em;
+}
+.intro {
+  margin: .6rem 0 .2rem;
+  color: var(--tm-sepia);
+  font-size: .875rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.updates ul { list-style: none; padding: 0; margin: 0; }
+.updates li { border-bottom: 1px solid #6c56404d; scroll-margin-top: 7rem; }
+.news li { padding-block: .6rem; }
+.updates time, .source, .entry time { font-size: .82rem; font-weight: 600; color: var(--tm-sepia); }
+.source, .terms { display: flex; align-items: baseline; gap: .12rem .6rem; flex-wrap: wrap; }
+.source { margin-bottom: .12rem; }
+.terms { font-size: .82rem; font-weight: 500; }
+.terms a, .updates .diary, .news .headline, .updates .more, .entry a {
+  color: var(--tm-ink); font-weight: 650; text-decoration: none;
+}
+.updates a:hover, .entry a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.headline { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem; text-wrap: pretty; }
+.headline span { color: var(--tm-sepia); }
+.diary span { text-wrap: balance; }
+.updates .diary { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .8rem; padding: .85rem 0; }
+.updates .more { display: block; padding-block: .75rem; text-align: right; font-size: .9rem; }
+.entry { max-width: 45rem; padding: 3rem 1.5rem; }
+.entry article { margin-top: 2rem; }
+.entry h1 { font-size: 1.65rem; margin-top: .35rem; text-wrap: pretty; }
+.entry p { margin: 1.25rem 0; line-height: 2; white-space: pre-line; }
+.entry .terms { font-size: .95rem; padding-block: 1rem; border-top: 1px solid #6c564059; }
+@media (min-width: 901px) {
+  .updates.home { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .home section { display: flex; flex-direction: column; }
+  .home ul { flex: 1; display: grid; grid-auto-rows: 1fr; }
+  .home .news li { display: grid; align-content: center; }
+  .home .diary { grid-template-columns: 1fr; gap: .12rem; padding: .45rem 0; height: 100%; align-content: center; }
+}
+@media (max-width: 900px) {
+  .updates { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .updates section > :is(h1,h2) { font-size: 1.15rem; }
+  .updates .diary { grid-template-columns: 1fr; gap: .15rem; padding: .65rem 0; }
+}

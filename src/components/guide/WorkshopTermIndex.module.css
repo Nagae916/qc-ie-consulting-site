@@ -1,0 +1,108 @@
+.index {
+  width: min(62rem, 100% - 3rem);
+  margin: auto;
+  padding: 2.5rem 0 3rem;
+  scroll-margin-top: 6rem;
+  color: var(--tm-ink);
+  font: 1rem/1.5 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  padding: 1.35rem 2rem;
+  color: #f2e8cf;
+  background: var(--tm-ink);
+  border: 1px solid var(--tm-gold);
+  outline: 2px solid var(--tm-ink);
+  box-shadow: 0 4px 8px #6c564026;
+}
+.hero h1 { font: 700 1.85rem/1.4 var(--torinome-serif); }
+.hero a { color: var(--tm-gold); font-size: .95rem; font-weight: 650; }
+.index :focus-visible { outline: 2px solid var(--tm-ink); outline-offset: 2px; }
+.hero a:focus-visible { outline-color: var(--tm-gold); }
+.hero a:hover, .status a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.search {
+  display: flex;
+  align-items: center;
+  margin: 1.6rem 0 .85rem;
+  background: #f2e8cfb3;
+  border: 1px solid var(--tm-sepia);
+  box-shadow: inset 0 2px 5px #6c564019;
+}
+.search span {
+  padding-inline: 1rem;
+  border-right: 1px solid #6c564066;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.search input { min-width: 0; width: 100%; padding: .82rem 1rem; font: inherit; background: transparent; }
+.search input::placeholder { color: var(--tm-sepia); }
+.search:focus-within { outline: 2px solid var(--tm-ink); border-color: var(--tm-ink); }
+.search input:focus-visible { outline: none; }
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.filters button {
+  flex: 1 0 auto;
+  min-height: 2.5rem;
+  padding: .35rem .72rem;
+  font-size: .9rem;
+  font-weight: 650;
+  border: 1px solid #6c564080;
+  border-radius: 2rem;
+  background: #f2e8cf99;
+}
+.filters button:hover, .group summary:hover, .group a:hover { background: #e2c15a40; }
+.filters button[aria-pressed="true"] { background: var(--tm-ink); color: #f2e8cf; border-color: var(--tm-gold); }
+.status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.1rem 0 .55rem; font-weight: 650; font-size: .9rem; color: var(--tm-sepia); }
+.status a { flex-shrink: 0; color: var(--tm-ink); }
+.group { border-top: 1px solid #6c564059; }
+.group:last-child { border-bottom: 1px solid #6c564059; }
+.group summary, .group h2 {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .75rem 1rem;
+  font: 700 1.2rem/1.5 var(--torinome-serif);
+}
+.group summary { cursor: pointer; list-style: none; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary::after {
+  content: ""; width: .55rem; height: .55rem;
+  border: solid var(--tm-sepia); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.group[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.group[open] summary, .group h2 { background: #e2c15a26; box-shadow: inset 3px 0 var(--tm-gold); }
+.group :is(summary,h2) > span, .group small {
+  color: var(--tm-sepia);
+  font: 650 .9rem/1.4 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.group small { margin-left: auto; white-space: nowrap; }
+.group ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; padding: .75rem 0 1rem; }
+.group a {
+  display: flex; align-items: center; gap: .35rem; min-height: 44px; height: 100%;
+  padding: .45rem .7rem; background: #f2e8cf99; border: 1px solid #6c56403d;
+  font-weight: 600; overflow-wrap: anywhere;
+}
+.group a small { font-size: .75rem; }
+@media (max-width: 850px) {
+  .group ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .index { width: calc(100% - 2rem); padding-top: 1.5rem; }
+  .hero { flex-direction: column; padding: 1rem; }
+  .hero h1 { font-size: 1.45rem; }
+  .filters { gap: .35rem; }
+  .filters button { font-size: .83rem; padding-inline: .55rem; }
+  .search span { font-size: .82rem; padding-inline: .6rem; }
+  .search input { padding: .7rem .5rem; }
+  .search input::placeholder { font-size: .82rem; }
+  .group summary, .group h2 { font-size: 1rem; gap: .4rem; padding: .65rem .3rem; }
+  .group small { font-size: .8rem; }
+  .group a { font-size: .87rem; padding: .45rem; flex-wrap: wrap; }
+}

@@ -172,39 +172,6 @@ export default {
         "explanation": "アベイラビリティは時間の割合だけを示す指標のため、停止回数や再立ち上げのロスまでは表せません。現場では「1回の長時間停止」と「頻繁なチョコ停」を区別して管理することが重要です。"
       }
     ],
-    "skillTree": {
-      "routes": [
-        {
-          "sources": [
-            "term-009"
-          ],
-          "relation": "非修理・交換",
-          "targets": [
-            "term-012"
-          ]
-        },
-        {
-          "sources": [
-            "term-009"
-          ],
-          "relation": "修理あり",
-          "targets": [
-            "term-011",
-            "term-010"
-          ]
-        },
-        {
-          "sources": [
-            "term-011",
-            "term-010"
-          ],
-          "relation": "組み合わせ",
-          "targets": [
-            "term-013"
-          ]
-        }
-      ]
-    },
     "simulator": {
       "formulaId": "availability",
       "parameters": [

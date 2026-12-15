@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>I：無形性（形がない → 事前評価が難しい）、H：異質性（ばらつく → 人・状況で品質がぶれる）、I：同時性（生産＝消費 → 事前検査ができない）、P：消滅性（在庫不可 → 繁忙・閑散の波に弱い）。⇒ これら4つの壁を乗り越える仕組みづくりが「サービス品質」の設計</title>
+  <rect x="1" y="1" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
+  <rect x="1" y="1" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
+  <text x="88" y="20" font-size="16" font-weight="700" fill="#F2E8CF">I：無形性</text>
+  <text x="88" y="48" font-size="15" font-weight="700" fill="#1C3B2B">形がない</text>
+  <text x="88" y="69" font-size="13" font-weight="600" fill="#4A6252">→ 事前評価が難しい</text>
+  <rect x="185" y="1" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
+  <rect x="185" y="1" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
+  <text x="272" y="20" font-size="16" font-weight="700" fill="#F2E8CF">H：異質性</text>
+  <text x="272" y="48" font-size="15" font-weight="700" fill="#1C3B2B">ばらつく</text>
+  <text x="272" y="69" font-size="13" font-weight="600" fill="#4A6252">→ 人・状況で品質がぶれる</text>
+  <rect x="1" y="85" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
+  <rect x="1" y="85" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
+  <text x="88" y="104" font-size="16" font-weight="700" fill="#F2E8CF">I：同時性</text>
+  <text x="88" y="132" font-size="15" font-weight="700" fill="#1C3B2B">生産＝消費</text>
+  <text x="88" y="153" font-size="13" font-weight="600" fill="#4A6252">→ 事前検査ができない</text>
+  <rect x="185" y="85" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
+  <rect x="185" y="85" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
+  <text x="272" y="104" font-size="16" font-weight="700" fill="#F2E8CF">P：消滅性</text>
+  <text x="272" y="132" font-size="15" font-weight="700" fill="#1C3B2B">在庫不可</text>
+  <text x="272" y="153" font-size="13" font-weight="600" fill="#4A6252">→ 繁忙・閑散の波に弱い</text>
+  <rect x="1" y="169" width="358" height="46" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
+  <text x="180" y="188" font-size="15" font-weight="700" fill="#F2E8CF">⇒ これら4つの壁を乗り越える</text>
+  <text x="180" y="207" font-size="15" font-weight="700" fill="#E2C15A">仕組みづくりが「サービス品質」の設計</text>
+</svg>

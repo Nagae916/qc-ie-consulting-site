@@ -134,8 +134,8 @@ const learningRoutes: LearningRoute[] = [
     steps: [
       {
         title: '生産方式',
-        description: 'MTS、ATO、MTO、ETOなど、生産の基本パターンを整理します。',
-        href: '/guides/engineer/production-modes',
+        description: 'MTS、ATO、MTOなど、生産の基本パターンを整理します。',
+        href: '/journeys/production/d2-1',
         status: 'published',
       },
       {

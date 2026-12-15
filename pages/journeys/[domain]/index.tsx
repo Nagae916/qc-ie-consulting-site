@@ -1,38 +1,115 @@
-import type {GetStaticPaths,GetStaticProps} from "next";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import {SiteMeta} from "@/components/site/SiteMeta";
-import domains from "@/data/domains.json";
-import {keywordsSummary, type KeywordSummary} from "@/data/keywords-summary";
-import {journeys} from "@/lib/journeys";
-import {questPath,type KeywordJourney} from "@/data/keyword-journey";
-import s from "@/components/keyword/JourneyMap.module.css";
+import { AtlasCorners } from "@/components/site/AtlasCorners";
+import { DialogueTurn } from "@/components/site/DialogueTurn";
+import { SiteMeta } from "@/components/site/SiteMeta";
+import { keywordsSummary, sortedKeywords, type DomainId, type KeywordSummary } from "@/data/keywords-summary";
+import { worldStations } from "@/data/world-stations";
+import { questPath, type KeywordJourney } from "@/data/keyword-journey";
+import { journeys } from "@/lib/journeys";
+import stations from "public/images/fields/stations.json";
+import s from "@/components/keyword/DomainHub.module.css";
 
-type Domain=keyof typeof domains;
-type Entry=Pick<KeywordSummary,"href"|"title"|"domainId">;
-type Card=Pick<KeywordJourney,"domain"|"id"|"group"|"goal"> & {count:number;hazard:string};
-export const getStaticPaths:GetStaticPaths=()=>({paths:Object.keys(domains).map(domain=>({params:{domain}})),fallback:false});
-export const getStaticProps:GetStaticProps=({params})=>{
-  const domain=params?.domain;
-  if(typeof domain!=="string"||!Object.hasOwn(domains,domain))return {notFound:true};
-  const cards=journeys.filter(q=>q.domain===domain).map(({domain,id,group,goal,members,hazards})=>({domain,id,group,goal,count:members.length,hazard:hazards[0]}));
-  const terms=keywordsSummary
-    .filter(t=>t.domainId===domain || t.secondaryDomains?.includes(domain as Domain))
-    .map(({title,href,domainId})=>({title,href,domainId}));
-  return {props:{domain,cards,terms}};
+type Entry = Pick<KeywordSummary, "title" | "href">;
+type Step = Pick<KeywordJourney, "domain" | "id" | "group" | "goal" | "takeaway"> & { count: number };
+type Props = {
+  domain: DomainId;
+  costume: string;
+  steps: Step[];
+  primary: Entry[];
+  related: Entry[];
 };
-export default function DomainQuests({domain,cards,terms}:{domain:Domain;cards:Card[];terms:Entry[]}){
-  const title=domains[domain]+"の学習ステップ";
-  return <main className={s.paper}><SiteMeta title={title} path={"/journeys/"+domain}/><div className={s.sheet}>
-    <nav className={s.crumb}><Link href="/#process-board">← 経営工学ワールドマップ</Link></nav>
-    <header className={s.heading}><div className={s.eyebrow}>領域別クエスト一覧</div><h1>{title}</h1></header>
-    <nav className={s.tabs} aria-label="領域">{Object.entries(domains).map(([id,label])=><a key={id} href={"/journeys/"+id} aria-current={domain===id?"page":undefined}>{label}</a>)}</nav>
-    <ul className={s.cards}>{cards.map((q,i)=><li key={q.id}><small>{String(i+1).padStart(2,"0")} ／ {q.count?q.count+"語":"準備中"}</small><h2><a href={questPath(q)}>{q.group} →</a></h2><p>{q.goal}</p><span className={s.warning}>難所（つまずき所）：{q.hazard}</span></li>)}</ul>
-    <section id="keywords" className={s.keywords}>
-      <h2>{domains[domain]}のキーワード（{terms.length}語）</h2>
-      <ul>{terms.map(t=><li key={t.href}>
-        <a href={t.href}>{t.title}</a>
-        {t.domainId!==domain && <small>関連領域</small>}
-      </li>)}</ul>
+
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: Object.keys(stations).map(domain => ({ params: { domain } })),
+  fallback: false,
+});
+
+export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
+  const station = worldStations.find(item => item.domainId === params?.domain);
+  if (!station) return { notFound: true };
+  const { domainId: domain, costume } = station;
+  const steps = journeys.filter(q => q.domain === domain).map(({ id, group, goal, members, takeaway }) => ({
+    domain, id, group, goal, takeaway, count: members.length,
+  }));
+  const entries = sortedKeywords(keywordsSummary.filter(term =>
+    term.domainId === domain || term.secondaryDomains?.includes(domain)));
+  const primary: Entry[] = [];
+  const related: Entry[] = [];
+  for (const { title, href, domainId } of entries) {
+    const list = domainId === domain ? primary : related;
+    list.push({ title, href });
+  }
+  return { props: { domain, costume, steps, primary, related } };
+};
+
+function TermList({ entries, related = false }: { entries: Entry[]; related?: boolean }) {
+  return <details>
+    <summary>{related ? "関連領域" : "主領域"}（{entries.length}語）</summary>
+    <ul>
+      {entries.map(({ title, href }) => (
+        <li key={href}>
+          <a href={href}>{title}</a>
+          {related && <small>関連領域</small>}
+        </li>
+      ))}
+    </ul>
+  </details>;
+}
+
+export default function DomainQuests({ domain, costume, steps, primary, related }: Props) {
+  const { name, number } = stations[domain];
+  const title = number + " " + name + "の学習拠点";
+  return <main id="main-content" className={s.page}>
+    <SiteMeta title={title} path={"/journeys/" + domain} />
+    <Link className={s.back} href="/#process-board">← 経営工学ワールドマップへ戻る</Link>
+    <nav className={s.tabs} aria-label="エリア切替">
+      {Object.entries(stations).map(([id, area]) => (
+        <Link key={id} href={"/journeys/" + id} aria-current={domain === id ? "page" : undefined}>
+          <span>{area.number}</span> {area.name}
+        </Link>
+      ))}
+    </nav>
+
+    <header className={s.hero}>
+      <AtlasCorners kind="plate" />
+      <h1>{title}</h1>
+      <p>学習ステップ {steps.length}件 ／ 収録キーワード {primary.length + related.length}語</p>
+    </header>
+    <aside className={s.dialogue} aria-label="キューとアイの案内">
+      <DialogueTurn speaker="kyu" costume={costume}>「{name}」のエリアに来たキュ！ここでは何から順番に学べばいいキュ？</DialogueTurn>
+      <DialogueTurn speaker="ai" costume={costume}>
+        <strong>まずは下の「学習ステップ」から気になるテーマを1つ選んで進めるのがおすすめ<span className={s.ending}>ピヨ！</span></strong><br />
+        用語を一覧で探したいときは、ページ下の収録キーワードも活用してみて<span className={s.ending}>ピヨ。</span>
+      </DialogueTurn>
+    </aside>
+
+    <section aria-labelledby="steps">
+      <h2 id="steps"><span aria-hidden="true">◆</span> この領域の学習ステップ</h2>
+      <ol className={s.steps}>
+        {steps.map((step, i) => (
+          <li key={step.id}>
+            <div className={s.step}>
+              <div className={s.info}>
+                <b>STEP {String(i + 1).padStart(2, "0")}</b>
+                <small>収録 {step.count}語{!step.count && "（準備中）"}</small>
+              </div>
+              <div>
+                <h3>{step.group}</h3>
+                <p>{step.goal}</p>
+                <p className={s.takeaway}><strong>このステップの要点</strong>{step.takeaway}</p>
+              </div>
+              <Link href={questPath(step)} aria-label={step.group + "のステップを見る →"}>ステップを見る →</Link>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
-  </div></main>;
+
+    <section id="keywords" className={s.keywords} aria-labelledby="terms">
+      <h2 id="terms"><span aria-hidden="true">◆</span> この領域の収録キーワード</h2>
+      <TermList entries={primary} />
+      <TermList entries={related} related />
+    </section>
+  </main>;
 }

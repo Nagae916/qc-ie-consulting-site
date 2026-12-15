@@ -2,12 +2,12 @@ import { ExperimentShell, Point, type Story } from "./ExperimentShell";
 
 export type B04Workbench = "histogram" | "pareto-chart";
 
-const ink = "#215c47";
+const ink = "#1c3b2b";
 const inkSoft = "#c4d7ca";
 const inkPale = "#eef4ee";
-const warm = "#a65821";
-const red = "#903031";
-const redLight = "#f3d9d9";
+const warm = "#6c5640";
+const accent = "#796019";
+const accentLight = "#f2e8cf";
 const muted = "#85998a";
 const otherBar = "#b7c2b9";
 const gridLine = "#d4dbd1";
@@ -122,9 +122,9 @@ function readHistogram(t: number) {
     clamped < 0.5
       ? { short: "絶壁", badge: "見かけ0.0%・選別除去あり", color: warm }
       : clamped < 1.5
-        ? { short: "双峰", badge: "平均50.0・2群混在", color: red }
+        ? { short: "双峰", badge: "平均50.0・2群混在", color: accent }
         : clamped < 2.5
-          ? { short: "小島", badge: "異常群混入・規格外発生", color: red }
+          ? { short: "小島", badge: "異常群混入・規格外発生", color: accent }
           : { short: "一般", badge: "安定・規格内余裕あり", color: ink };
 
   const plotLeft = 30;
@@ -187,9 +187,9 @@ function readHistogram(t: number) {
                 y={plotBottom - h}
                 width={binW}
                 height={h}
-                fill={redLight}
+                fill={accentLight}
                 fillOpacity={0.55 * ghostOpacity}
-                stroke={red}
+                stroke={accent}
                 strokeOpacity={0.75 * ghostOpacity}
                 strokeWidth="0.9"
                 strokeDasharray="2 2"
@@ -209,7 +209,7 @@ function readHistogram(t: number) {
               y={plotBottom - h}
               width={binW}
               height={h}
-              fill={isOut ? red : ink}
+              fill={isOut ? accent : ink}
               stroke="#faf9f5"
               strokeWidth="0.6"
             />
@@ -218,12 +218,12 @@ function readHistogram(t: number) {
 
         <path d={`M${plotLeft} 36V${plotBottom}H${plotRight}`} fill="none" stroke={muted} />
 
-        <path d={`M${lslX} 35V${plotBottom}`} stroke={red} strokeDasharray="4 3" strokeWidth="1.5" />
-        <path d={`M${uslX} 35V${plotBottom}`} stroke={red} strokeDasharray="4 3" strokeWidth="1.5" />
-        <text x={lslX - 3} y="30" textAnchor="end" fontSize="10" fill={red} fontWeight="600">
+        <path d={`M${lslX} 35V${plotBottom}`} stroke={accent} strokeDasharray="4 3" strokeWidth="1.5" />
+        <path d={`M${uslX} 35V${plotBottom}`} stroke={accent} strokeDasharray="4 3" strokeWidth="1.5" />
+        <text x={lslX - 3} y="30" textAnchor="end" fontSize="10" fill={accent} fontWeight="600">
           LSL 46
         </text>
-        <text x={uslX + 3} y="30" textAnchor="start" fontSize="10" fill={red} fontWeight="600">
+        <text x={uslX + 3} y="30" textAnchor="start" fontSize="10" fill={accent} fontWeight="600">
           USL 54
         </text>
 
@@ -252,7 +252,7 @@ function readHistogram(t: number) {
             y="150"
             textAnchor="middle"
             fontSize="10"
-            fill={tick === HIST_LSL || tick === HIST_USL ? red : undefined}
+            fill={tick === HIST_LSL || tick === HIST_USL ? accent : undefined}
           >
             {tick}
           </text>
@@ -262,11 +262,11 @@ function readHistogram(t: number) {
         <text x="27" y="172" fontSize="10">
           規格内
         </text>
-        <rect x="74" y="164" width="9" height="8" fill={red} />
+        <rect x="74" y="164" width="9" height="8" fill={accent} />
         <text x="87" y="172" fontSize="10">
           規格外
         </text>
-        <path d="M134 168H148" stroke={red} strokeDasharray="4 2" strokeWidth="1.5" />
+        <path d="M134 168H148" stroke={accent} strokeDasharray="4 2" strokeWidth="1.5" />
         <text x="152" y="172" fontSize="10">
           LSL/USL
         </text>
@@ -391,7 +391,7 @@ function readPareto(t: number) {
           return <path key={v} d={`M${plotLeft} ${y}H${plotRight}`} stroke={gridLine} strokeWidth="0.8" />;
         })}
 
-        <path d={`M${plotLeft} ${yPct(80)}H${plotRight}`} stroke={red} strokeDasharray="4 3" strokeWidth="1.4" />
+        <path d={`M${plotLeft} ${yPct(80)}H${plotRight}`} stroke={accent} strokeDasharray="4 3" strokeWidth="1.4" />
 
         {items.map((item, i) => {
           const x = plotLeft + i * barW;
@@ -485,7 +485,7 @@ function readPareto(t: number) {
         <text x={plotRight + 4} y={plotTop + 3} fontSize="10">
           100%
         </text>
-        <text x={plotRight + 4} y={yPct(80) + 3} fontSize="10" fill={red} fontWeight="600">
+        <text x={plotRight + 4} y={yPct(80) + 3} fontSize="10" fill={accent} fontWeight="600">
           80%
         </text>
         <text x={plotRight + 4} y={yPct(50) + 3} fontSize="10">
@@ -507,7 +507,7 @@ function readPareto(t: number) {
         <text x="178" y="182" fontSize="10">
           累積比
         </text>
-        <path d="M222 178H236" stroke={red} strokeDasharray="4 2" strokeWidth="1.5" />
+        <path d="M222 178H236" stroke={accent} strokeDasharray="4 2" strokeWidth="1.5" />
         <text x="240" y="182" fontSize="10">
           80%目安
         </text>

@@ -1,53 +1,29 @@
 import { MascotPair } from "@/components/site/MascotPair";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { HomeFrame } from "@/components/site/WorkshopMap";
+import { FieldUpdates } from "@/components/site/FieldUpdates";
+import highlights from "../data/sns-highlights.json";
+import updates from "@/data/.catalog/home-updates.json";
 import styles from "@/components/site/WorkshopMap.module.css";
 import Link from "next/link";
-import { allGuides, type Guide } from "contentlayer/generated";
 
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { siteIdentity } from "@/data/n-ie-lab";
 import { featuredExternalArticles, socialChannels } from "@/data/site";
-import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
-
-type JournalEntry = {
-  publishedOn: string;
-  title: string;
-  href: string;
-};
-
-type HomeData = {
-  contentItems: JournalEntry[];
-};
 
 const homeDescription = "品質・生産・データ・CSRをつなぐ経営工学メディア。用語索引、ものづくりの工程、ケースやツールから学べます。";
 
-const getGuideHref = (guide: Guide) => {
-  const url = (guide as { url?: unknown }).url;
-  if (typeof url === "string" && url.startsWith("/guides/")) return url;
-  const exam = String((guide as { exam?: unknown }).exam ?? "qc");
-  const slug = String((guide as { slug?: unknown }).slug ?? guide._raw.flattenedPath.split("/").pop() ?? "");
-  return `/guides/${exam}/${slug}`;
-};
-
-// Only authored editorial dates belong in the journal; file mtimes are not publication dates.
-const publicationDate = (guide: Guide) => (guide.updatedAt || guide.date || "").slice(0, 10);
-
-export const getStaticProps: GetStaticProps<HomeData> = async () => {
-  const published = allGuides.filter((guide) => isPublishedGuideStatus((guide as { status?: unknown }).status));
-  const contentItems: JournalEntry[] = published.filter(g => /^\d{4}-\d\d-\d\d$/.test(publicationDate(g)))
-    .sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)) || getGuideHref(a).localeCompare(getGuideHref(b)))
-    .slice(0, 2).map(guide => ({
-      publishedOn: publicationDate(guide),
-      title: guide.title, href: getGuideHref(guide),
-    }));
-  return {
-    props: {
-      contentItems,
-    },
-    revalidate: 1800,
-  };
-};
+export const getStaticProps = (() => ({
+  revalidate: 1800,
+  props: {
+    entries: [
+      { title: "資格ロードマップ", href: "/roadmaps", hint: "4資格の進路" },
+      { title: "用語索引", href: "/glossary", hint: "五十音・英数順" },
+      { title: "キーワード検索", href: "/guides/engineer/keywords#term-index", hint: "条件で絞る" },
+      { title: "7領域マップ", href: "/#process-board", hint: "仕事から探す" },
+    ],
+  },
+})) satisfies GetStaticProps;
 
 const channels = [
   ["note", "背景の詳説や、技術士試験の考え方など長めの記事をまとめています。"],
@@ -56,7 +32,7 @@ const channels = [
 ] as const;
 
 
-export default function HomePage({ contentItems }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function HomePage({ entries }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <>
       <SiteMeta
@@ -70,28 +46,41 @@ export default function HomePage({ contentItems }: InferGetStaticPropsType<typeo
       <main id="main-content" className={styles.home}>
         <HomeFrame>
           <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>
-            <h2 className="pixel-heading" id="home-updates">更新・発信</h2>
-            <div className={styles.columns}><div><h3>トリノメの更新・考察メモ</h3><ul className={styles.updates}>{contentItems.map(item => (
-              <li key={item.href}><time dateTime={item.publishedOn}>{item.publishedOn}</time><a href={item.href} title={item.title}>{item.title}</a></li>
-            ))}</ul><Link prefetch={false} href="/guides">すべてのガイドを見る</Link></div>
-              <section className={styles.media} aria-labelledby="home-media"><h3 id="home-media">SNS・外部メディア</h3>
-                {channels.map(([name, description]) => {
-                  const channel = socialChannels.find(c => c.name === name);
-                  if (!channel) return null;
-                  return <div className={styles.channel} key={name}>
-                    <h4 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noreferrer">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={"/images/home/social-pixel-" + name.toLowerCase() + ".svg"} alt="" width={44} height={44} loading="lazy" />
-                      <strong>{name} <small>@{channel.handle}</small></strong>
-                    </a></h4><p>{description}</p>
-                    {name === "note" && <ul aria-label="noteの記事から">{featuredExternalArticles.slice(0, 2).map(item =>
-                      <li key={item.href}><time dateTime={item.publishedAt}>{item.publishedAt}</time> <a href={item.href} target="_blank" rel="noreferrer">{item.title}</a></li>
-                    )}</ul>}
-                  </div>;
-                })}
-              </section>
+            <h2 id="home-updates">SNS・外部メディア</h2>
+            <div className={styles.channels} id="home-media">
+              {channels.map(([name, description]) => {
+                const channel = socialChannels.find(c => c.name === name);
+                if (!channel) return null;
+                const item = name === "note" ? featuredExternalArticles[0] : highlights[name];
+                return <div className={styles.channel} key={name}>
+                  <h3 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={"/images/home/social-pixel-" + name.toLowerCase() + ".svg"} alt="" width={44} height={44} loading="lazy" />
+                    <strong>{name} <small>@{channel.handle}</small></strong>
+                  </a></h3><p>{description}</p>
+                  {item && <a className={styles.highlight} href={item.href || channel.href} target="_blank" rel="noopener noreferrer">
+                    {"image" in item && item.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.image} alt="" width={64} height={64} loading="lazy" />
+                    )}
+                    <span>
+                      <small>{item.publishedAt
+                        ? <time dateTime={item.publishedAt}>{item.publishedAt.replace("T", " ").slice(0, 16)}</time>
+                        : item.href ? "ピックアップ" : "プロフィール"}</small>
+                      {item.title}
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>}
+                </div>;
+              })}
             </div>
           </div></section>
+          <FieldUpdates {...updates} />
+          <nav className={styles.shortcuts} aria-label="学習の入口">
+            {entries.map(item => <Link key={item.href} prefetch={false} href={item.href}>
+              {item.title}<small>{item.hint}</small>
+            </Link>)}
+          </nav>
           <section className={styles.aboutBand} aria-labelledby="home-portfolio"><div className={styles.shell}>
             <div className={styles.byline}><div>
               <MascotPair decorative />

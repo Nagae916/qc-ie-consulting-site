@@ -1,0 +1,29 @@
+{
+  "feeds": [
+    {
+      "url": "https://news.google.com/rss/search?hl=ja&gl=JP&ceid=JP:ja",
+      "query": "品質管理 OR 品質保証 OR \"ISO 9001\""
+    },
+    {
+      "url": "https://news.google.com/rss/search?hl=ja&gl=JP&ceid=JP:ja",
+      "query": "経営工学 OR 生産管理 OR サプライチェーン OR 製造業DX OR デジタルツイン"
+    },
+    {
+      "url": "https://news.google.com/rss/search?hl=ja&gl=JP&ceid=JP:ja",
+      "query": "\"安全在庫\" OR \"工程管理\" OR \"BCP\" OR \"品質工学\" OR \"FMEA\""
+    }
+  ],
+  "excludeWords": [
+    "求人",
+    "採用情報",
+    "転職",
+    "株価",
+    "ランキング",
+    "市場シェア分析",
+    "市場調査",
+    "防衛産業"
+  ],
+  "maxAgeDays": 14,
+  "maxItems": 6,
+  "homeItems": 3
+}

@@ -8,7 +8,7 @@ type State = "ready" | "playing" | "paused" | "finished";
 const duration = 7200;
 const ease = (t:number)=>t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 
-export function ExperimentShell({story,read}:{story:Story;read:(value:number)=>Reading}) {
+export function useExperimentPlayback() {
   const root=useRef<HTMLDivElement>(null);
   // Server-render the complete figure for reduced motion and readers without JS.
   const [state,setState]=useState<State>("finished"), [time,setTime]=useState(duration);
@@ -47,7 +47,16 @@ export function ExperimentShell({story,read}:{story:Story;read:(value:number)=>R
     return ()=>cancelAnimationFrame(id);
   },[state]);
 
-  const {frames}=story, position=(time/duration)*frames.length;
+  function toggle() {
+    if (state === "finished") restart();
+    else setState(state === "playing" ? "paused" : "playing");
+  }
+  return {root, state, progress:time/duration, restart, toggle};
+}
+
+export function ExperimentShell({story,read}:{story:Story;read:(value:number)=>Reading}) {
+  const {root,state,progress,restart,toggle}=useExperimentPlayback();
+  const {frames}=story, position=progress*frames.length;
   const index=Math.min(frames.length-1,Math.floor(position)), frame=frames[index]!;
   const previous=frames[Math.max(0,index-1)]!;
   // Hold each endpoint briefly so the viewer can read it before the next change.
@@ -56,11 +65,11 @@ export function ExperimentShell({story,read}:{story:Story;read:(value:number)=>R
   const done=state==="finished";
   return <div ref={root} className={s.figure} data-motion-story="" data-state={state}>
     <header className={s.header}><strong><small>{index+1} / {frames.length}</small>{frame.name}</strong>
-      <button type="button" onClick={()=>state==="playing"?setState("paused"):done?restart():setState("playing")}>
+      <button type="button" onClick={toggle}>
         {state==="playing"?"⏸ 一時停止":"▶ 再生"}</button>
       <button type="button" onClick={restart}>↺ もう一度</button>
     </header>
-    <div className={s.track} aria-hidden="true"><i style={{transform:`scaleX(${time/duration})`}}/></div>
+    <div className={s.track} aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>
     <dl className={s.metrics}><div><dt>{r.input}</dt><dd>{r.inputValue}</dd></div>
       <div><dt>{r.output}</dt><dd>{r.outputValue}</dd></div></dl>
     <div className={s.plot}>{r.graph}</div>

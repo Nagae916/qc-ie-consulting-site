@@ -66,7 +66,16 @@
 .reviews h2 {font:700 1.25rem/1.5 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;}
 .reviews header p {margin-top:.25rem;font-size:.92rem;}
 .reviewGroup {display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.5rem 1rem;align-items:baseline;margin:0 1rem;padding:.5rem 0;border-bottom:1px solid rgba(108,86,64,.28);}
-.reviewGroup h3 {font-weight:750;color:#4a6252;}
+.reviewGroup h3 {font-weight:750;color:var(--tm-ink);}
+.reviewGroup li {display:flex;align-items:baseline;justify-content:space-between;gap:.35rem .8rem;flex-wrap:wrap;}
+.reviewGroup strong {
+  background:var(--tm-ink);
+  color:var(--tm-gold);
+  border:1px solid var(--tm-gold);
+  padding:.15rem .6rem;
+  font:700 .85rem/1.6 var(--torinome-sans);
+  white-space:nowrap;
+}
 .reviewGroup small {color:#6c5640;}
 .reviewNav {display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:.75rem 1rem;font-size:.92rem;}
 @media(max-width:599px){.reviewGroup {grid-template-columns:1fr;gap:0;}}

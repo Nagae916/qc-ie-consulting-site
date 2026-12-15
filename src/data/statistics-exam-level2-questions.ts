@@ -83,7 +83,7 @@ export const STATISTICS_EXAM_LEVEL2_QUESTIONS: StatisticsExamLevel2Question[] = 
       { label: '3', judgment: '不適切', reason: '外れ値や交絡要因の確認は必要である。' },
       { label: '4', judgment: '不適切', reason: '相関係数だけでは分布形状や外れ値を確認できない。' },
     ],
-    relatedGuide: '/guides/stat/correlation-causation',
+    relatedGuide: '/guides/stat/spurious-correlation',
     sourceHint: '統計検定2級 過去問の散布図・相関係数の出題観点を参考',
   },
   {
@@ -301,7 +301,7 @@ export const STATISTICS_EXAM_LEVEL2_QUESTIONS: StatisticsExamLevel2Question[] = 
       { label: '3', judgment: '不適切', reason: 'p値は実務上の効果の大きさを直接表さない。' },
       { label: '4', judgment: '不適切', reason: '回帰分析では残差、外れ値、線形性の確認が必要である。' },
     ],
-    relatedGuide: '/guides/stat/regression-analysis',
+    relatedGuide: '/guides/stat/simple-linear-regression',
     sourceHint: '統計検定2級 過去問の回帰分析出力読解の出題観点を参考',
   },
   {
@@ -805,7 +805,7 @@ export const STATISTICS_EXAM_LEVEL2_QUESTIONS: StatisticsExamLevel2Question[] = 
       { label: '3', judgment: '不適切', reason: '予測値そのものであり残差ではない。' },
       { label: '4', judgment: '不適切', reason: '観測値と予測値を足している。' },
     ],
-    relatedGuide: '/guides/stat/regression-analysis',
+    relatedGuide: '/guides/stat/residual-analysis',
     sourceHint: '統計検定2級 過去問の回帰分析・残差の出題観点を参考',
   },
   {
