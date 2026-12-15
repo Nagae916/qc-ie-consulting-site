@@ -45,20 +45,28 @@ export function QuestQuestion({ quiz, number, hint }: {
   </fieldset>;
 }
 
-export function QuestTree({ lesson, questDomains }: { lesson: KeywordPlatform; questDomains: QuestDomains }) {
+export function QuestTree({ lesson, questDomains, currentHref }: {
+  lesson: KeywordPlatform; questDomains: QuestDomains; currentHref: string;
+}) {
   const groups = lesson.atlas ?? [];
-  const levels = [
+  // An explicit learning flow can put the current term alongside its peers.
+  const flow = groups.some(group => group.nodes.some(node => node.href === currentHref));
+  const levels = flow ? groups : [
     ...groups.filter(group => group.label === "前提"),
     { label: "現在地", nodes: null },
     ...groups.filter(group => group.label !== "前提"),
   ];
   return <nav aria-label="用語のつながり">
-    <ol className={s.tree} data-columns={levels.length}>
+    <ol className={s.tree} data-columns={levels.length} data-flow={flow || undefined}>
       {levels.map(({ label, nodes }) => (
         <li key={label}>
           <h3>{label === "対比・関連" ? "関連・対比" : label}</h3>
           {nodes ? <ul>
-            {nodes.map(node => (
+            {nodes.map(node => node.href === currentHref ? (
+              <li key={node.href} aria-current="page">
+                <strong className={s.current}><small>現在地</small>{node.label}</strong>
+              </li>
+            ) : (
               <li key={node.href ?? node.label}>
                 {node.href ? <>
                   <Link href={node.href} prefetch={false}>{node.label}</Link>

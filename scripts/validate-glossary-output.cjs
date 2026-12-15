@@ -121,7 +121,16 @@ async function main() {
         const tree = rendered.match(/<nav aria-label="用語のつながり">[\s\S]*?<\/nav>/)?.[0];
         const steps = rendered.match(/<nav [^>]*aria-label="学習ステップの前後移動">[\s\S]*?<\/nav>/)?.[0];
         assert.ok(tree && rendered.includes('関連キーワード（スキルツリー）'));
-        assert.ok(tree.includes('aria-current="page"') && tree.includes('関連・対比'),id+': quest tree');
+        assert.equal((tree.match(/aria-current="page"/g) || []).length, 1, id+': one current term');
+        if (lesson.workbench === 'mttr') {
+          assert.deepEqual([...tree.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]),
+            ['基礎・前提','対になる指標','統合指標','総合・発展']);
+          assert.deepEqual(lesson.atlas.map(group=>group.nodes.map(node=>node.href)), [
+            [journey.steps[0].href], [href, '/guides/qc/mtbf', journey.steps[2].href],
+            [journey.steps[3].href], [journey.steps[4].href],
+          ]);
+          assert.ok(tree.split('<h3>')[2].includes('aria-current="page"') && !tree.includes('href="'+href+'"'));
+        } else assert.ok(tree.includes('関連・対比'),id+': quest tree');
         assert.ok(steps && rendered.indexOf(tree) < rendered.indexOf(steps));
         // Next Link encodes Japanese fragments in rendered hrefs.
         const targets = new Set([...tree.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1])));
@@ -136,13 +145,13 @@ async function main() {
             assert.ok(label.endsWith('（準備中）') && tree.includes(label));
             continue;
           }
-          assert.ok(targets.has(decodeURI(href)),id+': missing quest '+href);
+          if (href !== term.href) assert.ok(targets.has(decodeURI(href)),id+': missing quest '+href);
           assert.ok(props.get(pathname).lessonPage.questDomains[href].domainId);
         }
       }
       if (eoq) {
         const text = rendered.replace(/<[^>]+>/g, '');
-        for (const label of ['02 生産・工場','03 物流・SCM','04 経営','ビジネスキャリア検定','中小企業診断士',
+        for (const label of ['02 生産・工場','03 物流・SCM','04 経営',
           '公式と定義を確認する（JIS Z 8141 ／ Harrisモデル）','ここが最適発注量 Q* ＝ 1,000個！',
           '① 年間発注費 ＝ 年間在庫保管費 ＝ 5.0万円','② 年間総費用（最小）＝ 10.0万円',
           'キューの疑問：まとめ買いすれば一番安い？','ここが“トリノメ”！','QUEST CLEAR チャレンジ']) {
@@ -202,7 +211,11 @@ async function main() {
       const summaries = (rendered.match(/<h4>ここがポイント！<\/h4>/g) || []).length;
       assert.equal(rendered.split('src="/images/cast/ai_facing_left/ai_02_pointing.png"').length-1,summaries,id+': pointing teacher');
       for(const asset of sprites) assert.equal(rendered.split('src="/images/'+asset+'.png"').length-1,lesson.dialogue.length,id+': dialogue sprites');
-      assert.ok(rendered.indexOf('aria-label="工程・関連資格"')<rendered.indexOf('aria-label="要点と図解"'),id+': header metadata');
+      const hero = rendered.match(/<header\b[^>]*>\s*<div><h1\b[\s\S]*?<\/header>/)?.[0];
+      assert.ok(hero && !hero.includes('工程・関連資格') && !hero.includes('data-cert-id'), id+': lesson header');
+      assert.deepEqual([...hero.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),
+        [term.domainId, ...(term.secondaryDomains ?? [])].map(domain=>'/journeys/'+domain+'#keywords'),
+        id+': domain badges only');
     }
     coverage.maps++;
     details.set(id, term);

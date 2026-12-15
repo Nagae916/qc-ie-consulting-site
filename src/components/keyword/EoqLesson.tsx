@@ -5,7 +5,7 @@ import { JourneyNav, QuestQuestion, QuestTree, type QuestDomains } from "./Lesso
 import type { TermDetail } from "@/data/term-hierarchy";
 import type { JourneyMini } from "@/data/keyword-journey";
 import { JourneyMiniBar } from "./JourneyMap";
-import { KeywordMetaBar } from "./KeywordMetaBar";
+import { DomainBadges } from "./DomainBadges";
 import { LessonText } from "./LessonText";
 import { EoqExperiment } from "./EoqExperiment";
 import s from "./EoqLesson.module.css";
@@ -37,7 +37,9 @@ export default function EoqLesson({ lesson, term, journey, questDomains, childre
 
     <header className={s.hero}>
       <div><h1>{lesson.term}</h1><p lang="en">{lesson.english}</p></div>
-      <div className={s.meta}><KeywordMetaBar term={{ ...term, processTags: [] }} /></div>
+      <div className={s.meta}>
+        {term.domainId && <DomainBadges domainId={term.domainId} secondaryDomains={term.secondaryDomains ?? []} />}
+      </div>
     </header>
     <p className={s.lead} id="図で理解する" role="note" aria-label="要点と図解">{lesson.plainSummary}</p>
 
@@ -87,7 +89,7 @@ export default function EoqLesson({ lesson, term, journey, questDomains, childre
 
     <section id="関連用語">
       <h2 className={s.band} id="glossary-related"><span aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
-      <QuestTree lesson={lesson} questDomains={questDomains} />
+      <QuestTree lesson={lesson} questDomains={questDomains} currentHref={term.href} />
       {journey && <JourneyNav journey={journey} />}
       <nav className={s.returns} aria-label="用語の探索に戻る">
         <Link href={domainUrl}>← 生産・工場のキーワード一覧へ</Link>

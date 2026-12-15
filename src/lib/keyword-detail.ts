@@ -58,11 +58,6 @@ export async function pageLessons(pathname:string) {
       dialogue: source.dialogue.length === 1 ? [displayExchange(source.dialogue[0])]
         : [displayExchange(source.dialogue[0]),displayExchange(source.dialogue[1])],
     };
-    if (p?.workbench === "mttr") {
-      const targets = [...related, ...linksFor(p.related.extensions)];
-      const nodes = [...new Map(targets.map(({href,label}) => [href, {href,label}])).values()];
-      p.atlas = [{label:"対比・関連", nodes}];
-    }
     const sketchSizes:Record<string,[number,number]> = {};
     for (const pair of p?.dialogue ?? []) for (const figure of [pair.questionFigure,pair.answerFigure]) {
       if (!figure || sketchSizes[figure.asset]) continue;

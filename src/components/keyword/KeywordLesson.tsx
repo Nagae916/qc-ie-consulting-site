@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { UnitSteps, type Tree, type Unit } from "./LearningRoute";
 import { KeywordConnections } from "./KeywordConnections";
-import { KeywordMetaBar } from "./KeywordMetaBar";
 import { LessonMascot } from "./LessonMascot";
 import { RelatedWords } from "./RelatedWords";
 import { MeanBars } from "./MeanBars";
@@ -192,8 +191,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           {!!lesson.alias?.length && <small>別名：{lesson.alias.join("、")}</small>}
         </div>
         <div className={quest.meta}>
-          {domain && !term.secondaryDomains?.length && <DomainBadges domainId={domain} />}
-          <KeywordMetaBar term={term} />
+          {domain && <DomainBadges domainId={domain} secondaryDomains={term.secondaryDomains ?? []} />}
         </div>
       </header>
       <div role="note" aria-label="要点と図解" id="図で理解する">
