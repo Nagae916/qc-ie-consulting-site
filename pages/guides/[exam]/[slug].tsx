@@ -1,6 +1,7 @@
 import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import dynamic from "next/dynamic";
+import { LearningArticleHeader } from "@/components/guide/EditorialLearning";
 import editorial from "@/components/guide/EditorialLearning.module.css";
 import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
 import termStyle from "@/components/guide/TermGuide.module.css";
@@ -180,7 +181,7 @@ export const getStaticProps: GetStaticProps<{
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
-  reviewSeries?: { href: string; label: string }[];
+  reviewSeries?: { href: string; label: string; result: string | null }[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
   const slugParam = String(params?.slug ?? "").trim().toLowerCase();
@@ -236,7 +237,7 @@ export const getStaticProps: GetStaticProps<{
   const pageGuide: GuidePageData = {title,exam,slug,description:description??"",layout:layout??"",version,_raw:{flattenedPath:_raw.flattenedPath}};
   const reviewSeries = layout === "editorial-learning" ? buildPeAnswerReviews().flatMap(group =>
     group.articles.filter(article => article.href.startsWith("/guides/engineer/2026-"))
-      .map(article => ({ href: article.href, label: group.label }))
+      .map(article => ({ href: article.href, label: group.label, result: article.result }))
   ) : undefined;
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
   return { props: { ...indexProps, ...lessonProps, ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
@@ -282,6 +283,7 @@ export default function GuidePage({
     [termCategories[term.category],glossaryIndexHref({category:term.category})],[displayTerm(term.label),term.href]
   ] : null;
   const legacyExamHref=exam==="qc"?indexHref("quality","qms"):`/guides/${exam}`;
+  const result = reviewSeries?.find(article => article.href === url)?.result ?? null;
   const description = typeof guideMeta.description === "string" ? guideMeta.description : "";
   const isEditorialLearning = guideMeta.layout === "editorial-learning";
 
@@ -335,7 +337,7 @@ export default function GuidePage({
   if (isEditorialLearning) {
     return (
       <main id="main-content" className={editorial.page}>
-        <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+        <SiteMeta title={result ? `${guide.title}｜${result}` : guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
         <div className={editorial.meta}>
           <nav aria-label="パンくず">
             {crumbs?.map(([name, href], index) => (
@@ -347,6 +349,7 @@ export default function GuidePage({
           </nav>
           <p>{updatedYmd && `更新 ${updatedYmd}`}{guideMeta.version ? ` / v${String(guideMeta.version)}` : ""}</p>
         </div>
+        <LearningArticleHeader title={guide.title} result={result} />
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
         <nav className={editorial.series} aria-label="2026年度の復元答案レビュー">
           {reviewSeries?.map(({ href, label }) => href === url

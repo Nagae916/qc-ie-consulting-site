@@ -3,23 +3,6 @@ import type { ReactNode } from "react";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import s from "./EditorialLearning.module.css";
 
-type ArticleFact = {
-  label: string;
-  value: string;
-};
-
-type ContentsItem = {
-  number: string;
-  label: string;
-  id: string;
-};
-
-type NextLink = {
-  label: string;
-  text: string;
-  href: string;
-};
-
 type AnswerSectionItem = {
   heading: string;
   paragraphs: string[];
@@ -32,53 +15,110 @@ type AnswerSection = {
   paragraphs?: string[];
 };
 
-type RelatedReadingLink = {
-  title: string;
-  description: string;
-  href: string;
-};
+const chapters = [
+  { id: "review-question", number: "01", title: "条件・制約の理解" },
+  { id: "review-causality", number: "02", title: "キーワード展開と因果関係図" },
+  { id: "review-rewrite", number: "03", title: "解答の骨子" },
+  { id: "review-answer", number: "04", title: "本番復元答案" },
+] as const;
 
-export function LearningArticleHeader({
-  eyebrow,
-  title,
-  lead,
-  facts,
-}: {
-  eyebrow: string;
-  title: string;
-  lead: string;
-  facts: ArticleFact[];
-}) {
+export function LearningArticleHeader({ title, result }: { title: string; result?: string | null }) {
+  const divider = title.indexOf("｜");
   return (
-    <header>
-      <div className={s.hero}>
-        <AtlasCorners kind="plate" />
-        <p>{eyebrow}<strong>トータルA判定</strong></p>
-        <h1>{title}</h1>
-      </div>
-      <p className={s.lead}>{lead}</p>
-      <dl className={s.facts}>
-        {facts.map(fact => (
-          <div key={fact.label}>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+    <header className={s.hero}>
+      <AtlasCorners kind="plate" />
+      <p>{divider >= 0 && title.slice(0, divider)}{result && <strong>{result}</strong>}</p>
+      <h1>{title.slice(divider + 1)}</h1>
     </header>
   );
 }
 
-export function ArticleContents({ items, children }: { items: ContentsItem[]; children: ReactNode }) {
+type Detail = { label: string; items: string[] };
+type Diagram = { caption: string; nodes: Detail[]; effect?: string };
+
+function CauseDiagram({ caption, nodes, effect }: Diagram) {
+  return (
+    <figure className={s.diagram}>
+      <figcaption>{caption}</figcaption>
+      {effect ? (
+        <div className={s.fishbone}>
+          <ul>
+            {nodes.map(node => (
+              <li key={node.label}>
+                <div><strong>{node.label}</strong>{node.items.join(" ")}</div>
+              </li>
+            ))}
+          </ul>
+          <strong className={s.effect}><span>特性（結果）</span>{effect}</strong>
+        </div>
+      ) : (
+        <ol className={s.flow}>
+          {nodes.map(node => (
+            <li key={node.label}>
+              <strong>{node.label}</strong>
+              <ul>{node.items.map(item => <li key={item}>{item}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      )}
+    </figure>
+  );
+}
+
+type ReviewProps = {
+  conditions: string[];
+  questionUrl: string;
+  keywords: { label: string; href?: string }[];
+  diagram: Diagram;
+  outline: string[];
+  reflectionTitle: string;
+  reflection: string;
+  children: ReactNode;
+};
+
+export function ReviewSteps({ conditions, questionUrl, keywords, diagram, outline, reflectionTitle, reflection, children }: ReviewProps) {
   const list = (
     <ol>
-      {items.map(item => (
+      {chapters.map(item => (
         <li key={item.id}>
-          <a href={"#" + item.id}><span>{item.number}</span>{item.label}</a>
+          <a href={"#" + item.id}><span>{item.number}</span>{item.title}</a>
         </li>
       ))}
     </ol>
   );
+  const content: Record<typeof chapters[number]["id"], ReactNode> = {
+    "review-question": <>
+      {conditions.map(text => {
+        const split = text.indexOf("：") + 1;
+        return <p className={s.condition} key={text}><strong>{text.slice(0, split)}</strong>{text.slice(split)}</p>;
+      })}
+      <a className={s.question} href={questionUrl}>令和8年度の公式問題を確認する</a>
+    </>,
+    "review-causality": <>
+      <p className={s.keywordLabel}>使用キーワード</p>
+      <ul className={s.keywords} aria-label="使用キーワード">
+        {keywords.map(word => (
+          <li key={word.label}>
+            {word.href ? <Link href={word.href}>{word.label}</Link> : <span>{word.label}</span>}
+          </li>
+        ))}
+      </ul>
+      <CauseDiagram {...diagram} />
+    </>,
+    "review-rewrite": <ol className={s.outline}>
+      {outline.map(item => {
+        const split = item.indexOf("）") + 1;
+        return <li key={item}><strong>{item.slice(0, split)}</strong><span>{item.slice(split)}</span></li>;
+      })}
+    </ol>,
+    "review-answer": <>
+      {children}
+      <aside id="review-learn" className={s.reflection}>
+        <h3>{reflectionTitle}</h3>
+        <p>{reflection}</p>
+      </aside>
+    </>,
+  };
   return (
     <div className={s.layout}>
       <nav className={s.contents} aria-label="ページ内目次">
@@ -88,54 +128,25 @@ export function ArticleContents({ items, children }: { items: ContentsItem[]; ch
           {list}
         </details>
       </nav>
-      <article>{children}</article>
+      <article>
+        {chapters.map(({ id, number, title }) => (
+          <section key={id} id={id} className={s.chapter} tabIndex={-1}>
+            <h2><span>{number}</span>{title}</h2>
+            {content[id]}
+          </section>
+        ))}
+      </article>
     </div>
   );
 }
 
-export function LearningChapter({
-  id,
-  number,
-  title,
-  focus,
-  children,
-}: {
-  id: string;
-  number: string;
+export function AnswerBlock({ title, note, children }: {
   title: string;
-  focus?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className={s.chapter} tabIndex={-1}>
-      <header>
-        <div><span>{number}</span><h2>{title}</h2></div>
-        {focus && <p><strong>この章で見ること：</strong>{focus}</p>}
-      </header>
-      {children}
-    </section>
-  );
-}
-
-export function AnswerBlock({
-  variant,
-  title,
-  subtitle,
-  heading,
-  note,
-  children,
-}: {
-  variant: "reconstructed" | "reference";
-  title: string;
-  subtitle?: string;
-  heading?: string;
   note: string;
   children: ReactNode;
 }) {
   return (
-    <section className={s.answer} data-answer={variant} aria-label={title}>
-      <p className={s.label}>{title}{subtitle && <span>{subtitle}</span>}</p>
-      {heading && <h3>{heading}</h3>}
+    <section className={s.answer} data-answer="reconstructed" aria-label={title}>
       <p className={s.note}>{note}</p>
       <div>{children}</div>
     </section>
@@ -173,32 +184,5 @@ export function AnswerSections({ sections }: { sections: AnswerSection[] }) {
         </section>
       ))}
     </div>
-  );
-}
-
-export function RelatedReadingList({ links }: { links: RelatedReadingLink[] }) {
-  return (
-    <div className={s.reading}>
-      {links.map(item => (
-        <Link key={item.href} href={item.href}>
-          <strong>{item.title}</strong>
-          <span>{item.description}</span>
-          <small>関連読書として開く →</small>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-export function LearningNextLinks({ links }: { links: NextLink[] }) {
-  return (
-    <nav aria-label="次に進む" className={s.next}>
-      {links.map(item => (
-        <Link key={item.href} href={item.href}>
-          <small>{item.label}</small>
-          <span>{item.text}</span>
-        </Link>
-      ))}
-    </nav>
   );
 }

@@ -1,51 +1,55 @@
 ---
 title: "2026年度 技術士Ⅱ-1-4 復元答案レビュー｜特性要因図と4M"
-description: "令和8年度 技術士第二次試験・経営工学部門のⅡ-1-4について、試験後の復元答案を答案型と通常Knowledgeから振り返り、改善骨子とトリノメの参考解答を示します。"
+description: "令和8年度 技術士第二次試験・経営工学部門 選択Ⅱ-1-4（本試験結果：B判定）について、条件・制約の読み解き、4Mの因果関係図、解答の骨子、本番復元答案の4手順で思考プロセスを振り返ります。"
 tags: ["技術士", "経営工学", "復元答案", "特性要因図", "4M", "QC七つ道具"]
 exam: "engineer"
 slug: "2026-ii-1-4-answer-review"
 status: "published"
 date: "2026-08-15"
-updatedAt: "2026-08-16"
+updatedAt: "2026-12-15"
 layout: "editorial-learning"
 ---
 
-<LearningArticleHeader
-  eyebrow="2026 / 選択科目Ⅱ-1-4 / 復元答案レビュー"
-  title="特性要因図を、どう説明すればよかったか"
-  lead="実際の復元答案を読み直し、Ⅱ-1型の組み立て方と、原因候補をデータで検証するところまでを一つの教材として整理します。"
-  facts={[
-    { label: "問題要求", value: "基本構造と4Mを説明し、飲食店へ適用する" },
-    { label: "答案の型", value: "選択科目Ⅱ-1型" },
-    { label: "この教材の焦点", value: "原因仮説と真因を分ける" }
+<ReviewSteps
+  questionUrl="https://www.engineer.or.jp/c_topics/011/attached/attach_11985_2.pdf"
+  conditions={[
+    "対象：QC七つ道具の「特性要因図」と「4M」の基本知識を問う1枚完結の設問。",
+    "求められている流れ：①特性要因図の基本構造と4Mの分類項目の説明 → ②飲食店で顧客満足度が低い要因を4Mから分析。",
+    "外せない視点：用語定義の正確さと、「飲食店」というサービス現場に即した具体例の両立。"
   ]}
-/>
-
-<ArticleContents
-  items={[
-    { number: "01", label: "問題をつかむ", id: "review-question" },
-    { number: "02", label: "実際にどう書いたか", id: "review-answer" },
-    { number: "03", label: "どこを改善するか", id: "review-improve" },
-    { number: "04", label: "今ならどう書くか", id: "review-rewrite" },
-    { number: "05", label: "理解を深める", id: "review-learn" }
+  keywords={[
+    { label: "特性要因図（魚の骨）", href: "/guides/qc/qc-seven-tools" },
+    { label: "4M（ヒト・モノ・原材料・方法）" },
+    { label: "MECE（もれなく重複なく）" },
+    { label: "真因究明" },
+    { label: "顧客満足度（CS）" },
+    { label: "標準化・ばらつき" }
   ]}
+  diagram={{
+    caption: "因果構造図（フィッシュボーン構造）",
+    effect: "飲食店の顧客満足度（CS）の低下",
+    nodes: [
+      { label: "大骨：ヒト（Man）", items: [
+        "従業員の教育不足 → サービス品質が要求水準未達"
+      ] },
+      { label: "大骨：モノ（Machine）", items: [
+        "自動調理機器の稼働効率低下 → 提供時間の遅延"
+      ] },
+      { label: "大骨：原材料（Material）", items: [
+        "食材鮮度の不均一 → 味のばらつき"
+      ] },
+      { label: "大骨：方法（Method）", items: [
+        "調理手順の個人裁量 → 焼きムラ等の発生"
+      ] }
+    ]
+  }}
+  outline={[
+    "（1）4M（ヒト・モノ・原材料・方法）の定義 ＋ 特性要因図の構造（幹＝事象、枝＝4M要因）と目的（もれなく重複なく真因究明）＋ 特性要因図の作図",
+    "（2）飲食店CS低下の4M別要因分析（ヒト：教育不足／モノ：自動調理機器の稼働効率／原材料：食材鮮度のばらつき／方法：調理裁量によるムラ）"
+  ]}
+  reflectionTitle="振り返り（B判定からの気づき）"
+  reflection="4Mによる網羅的な整理と飲食店への当てはめは押さえられた一方、選択Ⅱ-1は1枚完結で知識の解像度が厳しく見られる科目です。「モノ（Machine＝機械・設備）」の定義精度や、大骨・中骨・小骨の階層構造と真因の絞り込みプロセスまで踏み込むと、A判定へもう一段引き上げられます。"
 >
-
-<LearningChapter id="review-question" number="01" title="問題をつかむ" focus="設問が求める二つの説明対象と、使うべき答案の型を先に確認します。">
-  <p className="text-lg font-bold leading-8">特性要因図の基本構造と4Mを説明し、飲食店の顧客満足度が低い要因を4Mから分析する問題です。</p>
-  <p className="mt-4 text-base leading-8">用語の暗記だけでなく、特性要因図が何を整理する手法か、4Mをどう使い、サービス品質の問題へどう当てはめるかまでが問われています。</p>
-  <p className="mt-5 text-sm font-bold leading-7">このレビューで分かること：原因候補を挙げた後、何を根拠に真因と判断するか。</p>
-  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
-    <a className="text-[color:var(--tm-ink)] underline decoration-[#6c5640] underline-offset-4" href="/guides/engineer/answer-structure-guide#6-選択科目ⅱ-1で使う骨子">Ⅱ-1答案型を確認する</a>
-    <a className="text-[color:var(--tm-sepia)] underline decoration-[#6c5640] underline-offset-4" href="https://www.engineer.or.jp/c_topics/011/attached/attach_11985_2.pdf">令和8年度の公式問題を確認する</a>
-  </div>
-  <aside className="mt-7 border-l-2 border-[#e2c15a] pl-4 text-sm leading-7 text-[color:var(--tm-sepia)]">
-    <p className="font-bold">このレビューの位置付け</p>
-    <p className="mt-2">本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はトリノメ独自のものであり、公式採点や合否を保証するものではありません。改善後の参考解答には、試験後の検討を含みます。</p>
-  </aside>
-</LearningChapter>
-
-<LearningChapter id="review-answer" number="02" title="実際にどう書いたか" focus="復元答案の内容と、答案に表れた説明順序を分けて読みます。">
   <AnswerBlock variant="reconstructed" title="復元答案" subtitle="ORIGINAL" note="試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。">
     <div className="space-y-7">
       <section>
@@ -71,136 +75,4 @@ layout: "editorial-learning"
       </section>
     </div>
   </AnswerBlock>
-
-  <section className="mt-9" aria-labelledby="answer-design">
-    <p className="text-[0.6875rem] font-bold text-[color:var(--tm-sepia)]">答案に表れた設計</p>
-    <h3 id="answer-design" className="mt-2 text-lg font-bold">何を選び、どの順で説明したか</h3>
-    <p className="mt-2 text-sm leading-7 text-[color:var(--tm-sepia)]">内面的な思考過程は資料に残っていないため、答案本文に表れた選択と順序だけを分析します。</p>
-    <dl className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-      <div><dt className="text-sm font-bold">設問への対応</dt><dd className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">基本構造・4Mと、飲食店での要因分析を同じ4区分で対応させています。</dd></div>
-      <div><dt className="text-sm font-bold">構成</dt><dd className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">4Mの具体例を先に示し、その後で特性要因図の説明、適用例へ進んでいます。</dd></div>
-      <div><dt className="text-sm font-bold">専門語</dt><dd className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">4M、標準作業書、習熟度、稼働効率、要求水準を使い、抽象語だけで終わらせていません。</dd></div>
-      <div><dt className="text-sm font-bold">効果確認</dt><dd className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">原因候補は挙げていますが、顧客満足度との関係を観察・測定して確かめる段階は書かれていません。</dd></div>
-    </dl>
-  </section>
-</LearningChapter>
-
-<LearningChapter id="review-improve" number="03" title="どこを改善するか" focus="良い部分を残しながら、原因候補を真因と判断してしまう箇所を見直します。">
-  <div>
-    <section className="pb-6">
-      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">振り返り 01</p>
-      <h3 className="mt-2 text-lg font-bold md:text-xl">設問へ直接答える構成</h3>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">できていたこと</dt><dd className="mt-1 text-sm leading-6">基本構造・4Mと飲食店への適用を分け、二つの設問へ対応しています。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">見直したいこと</dt><dd className="mt-1 text-sm leading-6">4Mの例示が先に来るため、特性要因図を何のために使うかが後から分かる構成です。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">なぜか</dt><dd className="mt-1 text-sm leading-6">短答では、冒頭の定義が後続の分類と適用例を読む基準になります。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">今なら</dt><dd className="mt-1 text-sm leading-6">最初に手法を一文で定義し、4M、作り方、適用例の順に置きます。</dd></div>
-      </dl>
-    </section>
-    <section className="pb-6 pt-6">
-      <div aria-hidden="true" className="mb-6 h-px bg-[#6c564066]" />
-      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">振り返り 02</p>
-      <h3 className="mt-2 text-lg font-bold md:text-xl">原因仮説と真因を分ける</h3>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">できていたこと</dt><dd className="mt-1 text-sm leading-6">教育、設備、食材、調理方法を、顧客満足度へ影響する具体的な候補に変換しています。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">見直したいこと</dt><dd className="mt-1 text-sm leading-6">「真因の究明を図ることが出来る」は、図だけで真因を確定できるようにも読めます。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">なぜか</dt><dd className="mt-1 text-sm leading-6">特性要因図は関係者の知見から原因仮説を整理する手法であり、因果を証明する手法ではありません。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">今なら</dt><dd className="mt-1 text-sm leading-6">図で検証対象を絞り、現地観察、聞取り、測定で重要要因を確かめると示します。</dd></div>
-      </dl>
-    </section>
-    <section className="pb-6 pt-6">
-      <div aria-hidden="true" className="mb-6 h-px bg-[#6c564066]" />
-      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">振り返り 03</p>
-      <h3 className="mt-2 text-lg font-bold md:text-xl">データで検証する出口を置く</h3>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">できていたこと</dt><dd className="mt-1 text-sm leading-6">教育不足から接客品質、設備稼働から提供時間という因果の方向があります。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">見直したいこと</dt><dd className="mt-1 text-sm leading-6">候補を挙げた後、満足度との関係をどのデータで確かめるかがありません。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">なぜか</dt><dd className="mt-1 text-sm leading-6">検証方法がなければ、もっともらしい候補を並べただけで分析が止まります。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">今なら</dt><dd className="mt-1 text-sm leading-6">満足度を味・待ち時間・接客へ層別し、チェックシート、散布図、管理図で確認します。</dd></div>
-      </dl>
-    </section>
-    <section className="pb-6 pt-6">
-      <div aria-hidden="true" className="mb-6 h-px bg-[#6c564066]" />
-      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">振り返り 04</p>
-      <h3 className="mt-2 text-lg font-bold md:text-xl">分類の完全性を目的にしない</h3>
-      <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">できていたこと</dt><dd className="mt-1 text-sm leading-6">4Mを使って原因候補を広く見ようとしています。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">見直したいこと</dt><dd className="mt-1 text-sm leading-6">原因は複数区分に関係するため、「もれなく重複なく」を形式的に保証することは困難です。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">なぜか</dt><dd className="mt-1 text-sm leading-6">分類の美しさより、重要な仮説を取りこぼさず検証できることが実務上重要です。</dd></div>
-        <div><dt className="text-xs font-bold text-[color:var(--tm-sepia)]">今なら</dt><dd className="mt-1 text-sm leading-6">関係者で不足を補い、重複を許容しながらデータで優先順位を付けます。</dd></div>
-      </dl>
-    </section>
-  </div>
-
-  <figure className="mt-4 py-6">
-    <div aria-hidden="true" className="h-px bg-[#6c564066]" />
-    <figcaption className="pt-6">
-      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">図1 <span className="ml-2 text-[color:var(--tm-sepia)]">FIGURE 01</span></p>
-      <h3 className="mt-2 text-xl font-bold">特性要因図から真因判断まで</h3>
-    </figcaption>
-    <ol className="mt-6 grid gap-2 sm:grid-cols-6 sm:gap-4" aria-label="原因候補を整理してデータで検証し、真因を判断して改善する流れ">
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">01</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">品質特性</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">顧客満足度が低い</p></div><span aria-hidden="true" className="absolute bottom-0 left-[0.85rem] top-6 w-px bg-[#6c564066] sm:hidden" /><span aria-hidden="true" className="absolute -right-3 top-1 hidden text-sm text-[color:var(--tm-sepia)] sm:block">→</span></li>
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">02</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">原因候補</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">4Mで仮説を広げる</p></div><span aria-hidden="true" className="absolute bottom-0 left-[0.85rem] top-6 w-px bg-[#6c564066] sm:hidden" /><span aria-hidden="true" className="absolute -right-3 top-1 hidden text-sm text-[color:var(--tm-sepia)] sm:block">→</span></li>
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">03</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">観察・測定</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">事実を集める</p></div><span aria-hidden="true" className="absolute bottom-0 left-[0.85rem] top-6 w-px bg-[#6c564066] sm:hidden" /><span aria-hidden="true" className="absolute -right-3 top-1 hidden text-sm text-[color:var(--tm-sepia)] sm:block">→</span></li>
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">04</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">関係を検証</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">図表で確かめる</p></div><span aria-hidden="true" className="absolute bottom-0 left-[0.85rem] top-6 w-px bg-[#6c564066] sm:hidden" /><span aria-hidden="true" className="absolute -right-3 top-1 hidden text-sm text-[color:var(--tm-sepia)] sm:block">→</span></li>
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">05</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">真因判断</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">重要要因を選ぶ</p></div><span aria-hidden="true" className="absolute bottom-0 left-[0.85rem] top-6 w-px bg-[#6c564066] sm:hidden" /><span aria-hidden="true" className="absolute -right-3 top-1 hidden text-sm text-[color:var(--tm-sepia)] sm:block">→</span></li>
-      <li className="relative grid grid-cols-[2.25rem_1fr] gap-3 pb-2 sm:block sm:pb-0"><span className="text-xs font-black text-[color:var(--tm-ink)]">06</span><div className="sm:mt-2"><p className="text-sm font-bold leading-6">改善・再測定</p><p className="mt-0.5 text-xs leading-5 text-[color:var(--tm-sepia)]">効果を確認する</p></div></li>
-    </ol>
-    <p className="mt-6 max-w-2xl text-sm font-bold leading-6">特性要因図で得られるのは原因候補です。真因の判断には、観察や測定による検証が必要になります。</p>
-    <p className="mt-3 text-xs italic leading-6 text-[color:var(--tm-sepia)]">特性要因図は真因そのものではなく、検証すべき仮説を整理するために使います。</p>
-    <div aria-hidden="true" className="mt-6 h-px bg-[#6c564066]" />
-  </figure>
-</LearningChapter>
-
-<LearningChapter id="review-rewrite" number="04" title="今ならどう書くか" focus="参考解答を読む前に、短答に必要な五つの要素を自分の順序で確認します。">
-  <section aria-labelledby="answer-frame">
-    <p className="text-[0.6875rem] font-bold text-[color:var(--tm-sepia)]">答案骨子</p>
-    <h3 id="answer-frame" className="mt-2 text-xl font-bold">今ならこう組み立てる</h3>
-    <ol className="mt-5 space-y-3">
-      <li className="grid grid-cols-[2.25rem_1fr] gap-3 sm:grid-cols-[2.75rem_1fr]"><span className="pt-0.5 text-sm font-black text-[color:var(--tm-ink)]">01</span><p className="text-sm leading-6 text-[color:var(--tm-sepia)]"><span className="mr-2 font-bold">定義</span>特性要因図は、結果と原因仮説の関係を魚骨状に整理する手法と示す。</p></li>
-      <li className="grid grid-cols-[2.25rem_1fr] gap-3 sm:grid-cols-[2.75rem_1fr]"><span className="pt-0.5 text-sm font-black text-[color:var(--tm-ink)]">02</span><p className="text-sm leading-6 text-[color:var(--tm-sepia)]"><span className="mr-2 font-bold">4M</span>Man、Machine、Material、Methodの意味を短く説明する。</p></li>
-      <li className="grid grid-cols-[2.25rem_1fr] gap-3 sm:grid-cols-[2.75rem_1fr]"><span className="pt-0.5 text-sm font-black text-[color:var(--tm-ink)]">03</span><p className="text-sm leading-6 text-[color:var(--tm-sepia)]"><span className="mr-2 font-bold">作り方</span>特性を魚頭に置き、4Mから「なぜ」を展開すると説明する。</p></li>
-      <li className="grid grid-cols-[2.25rem_1fr] gap-3 sm:grid-cols-[2.75rem_1fr]"><span className="pt-0.5 text-sm font-black text-[color:var(--tm-ink)]">04</span><p className="text-sm leading-6 text-[color:var(--tm-sepia)]"><span className="mr-2 font-bold">適用</span>接客、調理設備、食材、標準レシピの観点で原因候補を示す。</p></li>
-      <li className="grid grid-cols-[2.25rem_1fr] gap-3 sm:grid-cols-[2.75rem_1fr]"><span className="pt-0.5 text-sm font-black text-[color:var(--tm-ink)]">05</span><p className="text-sm leading-6 text-[color:var(--tm-sepia)]"><span className="mr-2 font-bold">留意点</span>図の要因は仮説であり、観察とデータで検証して改善後も再測定する。</p></li>
-    </ol>
-  </section>
-  <p className="mt-7 text-sm font-bold leading-7">図で終わらず、原因候補をどのデータで確かめるかまで一文で示します。</p>
-
-  <AnswerBlock variant="reference" title="トリノメの参考解答" subtitle="REFERENCE" heading="復元答案の直接性を残し、検証まで補う" note="試験後の検討を反映したトリノメ独自の参考解答・569字です。唯一の正解ではなく、公式採点や合格を保証するものではありません。">
-    <div className="space-y-3 text-sm leading-6">
-      <p>特性要因図は、解決すべき品質特性と、それに影響すると考えられる要因の関係を魚骨状に体系化し、原因仮説を網羅的に抽出するQC七つ道具である。4Mは、①Man（人：技能、教育、作業負荷）、②Machine（機械：設備、治工具、保全状態）、③Material（材料：食材、部品、仕掛品の品質）、④Method（方法：手順、条件、管理方法）である。</p>
-      <p>作成時は、右端の魚頭に「顧客満足度が低い」と結果を具体的に記す。そこへ背骨を引き、4Mを大骨として配置する。次に、現地観察、顧客の声及び従業員への聞取りから「なぜ」を繰り返し、中骨、小骨へ具体的要因を展開する。</p>
-      <p>飲食店では、Manは接客教育不足により応対が不統一、Machineは調理機器の故障や能力不足により提供が遅い、Materialは食材の鮮度や規格のばらつきにより味が安定しない、Methodは標準レシピ、注文伝達及び衛生管理が不徹底、と整理できる。</p>
-      <p>ただし、図に挙げた要因は仮説であり真因ではない。満足度を味、待ち時間、接客等に層別し、チェックシートで発生頻度を収集する。さらに、待ち時間と満足度の散布図、提供時間の管理図等で影響を検証し、重要要因を改善する。分類の重複を避けるより、関係者で不足要因を補い、データで真因を確定することが留意点である。改善後は同条件で再測定し、効果を確認する。</p>
-    </div>
-  </AnswerBlock>
-</LearningChapter>
-
-<LearningChapter id="review-learn" number="05" title="理解を深める" focus="答案で使った手法を、試験以外でも使える通常のKnowledgeへ戻します。">
-  <RelatedReadingList links={[
-    { title: "QC七つ道具と特性要因図", description: "問題を見える化し、原因候補を整理する手法の位置付けを確認します。", href: "/guides/qc/qc-seven-tools" },
-    { title: "散布図で二つの変数の関係を見る", description: "原因仮説と満足度の関係を確認する方法を学びます。", href: "/guides/stat/scatterplot" },
-    { title: "管理図で時間的な安定性を見る", description: "提供時間や改善後の状態を継続確認する方法を学びます。", href: "/guides/stat/control-chart-basics" }
-  ]} />
-
-  <section className="mt-10" aria-labelledby="generalized-learning">
-    <p className="text-[0.6875rem] font-bold text-[color:var(--tm-sepia)]">この問題から一般化できること</p>
-    <h3 id="generalized-learning" className="mt-2 text-xl font-bold">次の短答へ持ち帰る四つの視点</h3>
-    <ol className="mt-5 space-y-3 text-sm leading-7">
-      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">01</span>Ⅱ-1では、設問の動詞と指定項目を先に拾い、問われていない要素を機械的に足さない。</li>
-      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">02</span>要因分析の図は、原因を証明するものではなく、検証すべき仮説を整理するために使う。</li>
-      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">03</span>具体例では、分類名を挙げるだけでなく、どの品質特性へ影響するかまでつなぐ。</li>
-      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">04</span>短い答案でも、最後に検証方法と留意点を一文置くと、専門手法の適用範囲が伝わる。</li>
-    </ol>
-  </section>
-
-  <LearningNextLinks
-    links={[
-      { label: "答案の型を確認する", text: "Ⅱ-1の答案型", href: "/guides/engineer/answer-structure-guide#6-選択科目ⅱ-1で使う骨子" },
-      { label: "次の実答案を読む", text: "Ⅱ-2-2 復元答案レビュー", href: "/guides/engineer/2026-ii-2-2-answer-review" },
-      { label: "過去問へ戻る", text: "Ⅱ-1の問題を探す", href: "/guides/engineer/past-exam-trend-map?type=ii-1" }
-    ]}
-  />
-</LearningChapter>
-
-</ArticleContents>
+</ReviewSteps>
