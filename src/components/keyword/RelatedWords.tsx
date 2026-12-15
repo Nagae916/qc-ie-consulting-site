@@ -48,25 +48,31 @@ function Reading({row,headings}:{row:Row;headings?:KeywordPlatform["tableHeading
 function AvailabilityTerms() {
   return <section className={styles.words} aria-labelledby="comparison-title">
     <h3 id="comparison-title">指標の成り立ちと混同しやすい用語</h3>
-    <h4>アベイラビリティを構成する2つの指標</h4>
-    <p>アベイラビリティは <strong>MTBF ÷ (MTBF + MTTR)</strong> で決まる</p>
-    <dl className={styles.terms}>
+    <div className={styles.comparison}>
       <div>
-        <dt><Link href="/guides/qc/mtbf">MTBF（平均故障間隔）</Link></dt>
-        <dd>修理して繰り返し使える設備が、次の故障まで動き続ける平均時間（長いほど良い）</dd>
+        <h4>アベイラビリティを構成する2つの指標</h4>
+        <p>アベイラビリティは <strong>MTBF ÷ (MTBF + MTTR)</strong> で決まる</p>
+        <dl className={styles.terms}>
+          <div>
+            <dt><Link href="/guides/qc/mtbf">MTBF（平均故障間隔）</Link></dt>
+            <dd>修理して繰り返し使える設備が、次の故障まで動き続ける平均時間（長いほど良い）</dd>
+          </div>
+          <div>
+            <dt><Link href="/guides/qc/mttr">MTTR（平均修復時間）</Link></dt>
+            <dd>故障してから復旧するまでの平均時間（短いほど良い）</dd>
+          </div>
+        </dl>
       </div>
       <div>
-        <dt><Link href="/guides/qc/mttr">MTTR（平均修復時間）</Link></dt>
-        <dd>故障してから復旧するまでの平均時間（短いほど良い）</dd>
+        <h4>混同しやすい似た用語</h4>
+        <dl className={styles.terms}>
+          <div>
+            <dt><Link href="/guides/qc/mttf">MTTF（平均故障時間）</Link></dt>
+            <dd>修理しない前提の部品や製品が故障するまでの平均時間（修理を前提とするMTBFとは対象が異なる）</dd>
+          </div>
+        </dl>
       </div>
-    </dl>
-    <h4>混同しやすい似た用語</h4>
-    <dl className={styles.terms}>
-      <div>
-        <dt><Link href="/guides/qc/mttf">MTTF（平均故障時間）</Link></dt>
-        <dd>修理しない前提の部品や製品が故障するまでの平均時間（修理を前提とするMTBFとは対象が異なる）</dd>
-      </div>
-    </dl>
+    </div>
   </section>;
 }
 

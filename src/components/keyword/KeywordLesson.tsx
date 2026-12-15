@@ -100,7 +100,7 @@ function ReviewCheckIcon() {
 
 function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[number,number]; conclusion?:string|undefined}) {
   return <dd className={styles.sketch}><Image src={`/images/keyword/${figure.asset}.svg`}
-    alt={figure.alt} width={size[0]} height={size[1]} style={{maxWidth:size[0]}} unoptimized />{conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
+    alt={figure.alt} width={size[0]} height={size[1]} unoptimized />{conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
 }
 
 function ExchangePoints({items}:{items:string[]}) {
