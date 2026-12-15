@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'control-chart') {
+        assert.equal(id, 'term-008');
+        for (const marker of ['連の異常', 'UCL超過', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.inventory?.kind !== 'eoq') {
         const comparison = rendered.match(/<section [^>]*aria-labelledby="comparison-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(comparison, id+': missing comparison');
@@ -122,15 +126,14 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (id === 'term-011' || id === 'term-087') {
-        const interval = id === 'term-011';
+      if (lesson.format === 'compact' || ['term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
-        assert.equal(journey.id, interval ? 'd1-2' : 'd7-3');
+        assert.ok(journey, id+': missing journey');
         assert.equal(lesson.practice.length, 3);
         assert.equal(lesson.quizzes.length, 1);
         assert.equal(lesson.atlas.length, 4);
-        const markers = ['id="definition-formula"', interval ? 'data-motion-story=' : 'bcp-recovery.svg',
+        const markers = ['id="definition-formula"', lesson.diagram.kind === 'motion' ? 'data-motion-story=' : lesson.diagram.asset+'.svg',
           'id="使用シーン"', 'id="practice"', 'QUEST CLEAR チャレンジ', 'id="glossary-related"'];
         let previous = -1;
         for (const marker of markers) {
@@ -138,6 +141,17 @@ async function main() {
           assert.ok(index > previous, id+': section order '+marker);
           previous = index;
         }
+      }
+      if (id === 'term-004') {
+        for (const [key,fragment] of [['002','required-quality'],['003','design-quality'],['005','qfd-example-title']]) {
+          assert.equal(entries.get('term-'+key)[2], pathname+'#'+fragment);
+          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
+        }
+      }
+      if (id === 'term-011' || id === 'term-087') {
+        const interval = id === 'term-011';
+        assert.equal(journey.id, interval ? 'd1-2' : 'd7-3');
+        if (!interval) assert.equal(lesson.diagram.asset, 'bcp-recovery');
         const peer = interval ? '/guides/qc/mttr' : '/guides/engineer/resilience';
         assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === peer)));
         assert.ok(fs.readFileSync(pathFor(peer,'.html'),'utf8').includes('href="'+href+'"'));

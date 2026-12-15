@@ -104,7 +104,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   assert.ok(p.format === undefined || compact, at+".format");
   if (compact) assert.ok(p.practice && p.atlas?.length === 4, at+": compact lesson requires practice and four stages");
   if (p.definitionComparisons !== undefined) {
-    list(p.definitionComparisons,2,6,at+".definitionComparisons");
+    list(p.definitionComparisons,compact ? 1 : 2,6,at+".definitionComparisons");
     for (const row of p.definitionComparisons) texts(row,2,2,at+".definitionComparisons");
   }
   if (p.practiceAnchors !== undefined) {
@@ -122,8 +122,9 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     texts(p.practice,count,count,at+".practice");
     for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
   }
-  if(p.workbench==="mtbf"){
-    assert.ok(id==="term-011" && compact && p.diagram.kind==="motion" && !p.inventory && !p.simulator,at+".workbench");
+  if(p.workbench==="mtbf" || p.workbench==="control-chart"){
+    const expected = p.workbench==="mtbf" ? "term-011" : "term-008";
+    assert.ok(id===expected && compact && p.diagram.kind==="motion" && !p.inventory && !p.simulator,at+".workbench");
   }else if(p.workbench==="mttr"){
     assert.ok(id==="term-010" && !p.inventory && !p.simulator && p.practice,at+".workbench");
   }else if(p.workbench!==undefined){
@@ -213,7 +214,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   const d=p.diagram, diagramAt=at+".diagram";
   if(d.kind==="motion"){
     shape(d,"kind lead",diagramAt);
-    assert.equal(p.workbench,"mtbf",diagramAt+".workbench");
+    assert.ok(p.workbench==="mtbf" || p.workbench==="control-chart",diagramAt+".workbench");
     textValue(d.lead,diagramAt+".lead");
   }else if(d.kind==="illustration"){
     shape(d,"kind lead asset alt formula",diagramAt);
@@ -401,5 +402,8 @@ save("journeys",journeys);
 save("term-certifications",Object.fromEntries(records.map(r=>[r.id,certificationIds(r.href,r.platform?.certifications)])));
 save("map-links",Object.fromEntries(records.filter(r=>r.featuredOnMap).map(r=>[r.id,{title:r.title,href:r.href}])));
 save("summaries",summaries);save("index-rows",rows);
-save("standalone",records.filter(r=>r.body!==undefined || (r.platform!==undefined && r.href==="/guides/engineer/"+r.id && !fs.existsSync(path.join("content",r.href+".mdx")))).map(r=>r.href));
+save("standalone",records.filter(r=>r.body!==undefined || (
+  r.platform!==undefined && (r.href==="/guides/engineer/"+r.id || r.href==="/guides/qc/"+r.id)
+  && !fs.existsSync(path.join("content",r.href+".mdx"))
+)).map(r=>r.href));
 console.log(`validate-data OK: ${records.length} keywords, ${new Set(records.map(r=>r.domainId)).size} domains; ${Buffer.byteLength(JSON.stringify(summaries))} summary bytes (server only)`);

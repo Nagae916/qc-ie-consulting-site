@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 282" role="img" aria-labelledby="title desc">
+  <title id="title">注意喚起に頼る設計 vs フールプルーフ設計</title>
+  <desc id="desc">注意喚起に頼る設計（誤挿入が起きる）vs フールプルーフ設計（非対称形状・ガイドピンで物理的に逆差しできない）</desc>
+  <style>
+    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
+    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
+  </style>
+  <path d="M180 4V278" stroke="#6C5640" opacity=".55"/>
+  <text x="88" y="25" class="muted">注意喚起に頼る設計</text>
+  <text x="272" y="25">フールプルーフ設計</text>
+  <g stroke="#6C5640" stroke-width="2" fill="#F2E8CF">
+    <rect x="34" y="51" width="108" height="44"/>
+    <path d="M34 135V182H142V135M24 135H34M142 135H152" fill="none" stroke-width="6"/>
+    <path d="M54 58V87M69 58V87M108 58V87M123 58V87"/>
+  </g>
+  <path d="M78 66H98L88 82Z" fill="#6C5640"/>
+  <path d="M78 169H98L88 153Z" fill="#6C5640"/>
+  <path d="M88 102V139M79 130L88 139 97 130" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="5 2"/>
+  <g stroke="#1C3B2B" stroke-width="2" fill="#F2E8CF">
+    <path d="M218 51H326V95H309V80H292V95H218Z"/>
+    <path d="M218 135V182H326V135M208 135H218M326 135H336" fill="none" stroke-width="6"/>
+    <path d="M235 180V135H252V180" fill="#E2C15A"/>
+    <path d="M235 62V84M250 62V84M277 62V84"/>
+    <path d="M272 103V126M264 118L272 126 280 118" fill="none" stroke-width="3"/>
+  </g>
+  <path d="M230 130H288" stroke="#E2C15A" stroke-width="5"/>
+  <text x="88" y="225" class="muted">誤挿入が起きる</text>
+  <text x="272" y="213" class="small">非対称形状・</text>
+  <text x="272" y="232" class="small">ガイドピンで</text>
+  <path d="M188 242H356V278H188Z" fill="#1C3B2B"/>
+  <text x="272" y="266" class="light small">物理的に逆差しできない</text>
+</svg>

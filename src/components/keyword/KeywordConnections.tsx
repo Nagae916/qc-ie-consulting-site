@@ -34,7 +34,7 @@ export function KeywordConnections({ term, lesson, journey }: {
 }) {
   const { domainId } = term;
   if (lesson) return <section id="関連用語" aria-labelledby="glossary-related">
-    <h2 id="glossary-related" className={quest.band}><span id={lesson.workbench === "mttr" || lesson.workbench === "mtbf" ? "関連用語を学ぶ" : term.termId === "term-087" ? "10-関連キーワード" : undefined} aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
+    <h2 id="glossary-related" className={quest.band}><span id={lesson.workbench === "mttr" || lesson.diagram.kind === "motion" ? "関連用語を学ぶ" : term.termId === "term-087" ? "10-関連キーワード" : undefined} aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
     <QuestTree lesson={lesson} currentHref={term.href} />
     {journey && <JourneyNav journey={journey} />}
     <nav id={term.termId === "term-013" ? "次に見るページ" : undefined} className={quest.returns} aria-label="用語の探索に戻る">

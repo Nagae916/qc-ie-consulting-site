@@ -1,0 +1,11 @@
+.chart { padding-inline: 0; }
+.chart header { justify-content: center; flex-wrap: wrap; }
+.chart svg {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  fill: #1c3b2b;
+  font: 650 18px var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.chart > p { margin: .6rem 0; font-weight: 700; text-align: center; }

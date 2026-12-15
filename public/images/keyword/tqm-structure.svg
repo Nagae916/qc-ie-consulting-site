@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 293" role="img" aria-labelledby="title desc">
+  <title id="title">TQM全体構造図</title>
+  <desc id="desc">経営トップ・方針管理、企画・設計 → 調達・生産 → 営業・サービス → 管理・人材育成、各部門の日常管理と改善ループ、事実に基づく管理（QC手法・標準化） → 顧客満足・持続的競争力</desc>
+  <style>
+    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
+    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
+  </style>
+  <path d="M5 5H290V49H5Z" fill="#1C3B2B"/>
+  <text x="148" y="33" class="light">経営トップ・方針管理</text>
+  <path d="M148 49V73M141 66 148 73 155 66M148 241V217M141 224 148 217 155 224" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <path d="M6 90V77H291V90M291 199V212H6V199" fill="none" stroke="#4A6252" stroke-width="2"/>
+  <path d="M284 85L291 95 298 85ZM0 204L6 194 13 204Z" fill="#4A6252"/>
+  <text x="148" y="100" class="small">各部門の日常管理と改善ループ</text>
+  <path d="M4 114H66V182H4ZM78 114H140V182H78ZM151 114H213V182H151ZM225 114H290V182H225Z" fill="#F2E8CF" stroke="#4A6252"/>
+  <text x="35" y="143">企画</text><text x="35" y="166">設計</text>
+  <text x="109" y="143">調達</text><text x="109" y="166">生産</text>
+  <text x="182" y="143">営業</text><text x="182" y="166" class="small">サービス</text>
+  <text x="257" y="143">管理</text><text x="257" y="166" class="small">人材育成</text>
+  <path d="M68 141L76 148 68 155ZM142 141L150 148 142 155ZM215 141L223 148 215 155ZM292 141L300 148 292 155Z" fill="#1C3B2B"/>
+  <path d="M301 5H356V288H301Z" fill="#E2C15A"/>
+  <text x="319" y="146" style="writing-mode:vertical-rl">顧客満足・持続的競争力</text>
+  <path d="M5 242H290V288H5Z" fill="#4A6252"/>
+  <text x="148" y="261" class="light">事実に基づく管理</text><text x="148" y="282" class="light">（QC手法・標準化）</text>
+</svg>

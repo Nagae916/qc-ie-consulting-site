@@ -25,6 +25,7 @@ export type KeywordPlatform = {
   definitionSource?: string;
   plainSummary: string;
   workbench?:
+    | "control-chart"
     | "mtbf"
     | "mttr"
     | "safety-stock"

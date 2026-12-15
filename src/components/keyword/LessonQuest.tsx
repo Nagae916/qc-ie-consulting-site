@@ -15,13 +15,13 @@ export function PointSummary({ children }: { children: ReactNode }) {
   </div>;
 }
 
-export function DefinitionFormula({ lesson, children, bcp }: { lesson: KeywordPlatform; children?: ReactNode; bcp?: boolean }) {
+export function DefinitionFormula({ lesson, children, bcp, numbered }: { lesson: KeywordPlatform; children?: ReactNode; bcp?: boolean; numbered?: boolean }) {
   return <details id="definition-formula" className={s.formula}>
     <summary>定義・公式を確認する</summary>
     <div>
-      <p id={bcp ? "2-定義原理" : undefined}><LessonText text={lesson.formalDefinition} /></p>
+      <p id={numbered ? "2-定義原理" : undefined}><LessonText text={lesson.formalDefinition} /></p>
       {bcp && <strong>押さえる3要素</strong>}
-      {lesson.definitionComparisons && <dl className={styles.definitionComparisons} id={bcp ? "3-特徴3つ" : undefined}>
+      {lesson.definitionComparisons && <dl className={styles.definitionComparisons} id={numbered ? "3-特徴3つ" : undefined}>
         {lesson.definitionComparisons.map(([term, meaning]) =>
           <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
       </dl>}

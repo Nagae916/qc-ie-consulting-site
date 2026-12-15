@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 336" role="img" aria-labelledby="title desc">
+  <title id="title">通常運転 → 故障・停電発生 → 自動で安全側へ移行</title>
+  <desc id="desc">故障・停電発生 → 自動で安全側へ移行（踏切遮断機が重力で下りる／安全弁が圧力を逃がす／加工機が緊急停止する）。フールプルーフ（誤操作を防ぐ）vs フェールセーフ（壊れても安全側へ）</desc>
+  <style>
+    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
+    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
+  </style>
+  <path d="M8 8H134V48H8Z" fill="#4A6252"/>
+  <text x="71" y="34" class="light">通常運転</text>
+  <path d="M141 26H170V20L182 28 170 36V30H141Z" fill="#6C5640"/>
+  <path d="M190 8H352V48H190Z" fill="#E2C15A"/>
+  <text x="271" y="34">故障・停電発生</text>
+  <path d="M271 48V70M264 63 271 70 278 63" fill="none" stroke="#1C3B2B" stroke-width="2"/>
+  <path d="M8 75H352V115H8Z" fill="#1C3B2B"/>
+  <text x="180" y="101" class="light">自動で安全側へ移行</text>
+  <path d="M180 115V144M65 144V130H295V144" fill="none" stroke="#1C3B2B" stroke-width="2"/>
+  <g fill="#E2C15A" stroke="#1C3B2B"><circle cx="65" cy="144" r="4"/><circle cx="180" cy="144" r="4"/><circle cx="295" cy="144" r="4"/></g>
+  <text x="65" y="171">踏切遮断機が</text><text x="65" y="194">重力で下りる</text>
+  <text x="180" y="171">安全弁が</text><text x="180" y="194">圧力を逃がす</text>
+  <text x="295" y="171">加工機が</text><text x="295" y="194">緊急停止する</text>
+  <rect x="8" y="226" width="344" height="100" fill="#F2E8CF" stroke="#6C5640"/>
+  <path d="M8 276H352" stroke="#6C5640" opacity=".5"/>
+  <text x="85" y="257" class="muted">フールプルーフ</text><text x="251" y="257">誤操作を防ぐ</text>
+  <path d="M9 277H351V325H9Z" fill="#E2C15A" opacity=".4"/>
+  <text x="85" y="307">フェールセーフ</text><text x="251" y="307">壊れても安全側へ</text>
+</svg>

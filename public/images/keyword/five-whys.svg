@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 397" role="img" aria-labelledby="title desc">
+  <title id="title">部品の組付け忘れが発生</title>
+  <desc id="desc">作業者が確認を忘れた → 注意喚起・教育 → 再発しやすい。目視確認のみで抜けた → 治具に欠品検知がない → 作業標準と設計にポカヨケ基準がない → 治具の仕組み化・標準改訂</desc>
+  <style>
+    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
+    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
+  </style>
+  <path d="M6 6H354V49H6Z" fill="#1C3B2B"/>
+  <text x="180" y="34" class="light">部品の組付け忘れが発生</text>
+  <path d="M180 49V62H86V77M86 159V183M86 232V350" fill="none" stroke="#4A6252" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M180 49V62H267V77M267 159V182M267 232V254M267 318V338" fill="none" stroke="#1C3B2B" stroke-width="2"/>
+  <text x="86" y="96" class="muted">浅いルート</text><text x="267" y="96">真因ルート</text>
+  <path d="M6 109H166V159H6ZM6 183H166V232H6Z" fill="#F2E8CF" stroke="#4A6252" stroke-dasharray="5 3"/>
+  <text x="86" y="129" class="muted">なぜ1</text><text x="86" y="150" class="small">作業者が確認を忘れた</text>
+  <text x="86" y="203" class="muted">対策</text><text x="86" y="224">注意喚起・教育</text>
+  <path d="M78 342L86 351 94 342" fill="none" stroke="#4A6252" stroke-width="2"/>
+  <text x="86" y="376" class="muted">再発しやすい</text>
+  <path d="M180 109H354V159H180ZM180 183H354V232H180ZM180 254H354V318H180Z" fill="#F2E8CF" stroke="#1C3B2B"/>
+  <text x="267" y="129">なぜ1</text><text x="267" y="150" class="small">目視確認のみで抜けた</text>
+  <text x="267" y="203">なぜ2</text><text x="267" y="224" class="small">治具に欠品検知がない</text>
+  <text x="267" y="273">なぜ3</text><text x="267" y="292" class="small">作業標準と設計に</text><text x="267" y="311" class="small">ポカヨケ基準がない</text>
+  <path d="M261 175H273L267 183ZM261 246H273L267 254ZM261 330H273L267 338Z" fill="#1C3B2B"/>
+  <path d="M174 339H359V391H174Z" fill="#E2C15A"/>
+  <text x="267" y="359">対策</text><text x="267" y="381" class="small">治具の仕組み化・標準改訂</text>
+</svg>

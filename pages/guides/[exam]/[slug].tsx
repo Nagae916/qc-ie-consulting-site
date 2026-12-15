@@ -162,7 +162,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     .map(({ exam, slug }) => ({ params: { exam, slug } }));
   for(const href of standalonePaths){
     const [, ,exam,slug]=href.split("/");
-    if(!slug || exam!=="engineer" || allGuides.some(g=>stablePath(g).url===href)) throw new Error("Conflicting standalone keyword (including drafts): "+href);
+    if(!slug || (exam!=="engineer" && exam!=="qc") || allGuides.some(g=>stablePath(g).url===href)) throw new Error("Conflicting standalone keyword (including drafts): "+href);
     paths.push({params:{exam,slug}});
   }
   return { paths, fallback: false };
