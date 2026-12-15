@@ -2,7 +2,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UnitSteps, type Tree, type Unit } from "./LearningRoute";
+import { UnitSteps, type Unit } from "./LearningRoute";
 import { KeywordConnections } from "./KeywordConnections";
 import { LessonMascot } from "./LessonMascot";
 import { RelatedWords } from "./RelatedWords";
@@ -18,7 +18,7 @@ import { AvailabilityExperiment } from "./KeywordActivities";
 import type { B03Workbench } from "./B03Experiment";
 import type { B04Workbench } from "./B04Experiment";
 import styles from "./KeywordLesson.module.css";
-import { QuestQuestion, type QuestDomains } from "./LessonQuest";
+import { DefinitionFormula, PointSummary, QuestQuestion } from "./LessonQuest";
 import quest from "./EoqLesson.module.css";
 const EoqLesson = dynamic(() => import("./EoqLesson"));
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
@@ -43,13 +43,11 @@ const isB04Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind i
 
 type LessonLink = { href: string; label: string };
 type Props = {
-  questDomains?: QuestDomains;
   journey?: JourneyMini;
   lesson: KeywordPlatform;
   term: TermDetail;
   links: { prerequisites: LessonLink[]; extensions: LessonLink[] };
   unit?: Unit;
-  tree?: Tree;
   sketchSizes:Record<string,[number,number]>;
   children?: ReactNode;
 };
@@ -70,7 +68,6 @@ function Diagram({ diagram, availability }: { diagram: KeywordPlatform["diagram"
   if (diagram.kind === "illustration") return <figure>
     {!diagram.formula && <figcaption>{diagram.lead}</figcaption>}
     <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={360} height={216} unoptimized />
-    {diagram.formula && <figcaption className={styles.formula}><strong>{diagram.lead}</strong>{diagram.formula}</figcaption>}
   </figure>;
   const timeline = diagram.kind === "timeline";
   return (
@@ -110,11 +107,9 @@ function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[numb
 }
 
 function ExchangePoints({items}:{items:string[]}) {
-  return <div className={styles.checklist}>
-    <h4>ここがポイント！</h4>
-    <LessonMascot name="ai" expression="pointing" size={96} />
+  return <PointSummary>
     <ul>{items.map(item=><li key={item}><ReviewCheckIcon /><span><LessonText text={item}/></span></li>)}</ul>
-  </div>;
+  </PointSummary>;
 }
 
 function Speech({ text }: { text: string }) {
@@ -144,10 +139,9 @@ function Perspective({text}:{text:string}) {
 
 const simulationHeading = "数値シミュレーション例";
 
-export default function KeywordLesson({ lesson, term, unit, tree, journey, sketchSizes, children, questDomains }: Props) {
+export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes, children }: Props) {
   if (lesson.inventory?.kind === "eoq") {
-    if (!questDomains) throw new Error("Missing EOQ quest domains");
-    return <EoqLesson lesson={lesson} term={term} journey={journey} questDomains={questDomains}>{children}</EoqLesson>;
+    return <EoqLesson lesson={lesson} term={term} journey={journey}>{children}</EoqLesson>;
   }
   const domain = term.domainId;
   const station = domain && stations[domain];
@@ -196,13 +190,14 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
       </header>
       <div role="note" aria-label="要点と図解" id="図で理解する">
         <p className={quest.lead}><LessonText text={lesson.plainSummary}/></p>
-        <div className={styles.definition}>
-          <p><LessonText text={lesson.formalDefinition}/></p>
-          {lesson.definitionSource && <small>{lesson.definitionSource}</small>}
-        </div>
-        {!samePlot ? <Diagram diagram={lesson.diagram} availability={availability} /> : availability && <div id="availability-concept-title" className={styles.memoExplanation}>
-          <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <p>{lesson.diagram.formula}</p>}
-        </div>}
+        <DefinitionFormula lesson={lesson}>
+          {lesson.diagram.kind === "illustration" && lesson.diagram.formula &&
+            <p className={styles.formula}><strong>{lesson.diagram.lead}</strong>{lesson.diagram.formula}</p>}
+          {availability && <div id="availability-concept-title" className={styles.memoExplanation}>
+            <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <strong>{lesson.diagram.formula}</strong>}
+          </div>}
+        </DefinitionFormula>
+        {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair ? {id:"計算と結果の読み方"} : {})}>
         {lesson.workbench === "mttr" ? <MttrExperiment /> : isB04Workbench(lesson.workbench)
@@ -250,7 +245,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} />)}
         </div>
       </Chapter>
-      <KeywordConnections term={term} tree={tree} lesson={lesson} questDomains={questDomains} journey={journey} />
+      <KeywordConnections term={term} lesson={lesson} journey={journey} />
       {children}
     </main>
   );

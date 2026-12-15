@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { keywordsSummary, indexRows } from "@/data/keywords-summary";
 import { displayTerm, type RelationKind, type TermDetail, type TermQuiz } from "@/data/term-hierarchy";
-import type { KeywordPlatform, TreeRef } from "@/data/keyword-platform";
+import type { KeywordPlatform } from "@/data/keyword-platform";
 
 import domainChapters from "@/data/domain-chapters.json";
 import { resolveFutureTerm } from "./keyword-reference";
@@ -66,12 +66,18 @@ export async function pageLessons(pathname:string) {
       if (!box || box.length!==4 || !(box[2]!>0 && box[3]!>0)) throw Error("Invalid viewBox: "+figure.asset);
       sketchSizes[figure.asset]=[box[2]!,box[3]!];
     }
-    const treeNodes=(refs:TreeRef[])=>refs.map(ref=>{
-      if(typeof ref==="string") return linksFor([ref])[0]!;
-      return resolveFutureTerm(ref,byId);
-    });
     const chapters=(domainChapters as Record<string,{id:string;label:string}[]>)[row.domainId!];
     const journey=miniFor(row.href);
+    // The same maintenance flow is read from three different starting points.
+    const equipment = ["term-010", "term-012", "term-013"].includes(row.termId);
+    if (p && equipment) {
+      p.atlas = [
+        { label: "前提・基礎", nodes: linksFor(row.termId === "term-012" ? ["term-014", "term-009"] : ["term-014"]) },
+        { label: "あわせて覚える", nodes: linksFor(["term-010", "term-011", "term-012"]) },
+        { label: "応用・統合", nodes: linksFor(["term-013"]) },
+        { label: "発展", nodes: linksFor(["term-047"]) },
+      ];
+    }
     const lessonPage=p ? {sketchSizes,lesson:p.atlas ? {...p,atlas:p.atlas.map(group=>({...group,nodes:group.nodes.map(node=>{
         if (node.href) return node;
         const label = node.label.replace(/（(?:準備中|将来接続予定)）$/u, "");
@@ -81,21 +87,11 @@ export async function pageLessons(pathname:string) {
       })}))} : p,
       ...(journey ? {journey} : {}),
       ...(p.chapterId && chapters ? {unit:{steps:chapters,current:p.chapterId}} : {}),
-      ...(p.skillTree ? {tree:{current:row.href,routes:p.skillTree.routes.map(r=>({
-        sources:treeNodes(r.sources),relation:r.relation,targets:treeNodes(r.targets),
-      })),...(p.skillTree.note ? {note:p.skillTree.note} : {})}} : {}),
+      ...(!source?.atlas ? {inlineSupplement:true} : {}),
       links:{
       prerequisites:linksFor(p.related.prerequisites),
       extensions:linksFor(p.related.extensions),
     }} : null;
-    if (lessonPage?.lesson.atlas) {
-      const questDomains = Object.fromEntries(lessonPage.lesson.atlas.flatMap(group => group.nodes.filter(node => node.href).map(node => {
-        const entry = keywordsSummary.find(t => t.href === node.href);
-        if (!entry) throw new Error("Unknown keyword quest: " + node.label);
-        return [entry.href, {domainId:entry.domainId, secondaryDomains:entry.secondaryDomains ?? []}];
-      })));
-      return {term,body:lesson.body,lessonPage:{...lessonPage,questDomains},journey};
-    }
     return {term,body:lesson.body,lessonPage,journey};
   }));
 }

@@ -44,39 +44,6 @@ export default {
     }
   ],
   "platform": {
-    "skillTree": {
-      "routes": [
-        {
-          "sources": [
-            "term-009"
-          ],
-          "relation": "非修理・交換",
-          "targets": [
-            "term-012"
-          ]
-        },
-        {
-          "sources": [
-            "term-009"
-          ],
-          "relation": "修理あり",
-          "targets": [
-            "term-011",
-            "term-010"
-          ]
-        },
-        {
-          "sources": [
-            "term-011",
-            "term-010"
-          ],
-          "relation": "組み合わせ",
-          "targets": [
-            "term-013"
-          ]
-        }
-      ]
-    },
     "term": "平均故障時間（MTTF）",
     "english": "Mean Time to Failure",
     "formalDefinition": "修理を行わず交換する非修理系（電球・電子部品など）において、使用開始から最初の故障が発生するまでの平均時間を表す信頼性指標。",

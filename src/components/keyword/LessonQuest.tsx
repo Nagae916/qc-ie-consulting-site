@@ -1,14 +1,38 @@
 import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
-import type { DomainId } from "@/data/keywords-summary";
 import type { KeywordPlatform } from "@/data/keyword-platform";
 import { journeyPosition, questPath, type JourneyMini } from "@/data/keyword-journey";
-import { DomainBadges } from "./DomainBadges";
 import { LessonMascot } from "./LessonMascot";
 import { LessonText } from "./LessonText";
+import styles from "./KeywordLesson.module.css";
 import s from "./EoqLesson.module.css";
 
-export type QuestDomains = Record<string, { domainId: DomainId; secondaryDomains: DomainId[] }>;
+export function PointSummary({ children, heading: Heading = "h4" }: {
+  children: ReactNode; heading?: "h3" | "h4";
+}) {
+  return <div className={styles.checklist}>
+    <Heading>ここがポイント！</Heading>
+    <LessonMascot name="ai" expression="pointing" size={96} />
+    {children}
+  </div>;
+}
+
+export function DefinitionFormula({ lesson, children }: { lesson: KeywordPlatform; children?: ReactNode }) {
+  return <details id="definition-formula" className={s.formula}>
+    <summary>定義・公式を確認する</summary>
+    <div>
+      <p><LessonText text={lesson.formalDefinition} /></p>
+      {children}
+      {lesson.definitionSource && <small>{lesson.inventory?.kind === "eoq" && "出典："}{lesson.definitionSource}</small>}
+    </div>
+  </details>;
+}
+
+export function DefinitionLink({ children }: { children: ReactNode }) {
+  return <a href="#definition-formula" onClick={() => {
+    document.getElementById("definition-formula")?.setAttribute("open", "");
+  }}>{children}</a>;
+}
 
 export function QuestQuestion({ quiz, number, hint }: {
   quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode;
@@ -36,45 +60,44 @@ export function QuestQuestion({ quiz, number, hint }: {
           <LessonMascot name="ai" expression="happy" size={52} />
         </div> : <div>
           <LessonMascot name="kyu" expression="worry" size={52} />
-          {quiz.choiceFeedback?.[selected]
-            ? <p>{quiz.choiceFeedback[selected]}</p>
-            : hint ?? <p>正解は「{quiz.choices[quiz.answerIndex]}」です。<br /><LessonText text={quiz.explanation} /></p>}
+          {hint ?? <div>
+            {quiz.choiceFeedback?.[selected]
+              ? <p>{quiz.choiceFeedback[selected]}</p>
+              : <p>正解は「{quiz.choices[quiz.answerIndex]}」です。<br /><LessonText text={quiz.explanation} /></p>}
+            <DefinitionLink>定義・公式を確認する</DefinitionLink>
+          </div>}
         </div>}
       </div>}
     </div>
   </fieldset>;
 }
 
-export function QuestTree({ lesson, questDomains, currentHref }: {
-  lesson: KeywordPlatform; questDomains: QuestDomains; currentHref: string;
-}) {
+export function QuestTree({ lesson, currentHref }: { lesson: KeywordPlatform; currentHref: string }) {
   const groups = lesson.atlas ?? [];
-  // An explicit learning flow can put the current term alongside its peers.
-  const flow = groups.some(group => group.nodes.some(node => node.href === currentHref));
-  const levels = flow ? groups : [
-    ...groups.filter(group => group.label === "前提"),
-    { label: "現在地", nodes: null },
-    ...groups.filter(group => group.label !== "前提"),
+  const explicit = groups.some(group => group.nodes.some(node => node.href === currentHref));
+  const levels = explicit ? groups : [
+    ...groups.filter(g => g.label === "前提").map(g => ({ ...g, label: "前提・基礎" })),
+    ...groups.filter(g => g.label === "対比・関連").map(g => ({ ...g, label: "あわせて覚える" })),
+    { label: "応用・統合", nodes: [{ href: currentHref, label: lesson.term }] },
+    ...groups.filter(g => g.label !== "前提" && g.label !== "対比・関連"),
   ];
   return <nav aria-label="用語のつながり">
-    <ol className={s.tree} data-columns={levels.length} data-flow={flow || undefined}>
+    <ol className={s.tree} data-columns={levels.length}>
       {levels.map(({ label, nodes }) => (
         <li key={label}>
-          <h3>{label === "対比・関連" ? "関連・対比" : label}</h3>
-          {nodes ? <ul>
+          <h3>{label}</h3>
+          <ul>
             {nodes.map(node => node.href === currentHref ? (
               <li key={node.href} aria-current="page">
                 <strong className={s.current}><small>現在地</small>{node.label}</strong>
               </li>
             ) : (
               <li key={node.href ?? node.label}>
-                {node.href ? <>
-                  <Link href={node.href} prefetch={false}>{node.label}</Link>
-                  <DomainBadges {...questDomains[node.href]!} />
-                </> : <span className={s.pending}>{node.label}</span>}
+                {node.href ? <Link href={node.href} prefetch={false}>{node.label}</Link>
+                  : <span className={s.pending}>{node.label}</span>}
               </li>
             ))}
-          </ul> : <strong aria-current="page" className={s.current}>{lesson.term}</strong>}
+          </ul>
         </li>
       ))}
     </ol>

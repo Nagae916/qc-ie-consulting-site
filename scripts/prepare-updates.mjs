@@ -45,7 +45,10 @@ const notes = read("data/field-notes.json").map(note => {
   assert.ok(Array.isArray(tags) && tags.every(tag => typeof tag === "string"));
   // The three original notes are intentionally shorter than the editorial minimum.
   const minimum = ["capability", "buffer", "design-review"].includes(id) ? 1 : 100;
-  assert.ok([...body.trim()].length >= minimum && [...body].length <= 250, "Invalid note length: " + id);
+  assert.ok([...body.trim()].length >= minimum, "Invalid note length: " + id);
+  for (const paragraph of body.split(/\r?\n\r?\n/)) {
+    assert.ok(paragraph.trim() && [...paragraph].length <= 250, "Invalid paragraph length: " + id);
+  }
   return { id, title, body, publishDate, terms: links(note) };
 }).filter(note => note.publishDate <= today).sort(latest);
 

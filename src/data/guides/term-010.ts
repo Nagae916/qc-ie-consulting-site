@@ -65,28 +65,6 @@ export default {
       "formula": "合計12時間の修理が3回なら MTTR ＝ 4時間"
     },
     "workbench": "mttr",
-    "atlas": [
-      {
-        "label": "基礎・前提",
-        "nodes": [{ "termId": "term-014", "label": "保守点検" }]
-      },
-      {
-        "label": "対になる指標",
-        "nodes": [
-          { "termId": "term-010", "label": "平均修復時間（MTTR）" },
-          { "termId": "term-011", "label": "平均故障間隔（MTBF）" },
-          { "termId": "term-012", "label": "平均故障時間（MTTF）" }
-        ]
-      },
-      {
-        "label": "統合指標",
-        "nodes": [{ "termId": "term-013", "label": "アベイラビリティ" }]
-      },
-      {
-        "label": "総合・発展",
-        "nodes": [{ "termId": "term-047", "label": "OEE" }]
-      }
-    ],
     "dialogue": [
       {
         "perspective": "視点1：「修理作業」だけを短くしても、MTTRが縮まらないのはなぜ？",

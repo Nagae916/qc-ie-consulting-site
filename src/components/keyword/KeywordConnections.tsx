@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JourneyNav, QuestTree, type QuestDomains } from "./LessonQuest";
+import { JourneyNav, QuestTree } from "./LessonQuest";
 import type { JourneyMini } from "@/data/keyword-journey";
 import stations from "../../../public/images/fields/stations.json";
 import quest from "./EoqLesson.module.css";
@@ -27,19 +27,15 @@ function connections(term: TermDetail): Tree {
   return { current: current.href, routes };
 }
 
-export function KeywordConnections({ term, tree, lesson, questDomains, journey }: {
+export function KeywordConnections({ term, lesson, journey }: {
   term: TermDetail;
-  tree?: Tree | undefined;
   lesson?: KeywordPlatform;
-  questDomains?: QuestDomains | undefined;
   journey?: JourneyMini | undefined;
 }) {
   const { domainId } = term;
   if (lesson) return <section id="関連用語" aria-labelledby="glossary-related">
     <h2 id="glossary-related" className={quest.band}><span id={lesson.workbench === "mttr" ? "関連用語を学ぶ" : undefined} aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
-    {tree ? <SkillTree tree={tree} /> : lesson.atlas && questDomains
-      ? <QuestTree lesson={lesson} questDomains={questDomains} currentHref={term.href} />
-      : <SkillTree tree={connections(term)} />}
+    <QuestTree lesson={lesson} currentHref={term.href} />
     {journey && <JourneyNav journey={journey} />}
     <nav id={term.termId === "term-013" ? "次に見るページ" : undefined} className={quest.returns} aria-label="用語の探索に戻る">
       {domainId && <Link href={`/journeys/${domainId}#keywords`}>← {stations[domainId].name}のキーワード一覧へ</Link>}

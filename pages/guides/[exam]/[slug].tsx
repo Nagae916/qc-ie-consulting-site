@@ -326,7 +326,7 @@ export default function GuidePage({
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
       <KeywordLesson key={pageTerm.termId} {...lessonPage} term={pageTerm}>
         {(mdxCode || html) && <aside aria-label="補足資料と出典" className="prose max-w-none">
-          {mdxCode && lessonPage.lesson.atlas ? <details><summary>補足資料と出典</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
+          {mdxCode && !lessonPage.inlineSupplement ? <details><summary>補足資料と出典</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
         </aside>}
         {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr") && <GlossaryStudy term={pageTerm} recordOnly />}
         <KnowledgeRelations items={relatedKnowledge} />

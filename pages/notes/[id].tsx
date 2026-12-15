@@ -18,13 +18,14 @@ export const getStaticProps: GetStaticProps<{ note: Note }> = ({ params }) => {
 };
 
 export default function DiaryEntry({ note }: { note: Note }) {
+  const paragraphs = note.body.split(/\r?\n\r?\n/);
   return <main id="main-content" className={styles.entry}>
-    <SiteMeta title={note.title} description={note.body} path={"/notes/" + note.id} type="article" />
+    <SiteMeta title={note.title} description={paragraphs[0] ?? note.title} path={"/notes/" + note.id} type="article" />
     <Link href={"/notes#note-" + note.id}>← トリノメ日記</Link>
     <article>
       <time dateTime={note.publishDate}>{note.publishDate}</time>
       <h1>{note.title}</h1>
-      <p>{note.body}</p>
+      {paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
       <Terms terms={note.terms} />
     </article>
   </main>;
