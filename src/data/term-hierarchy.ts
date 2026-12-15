@@ -37,7 +37,10 @@ export type TermRow = {
   category:TermCategory; themeTags:ThemeTag[]; processTags:ProcessTag[]; tier:Tier; level:Level;
   field?:Field; theme?:string; secondary?:Field[];
 };
-export type TermQuiz = {question:string; choices:[string,string,string]; answerIndex:0|1|2; explanation:string};
+export type TermQuiz = {
+  question:string; choices:[string,string,string]; answerIndex:0|1|2; explanation:string;
+  choiceFeedback?: [string | null, string | null, string | null];
+};
 export type RelationKind = keyof typeof relationLabels;
 export type ResolvedRelation = {role:RelationKind; label:string; href:string; reason:string};
 export type TermDetail = TermRow & {quiz?:TermQuiz; related:ResolvedRelation[]; externalLinks?:{note?:string;sns?:string};

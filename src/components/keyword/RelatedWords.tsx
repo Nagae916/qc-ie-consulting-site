@@ -77,6 +77,33 @@ function AvailabilityTerms() {
 }
 
 export function RelatedWords({lesson,current}:{lesson:KeywordPlatform;current:string}) {
+  if (lesson.workbench === "mttr") return <section className={styles.words} aria-labelledby="comparison-title">
+    <h3 id="comparison-title">指標の成り立ちと混同しやすい用語</h3>
+    <div className={styles.comparison}>
+      <div>
+        <h4>MTTRとセットで捉える指標</h4>
+        <dl className={styles.terms}>
+          <div>
+            <dt><Link href="/guides/qc/mtbf">MTBF（平均故障間隔）</Link></dt>
+            <dd>次の故障まで動き続ける平均時間。MTTRと組み合わせてアベイラビリティが決まる</dd>
+          </div>
+          <div>
+            <dt><Link href="/guides/qc/availability">アベイラビリティ</Link></dt>
+            <dd><strong>MTBF ÷ (MTBF + MTTR)</strong> で求まる稼働率。MTTRを縮めるほど100%に近づく</dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <h4>混同しやすい似た用語</h4>
+        <dl className={styles.terms}>
+          <div>
+            <dt><Link href="/guides/qc/mttf">MTTF（平均故障時間）</Link></dt>
+            <dd>修理しない前提の部品・製品が故障するまでの平均時間（修理を前提とするMTTR・MTBFとは対象が異なる）</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>;
   if (lesson.simulator?.formulaId === "availability") return <AvailabilityTerms />;
 
   // The three measures taught together on mean-median-mode have no individual URLs.

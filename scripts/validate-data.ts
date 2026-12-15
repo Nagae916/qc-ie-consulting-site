@@ -49,11 +49,18 @@ function texts(values: string[], min: number, max: number, at: string, unique=tr
   if(unique) assert.equal(new Set(values.map(v=>v.trim())).size,values.length,at+": duplicate entry");
 }
 function platformQuiz(q: TermQuiz, at: string) {
-  shape(q,"question choices answerIndex explanation",at);
+  shape(q,"question choices answerIndex explanation choiceFeedback",at);
   textValue(q.question,at+".question");
   textValue(q.explanation,at+".explanation");
   texts(q.choices,3,3,at+".choices");
   assert.ok(Number.isInteger(q.answerIndex) && q.answerIndex>=0 && q.answerIndex<3,at+".answerIndex");
+  if (q.choiceFeedback !== undefined) {
+    list(q.choiceFeedback,3,3,at+".choiceFeedback");
+    q.choiceFeedback.forEach((value,index) => {
+      if (index === q.answerIndex) assert.equal(value,null,at+": use explanation for the correct answer");
+      else textValue(value,at+".choiceFeedback["+index+"]");
+    });
+  }
 }
 function simulator(s: NonNullable<KeywordPlatform["simulator"]>, at: string) {
   shape(s,"formulaId parameters presets guide note",at);
@@ -92,8 +99,14 @@ function validateFutureId(id:unknown, at:string) {
 }
 function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyMap<string,Source>) {
   const at=id+".platform";
-  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas",at);
-  if(p.workbench!==undefined){
+  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice",at);
+  if (p.practice !== undefined) {
+    texts(p.practice,4,4,at+".practice");
+    for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
+  }
+  if(p.workbench==="mttr"){
+    assert.ok(id==="term-010" && !p.inventory && !p.simulator && p.practice,at+".workbench");
+  }else if(p.workbench!==undefined){
     assert.ok(["safety-stock","xyz-analysis","mean-median-mode","kanban","variance-std-dev","coefficient-of-variation","boxplot-five-number","safety-risk-assessment","frequency-severity-rate","histogram","pareto-chart"].includes(p.workbench) && p.workbench===id && !p.simulator && !p.inventory && p.comparison,at+".workbench");
     texts(p.tableHeadings!,4,4,at+".tableHeadings");
   }
@@ -179,7 +192,9 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   }
   const d=p.diagram, diagramAt=at+".diagram";
   if(d.kind==="illustration"){
-    shape(d,"kind lead asset",diagramAt);
+    shape(d,"kind lead asset alt formula",diagramAt);
+    if (d.alt !== undefined) textValue(d.alt,diagramAt+".alt");
+    if (d.formula !== undefined) textValue(d.formula,diagramAt+".formula");
     textValue(d.lead,diagramAt+".lead");
     assert.ok(/^[a-z0-9-]+$/.test(d.asset) && fs.existsSync(path.join("public/images/keyword",d.asset+".svg")),diagramAt+".asset");
   }else{
@@ -221,7 +236,8 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     if (pair.points !== undefined) texts(pair.points,1,8,at+".dialogue.points");
     for(const figure of [pair.questionFigure,pair.answerFigure]) {
       if(figure===undefined) continue;
-      shape(figure,"asset alt",at+".dialogue.figure");
+      shape(figure,"asset alt caption",at+".dialogue.figure");
+      if (figure.caption !== undefined) textValue(figure.caption,at+".dialogue.figure.caption");
       textValue(figure.alt,at+".dialogue.figure.alt");
       assert.ok(typeof figure.asset==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(figure.asset) && fs.existsSync(path.join("public/images/keyword",figure.asset+".svg")),at+".dialogue.figure.asset: unknown illustration");
     }

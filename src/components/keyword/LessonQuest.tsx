@@ -36,7 +36,9 @@ export function QuestQuestion({ quiz, number, hint }: {
           <LessonMascot name="ai" expression="happy" size={52} />
         </div> : <div>
           <LessonMascot name="kyu" expression="worry" size={52} />
-          {hint ?? <p>正解は「{quiz.choices[quiz.answerIndex]}」です。<br /><LessonText text={quiz.explanation} /></p>}
+          {quiz.choiceFeedback?.[selected]
+            ? <p>{quiz.choiceFeedback[selected]}</p>
+            : hint ?? <p>正解は「{quiz.choices[quiz.answerIndex]}」です。<br /><LessonText text={quiz.explanation} /></p>}
         </div>}
       </div>}
     </div>

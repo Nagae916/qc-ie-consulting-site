@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
+  <path fill="#6C5640" d="M4 61H76V94H4Z M78 61H156V94H78Z M158 61H243V94H158Z"/>
+  <path fill="#1C3B2B" d="M245 61H300V94H245Z"/>
+  <path fill="#4A6252" d="M302 61H356V94H302Z"/>
+  <path d="M40 61V44h10M117 94v23M200 61V44M272 94v23M329 61V44h-17" fill="none" stroke="#6C5640" stroke-width="2"/>
+  <text x="53" y="34">検知・連絡</text><text x="117" y="139">原因特定</text>
+  <text x="194" y="34">予備品待ち</text><text x="272" y="139">修理作業</text>
+  <text x="311" y="18">試運転・<tspan x="311" dy="20">確認</tspan></text>
+</svg>

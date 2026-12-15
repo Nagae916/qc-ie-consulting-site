@@ -6,7 +6,7 @@ export type FutureTerm = {termId:string; label:string};
 export type TreeRef = string | FutureTerm;
 
 type Segment = { label: string; value?: number; kind?: "run" | "repair" };
-export type DialogueFigure = { asset: string; alt: string };
+export type DialogueFigure = { asset: string; alt: string; caption?: string };
 type Exchange = { perspective?: string; cueQuestion: string; questionConclusion?: string; aiAnswer: string; answerLink?: { label: string; href: string }; questionFigure?: DialogueFigure; answerFigure?: DialogueFigure; points?: string[] };
 
 export type KeywordPlatform = {
@@ -23,6 +23,7 @@ export type KeywordPlatform = {
   definitionSource?: string;
   plainSummary: string;
   workbench?:
+    | "mttr"
     | "safety-stock"
     | "xyz-analysis"
     | "mean-median-mode"
@@ -43,13 +44,14 @@ export type KeywordPlatform = {
     lead: string;
     formula?: string;
   } & (
-    | { kind: "illustration"; asset: string }
+    | { kind: "illustration"; asset: string; alt?: string }
     | { kind: "flow" | "timeline"; segments: Segment[]; unit?: string }
     | { kind: "mean-bars"; segments: (Segment & { value: number })[]; unit: string; meanLabel?: string; axisLabel: string }
   );
   dialogueLead?: string;
   dialogue: [Exchange] | [Exchange, Exchange];
   quizzes: [TermQuiz, TermQuiz];
+  practice?: string[];
   related: { prerequisites: string[]; extensions: string[] };
   simulator?: {
     formulaId: "availability";

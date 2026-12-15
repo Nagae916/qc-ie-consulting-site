@@ -85,10 +85,26 @@ async function main() {
         const comparison = rendered.match(/<section [^>]*aria-labelledby="comparison-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(comparison, id+': missing comparison');
         assert.ok(!comparison.includes('aria-current=') && !comparison.includes('href="'+href+'"'), id+': self comparison');
-        const title = lesson.simulator?.formulaId === 'availability'
+        const repair = lesson.workbench === 'mttr';
+        const title = repair || lesson.simulator?.formulaId === 'availability'
           ? '指標の成り立ちと混同しやすい用語' : '比べやすい・混同しやすい用語';
         assert.ok(comparison.includes(title+'</h3>'), id+': comparison heading');
-        for (const row of lesson.comparison) {
+        if (repair) {
+          assert.equal(props.get(pathname).mdxCode, null);
+          assert.equal((rendered.match(/QUEST CLEAR チャレンジ/g) || []).length, 1);
+          assert.ok(!rendered.includes('guide-quiz') && !rendered.includes('type="number"'));
+          assert.equal(journey.id, 'd2-5');
+          assert.equal(term.termId, 'term-010');
+          for (const label of ['97.83%', '20.0 h', '80時間削減', '学習記録', '実務での使いどころ'])
+            assert.ok(rendered.includes(label), id+': missing '+label);
+          for (const slug of ['mtbf','mttf','availability'])
+            assert.ok(comparison.includes('href="/guides/qc/'+slug+'"'), id+': missing '+slug);
+          for (const pair of lesson.dialogue) {
+            for (const figure of [pair.questionFigure,pair.answerFigure])
+              assert.ok(figure.caption && rendered.includes(figure.caption),id+': missing figure caption');
+          }
+          assert.ok(lesson.quizzes.every(q=>q.choiceFeedback?.length===3),id+': choice explanations');
+        } else for (const row of lesson.comparison) {
           if (row[4] && row[4] !== href) assert.ok(comparison.includes('href="'+row[4]+'"'), id+': missing comparison '+row[4]);
         }
       }

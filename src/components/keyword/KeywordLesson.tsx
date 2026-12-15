@@ -22,6 +22,7 @@ import styles from "./KeywordLesson.module.css";
 import { QuestQuestion, type QuestDomains } from "./LessonQuest";
 import quest from "./EoqLesson.module.css";
 const EoqLesson = dynamic(() => import("./EoqLesson"));
+const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
 const B04Experiment = dynamic(() => import("./B04Experiment"));
@@ -67,7 +68,11 @@ function Chapter({ title, lead, id, headingId, children }: {
 }
 
 function Diagram({ diagram, availability }: { diagram: KeywordPlatform["diagram"]; availability: boolean }) {
-  if(diagram.kind==="illustration") return <figure><figcaption>{diagram.lead}</figcaption><Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.lead} width={360} height={216} unoptimized /></figure>;
+  if (diagram.kind === "illustration") return <figure>
+    {!diagram.formula && <figcaption>{diagram.lead}</figcaption>}
+    <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={360} height={216} unoptimized />
+    {diagram.formula && <figcaption className={styles.formula}><strong>{diagram.lead}</strong>{diagram.formula}</figcaption>}
+  </figure>;
   const timeline = diagram.kind === "timeline";
   return (
     <figure>
@@ -100,7 +105,9 @@ function ReviewCheckIcon() {
 
 function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[number,number]; conclusion?:string|undefined}) {
   return <dd className={styles.sketch}><Image src={`/images/keyword/${figure.asset}.svg`}
-    alt={figure.alt} width={size[0]} height={size[1]} unoptimized />{conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
+    alt={figure.alt} width={size[0]} height={size[1]} unoptimized />
+    {figure.caption && <p className={styles.caption}>{figure.caption}</p>}
+    {conclusion && <p className={styles.conclusion}><strong>{conclusion}</strong></p>}</dd>;
 }
 
 function ExchangePoints({items}:{items:string[]}) {
@@ -146,6 +153,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
   const domain = term.domainId;
   const station = domain && stations[domain];
   const availability = term.termId === "term-013";
+  const repair = lesson.workbench === "mttr";
   const { simulator } = lesson;
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
   const samePlot = simulator?.formulaId === "availability"
@@ -156,7 +164,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
     || lesson.workbench === "histogram"
     || lesson.workbench === "pareto-chart";
   return (
-    <main className={`${quest.page} ${styles.lesson}`} id="main-content">
+    <main className={`${quest.page} ${styles.lesson}`} id="main-content" data-repair={repair || undefined}>
       {/* Recolor warm warning ink only in legacy illustrations. Preserve source SVGs and transparency. */}
       <svg aria-hidden="true" width="0" height="0" className={styles.palette}>
         <defs>
@@ -198,8 +206,8 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           <p>{lesson.diagram.lead}</p>{lesson.diagram.formula && <p>{lesson.diagram.formula}</p>}
         </div>}
       </div>
-      {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator">
-        {isB04Workbench(lesson.workbench)
+      {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair ? {id:"計算と結果の読み方"} : {})}>
+        {lesson.workbench === "mttr" ? <MttrExperiment /> : isB04Workbench(lesson.workbench)
           ? <B04Experiment key={lesson.workbench} kind={lesson.workbench} />
           : isB03Workbench(lesson.workbench)
             ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
@@ -214,10 +222,10 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
         <AvailabilityExperiment simulator={simulator} />
         <RelatedWords lesson={lesson} current={term.href} />
       </Chapter>}
-      <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
+      <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
         <div id="使用シーン">
           {lesson.dialogue.map((pair, i) => {
-            return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (simulator ? "chapter-03" : "chapter-02") : undefined}>
+            return <div className={styles.exchange} key={pair.cueQuestion} id={i === 0 ? (repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02") : undefined}>
               {pair.perspective && <Perspective text={pair.perspective} />}
               <dl className={`${quest.cast} ${styles.dialogue}`}>
                 <div><dt><LessonMascot size={88} name="kyu" expression="worry" />キュー</dt>
@@ -230,6 +238,15 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
           })}
         </div>
       </Chapter>
+      {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice">
+        <ol className={quest.points}>
+          {lesson.practice.map((item, i) => {
+            const [title, body = ""] = item.split("：");
+            const [before, focus, after] = body.split("==");
+            return <li key={title}><h3><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
+          })}
+        </ol>
+      </Chapter>}
       <Chapter title="QUEST CLEAR チャレンジ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
         <div className={quest.quiz}>
           {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} />)}

@@ -36,7 +36,7 @@ export function KeywordConnections({ term, tree, lesson, questDomains, journey }
 }) {
   const { domainId } = term;
   if (lesson) return <section id="関連用語" aria-labelledby="glossary-related">
-    <h2 id="glossary-related" className={quest.band}><span aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
+    <h2 id="glossary-related" className={quest.band}><span id={lesson.workbench === "mttr" ? "関連用語を学ぶ" : undefined} aria-hidden="true">◆</span> 関連キーワード（スキルツリー）</h2>
     {tree ? <SkillTree tree={tree} /> : lesson.atlas && questDomains
       ? <QuestTree lesson={lesson} questDomains={questDomains} />
       : <SkillTree tree={connections(term)} />}
