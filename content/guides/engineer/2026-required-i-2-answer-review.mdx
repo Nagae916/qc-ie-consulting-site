@@ -33,14 +33,14 @@ layout: "editorial-learning"
 >
 
 <LearningChapter id="review-question" number="01" title="問題をつかむ" focus="代用特性そのものの説明ではなく、評価・管理へ使うことで起こる課題と対策を問う問題です。">
-  <p className="text-lg font-bold leading-8 text-slate-950">直接測りにくい業務品質を代用特性で管理するとき、測定の妥当性、業務プロセス、組織行動の三つの観点から課題を抽出する問題です。</p>
-  <p className="mt-4 text-base leading-8 text-slate-700">最重要課題を一つ選んだ後は、複数の解決策、その実施による波及効果と新たなリスク、技術者倫理・社会的責任までを一貫して説明します。指標を改善することと、本来の成果物品質を改善することを混同しない視点が中心です。</p>
+  <p className="text-lg font-bold leading-8">直接測りにくい業務品質を代用特性で管理するとき、測定の妥当性、業務プロセス、組織行動の三つの観点から課題を抽出する問題です。</p>
+  <p className="mt-4 text-base leading-8">最重要課題を一つ選んだ後は、複数の解決策、その実施による波及効果と新たなリスク、技術者倫理・社会的責任までを一貫して説明します。指標を改善することと、本来の成果物品質を改善することを混同しない視点が中心です。</p>
   <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
-    <a className="text-teal-800 underline decoration-teal-300 underline-offset-4" href="/guides/engineer/answer-structure-guide#5-必須科目ⅰで使う骨子">必須Ⅰ答案型を確認する</a>
-    <a className="text-slate-600 underline decoration-slate-300 underline-offset-4" href="https://www.engineer.or.jp/c_topics/011/attached/attach_11985_1.pdf">令和8年度の公式問題を確認する</a>
+    <a className="text-[color:var(--tm-ink)] underline decoration-[#6c5640] underline-offset-4" href="/guides/engineer/answer-structure-guide#5-必須科目ⅰで使う骨子">必須Ⅰ答案型を確認する</a>
+    <a className="text-[color:var(--tm-sepia)] underline decoration-[#6c5640] underline-offset-4" href="https://www.engineer.or.jp/c_topics/011/attached/attach_11985_1.pdf">令和8年度の公式問題を確認する</a>
   </div>
-  <aside className="mt-7 border-l-2 border-amber-500 pl-4 text-sm leading-7 text-slate-600">
-    <p className="font-bold text-slate-900">このレビューの位置付け</p>
+  <aside className="mt-7 border-l-2 border-[#e2c15a] pl-4 text-sm leading-7 text-[color:var(--tm-sepia)]">
+    <p className="font-bold">このレビューの位置付け</p>
     <p className="mt-2">本文は試験後に作成した復元答案です。試験当日の記述を完全に逐語再現したものではありません。評価はトリノメ独自のものであり、公式採点や合否を保証するものではありません。参考解答には試験後の検討を含みます。</p>
   </aside>
 </LearningChapter>
@@ -81,49 +81,49 @@ layout: "editorial-learning"
         ]
       }
     ]} />
-    <p className="mt-6 text-right text-sm leading-6 text-slate-700">以上</p>
+    <p className="mt-6 text-right text-sm leading-6">以上</p>
   </AnswerBlock>
 </LearningChapter>
 
 <LearningChapter id="review-causality" number="03" title="因果を点検する" focus="課題を並べるだけでなく、上流の指標選定が現場と組織へ波及する順序を読み取ります。">
   <figure className="py-3">
-    <div aria-hidden="true" className="h-px bg-slate-400" />
+    <div aria-hidden="true" className="h-px bg-[#6c564066]" />
     <figcaption className="pt-6">
-      <p className="text-[0.6875rem] font-black tracking-[0.12em] text-teal-800">図1 <span className="ml-2 text-slate-400">CAUSAL MAP</span></p>
-      <h3 className="mt-2 text-xl font-bold text-slate-950">代用特性が成果物品質へ届くまで</h3>
+      <p className="text-[0.6875rem] font-black text-[color:var(--tm-ink)]">図1 <span className="ml-2 text-[color:var(--tm-sepia)]">CAUSAL MAP</span></p>
+      <h3 className="mt-2 text-xl font-bold">代用特性が成果物品質へ届くまで</h3>
     </figcaption>
     <ol className="mt-6 grid gap-4 sm:grid-cols-4" aria-label="成果物品質から代用特性、業務行動、品質結果までの因果関係">
-      <li className="border-t-2 border-teal-700 pt-3"><span className="text-xs font-black text-teal-800">01</span><p className="mt-2 text-sm font-bold text-slate-950">成果を定義</p><p className="mt-1 text-xs leading-5 text-slate-600">顧客満足、サービス率、納期遵守</p></li>
-      <li className="border-t-2 border-slate-400 pt-3"><span className="text-xs font-black text-teal-800">02</span><p className="mt-2 text-sm font-bold text-slate-950">代理指標を選ぶ</p><p className="mt-1 text-xs leading-5 text-slate-600">測りやすさではなく妥当性を検証</p></li>
-      <li className="border-t-2 border-slate-400 pt-3"><span className="text-xs font-black text-teal-800">03</span><p className="mt-2 text-sm font-bold text-slate-950">行動が変わる</p><p className="mt-1 text-xs leading-5 text-slate-600">測定負荷、評価行動、改善の優先順位</p></li>
-      <li className="border-t-2 border-slate-900 pt-3"><span className="text-xs font-black text-teal-800">04</span><p className="mt-2 text-sm font-bold text-slate-950">成果で再確認</p><p className="mt-1 text-xs leading-5 text-slate-600">直接測定を残し、関係の劣化も監視</p></li>
+      <li className="border-t-2 border-[#e2c15a] pt-3"><span className="text-xs font-black text-[color:var(--tm-ink)]">01</span><p className="mt-2 text-sm font-bold">成果を定義</p><p className="mt-1 text-xs leading-5 text-[color:var(--tm-sepia)]">顧客満足、サービス率、納期遵守</p></li>
+      <li className="border-t-2 border-[#6c564066] pt-3"><span className="text-xs font-black text-[color:var(--tm-ink)]">02</span><p className="mt-2 text-sm font-bold">代理指標を選ぶ</p><p className="mt-1 text-xs leading-5 text-[color:var(--tm-sepia)]">測りやすさではなく妥当性を検証</p></li>
+      <li className="border-t-2 border-[#6c564066] pt-3"><span className="text-xs font-black text-[color:var(--tm-ink)]">03</span><p className="mt-2 text-sm font-bold">行動が変わる</p><p className="mt-1 text-xs leading-5 text-[color:var(--tm-sepia)]">測定負荷、評価行動、改善の優先順位</p></li>
+      <li className="border-t-2 border-[#6c564066] pt-3"><span className="text-xs font-black text-[color:var(--tm-ink)]">04</span><p className="mt-2 text-sm font-bold">成果で再確認</p><p className="mt-1 text-xs leading-5 text-[color:var(--tm-sepia)]">直接測定を残し、関係の劣化も監視</p></li>
     </ol>
-    <p className="mt-6 text-sm font-bold leading-7 text-slate-800">代用特性が改善しても成果物品質が改善しないなら、指標の妥当性か、指標から行動へ至る設計を見直します。</p>
-    <p className="mt-2 text-xs italic leading-6 text-slate-500">相関は候補を絞る材料です。因果の説明には業務の仕組み、層別、試行後の成果確認が必要です。</p>
+    <p className="mt-6 text-sm font-bold leading-7">代用特性が改善しても成果物品質が改善しないなら、指標の妥当性か、指標から行動へ至る設計を見直します。</p>
+    <p className="mt-2 text-xs italic leading-6 text-[color:var(--tm-sepia)]">相関は候補を絞る材料です。因果の説明には業務の仕組み、層別、試行後の成果確認が必要です。</p>
   </figure>
 
   <section className="mt-8" aria-labelledby="structure-review">
-    <p className="text-[0.6875rem] font-bold tracking-[0.12em] text-slate-500">答案構造の診断</p>
-    <h3 id="structure-review" className="mt-2 text-xl font-bold text-slate-950">つながっていた箇所と、橋を足したい箇所</h3>
-    <dl className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
-      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold text-slate-950">多面的課題</dt><dd className="text-sm leading-7 text-slate-600">測定、業務プロセス、組織行動の三観点は明確です。各課題を「現象→真因→課題」で書いた点も、後続の選定理由を支えています。</dd></div>
-      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold text-slate-950">最重要課題</dt><dd className="text-sm leading-7 text-slate-600">他課題へ波及するという理由があります。誤った指標が誤判断を全組織へ広げる、と影響度まで示すと選定がさらに強くなります。</dd></div>
-      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold text-slate-950">解決策</dt><dd className="text-sm leading-7 text-slate-600">再定義、標準化、関連分析の順序は実務的です。一方、特性要因図だけで因果を確定せず、直接測定、層別、別期間での検証を加えたいところです。</dd></div>
-      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold text-slate-950">施策後リスク</dt><dd className="text-sm leading-7 text-slate-600">標準化とKPI運用を実施した結果の副作用になっています。測定負荷と環境変化による関係の劣化も、解決策へ一対一で対応させられます。</dd></div>
-      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold text-slate-950">倫理・持続可能性</dt><dd className="text-sm leading-7 text-slate-600">安全、公平、説明責任、多様性を挙げています。データの目的外利用を防ぎ、入力負荷や資源消費まで指標設計へ戻すと本文との接続が明確です。</dd></div>
+    <p className="text-[0.6875rem] font-bold text-[color:var(--tm-sepia)]">答案構造の診断</p>
+    <h3 id="structure-review" className="mt-2 text-xl font-bold">つながっていた箇所と、橋を足したい箇所</h3>
+    <dl className="mt-5 divide-y divide-[#6c564066] border-y border-[#6c564066]">
+      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold">多面的課題</dt><dd className="text-sm leading-7 text-[color:var(--tm-sepia)]">測定、業務プロセス、組織行動の三観点は明確です。各課題を「現象→真因→課題」で書いた点も、後続の選定理由を支えています。</dd></div>
+      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold">最重要課題</dt><dd className="text-sm leading-7 text-[color:var(--tm-sepia)]">他課題へ波及するという理由があります。誤った指標が誤判断を全組織へ広げる、と影響度まで示すと選定がさらに強くなります。</dd></div>
+      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold">解決策</dt><dd className="text-sm leading-7 text-[color:var(--tm-sepia)]">再定義、標準化、関連分析の順序は実務的です。一方、特性要因図だけで因果を確定せず、直接測定、層別、別期間での検証を加えたいところです。</dd></div>
+      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold">施策後リスク</dt><dd className="text-sm leading-7 text-[color:var(--tm-sepia)]">標準化とKPI運用を実施した結果の副作用になっています。測定負荷と環境変化による関係の劣化も、解決策へ一対一で対応させられます。</dd></div>
+      <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]"><dt className="text-sm font-bold">倫理・持続可能性</dt><dd className="text-sm leading-7 text-[color:var(--tm-sepia)]">安全、公平、説明責任、多様性を挙げています。データの目的外利用を防ぎ、入力負荷や資源消費まで指標設計へ戻すと本文との接続が明確です。</dd></div>
     </dl>
   </section>
 </LearningChapter>
 
 <LearningChapter id="review-rewrite" number="04" title="答案を組み直す" focus="解決策の数を増やすのではなく、成果定義から検証・運用までの順序を整えます。">
   <ol className="space-y-4">
-    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-teal-800">01</span><div><p className="text-sm font-bold text-slate-950">三つの課題を異なる観点で置く</p><p className="mt-1 text-sm leading-6 text-slate-600">測定妥当性、測定負荷、指標の目的化を、同じ原因の言い換えにしない。</p></div></li>
-    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-teal-800">02</span><div><p className="text-sm font-bold text-slate-950">最重要課題を上流性で選ぶ</p><p className="mt-1 text-sm leading-6 text-slate-600">指標が妥当でなければ、標準化もKPI運用も誤った方向へ進むと示す。</p></div></li>
-    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-teal-800">03</span><div><p className="text-sm font-bold text-slate-950">成果定義、統計的検証、運用をつなぐ</p><p className="mt-1 text-sm leading-6 text-slate-600">QFDとロジックモデルで仮説を作り、層別・回帰・試行で確かめ、定期見直しへ閉じる。</p></div></li>
-    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-teal-800">04</span><div><p className="text-sm font-bold text-slate-950">施策後リスクを対策と対にする</p><p className="mt-1 text-sm leading-6 text-slate-600">検証強化による負荷には自動取得、モデル劣化には定期再検証を対応させる。</p></div></li>
-    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-teal-800">05</span><div><p className="text-sm font-bold text-slate-950">倫理を指標運用へ戻す</p><p className="mt-1 text-sm leading-6 text-slate-600">公平性、説明責任、個人情報、参加機会を、データ収集と評価の具体的な条件として書く。</p></div></li>
+    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-[color:var(--tm-ink)]">01</span><div><p className="text-sm font-bold">三つの課題を異なる観点で置く</p><p className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">測定妥当性、測定負荷、指標の目的化を、同じ原因の言い換えにしない。</p></div></li>
+    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-[color:var(--tm-ink)]">02</span><div><p className="text-sm font-bold">最重要課題を上流性で選ぶ</p><p className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">指標が妥当でなければ、標準化もKPI運用も誤った方向へ進むと示す。</p></div></li>
+    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-[color:var(--tm-ink)]">03</span><div><p className="text-sm font-bold">成果定義、統計的検証、運用をつなぐ</p><p className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">QFDとロジックモデルで仮説を作り、層別・回帰・試行で確かめ、定期見直しへ閉じる。</p></div></li>
+    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-[color:var(--tm-ink)]">04</span><div><p className="text-sm font-bold">施策後リスクを対策と対にする</p><p className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">検証強化による負荷には自動取得、モデル劣化には定期再検証を対応させる。</p></div></li>
+    <li className="grid grid-cols-[2.5rem_1fr] gap-3"><span className="text-sm font-black text-[color:var(--tm-ink)]">05</span><div><p className="text-sm font-bold">倫理を指標運用へ戻す</p><p className="mt-1 text-sm leading-6 text-[color:var(--tm-sepia)]">公平性、説明責任、個人情報、参加機会を、データ収集と評価の具体的な条件として書く。</p></div></li>
   </ol>
-  <p className="mt-7 text-sm font-bold leading-7 text-slate-800">必須Ⅰは、各節を個別に満たすより、「その課題を選んだから、この解決策・リスク・倫理が必要になる」という因果で閉じます。</p>
+  <p className="mt-7 text-sm font-bold leading-7">必須Ⅰは、各節を個別に満たすより、「その課題を選んだから、この解決策・リスク・倫理が必要になる」という因果で閉じます。</p>
 </LearningChapter>
 
 <LearningChapter id="review-reference" number="05" title="参考解答と比べる" focus="復元答案の三観点を残し、検証条件と運用責任を具体化した再構成を読みます。">
@@ -159,13 +159,13 @@ layout: "editorial-learning"
     { title: "散布図で代用特性との関係を見る", description: "二つの指標の関係を可視化し、相関と因果を混同しない入口を確認します。", href: "/guides/stat/scatterplot" }
   ]} />
   <section className="mt-10" aria-labelledby="required-generalized-learning">
-    <p className="text-[0.6875rem] font-bold tracking-[0.12em] text-slate-500">この問題から一般化できること</p>
-    <h3 id="required-generalized-learning" className="mt-2 text-xl font-bold text-slate-950">必須Ⅰで因果を閉じる四つの確認</h3>
-    <ol className="mt-5 space-y-3 text-sm leading-7 text-slate-700">
-      <li><span className="mr-2 font-bold text-teal-800">01</span>課題の観点を変え、同じ現象の言い換えを三つ並べない。</li>
-      <li><span className="mr-2 font-bold text-teal-800">02</span>最重要課題は、影響度、波及性、基盤性など比較できる理由で選ぶ。</li>
-      <li><span className="mr-2 font-bold text-teal-800">03</span>リスクは現状課題ではなく、提案した解決策を実施した後の副作用として書く。</li>
-      <li><span className="mr-2 font-bold text-teal-800">04</span>倫理・持続可能性を一般論で終えず、データ収集や運用条件へ戻す。</li>
+    <p className="text-[0.6875rem] font-bold text-[color:var(--tm-sepia)]">この問題から一般化できること</p>
+    <h3 id="required-generalized-learning" className="mt-2 text-xl font-bold">必須Ⅰで因果を閉じる四つの確認</h3>
+    <ol className="mt-5 space-y-3 text-sm leading-7">
+      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">01</span>課題の観点を変え、同じ現象の言い換えを三つ並べない。</li>
+      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">02</span>最重要課題は、影響度、波及性、基盤性など比較できる理由で選ぶ。</li>
+      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">03</span>リスクは現状課題ではなく、提案した解決策を実施した後の副作用として書く。</li>
+      <li><span className="mr-2 font-bold text-[color:var(--tm-ink)]">04</span>倫理・持続可能性を一般論で終えず、データ収集や運用条件へ戻す。</li>
     </ol>
   </section>
   <LearningNextLinks

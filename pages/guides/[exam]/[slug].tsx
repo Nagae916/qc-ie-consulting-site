@@ -1,6 +1,8 @@
 import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import dynamic from "next/dynamic";
+import editorial from "@/components/guide/EditorialLearning.module.css";
+import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
 import termStyle from "@/components/guide/TermGuide.module.css";
 import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
@@ -178,6 +180,7 @@ export const getStaticProps: GetStaticProps<{
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
+  reviewSeries?: { href: string; label: string }[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
   const slugParam = String(params?.slug ?? "").trim().toLowerCase();
@@ -231,8 +234,12 @@ export const getStaticProps: GetStaticProps<{
   const guideNotes = resolveRelatedNotes((guide as {relatedNotes?: unknown}).relatedNotes, NOTE_PROFILE_URL, pathname);
   const {title,exam,slug,description,layout,version,_raw} = guide;
   const pageGuide: GuidePageData = {title,exam,slug,description:description??"",layout:layout??"",version,_raw:{flattenedPath:_raw.flattenedPath}};
+  const reviewSeries = layout === "editorial-learning" ? buildPeAnswerReviews().flatMap(group =>
+    group.articles.filter(article => article.href.startsWith("/guides/engineer/2026-"))
+      .map(article => ({ href: article.href, label: group.label }))
+  ) : undefined;
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -245,6 +252,7 @@ export default function GuidePage({
   updatedYmd,
   relatedKnowledge,
   guideNotes,
+  reviewSeries,
   termIndex,
   pageTerms,
   lessonPage,
@@ -265,7 +273,9 @@ export default function GuidePage({
   const notes = [...new Map([...(selectedTerm?.relatedNotes ?? []), ...(guideNotes ?? [])].map(note => [note.url, note])).values()];
   const noteSection = notes.length ? <RelatedNotes notes={notes} /> : null;
   const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
-  const crumbs = term && lessonPage?.lesson.inventory?.kind === "eoq" ? [
+  const crumbs = reviewSeries ? [
+    ["ホーム", "/"], ["資格ロードマップ", "/roadmaps"], ["技術士（経営工学部門）", "/roadmaps/pe-ie"], [guide.title, url]
+  ] : term && lessonPage?.lesson.inventory?.kind === "eoq" ? [
     ["トップ","/"],["02 生産・工場","/journeys/production#keywords"],[term.label,term.href]
   ] : term ? [
     ["ホーム","/"],["用語索引",indexHref()],
@@ -324,17 +334,27 @@ export default function GuidePage({
 
   if (isEditorialLearning) {
     return (
-      <main className="min-h-screen bg-[#fafaf8] text-slate-900">
+      <main id="main-content" className={editorial.page}>
         <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-        <div className="mx-auto max-w-6xl px-4 pt-6">
-          <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />
-          <p className="text-xs leading-5 text-slate-500" suppressHydrationWarning>
-
-            {updatedYmd ? ` / 更新 ${updatedYmd}` : ""}
-            {guideMeta.version ? ` / v${String(guideMeta.version)}` : ""}
-          </p>
+        <div className={editorial.meta}>
+          <nav aria-label="パンくず">
+            {crumbs?.map(([name, href], index) => (
+              <React.Fragment key={href}>
+                {index > 0 && <span aria-hidden="true"> / </span>}
+                {href === url ? <span aria-current="page">{name}</span> : <Link href={href}>{name}</Link>}
+              </React.Fragment>
+            ))}
+          </nav>
+          <p>{updatedYmd && `更新 ${updatedYmd}`}{guideMeta.version ? ` / v${String(guideMeta.version)}` : ""}</p>
         </div>
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
+        <nav className={editorial.series} aria-label="2026年度の復元答案レビュー">
+          {reviewSeries?.map(({ href, label }) => href === url
+            ? <span key={href} aria-current="page">{label}</span>
+            : <Link key={href} href={href}>{label}</Link>
+          )}
+          <Link href="/roadmaps/pe-ie#answer-reviews">技術士ロードマップへ戻る</Link>
+        </nav>
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}
       </main>
