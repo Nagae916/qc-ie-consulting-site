@@ -82,7 +82,10 @@ async function main() {
       assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
       assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
       assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
-      if (lesson.inventory?.kind !== 'eoq') {
+      if (lesson.workbench === 'mtbf') {
+        assert.equal(id, 'term-011');
+        assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.inventory?.kind !== 'eoq') {
         const comparison = rendered.match(/<section [^>]*aria-labelledby="comparison-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(comparison, id+': missing comparison');
         assert.ok(!comparison.includes('aria-current=') && !comparison.includes('href="'+href+'"'), id+': self comparison');
@@ -119,6 +122,30 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
+      if (id === 'term-011' || id === 'term-087') {
+        const interval = id === 'term-011';
+        assert.equal(lesson.format, 'compact');
+        assert.equal(props.get(pathname).mdxCode, null);
+        assert.equal(journey.id, interval ? 'd1-2' : 'd7-3');
+        assert.equal(lesson.practice.length, 3);
+        assert.equal(lesson.quizzes.length, 1);
+        assert.equal(lesson.atlas.length, 4);
+        const markers = ['id="definition-formula"', interval ? 'data-motion-story=' : 'bcp-recovery.svg',
+          'id="使用シーン"', 'id="practice"', 'QUEST CLEAR チャレンジ', 'id="glossary-related"'];
+        let previous = -1;
+        for (const marker of markers) {
+          const index = rendered.indexOf(marker);
+          assert.ok(index > previous, id+': section order '+marker);
+          previous = index;
+        }
+        const peer = interval ? '/guides/qc/mttr' : '/guides/engineer/resilience';
+        assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === peer)));
+        assert.ok(fs.readFileSync(pathFor(peer,'.html'),'utf8').includes('href="'+href+'"'));
+        if (!interval) {
+          assert.equal(entries.get('term-089')[2], pathname+'#disruption');
+          assert.equal(rendered.split('id="disruption"').length, 2);
+        }
+      }
       if (id === 'term-086') {
         assert.equal(pathname, '/guides/engineer/resilience');
         assert.equal(journey.id, 'd7-3');
@@ -204,7 +231,7 @@ async function main() {
       for(const row of lesson.comparison??[]) if(row[4]!==null) checkHref(row[4]);
       const samePlot = lesson.diagram.kind!=='illustration' || lesson.inventory?.kind==='eoq' || ['safety-stock','coefficient-of-variation','boxplot-five-number','safety-risk-assessment','histogram','pareto-chart'].includes(lesson.workbench);
       if(samePlot) assert.ok(!rendered.includes('/images/keyword/'+lesson.diagram.asset+'.svg'),id+': no duplicated concept plot');
-      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
+      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq||lesson.format==='compact'?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
       for(const point of lesson.practice ?? []) {
@@ -237,7 +264,7 @@ async function main() {
       const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
       for(const pair of lesson.dialogue) if(pair.questionConclusion)
         assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
-      const sprites = ['mascots/v4/kyu_worry','cast/ai_facing_left/ai_04_magnifying_glass'];
+      const sprites = ['mascots/v4/kyu_worry',lesson.format==='compact'?'mascots/v4/ai_idea':'cast/ai_facing_left/ai_04_magnifying_glass'];
       const summaries = (rendered.match(/<h[34]>ここがポイント！<\/h[34]>/g) || []).length;
       assert.ok(summaries > 0, id+': teacher summary');
       assert.equal((rendered.match(/<details id="definition-formula"[^>]*><summary>定義・公式を確認する<\/summary>/g)||[]).length,1,id+': definition toggle');

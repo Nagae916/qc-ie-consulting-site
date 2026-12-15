@@ -24,6 +24,18 @@
 .saving strong { padding: .2rem .65rem; color: #e2c15a; background: #1c3b2b; }
 .result { min-height: 4.5rem; }
 .result p { font-weight: 650; border-left: 4px solid #e2c15a; padding: .6rem .8rem; background: #e2c15a33; }
+.experiment.interval { padding-inline: 0; }
+.interval .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.interval .chart svg { overflow: hidden; }
+.interval .result { margin-top: 1rem; }
+.axis { display: flex; justify-content: space-between; color: #6c5640; font-size: .8rem; }
+@media (max-width: 640px) {
+  .interval .metrics { grid-template-columns: minmax(0,1fr); }
+  .interval .legend { font-size: .8rem; gap: .6rem; flex-wrap: wrap; }
+  .interval .chart p { justify-content: space-between; }
+  .interval header button { flex: auto; }
+  .interval .result { min-height: 12em; }
+}
 @media (max-width: 640px) {
   .experiment header { flex-wrap: wrap; }
   .experiment header strong { flex-basis: 100%; }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 292" fill="none" font-family="var(--torinome-sans, sans-serif)" font-size="18">
+  <path d="M12 15h36" stroke="#1C3B2B" stroke-width="4"/>
+  <path d="M194 15h36" stroke="#4A6252" stroke-dasharray="7 3" stroke-width="3"/>
+  <g fill="#1C3B2B" font-weight="700">
+    <text x="56" y="21">BCPあり</text><text x="238" y="21">BCPなし</text>
+    <text x="6" y="49">操業レベル</text>
+    <text x="347" y="285" text-anchor="end">発災からの経過時間</text>
+  </g>
+  <path d="M16 60v202h335m-339-196 4-6 4 6m325 192 6 4-6 4" stroke="#1C3B2B" stroke-width="1.6"/>
+  <path d="M16 149H348" stroke="#6C5640" stroke-dasharray="3 3"/>
+  <path d="M16 77C24 125 22 233 64 239S208 244 253 218S306 121 347 97" stroke="#4A6252" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M16 77C24 127 35 191 78 191S132 170 155 149S209 77 274 77H347" stroke="#1C3B2B" stroke-width="4"/>
+  <path d="M183 63V261" stroke="#E2C15A" stroke-width="3"/>
+  <g stroke="#1C3B2B" fill="#E2C15A" stroke-width="1.5">
+    <circle cx="155" cy="149" r="5"/><circle cx="183" cy="149" r="5"/>
+  </g>
+  <text x="183" y="52" fill="#1C3B2B" font-weight="700" text-anchor="middle">RTO</text>
+  <text x="251" y="119" text-anchor="middle" fill="#1C3B2B">最低限の<tspan x="251" dy="19">操業レベル</tspan></text>
+  <text x="194" y="173" fill="#6C5640">許容限界</text>
+  <text x="43" y="219" fill="#6C5640" font-weight="700">顧客離反・事業継続危機</text>
+</svg>

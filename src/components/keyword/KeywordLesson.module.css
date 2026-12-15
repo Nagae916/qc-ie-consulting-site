@@ -1,4 +1,29 @@
 .lesson header small { display: block; font-size: .85rem; }
+.lesson[data-format="compact"] {
+  --speaker: 5.5rem;
+  --tail: 1rem;
+  --column: min(42rem, 100% - 2 * (var(--speaker) + var(--tail)));
+}
+.lesson[data-format="compact"] :is(figure, [data-motion-story]) {
+  width: var(--column); max-width: none; margin-inline: auto;
+}
+.lesson[data-format="compact"] .conceptArt { max-width: none; filter: none; }
+.lesson[data-format="compact"] .dialogue {
+  grid-template-columns: minmax(0,1fr); gap: 1.2rem;
+}
+.lesson[data-format="compact"] dl.dialogue > div {
+  grid-template-columns: var(--speaker) minmax(0,1fr) var(--speaker);
+  grid-template-areas: "speaker speech .";
+  width: min(100%, 42rem + 2 * (var(--speaker) + var(--tail)));
+  max-width: none; margin-inline: auto; gap: var(--tail);
+}
+.lesson[data-format="compact"] .dialogue > div:last-child { grid-template-areas: ". speech speaker"; }
+.lesson[data-format="compact"] .dialogue dt { width: var(--speaker); }
+.lesson[data-format="compact"] .definitionComparisons > div { flex-wrap: wrap; gap: .1rem 1rem; }
+@media (max-width: 600px) {
+  .lesson[data-format="compact"] { --speaker: 2.625rem; }
+  .lesson[data-format="compact"] .dialogue dt { font-size: .75rem; }
+}
 .memoExplanation, .lesson figure { margin: 1.1rem auto; max-width: 48rem; }
 .note, .conclusion { margin-top: .5rem; color: #6c5640; font-size: .88rem; }
 .palette { position: absolute; }
@@ -23,11 +48,11 @@
   .formula strong { font-size: 1.12rem; }
 }
 .caption { text-align: center; font-size: .9rem; color: #6c5640; font-weight: 650; text-wrap: balance; }
-.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] { border-top: 1px solid var(--rule); padding-top: 1rem; }
-.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] button {
+.lesson:is([data-term="term-010"], [data-term="term-086"], [data-format="compact"]) section[aria-label$="の学習記録"] { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.lesson:is([data-term="term-010"], [data-term="term-086"], [data-format="compact"]) section[aria-label$="の学習記録"] button {
   background: #f2e8cf; color: var(--ink); border: 1px solid #6c5640; border-radius: 0;
 }
-.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] button[aria-pressed="true"] {
+.lesson:is([data-term="term-010"], [data-term="term-086"], [data-format="compact"]) section[aria-label$="の学習記録"] button[aria-pressed="true"] {
   background: var(--ink); color: #f2e8cf; border-color: #e2c15a;
 }
 .lesson figcaption { font-weight: 700; margin-bottom: .85rem; }

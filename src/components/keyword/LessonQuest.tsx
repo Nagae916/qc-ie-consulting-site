@@ -15,12 +15,13 @@ export function PointSummary({ children }: { children: ReactNode }) {
   </div>;
 }
 
-export function DefinitionFormula({ lesson, children }: { lesson: KeywordPlatform; children?: ReactNode }) {
+export function DefinitionFormula({ lesson, children, bcp }: { lesson: KeywordPlatform; children?: ReactNode; bcp?: boolean }) {
   return <details id="definition-formula" className={s.formula}>
     <summary>定義・公式を確認する</summary>
     <div>
-      <p><LessonText text={lesson.formalDefinition} /></p>
-      {lesson.definitionComparisons && <dl className={styles.definitionComparisons}>
+      <p id={bcp ? "2-定義原理" : undefined}><LessonText text={lesson.formalDefinition} /></p>
+      {bcp && <strong>押さえる3要素</strong>}
+      {lesson.definitionComparisons && <dl className={styles.definitionComparisons} id={bcp ? "3-特徴3つ" : undefined}>
         {lesson.definitionComparisons.map(([term, meaning]) =>
           <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
       </dl>}
@@ -36,8 +37,8 @@ export function DefinitionLink({ children }: { children: ReactNode }) {
   }}>{children}</a>;
 }
 
-export function QuestQuestion({ quiz, number, hint }: {
-  quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode;
+export function QuestQuestion({ quiz, number, hint, openDefinition }: {
+  quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode; openDefinition?: boolean;
 }) {
   const name = useId();
   const [selected, select] = useState<number | null>(null);
@@ -48,7 +49,12 @@ export function QuestQuestion({ quiz, number, hint }: {
     <div className={s.commands}>
       {quiz.choices.map((choice, index) => (
         <label key={choice}>
-          <input type="radio" name={name} checked={selected === index} onChange={() => select(index)} />
+          <input type="radio" name={name} checked={selected === index} onChange={() => {
+            select(index);
+            if (openDefinition && index !== quiz.answerIndex) {
+              document.getElementById("definition-formula")?.setAttribute("open", "");
+            }
+          }} />
           <span>{String.fromCharCode(65 + index)}.</span>{choice}
         </label>
       ))}

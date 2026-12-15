@@ -99,24 +99,32 @@ function validateFutureId(id:unknown, at:string) {
 }
 function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyMap<string,Source>) {
   const at=id+".platform";
-  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource definitionComparisons plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice practiceAnchors",at);
+  shape(p,"format chapterId skillTree term english reading alias formalDefinition definitionSource definitionComparisons plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice practiceAnchors",at);
+  const compact = p.format === "compact";
+  assert.ok(p.format === undefined || compact, at+".format");
+  if (compact) assert.ok(p.practice && p.atlas?.length === 4, at+": compact lesson requires practice and four stages");
   if (p.definitionComparisons !== undefined) {
     list(p.definitionComparisons,2,6,at+".definitionComparisons");
     for (const row of p.definitionComparisons) texts(row,2,2,at+".definitionComparisons");
   }
   if (p.practiceAnchors !== undefined) {
-    texts(p.practiceAnchors,1,p.practice?.length ?? 0,at+".practiceAnchors");
+    list(p.practiceAnchors,1,p.practice?.length ?? 0,at+".practiceAnchors");
+    const anchors = p.practiceAnchors.filter(anchor => anchor !== null);
+    texts(anchors,1,p.practiceAnchors.length,at+".practiceAnchors");
     const page = recordsById.get(id)!.href;
     const hrefs = new Set([...recordsById.values()].map(term => term.href));
-    for (const anchor of p.practiceAnchors) {
+    for (const anchor of anchors) {
       assert.ok(hrefs.has(page+"#"+anchor), at+".practiceAnchors: unknown fragment "+anchor);
     }
   }
   if (p.practice !== undefined) {
-    texts(p.practice,4,4,at+".practice");
+    const count = compact ? 3 : 4;
+    texts(p.practice,count,count,at+".practice");
     for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
   }
-  if(p.workbench==="mttr"){
+  if(p.workbench==="mtbf"){
+    assert.ok(id==="term-011" && compact && p.diagram.kind==="motion" && !p.inventory && !p.simulator,at+".workbench");
+  }else if(p.workbench==="mttr"){
     assert.ok(id==="term-010" && !p.inventory && !p.simulator && p.practice,at+".workbench");
   }else if(p.workbench!==undefined){
     assert.ok(["safety-stock","xyz-analysis","mean-median-mode","kanban","variance-std-dev","coefficient-of-variation","boxplot-five-number","safety-risk-assessment","frequency-severity-rate","histogram","pareto-chart"].includes(p.workbench) && p.workbench===id && !p.simulator && !p.inventory && p.comparison,at+".workbench");
@@ -203,7 +211,11 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     texts(p.comparison.map(row=>row[0]),2,12,at+".comparison.indicator");
   }
   const d=p.diagram, diagramAt=at+".diagram";
-  if(d.kind==="illustration"){
+  if(d.kind==="motion"){
+    shape(d,"kind lead",diagramAt);
+    assert.equal(p.workbench,"mtbf",diagramAt+".workbench");
+    textValue(d.lead,diagramAt+".lead");
+  }else if(d.kind==="illustration"){
     shape(d,"kind lead asset alt formula",diagramAt);
     if (d.alt !== undefined) textValue(d.alt,diagramAt+".alt");
     if (d.formula !== undefined) textValue(d.formula,diagramAt+".formula");
@@ -263,9 +275,10 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     }
   }
   texts(p.dialogue.map(pair=>pair.cueQuestion),exchanges,exchanges,at+".dialogue.cueQuestion");
-  list(p.quizzes,2,2,at+".quizzes");
+  const quizCount = compact ? 1 : 2;
+  list(p.quizzes,quizCount,quizCount,at+".quizzes");
   p.quizzes.forEach((q,i)=>platformQuiz(q,at+".quizzes["+i+"]"));
-  texts(p.quizzes.map(q=>q.question),2,2,at+".quizzes.question");
+  texts(p.quizzes.map(q=>q.question),quizCount,quizCount,at+".quizzes.question");
 
   shape(p.related,"prerequisites extensions",at+".related");
   for(const k of ["prerequisites","extensions"] as const) texts(p.related[k],0,4,at+".related."+k);
