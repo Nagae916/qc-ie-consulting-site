@@ -235,8 +235,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice">
         <ol className={quest.points}>
           {lesson.practice.map((item, i) => {
-            const [title, body = ""] = item.split("：");
-            const [before, focus, after] = body.split("==");
+            const [title, ...body] = item.split("：");
+            const [before, focus, after] = body.join("：").split("==");
             return <li key={title}><h3><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
           })}
         </ol>

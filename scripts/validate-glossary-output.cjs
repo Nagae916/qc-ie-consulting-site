@@ -193,10 +193,11 @@ async function main() {
       for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
-      if(eoq) for(const point of lesson.practice) {
-        const [title,body] = point.split('：');
-        const [before,focus,after] = body.split('==');
-        assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing key point');
+      for(const point of lesson.practice ?? []) {
+        const separator = point.indexOf('：');
+        const title = point.slice(0, separator);
+        const [before,focus,after] = point.slice(separator + 1).split('==');
+        assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing practice text or highlight');
       }
       assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,lesson.dialogue.filter(pair=>pair.points).length,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');

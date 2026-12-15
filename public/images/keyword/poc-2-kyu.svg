@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 119" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>PoC環境（きれいなデータ・専任担当） ──▶ 精度95%！</title>
+  <rect x="1" y="6" width="185" height="105" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <text x="93" y="36" font-size="18" font-weight="700" fill="#1C3B2B">PoC環境</text>
+  <text x="93" y="67" font-size="15" font-weight="700" fill="#4A6252">（きれいなデータ・</text>
+  <text x="93" y="89" font-size="15" font-weight="700" fill="#4A6252">専任担当）</text>
+  <path d="M192 58h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <rect x="212" y="6" width="107" height="105" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
+  <text x="265" y="45" font-size="17" font-weight="700" fill="#F2E8CF">精度</text>
+  <text x="267" y="81" font-size="25" font-weight="700" fill="#E2C15A">95%！</text>
+</svg>

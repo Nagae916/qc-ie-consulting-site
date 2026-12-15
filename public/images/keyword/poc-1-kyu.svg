@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>とりあえず小さく試す ──▶ なんとなく良い感じ？ ──▶ 次が決まらず放置…</title>
+  <rect x="36" y="2" width="248" height="32" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <text x="160" y="24" font-size="16" font-weight="700" fill="#1C3B2B">とりあえず小さく試す</text>
+  <path d="M160 36v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <rect x="36" y="52" width="248" height="32" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <text x="160" y="74" font-size="16" font-weight="700" fill="#1C3B2B">なんとなく良い感じ？</text>
+  <path d="M160 36v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <rect x="36" y="102" width="248" height="32" fill="#4A6252" stroke="#6C5640" rx="3"/>
+  <text x="160" y="124" font-size="16" font-weight="700" fill="#F2E8CF">次が決まらず放置…</text>
+</svg>
