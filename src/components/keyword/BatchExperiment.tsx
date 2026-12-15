@@ -19,7 +19,7 @@ const stories:Record<Kind,Story>={
     {name:"基準の分布",value:60,caption:"最大値を元に戻すと、三つの代表値は再び同じ位置にそろいます。"}
   ],conclusion:"最大値が60分から200分になると平均は40分から60分へ。中央値・最頻値は40分のまま。"}
 };
-const ink="#215c47", warm="#a65821", red="#796019";
+const ink="#1c3b2b", warm="#6c5640", accent="#796019";
 function SafetyPlot({qty}:{qty:number}){
   const top=99-qty*.55;
   return <svg viewBox="0 0 320 131" role="img" aria-label="在庫量の推移と安全在庫の帯">
@@ -51,7 +51,7 @@ function center(v:number){
     graph:<svg viewBox="0 0 320 130" role="img" aria-label="7件のドットプロットと平均値・中央値・最頻値の位置">
       <text x="8" y="26">使用時間</text><path d="M88 33h212" stroke="#91a196"/>
       {[...counts].map(([n,k])=><g key={n}>{Array.from({length:k},(_,i)=><circle key={i} cx={x(n)} cy={28-8*i} r="3" fill={ink}/>)}</g>)}
-      {[[mean,"平均値",red],[values[3]!,"中央値",ink],[40,"最頻値",warm]].map(([n,label,color],i)=><g key={String(label)} transform={`translate(0,${52+i*23})`}>
+      {[[mean,"平均値",accent],[values[3]!,"中央値",ink],[40,"最頻値",warm]].map(([n,label,color],i)=><g key={String(label)} transform={`translate(0,${52+i*23})`}>
         <text x="8" y="4">{label}</text><path d="M88 0h212" stroke="#d4dbd1"/>
         {i===0?<Point x={x(Number(n))} y={0}/>:<circle cx={x(Number(n))} cy="0" r="3.5" fill={String(color)}/>}
       </g>)}<text x="90" y="123">20分</text><text x="300" y="123" textAnchor="end">200分</text>

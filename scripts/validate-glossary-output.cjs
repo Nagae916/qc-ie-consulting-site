@@ -90,16 +90,18 @@ async function main() {
     if(lesson?.atlas && term.href===pathname){
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (eoq) {
+      {
         const tree = rendered.match(/<nav aria-label="用語のつながり">[\s\S]*?<\/nav>/)?.[0];
         const steps = rendered.match(/<nav [^>]*aria-label="学習ステップの前後移動">[\s\S]*?<\/nav>/)?.[0];
         assert.ok(tree && rendered.includes('関連キーワード（スキルツリー）'));
-        assert.ok(tree.includes('aria-current="page"') && tree.includes('関連・対比'));
+        assert.ok(tree.includes('aria-current="page"') && tree.includes('関連・対比'),id+': quest tree');
         assert.ok(steps && rendered.indexOf(tree) < rendered.indexOf(steps));
-        assert.ok(!rendered.includes('<summary>経済的発注量スタディガイド</summary>'));
+        // Next Link encodes Japanese fragments in rendered hrefs.
+        const targets = new Set([...tree.matchAll(/href="([^"]+)"/g)].map(m => decodeURI(m[1])));
+        assert.ok(!/<summary>[^<]*スタディガイド<\/summary>/.test(rendered));
         const {current, domain, id:journeyId} = journey;
         for (const url of [`/journeys/${domain}/${journeyId}?step=${current+1}`,
-          journey.steps[current-1].href, journey.steps[current+1].href]) {
+          journey.steps[current-1]?.href, current+1<journey.coreCount && journey.steps[current+1]?.href].filter(Boolean)) {
           assert.ok(steps.includes('href="'+url+'"'),id+': missing journey link '+url);
         }
         for (const {nodes} of lesson.atlas) for (const {href,label} of nodes) {
@@ -107,9 +109,11 @@ async function main() {
             assert.ok(label.endsWith('（準備中）') && tree.includes(label));
             continue;
           }
-          assert.ok(tree.includes('href="'+href+'"'),id+': missing quest '+href);
+          assert.ok(targets.has(decodeURI(href)),id+': missing quest '+href);
           assert.ok(props.get(pathname).lessonPage.questDomains[href].domainId);
         }
+      }
+      if (eoq) {
         const text = rendered.replace(/<[^>]+>/g, '');
         for (const label of ['02 生産・工場','03 物流・SCM','04 経営','ビジネスキャリア検定','中小企業診断士',
           '公式と定義を確認する（JIS Z 8141 ／ Harrisモデル）','ここが最適発注量 Q* ＝ 1,000個！',
@@ -123,7 +127,7 @@ async function main() {
         assert.equal(lesson.dialogue.length,1);
         assert.ok(text.includes('キュ？') && text.includes('ピヨ！') && text.includes('ピヨ。'));
         assert.equal((rendered.match(/type="radio"/g)||[]).length,6);
-      } else assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),id+': shared skill tree');
+      }
       for(const group of lesson.atlas) for(const node of group.nodes) {
         const known = catalogByTitle.get(node.label.replace(/（準備中）$/u,''));
         if(known) assert.equal(node.href,known,id+': unresolved existing term '+node.label);
@@ -159,6 +163,8 @@ async function main() {
     for(const cert of term.certifications) if(cert.href) checkHref(cert.href,cert.certId);
     if(lesson && href===pathname) {
       const rendered=html.get(pathname);
+      assert.ok(rendered.includes('QUEST CLEAR チャレンジ') && rendered.includes('学習ステップの前後移動'), id+': quest UI');
+      assert.equal((rendered.match(/type="radio"/g)||[]).length,lesson.quizzes.flatMap(q=>q.choices).length,id+': all choices');
       assert.ok(!rendered.includes('<summary>結論</summary>'),id+': conclusions are visible without interaction');
       const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
       for(const pair of lesson.dialogue) if(pair.questionConclusion)
@@ -198,30 +204,31 @@ async function main() {
     const rendered = html.get(pathname);
     assert.equal((rendered.match(/<h1\b/g)||[]).length,1);
     assert.equal(rendered.includes('>学習記録</h2>'),false,pathname+': record UI');
-    for(const letter of ['A','B','C']) assert.equal(rendered.split('<span>'+letter+'.</span>').length-1,2,pathname+': quiz letters');
+    for(const letter of ['A','B','C']) assert.equal(rendered.replaceAll('<!-- -->','').split('<span>'+letter+'.</span>').length-1,2,pathname+': quiz letters');
     if(rich) {
       assert.equal(page.lesson.comparison.length,4);
       for(const row of page.lesson.comparison) checkHref(row[4]);
       assert.ok(rendered.includes('関連ワードをチェック</h3>') && rendered.includes('いま学んでいる用語</small>'));
     }
     const headings=[...rendered.matchAll(/<h2 id="(?:chapter-\d+|glossary-related)"[^>]*>([\s\S]*?)<\/h2>/g)].map(match=>match[1].replace(/<[^>]+>/g,""));
-    assert.equal((rendered.match(/<h2\b[^>]*><svg\b/g)||[]).length,2,pathname+': two section emblems');
+    assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),pathname+': branching tree');
+    assert.equal(headings.filter(h=>h.startsWith('◆')).length,rich?4:3,pathname+': section emblems');
     const checkIcons = [...rendered.matchAll(/<li>(<svg\b[^>]*viewBox="0 0 16 16"[^>]*>[\s\S]*?<\/svg>)<span>/g)];
     assert.equal(checkIcons.length,rich?4:3,pathname+': review icons');
     assert.equal((rendered.match(/<\/dl><div[^>]*><h4>ここがポイント！<\/h4>/g)||[]).length,rich?2:1,pathname+': summaries follow the dialogue');
     for (const [,svg] of checkIcons) {
-      for (const attr of ['aria-hidden="true"','shape-rendering="crispEdges"','fill="#1A1A1A"','fill="#F97316"']) assert.ok(svg.includes(attr),pathname+': '+attr);
+      for (const attr of ['aria-hidden="true"','shape-rendering="crispEdges"','fill="#1C3B2B"','fill="#E2C15A"']) assert.ok(svg.includes(attr),pathname+': '+attr);
     }
     if(rich) {
       assert.deepEqual(page.lesson.quizzes[0].choices,['80%','90%','95%']);
       assert.deepEqual(page.lesson.simulator.presets.map(({mtbf,mttr})=>[mtbf,mttr]),[[90,10],[180,10],[90,5]]);
       assert.ok(rendered.includes('href="/guides/qc/oee"') && rendered.includes('設備総合効率（OEE）</a>'));
     }
-    assert.ok(rendered.includes('ここが”トリノメ”！') && rendered.includes('要点と図解'));
+    assert.ok(rendered.includes('ここが“トリノメ”！') && rendered.includes('要点と図解'));
     if(page.lesson.dialogueLead) assert.ok(rendered.includes(page.lesson.dialogueLead));
     else for(const pair of page.lesson.dialogue) assert.ok(rendered.replace(/<[^>]+>/g,"").includes(pair.perspective));
     assert.equal(page.lesson.dialogue.length,2);
-    assert.deepEqual(headings,[...(rich?['数値シミュレーション例']:[]),'ここが”トリノメ”！','確認クイズ','関連用語（スキルツリー）'],pathname+': unnumbered lesson chapters');
+    assert.deepEqual(headings.map(h=>h.replace(/^◆\s*/,'')),[...(rich?['数値シミュレーション例']:[]),'ここが“トリノメ”！','QUEST CLEAR チャレンジ','関連キーワード（スキルツリー）'],pathname+': unnumbered lesson chapters');
     for(const name of ['キュー','アイ']) assert.equal((rendered.match(new RegExp(name+'</dt>','g'))||[]).length,2);
     assert.equal((rendered.match(/type="radio"/g)||[]).length,6,pathname+': two SSR quizzes');
     assert.equal((rendered.match(/type="range"/g)||[]).length,0);

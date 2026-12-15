@@ -8,11 +8,11 @@ export type B03Workbench =
   | "safety-risk-assessment"
   | "frequency-severity-rate";
 
-const ink = "#215c47";
+const ink = "#1c3b2b";
 const inkLight = "#c9ddcf";
-const warm = "#a65821";
-const red = "#796019";
-const redLight = "#F0E7CF";
+const warm = "#6c5640";
+const accent = "#796019";
+const accentLight = "#F0E7CF";
 const muted = "#85998a";
 const gridLine = "#d4dbd1";
 const bgBar = "#e3e8de";
@@ -270,15 +270,15 @@ function readVariance(n: number) {
         <text x="12" y="43" fontSize="11">
           標本 ÷n
         </text>
-        <rect x="92" y="33" width="170" height="13" fill={redLight} />
+        <rect x="92" y="33" width="170" height="13" fill={accentLight} />
         <rect x="92" y="33" width={sampleBarW} height="13" fill={warm} />
-        <text x="268" y="43" fontSize="11" fill={red}>
+        <text x="268" y="43" fontSize="11" fill={accent}>
           {sampleVar.toFixed(1)}
         </text>
         <path d="M12 58H308" stroke={gridLine} />
         <path d="M36 74V134H304" fill="none" stroke={muted} />
         <path d="M36 78H304" stroke={ink} strokeDasharray="5 3" strokeWidth="1.5" />
-        <polyline points={varianceCurve} fill="none" stroke={red} strokeWidth="2.2" />
+        <polyline points={varianceCurve} fill="none" stroke={accent} strokeWidth="2.2" />
         <path d={`M${px} 134V${py}`} stroke={muted} strokeDasharray="2 3" />
         <Point x={px} y={py} />
         <text x="32" y="81" textAnchor="end" fontSize="10">
@@ -303,7 +303,7 @@ function readVariance(n: number) {
         <text x="32" y="171" fontSize="10">
           真の母分散(100%)
         </text>
-        <path d="M150 167H166" stroke={red} strokeWidth="2" />
+        <path d="M150 167H166" stroke={accent} strokeWidth="2" />
         <text x="170" y="171" fontSize="10">
           ÷nの比率 (n−1)/n
         </text>
@@ -316,7 +316,7 @@ function readCv(sigmaB: number) {
   const cvA = 0.1;
   const cvB = sigmaB / 20;
   const rank = cvB < 0.25 ? "X" : cvB < 0.5 ? "Y" : "Z";
-  const bColor = cvB < 0.25 ? ink : cvB < 0.5 ? warm : red;
+  const bColor = cvB < 0.25 ? ink : cvB < 0.5 ? warm : accent;
   const cvX = (c: number) => 68 + (c / 0.8) * 190;
   return {
     input: "商品Bの標準偏差（平均20個）",
@@ -348,7 +348,7 @@ function readCv(sigmaB: number) {
           変動係数 CV（平均で割ると評価が逆転）
         </text>
         <path d={`M${cvX(0.25)} 93V138`} stroke={muted} strokeDasharray="3 3" />
-        <path d={`M${cvX(0.5)} 93V138`} stroke={red} strokeDasharray="3 3" />
+        <path d={`M${cvX(0.5)} 93V138`} stroke={accent} strokeDasharray="3 3" />
         <text x="12" y="106" fontSize="11">
           商品A
         </text>
@@ -409,7 +409,7 @@ function readBoxplot(v: number) {
         <text x="12" y="15" fontSize="11">
           Q1=49・中央値=50・Q3=51（IQR=2）
         </text>
-        <rect x={fenceX} y="44" width={304 - fenceX} height="48" fill={redLight} opacity={isOutlier ? 0.55 : 0.2} />
+        <rect x={fenceX} y="44" width={304 - fenceX} height="48" fill={accentLight} opacity={isOutlier ? 0.55 : 0.2} />
         <path d={`M${fenceX} 26V104`} stroke={warm} strokeDasharray="4 3" strokeWidth="1.5" />
         <text x={fenceX + 6} y="35" fontSize="10" fill={warm}>
           上限フェンス 54 (Q3+1.5×IQR)
@@ -421,7 +421,7 @@ function readBoxplot(v: number) {
         />
         <rect x={xPos(49)} y="50" width={xPos(51) - xPos(49)} height="36" fill={inkLight} stroke={ink} strokeWidth="2" />
         <path d={`M${xPos(50)} 50V86`} stroke={ink} strokeWidth="3" />
-        {isOutlier && <path d={`M${fenceX} 68H${xPos(v)}`} stroke={red} strokeDasharray="2 3" />}
+        {isOutlier && <path d={`M${fenceX} 68H${xPos(v)}`} stroke={accent} strokeDasharray="2 3" />}
         <Point x={xPos(v)} y={68} />
         {fixedBoxDots.map((dot, i) => (
           <circle key={i} cx={xPos(dot.val)} cy={98 - dot.row * 6} r="2.2" fill={ink} />
@@ -450,7 +450,7 @@ function readBoxplot(v: number) {
         <text x="122" y="148" fontSize="10">
           上限フェンス54
         </text>
-        <circle cx="216" cy="144" r="3.5" fill="#f8f7f1" stroke={red} strokeWidth="2" />
+        <circle cx="216" cy="144" r="3.5" fill="#f8f7f1" stroke={accent} strokeWidth="2" />
         <text x="224" y="148" fontSize="10">
           最大値(9件目)
         </text>
@@ -527,7 +527,7 @@ function readRisk(t: number) {
           strokeDasharray="4 3"
           strokeWidth="1.8"
         />
-        <circle cx={mx(3)} cy={my(4)} r="5" fill="none" stroke={red} strokeDasharray="2 2" strokeWidth="1.5" />
+        <circle cx={mx(3)} cy={my(4)} r="5" fill="none" stroke={accent} strokeDasharray="2 2" strokeWidth="1.5" />
         <Point x={mx(prob)} y={my(sev)} />
         <rect x="16" y="162" width="9" height="8" fill="#d4e6d8" stroke="#9eb8a6" />
         <text x="29" y="170" fontSize="10">
@@ -541,7 +541,7 @@ function readRisk(t: number) {
         <text x="161" y="170" fontSize="10">
           高(9-16)
         </text>
-        <circle cx="222" cy="166" r="3.5" fill="none" stroke={red} strokeDasharray="2 1" />
+        <circle cx="222" cy="166" r="3.5" fill="none" stroke={accent} strokeDasharray="2 1" />
         <text x="230" y="170" fontSize="10">
           対策前(12点)
         </text>
@@ -594,12 +594,12 @@ function readRates(t: number) {
           strokeWidth="1.5"
         />
         <circle cx={xPos(6.0)} cy={yPos(0.024)} r="3" fill={warm} />
-        <circle cx={xPos(1.0)} cy={yPos(1.5)} r="3" fill={red} />
+        <circle cx={xPos(1.0)} cy={yPos(1.5)} r="3" fill={accent} />
         <circle cx={xPos(0.5)} cy={yPos(0.003)} r="3" fill={ink} />
         <text x="298" y="120" textAnchor="end" fontSize="10" fill={warm}>
           軽傷多発(6.00)
         </text>
-        <text x="122" y="39" fontSize="10" fill={red}>
+        <text x="122" y="39" fontSize="10" fill={accent}>
           重大1件(強度1.50)
         </text>
         <text x="46" y="118" fontSize="10" fill={ink}>

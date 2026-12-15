@@ -88,10 +88,10 @@ export async function pageLessons(pathname:string) {
       prerequisites:linksFor(p.related.prerequisites),
       extensions:linksFor(p.related.extensions),
     }} : null;
-    if (lessonPage?.lesson.inventory?.kind === "eoq") {
-      const questDomains = Object.fromEntries(lessonPage.lesson.atlas!.flatMap(group => group.nodes.filter(node => node.href).map(node => {
+    if (lessonPage?.lesson.atlas) {
+      const questDomains = Object.fromEntries(lessonPage.lesson.atlas.flatMap(group => group.nodes.filter(node => node.href).map(node => {
         const entry = keywordsSummary.find(t => t.href === node.href);
-        if (!entry) throw new Error("Unknown EOQ quest: " + node.label);
+        if (!entry) throw new Error("Unknown keyword quest: " + node.label);
         return [entry.href, {domainId:entry.domainId, secondaryDomains:entry.secondaryDomains ?? []}];
       })));
       return {term,body:lesson.body,lessonPage:{...lessonPage,questDomains},journey};
