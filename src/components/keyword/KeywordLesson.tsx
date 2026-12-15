@@ -106,6 +106,7 @@ function Sketch({ figure, size, conclusion }: {figure:DialogueFigure; size:[numb
 function ExchangePoints({items}:{items:string[]}) {
   return <div className={styles.checklist}>
     <h4>ここがポイント！</h4>
+    <LessonMascot name="ai" expression="pointing" size={96} />
     <ul>{items.map(item=><li key={item}><ReviewCheckIcon /><span><LessonText text={item}/></span></li>)}</ul>
   </div>;
 }
@@ -221,7 +222,7 @@ export default function KeywordLesson({ lesson, term, unit, tree, journey, sketc
               <dl className={`${quest.cast} ${styles.dialogue}`}>
                 <div><dt><LessonMascot size={88} name="kyu" expression="worry" />キュー</dt>
                   <dd><DialogueText text={pair.cueQuestion} /></dd>{pair.questionFigure && <Sketch figure={pair.questionFigure} size={sketchSizes[pair.questionFigure.asset]!} conclusion={pair.questionConclusion} />}</div>
-                <div><dt><LessonMascot size={88} name="ai" expression="idea" />アイ</dt>
+                <div><dt><LessonMascot size={88} name="ai" expression="magnifying" />アイ</dt>
                   <dd><DialogueText text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} size={sketchSizes[pair.answerFigure.asset]!} />}</div>
               </dl>
               {pair.points && <ExchangePoints items={pair.points} />}

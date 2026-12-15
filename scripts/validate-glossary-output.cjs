@@ -182,7 +182,9 @@ async function main() {
         assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
       const sprites = pathname==='/guides/engineer/eoq'
         ? ['kyu','ai'].map(name=>'cast/domains/'+name+'_domain_02_production')
-        : ['mascots/v4/kyu_worry','mascots/v4/ai_idea'];
+        : ['mascots/v4/kyu_worry','cast/ai_facing_left/ai_04_magnifying_glass'];
+      const summaries = (rendered.match(/<h4>ここがポイント！<\/h4>/g) || []).length;
+      assert.equal(rendered.split('src="/images/cast/ai_facing_left/ai_02_pointing.png"').length-1,summaries,id+': pointing teacher');
       for(const asset of sprites) assert.equal(rendered.split('src="/images/'+asset+'.png"').length-1,lesson.dialogue.length,id+': dialogue sprites');
       assert.ok(rendered.indexOf('aria-label="工程・関連資格"')<rendered.indexOf('aria-label="要点と図解"'),id+': header metadata');
     }
