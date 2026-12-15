@@ -114,23 +114,14 @@
 .windowTitle span { font-size: .75em; }
 .notes { display: grid; gap: .85rem; margin: .85rem 0 1rem; }
 .window .notes [data-speaker] {
-  --bubble-fill: #f2e8cf;
-  --bubble-line: var(--tm-sepia);
   width: 100%;
   gap: 1.4rem;
 }
-.notes [data-speaker] > div {
-  width: 5.5rem;
-  background: #f2e8cf;
-  border: 1px solid var(--tm-gold);
-  box-shadow: inset 0 0 0 2px var(--tm-sepia), 3px 3px 0 #6c564066;
-}
-.notes img { width: 100%; height: auto; padding: 3px; }
+.notes [data-speaker] > div { width: 5.5rem; }
+.notes img { width: 100%; height: auto; }
 .notes [data-speaker] > div span {
   display: block;
-  background: var(--tm-ink);
   color: var(--tm-gold);
-  border-top: 1px solid var(--tm-gold);
   font-size: .83rem;
   line-height: 1.6;
 }

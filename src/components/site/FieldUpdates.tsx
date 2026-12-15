@@ -26,7 +26,7 @@ export function FieldUpdates({ notes, news, archive = false }: Updates & { archi
     </li>)}</ul>
     {!archive && <Link className={styles.more} href="/notes">すべての日記を見る →</Link>}
   </section>;
-  return <div className={styles.updates}>
+  return <div className={archive ? styles.updates : `${styles.updates} ${styles.home}`}>
     {archive && diary}
     <section aria-labelledby="industry-news" className={styles.news}>
       <h2 id="industry-news">経営工学・品質ニュース</h2>

@@ -42,4 +42,6 @@ noteとトリノメを接続するときは、読者にとって次の理解ま�
 - `data/news-config.json` の feeds にHTTPSのRSS/Atom URLを指定し、検索型は query、媒体名の指定には source を使う。excludeWords は見出しの除外語、maxAgeDays は取得対象の日数、maxItems と homeItems は一覧・トップの表示上限。外部記事には見出し・媒体名・日付・配信元提供リンクと関連用語のみを表示する。
 - `npm run validate:data` で用語台帳と公開対象を生成し、`node scripts/fetch-industry-news.mjs` でニュースを更新する。取得失敗時は前回分を維持する。`data/published-note-ids.json` は定期処理の差分判定用で、手編集しない。
 
+トップのnoteは `featuredExternalArticles` の先頭、X・Instagramは `data/sns-highlights.json` の各1行を使用する。投稿の見出しを `title`、投稿のHTTPS URLを `href`、公開日を `publishedAt`（YYYY-MM-DD または YYYY-MM-DDTHH:mm+09:00）、任意の画像を `image`（例：`/images/preview.webp`）に指定して再ビルドする。画像が空なら文字だけを表示する。投稿が未登録ならURLと日時を空文字にし、見出しにはプロフィールの案内を書く。
+
 外部媒体への公開、転載範囲、canonicalの扱いは公開前に個別確認する。

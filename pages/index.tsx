@@ -2,6 +2,7 @@ import { MascotPair } from "@/components/site/MascotPair";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { HomeFrame } from "@/components/site/WorkshopMap";
 import { FieldUpdates } from "@/components/site/FieldUpdates";
+import highlights from "../data/sns-highlights.json";
 import updates from "@/data/.catalog/home-updates.json";
 import styles from "@/components/site/WorkshopMap.module.css";
 import Link from "next/link";
@@ -50,15 +51,26 @@ export default function HomePage({ entries }: InferGetStaticPropsType<typeof get
               {channels.map(([name, description]) => {
                 const channel = socialChannels.find(c => c.name === name);
                 if (!channel) return null;
+                const item = name === "note" ? featuredExternalArticles[0] : highlights[name];
                 return <div className={styles.channel} key={name}>
-                  <h3 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noreferrer">
+                  <h3 id={name === "note" ? "home-note" : undefined}><a href={channel.href} target="_blank" rel="noopener noreferrer">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={"/images/home/social-pixel-" + name.toLowerCase() + ".svg"} alt="" width={44} height={44} loading="lazy" />
                     <strong>{name} <small>@{channel.handle}</small></strong>
                   </a></h3><p>{description}</p>
-                  {name === "note" && <ul aria-label="noteの記事から">{featuredExternalArticles.slice(0, 2).map(item =>
-                    <li key={item.href}><time dateTime={item.publishedAt}>{item.publishedAt}</time> <a href={item.href} target="_blank" rel="noreferrer">{item.title}</a></li>
-                  )}</ul>}
+                  {item && <a className={styles.highlight} href={item.href || channel.href} target="_blank" rel="noopener noreferrer">
+                    {"image" in item && item.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.image} alt="" width={64} height={64} loading="lazy" />
+                    )}
+                    <span>
+                      <small>{item.publishedAt
+                        ? <time dateTime={item.publishedAt}>{item.publishedAt.replace("T", " ").slice(0, 16)}</time>
+                        : item.href ? "ピックアップ" : "プロフィール"}</small>
+                      {item.title}
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>}
                 </div>;
               })}
             </div>

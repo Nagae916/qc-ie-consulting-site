@@ -8,6 +8,25 @@ const { homeItems, maxItems } = read("data/news-config.json");
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
 const ids = new Set();
 
+const highlights = read("data/sns-highlights.json");
+for (const [name, host] of [["X", "x.com"], ["Instagram", "instagram.com"]]) {
+  const { title, href, publishedAt, image } = highlights[name];
+  assert.ok(title.trim(), name + ": missing highlight title");
+  if (href) {
+    const url = new URL(href);
+    assert.ok(url.protocol === "https:" && [host, "www." + host].includes(url.hostname), name + ": invalid highlight URL");
+  }
+  if (publishedAt) {
+    assert.ok(href, name + ": a date requires a post URL");
+    assert.match(publishedAt, /^\d{4}-\d\d-\d\d(?:T\d\d:\d\d\+09:00)?$/);
+    assert.ok(Number.isFinite(Date.parse(publishedAt)), name + ": invalid highlight date");
+  }
+  if (image) {
+    assert.ok(image.startsWith("/images/") && !image.includes("..") && fs.statSync("public" + image).isFile(),
+      name + ": invalid highlight image");
+  }
+}
+
 function links(entry) {
   assert.match(entry.publishDate, /^\d{4}-\d\d-\d\d$/);
   assert.equal(new Date(entry.publishDate).toISOString().slice(0, 10), entry.publishDate);
