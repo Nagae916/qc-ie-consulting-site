@@ -156,7 +156,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
     || lesson.workbench === "histogram"
     || lesson.workbench === "pareto-chart";
   return (
-    <main className={`${quest.page} ${styles.lesson}`} id="main-content" data-repair={repair || undefined}>
+    <main className={`${quest.page} ${styles.lesson}`} id="main-content" data-term={term.termId}>
       {/* Recolor warm warning ink only in legacy illustrations. Preserve source SVGs and transparency. */}
       <svg aria-hidden="true" width="0" height="0" className={styles.palette}>
         <defs>
@@ -237,7 +237,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
           {lesson.practice.map((item, i) => {
             const [title, ...body] = item.split("：");
             const [before, focus, after] = body.join("：").split("==");
-            return <li key={title}><h3><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
+            return <li key={title}><h3 id={lesson.practiceAnchors?.[i]}><span>0{i + 1}</span>{title}</h3><p>{before}<strong>{focus}</strong>{after}</p></li>;
           })}
         </ol>
       </Chapter>}

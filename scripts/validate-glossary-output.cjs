@@ -74,6 +74,7 @@ async function main() {
     assert.equal(term?.href, href, id);
     const lesson=props.get(pathname).lessonPage?.lesson;
     const journey=props.get(pathname).lessonPage?.journey;
+    if (id === 'term-086') assert.ok(lesson && journey, 'resilience lesson must be on the learning path');
     if (href===pathname && (lesson?.simulator || lesson?.inventory || lesson?.workbench)) {
       const rendered=html.get(pathname);
       const heading = '数値シミュレーション例';
@@ -118,6 +119,19 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
+      if (id === 'term-086') {
+        assert.equal(pathname, '/guides/engineer/resilience');
+        assert.equal(journey.id, 'd7-3');
+        assert.equal(props.get(pathname).mdxCode, null);
+        assert.equal(lesson.definitionComparisons.length, 3);
+        assert.equal(lesson.quizzes.length, 2);
+        for (const [i, fragment] of ['scm-risk', 'supply-resilience'].entries()) {
+          const anchor = 'id="'+fragment+'"';
+          assert.equal(entries.get(i === 0 ? 'term-088' : 'term-093')[2], pathname+'#'+fragment);
+          assert.equal(rendered.split(anchor).length - 1, 1, fragment+' must be unique');
+          assert.ok(rendered.replaceAll('<!-- -->','').includes('<h3 '+anchor+'><span>0'+(i+1)+'</span>'), fragment+' practice heading');
+        }
+      }
       {
         const tree = rendered.match(/<nav aria-label="用語のつながり">[\s\S]*?<\/nav>/)?.[0];
         const steps = rendered.match(/<nav [^>]*aria-label="学習ステップの前後移動">[\s\S]*?<\/nav>/)?.[0];

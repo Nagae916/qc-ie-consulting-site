@@ -20,6 +20,7 @@ export type KeywordPlatform = {
   reading?: string;
   alias?: string[];
   formalDefinition: string;
+  definitionComparisons?: [term: string, meaning: string][];
   definitionSource?: string;
   plainSummary: string;
   workbench?:
@@ -52,6 +53,7 @@ export type KeywordPlatform = {
   dialogue: [Exchange, Exchange];
   quizzes: [TermQuiz, TermQuiz];
   practice?: string[];
+  practiceAnchors?: string[];
   related: { prerequisites: string[]; extensions: string[] };
   simulator?: {
     formulaId: "availability";

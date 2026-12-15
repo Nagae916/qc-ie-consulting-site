@@ -20,6 +20,10 @@ export function DefinitionFormula({ lesson, children }: { lesson: KeywordPlatfor
     <summary>定義・公式を確認する</summary>
     <div>
       <p><LessonText text={lesson.formalDefinition} /></p>
+      {lesson.definitionComparisons && <dl className={styles.definitionComparisons}>
+        {lesson.definitionComparisons.map(([term, meaning]) =>
+          <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
+      </dl>}
       {children}
       {lesson.definitionSource && <small>{lesson.inventory?.kind === "eoq" && "出典："}{lesson.definitionSource}</small>}
     </div>
@@ -91,7 +95,8 @@ export function QuestTree({ lesson, currentHref }: { lesson: KeywordPlatform; cu
               </li>
             ) : (
               <li key={node.href ?? node.label}>
-                {node.href ? <Link href={node.href} prefetch={false}>{node.label}</Link>
+                {node.href?.startsWith(currentHref + "#") ? <a href={node.href}>{node.label}</a>
+                  : node.href ? <Link href={node.href} prefetch={false}>{node.label}</Link>
                   : <span className={s.pending}>{node.label}</span>}
               </li>
             ))}

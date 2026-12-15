@@ -3,8 +3,12 @@
 .note, .conclusion { margin-top: .5rem; color: #6c5640; font-size: .88rem; }
 .palette { position: absolute; }
 .conceptArt, .sketch img { filter: url("#lesson-sepia"); }
-.lesson[data-repair] :is(.conceptArt, .sketch img) { filter: none; }
-.lesson[data-repair] .conceptArt { max-width: 35rem; }
+.lesson:is([data-term="term-010"], [data-term="term-086"]) :is(.conceptArt, .sketch img) { filter: none; }
+.lesson:is([data-term="term-010"], [data-term="term-086"]) .conceptArt { max-width: 35rem; }
+.lesson .definitionComparisons { display: grid; gap: 0; margin-bottom: 0; }
+.definitionComparisons > div { border-top: 1px solid var(--rule); padding-block: .6rem; }
+.definitionComparisons dt { color: var(--ink); }
+.definitionComparisons dd { color: #4a6252; }
 .formula {
   text-align: center; padding: .65rem .4rem; border-block: 1px solid var(--rule);
   background: #e2c15a22; color: #6c5640; font-size: 1.05rem; text-wrap: balance;
@@ -19,11 +23,11 @@
   .formula strong { font-size: 1.12rem; }
 }
 .caption { text-align: center; font-size: .9rem; color: #6c5640; font-weight: 650; text-wrap: balance; }
-.lesson[data-repair] section[aria-label$="の学習記録"] { border-top: 1px solid var(--rule); padding-top: 1rem; }
-.lesson[data-repair] section[aria-label$="の学習記録"] button {
+.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] button {
   background: #f2e8cf; color: var(--ink); border: 1px solid #6c5640; border-radius: 0;
 }
-.lesson[data-repair] section[aria-label$="の学習記録"] button[aria-pressed="true"] {
+.lesson:is([data-term="term-010"], [data-term="term-086"]) section[aria-label$="の学習記録"] button[aria-pressed="true"] {
   background: var(--ink); color: #f2e8cf; border-color: #e2c15a;
 }
 .lesson figcaption { font-weight: 700; margin-bottom: .85rem; }

@@ -99,7 +99,19 @@ function validateFutureId(id:unknown, at:string) {
 }
 function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyMap<string,Source>) {
   const at=id+".platform";
-  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice",at);
+  shape(p,"chapterId skillTree term english reading alias formalDefinition definitionSource definitionComparisons plainSummary certifications comparison diagram simulator dialogueLead dialogue quizzes related inventory workbench tableHeadings atlas practice practiceAnchors",at);
+  if (p.definitionComparisons !== undefined) {
+    list(p.definitionComparisons,2,6,at+".definitionComparisons");
+    for (const row of p.definitionComparisons) texts(row,2,2,at+".definitionComparisons");
+  }
+  if (p.practiceAnchors !== undefined) {
+    texts(p.practiceAnchors,1,p.practice?.length ?? 0,at+".practiceAnchors");
+    const page = recordsById.get(id)!.href;
+    const hrefs = new Set([...recordsById.values()].map(term => term.href));
+    for (const anchor of p.practiceAnchors) {
+      assert.ok(hrefs.has(page+"#"+anchor), at+".practiceAnchors: unknown fragment "+anchor);
+    }
+  }
   if (p.practice !== undefined) {
     texts(p.practice,4,4,at+".practice");
     for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");

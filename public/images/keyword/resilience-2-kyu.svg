@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 141" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title>頑丈な防壁で100%防御 → 想定外が壁を越えると… → 復旧手順がなく大混乱</title>
+  <rect x="21" y="3" width="278" height="34" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <text x="160" y="26" font-size="16" font-weight="700" fill="#1C3B2B">頑丈な防壁で100%防御</text>
+  <path d="M160 40v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <rect x="21" y="54" width="278" height="34" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
+  <text x="160" y="77" font-size="16" font-weight="700" fill="#1C3B2B">想定外が壁を越えると…</text>
+  <path d="M160 91v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
+  <rect x="21" y="105" width="278" height="34" fill="#6C5640" stroke="#6C5640" rx="3"/>
+  <text x="160" y="128" font-size="16" font-weight="700" fill="#F2E8CF">復旧手順がなく大混乱</text>
+</svg>
