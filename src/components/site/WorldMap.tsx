@@ -5,6 +5,12 @@ import { DialogueTurn } from "./DialogueTurn";
 import styles from "./WorldMap.module.css";
 import { worldMapLayout } from "./world-map-layout";
 
+function dialogue(phrases: string[], ending: string) {
+  return phrases.map((phrase, index) => (
+    <span key={index}>{phrase}{index === phrases.length - 1 && ending}</span>
+  ));
+}
+
 export function WorldMap() {
   const [active, setActive] = useState(0);
   const tabList = useRef<HTMLDivElement>(null);
@@ -97,10 +103,10 @@ export function WorldMap() {
             </h3>
             <div className={styles.notes}>
               <DialogueTurn speaker="kyu" costume={s.costume}>
-                {s.qComment}<span className={styles.ending}>キュ！</span>
+                {dialogue(s.qComment, "キュ！")}
               </DialogueTurn>
               <DialogueTurn speaker="ai" costume={s.costume}>
-                {s.iComment}<span className={styles.ending}>ピヨ！</span>
+                {dialogue(s.iComment, "ピヨ！")}
               </DialogueTurn>
             </div>
             <div className={styles.commands}>

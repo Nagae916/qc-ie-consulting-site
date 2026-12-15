@@ -112,12 +112,21 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 .windowTitle span { font-size: .75em; }
-.notes { display: grid; gap: .85rem; margin: .85rem 0 1rem; }
+.notes {
+  --portrait: 5.5rem;
+  --clearance: calc(var(--portrait) + 1.4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  margin: .85rem 0 1rem;
+}
 .window .notes [data-speaker] {
   width: 100%;
   gap: 1.4rem;
 }
-.notes [data-speaker] > div { width: 5.5rem; }
+.notes [data-speaker="kyu"] { padding-right: var(--clearance); }
+.notes [data-speaker="ai"] { padding-left: var(--clearance); }
+.notes [data-speaker] > div { width: var(--portrait); }
 .notes img { width: 100%; height: auto; }
 .notes [data-speaker] > div span {
   display: block;
@@ -126,9 +135,10 @@
   line-height: 1.6;
 }
 .notes [data-speaker] p {
-  flex: 1;
+  width: fit-content;
   min-width: 0;
-  max-width: none;
+  max-width: 40rem;
+  word-break: auto-phrase;
   border: 3px solid var(--bubble-line);
   border-radius: 0;
   padding: .9rem 1.25rem;
@@ -154,7 +164,7 @@
   left: auto; right: -16px; transform: scaleX(-1);
 }
 .window .notes [data-speaker="ai"] p::after { right: -11px; }
-.ending { display: inline-block; white-space: nowrap; }
+.notes [data-speaker] p span { display: inline-block; max-width: 100%; vertical-align: top; }
 .commands {
   display: flex;
   align-items: center;
@@ -211,11 +221,14 @@
     margin-inline: -4px;
   }
   .world .windowTitle { font-size: 1.08rem; gap: .4rem; }
-  .window { padding: .85rem .78rem .7rem; }
-  .notes { gap: .9rem; }
+  .window { padding: .85rem .6rem .7rem; }
+  .notes {
+    --portrait: clamp(2.5rem, 12.5vw, 3.75rem);
+    --clearance: calc(var(--portrait) + .5rem);
+    gap: .9rem;
+  }
   .window .notes [data-speaker] { gap: 1rem; }
-  .notes [data-speaker] > div { width: 3.75rem; }
-  .notes [data-speaker] p { padding: .7rem .78rem; font-size: .9rem; line-height: 1.6; }
+  .notes [data-speaker] p { padding: .7rem .55rem; font-size: .875rem; line-height: 1.6; }
   .links { font-size: .8rem; gap: .35rem; }
   .window .links a { padding: .38rem .52rem; }
   .commands { gap: .45rem; }
