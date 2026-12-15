@@ -81,6 +81,17 @@ async function main() {
       assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
       assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
       assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
+      if (lesson.inventory?.kind !== 'eoq') {
+        const comparison = rendered.match(/<section [^>]*aria-labelledby="comparison-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+        assert.ok(comparison, id+': missing comparison');
+        assert.ok(!comparison.includes('aria-current=') && !comparison.includes('href="'+href+'"'), id+': self comparison');
+        const title = lesson.simulator?.formulaId === 'availability'
+          ? '指標の成り立ちと混同しやすい用語' : '比べやすい・混同しやすい用語';
+        assert.ok(comparison.includes(title+'</h3>'), id+': comparison heading');
+        for (const row of lesson.comparison) {
+          if (row[4] && row[4] !== href) assert.ok(comparison.includes('href="'+row[4]+'"'), id+': missing comparison '+row[4]);
+        }
+      }
     }
     if(journey && href===pathname){
       assert.ok([term.domainId,...(term.secondaryDomains??[])].includes(journey.domain),id+': journey outside assigned domains');
@@ -208,7 +219,9 @@ async function main() {
     if(rich) {
       assert.equal(page.lesson.comparison.length,4);
       for(const row of page.lesson.comparison) checkHref(row[4]);
-      assert.ok(rendered.includes('関連ワードをチェック</h3>') && rendered.includes('いま学んでいる用語</small>'));
+      for (const label of ['アベイラビリティを構成する2つの指標','MTBF ÷ (MTBF + MTTR)','混同しやすい似た用語']) {
+        assert.ok(rendered.includes(label),pathname+': '+label);
+      }
     }
     const headings=[...rendered.matchAll(/<h2 id="(?:chapter-\d+|glossary-related)"[^>]*>([\s\S]*?)<\/h2>/g)].map(match=>match[1].replace(/<[^>]+>/g,""));
     assert.ok(rendered.includes('aria-label="用語のつながり"><svg'),pathname+': branching tree');

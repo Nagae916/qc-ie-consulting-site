@@ -1,14 +1,36 @@
-.words { max-width:49rem; margin:1.65rem auto .25rem; color:#1c3b2b; }
-.words h3 { font-size:1.05rem; font-weight:750; margin:0 0 .8rem; }
-.words ul { list-style:none; padding:0; margin:0; }
-.words li { padding:.8rem .85rem; border-bottom:1px solid #6c56404d; line-height:1.55; overflow-wrap:anywhere; }
-.words li[data-current] { border-inline-start:4px solid #e2c15a; background:#e2c15a22; }
-.words h4 { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; font-size:1rem; font-weight:750; }
-.words h4 small { font-size:.7rem; color:#6c5640; font-weight:650; }
-.words h4 a { color:#1c3b2b; text-decoration:underline; text-underline-offset:.18em; }
-.words p { font-size:.93rem; margin:.2rem 0 .45rem; }
-.words dl { display:grid; row-gap:.24rem; font-size:.84rem; }
-.words dl div { display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:.5rem; align-items:baseline; }
-.words dt { font-size:.75rem; font-weight:650; text-align:center; color:#6c5640; background:#6c564014; }
-.words dd { margin:0; }
-.words li > div + div { margin-top:.75rem; }
+.words {
+  max-width: 48rem;
+  margin: 1.8rem auto 0;
+  color: #1c3b2b;
+  font: .95rem/1.7 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.words h3 {
+  padding-bottom: .4rem;
+  border-bottom: 2px solid #e2c15a;
+  font: 700 1.2rem/1.5 var(--torinome-serif);
+  text-wrap: balance;
+}
+.words h4 { font-weight: 700; font-size: 1rem; }
+.words > h4 { margin: 1rem 0 .3rem; }
+.words strong { white-space: nowrap; }
+.words a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #6c564099;
+  text-underline-offset: .25em;
+}
+.words a:hover { text-decoration-color: #e2c15a; }
+.words li { padding-block: .8rem; }
+.words li + li, .terms > div + div { border-top: 1px solid #6c56404d; }
+.words li p { margin: .2rem 0 .35rem; }
+.words dl > div { display: grid; align-items: baseline; column-gap: .75rem; }
+.words li dl { font-size: .88rem; }
+.words li dl > div { grid-template-columns: 5.5rem minmax(0, 1fr); }
+.words li dt { color: #6c5640; font-weight: 650; }
+.terms > div { grid-template-columns: 12rem minmax(0, 1fr); padding-block: .55rem; }
+
+@media (max-width: 767px) {
+  .terms > div { grid-template-columns: minmax(0, 1fr); row-gap: .25rem; }
+  .words h3 { font-size: 1.08rem; }
+}
