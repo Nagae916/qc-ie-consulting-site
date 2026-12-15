@@ -20,7 +20,7 @@ export const getStaticProps: GetStaticProps<{ note: Note }> = ({ params }) => {
 export default function DiaryEntry({ note }: { note: Note }) {
   return <main id="main-content" className={styles.entry}>
     <SiteMeta title={note.title} description={note.body} path={"/notes/" + note.id} type="article" />
-    <Link href={"/notes#note-" + note.id}>← 運営者の日記</Link>
+    <Link href={"/notes#note-" + note.id}>← トリノメ日記</Link>
     <article>
       <time dateTime={note.publishDate}>{note.publishDate}</time>
       <h1>{note.title}</h1>

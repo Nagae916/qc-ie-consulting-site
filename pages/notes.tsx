@@ -8,8 +8,8 @@ export function getStaticProps() {
 
 export default function NotesPage(props: ReturnType<typeof getStaticProps>["props"]) {
   return <>
-    <SiteMeta title="運営者の日記" path="/notes"
-      description="品質管理・生産管理の現場での気づきを綴る運営者の日記と、経営工学・品質ニュースの一覧です。" />
+    <SiteMeta title="トリノメ日記" path="/notes"
+      description="経営工学を中心に仕事やプライベートの話題を綴るトリノメ日記と、経営工学・品質ニュースの一覧です。" />
     <main id="main-content">
       <FieldUpdates {...props} archive />
     </main>

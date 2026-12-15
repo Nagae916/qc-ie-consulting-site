@@ -17,7 +17,8 @@ export function Terms({ terms }: Pick<Entry, "terms">) {
 export function FieldUpdates({ notes, news, archive = false }: Updates & { archive?: boolean }) {
   const Heading = archive ? "h1" : "h2";
   const diary = <section aria-labelledby="field-notes">
-    <Heading id="field-notes">運営者の日記</Heading>
+    <Heading id="field-notes">トリノメ日記</Heading>
+    <p className={styles.intro}>経営工学の話題をメインに、仕事やプライベートをつらつらと。運営者の考えを残していきます。</p>
     <ul>{notes.map(note => <li key={note.id} id={"note-" + note.id}>
       <Link className={styles.diary} href={"/notes/" + note.id} prefetch={false}>
         <time dateTime={note.publishDate}>{note.publishDate}</time>
