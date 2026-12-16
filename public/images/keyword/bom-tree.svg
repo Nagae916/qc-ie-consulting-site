@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 354" role="img" aria-labelledby="title desc">
+  <title id="title">BOM（部品表）</title>
+  <desc id="desc">完成品（×1）→ ユニットA（×1）・ユニットB（×2）→ 部品・材料（員数表示）。E-BOM（設計・機能構造）→変換・連携→ M-BOM（製造・組立順＆購買単位）</desc>
+  <style>
+    text { font: 600 18px var(--torinome-sans, sans-serif); fill: #1C3B2B; text-anchor: middle }
+    .light { fill: #F2E8CF } .small { font-size: 16px } .muted { fill: #6C5640 }
+    .branch { fill: none; stroke: #4A6252; stroke-width: 2 }
+  </style>
+  <path fill="#1C3B2B" d="M94 4H266V48H94Z"/>
+  <text class="light" x="180" y="33">完成品（×1）</text>
+  <path class="branch" d="M180 48V62M89 78V62H271V78M89 120V136M45 152V136H133V152M271 120V136M227 152V136H315V152"/>
+  <path fill="#4A6252" d="M5 78H173V120H5ZM187 78H355V120H187Z"/>
+  <text class="light" x="89" y="105">ユニットA（×1）</text>
+  <text class="light" x="271" y="105">ユニットB（×2）</text>
+  <path fill="#F2E8CF" stroke="#6C5640" d="M5 152H85V213H5ZM93 152H173V213H93ZM187 152H267V213H187ZM275 152H355V213H275Z"/>
+  <text x="45" y="177">部品</text><text x="45" y="200">×2</text>
+  <text x="133" y="177">材料</text><text x="133" y="200">×1</text>
+  <text x="227" y="177">部品</text><text x="227" y="200">×1</text>
+  <text x="315" y="177">材料</text><text x="315" y="200">×3</text>
+  <path fill="#F2E8CF" stroke="#6C5640" d="M5 251H355V348H5Z"/>
+  <path fill="#E2C15A" d="M114 232H246V268H114Z"/>
+  <text x="180" y="256">変換・連携</text>
+  <text x="79" y="292">E-BOM</text><text x="277" y="292">M-BOM</text>
+  <path fill="#1C3B2B" d="M149 298H188V290L205 301 188 312V304H149Z"/>
+  <text x="79" y="322" class="small">設計・機能構造</text>
+  <text x="277" y="316" class="small">製造・組立順</text><text x="277" y="337" class="small">＆購買単位</text>
+</svg>

@@ -122,8 +122,9 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     texts(p.practice,count,count,at+".practice");
     for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
   }
-  if(p.workbench==="mtbf" || p.workbench==="control-chart"){
-    const expected = p.workbench==="mtbf" ? "term-011" : "term-008";
+  const compactMotion = { mtbf: "term-011", "control-chart": "term-008", "cost-of-quality": "cost-of-quality" };
+  if(p.workbench && Object.hasOwn(compactMotion, p.workbench)){
+    const expected = compactMotion[p.workbench as keyof typeof compactMotion];
     assert.ok(id===expected && compact && p.diagram.kind==="motion" && !p.inventory && !p.simulator,at+".workbench");
   }else if(p.workbench==="mttr"){
     assert.ok(id==="term-010" && !p.inventory && !p.simulator && p.practice,at+".workbench");
@@ -214,7 +215,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   const d=p.diagram, diagramAt=at+".diagram";
   if(d.kind==="motion"){
     shape(d,"kind lead",diagramAt);
-    assert.ok(p.workbench==="mtbf" || p.workbench==="control-chart",diagramAt+".workbench");
+    assert.ok(p.workbench && Object.hasOwn(compactMotion,p.workbench),diagramAt+".workbench");
     textValue(d.lead,diagramAt+".lead");
   }else if(d.kind==="illustration"){
     shape(d,"kind lead asset alt formula",diagramAt);

@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'cost-of-quality') {
+        assert.equal(id, 'cost-of-quality');
+        for (const marker of ['予防','評価','内部失敗','外部失敗','総品質コスト','（最小）',lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.workbench === 'control-chart') {
         assert.equal(id, 'term-008');
         for (const marker of ['連の異常', 'UCL超過', lesson.diagram.lead])
@@ -126,7 +130,7 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (lesson.format === 'compact' || ['term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys'].includes(id)) {
+      if (lesson.format === 'compact' || ['term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
         assert.ok(journey, id+': missing journey');
@@ -140,6 +144,12 @@ async function main() {
           const index = rendered.indexOf(marker);
           assert.ok(index > previous, id+': section order '+marker);
           previous = index;
+        }
+      }
+      if (id === 'term-006') {
+        for (const [key, fragment] of [['term-007','process-control'],['term-091','labor-capacity']]) {
+          assert.equal(entries.get(key)[2], pathname+'#'+fragment);
+          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
         }
       }
       if (id === 'term-004') {
@@ -252,7 +262,7 @@ async function main() {
         const separator = point.indexOf('：');
         const title = point.slice(0, separator);
         const [before,focus,after] = point.slice(separator + 1).split('==');
-        assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing practice text or highlight');
+        assert.ok(rendered.includes(title.replaceAll('&','&amp;')) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing practice text or highlight');
       }
       assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,lesson.dialogue.filter(pair=>pair.points).length,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');

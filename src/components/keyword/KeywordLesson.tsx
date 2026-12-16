@@ -25,6 +25,7 @@ const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExp
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const MtbfExperiment = dynamic(() => import("./MtbfExperiment"));
 const ControlChartExperiment = dynamic(() => import("./ControlChartExperiment"));
+const QualityCostExperiment = dynamic(() => import("./QualityCostExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
 const B04Experiment = dynamic(() => import("./B04Experiment"));
@@ -69,7 +70,7 @@ function Chapter({ title, lead, id, headingId, children }: {
 
 function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["diagram"]; availability: boolean; qfd: boolean }) {
   if (diagram.kind === "motion") return null;
-  if (diagram.kind === "illustration") return <figure id={qfd ? "qfd-table" : undefined}>
+  if (diagram.kind === "illustration") return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
     {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
     <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={360} height={216} unoptimized />
   </figure>;
@@ -143,6 +144,16 @@ function Perspective({text}:{text:string}) {
 
 const simulationHeading = "数値シミュレーション例";
 
+// Preserve MDX permalinks and the anchors for terms sharing one lesson.
+const titleAnchors: Record<string, string> = {
+  "term-087": "bcp", "term-008": "管理図",
+  "term-255": "tqmスタディガイド", "term-006": "生産計画スタディガイド",
+};
+const perspectiveAnchors: Record<string, [string, string]> = {
+  "term-004": ["required-quality", "design-quality"],
+  "term-006": ["process-control", "labor-capacity"],
+};
+
 export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes, children }: Props) {
   const eoq = lesson.inventory?.kind === "eoq";
   const domain = term.domainId;
@@ -154,12 +165,12 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
   const { simulator } = lesson;
   const bcp = term.termId === "term-087";
   const qfd = term.termId === "term-004";
-  const tqm = term.termId === "term-255";
-  // Control chart and BCP share the original ten-section MDX permalink scheme.
-  const numbered = bcp || lesson.workbench === "control-chart";
+  const studyGuide = term.termId === "term-255" || term.termId === "term-006";
+  const bom = term.termId === "term-018";
+  const numbered = bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
-    : qfd ? ["required-quality", "design-quality"]
-    : [repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02"];
+    : perspectiveAnchors[term.termId]
+    ?? [repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02"];
   // Sawtooth timing diagrams and the XYZ matrix teach a different view from the motion plot.
   const samePlot = eoq || simulator?.formulaId === "availability"
     || lesson.workbench === "safety-stock"
@@ -191,7 +202,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       {unit && station && <UnitSteps unit={unit} domain={station.name} />}
       <header className={quest.hero}>
         <div>
-          <h1 id={bcp ? "bcp" : numbered ? "管理図" : tqm ? "tqmスタディガイド" : undefined}>{lesson.term}</h1>
+          <h1 id={titleAnchors[term.termId]}>{lesson.term}</h1>
           <p lang="en">{lesson.english}</p>
           {lesson.reading && <small>読み：{lesson.reading}</small>}
           {!!lesson.alias?.length && <small>別名：{lesson.alias.join("、")}</small>}
@@ -201,7 +212,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         </div>
       </header>
       <div role="note" aria-label="要点と図解" id="図で理解する">
-        <p className={quest.lead} id={numbered ? "1-このキーワードの位置付け" : tqm ? "何を理解するキーワードか" : undefined}><LessonText text={lesson.plainSummary}/></p>
+        <p className={quest.lead} id={numbered ? "1-このキーワードの位置付け" : studyGuide ? "何を理解するキーワードか" : undefined}><LessonText text={lesson.plainSummary}/></p>
         {eoq ? <EoqFormula lesson={lesson} /> : <DefinitionFormula lesson={lesson} numbered={numbered} bcp={bcp}>
           {lesson.diagram.kind === "illustration" && lesson.diagram.formula &&
             <p className={styles.formula}><strong>{lesson.diagram.lead}</strong>{lesson.diagram.formula}</p>}
@@ -212,7 +223,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
-        {lesson.workbench === "control-chart" ? <ControlChartExperiment conclusion={lesson.diagram.lead} />
+        {lesson.workbench === "cost-of-quality" ? <QualityCostExperiment conclusion={lesson.diagram.lead} />
+          : lesson.workbench === "control-chart" ? <ControlChartExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "mtbf" ? <MtbfExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "mttr" ? <MttrExperiment /> : isB04Workbench(lesson.workbench)
           ? <B04Experiment key={lesson.workbench} kind={lesson.workbench} />
@@ -234,7 +246,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair || motion || eoq ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
         <div id="使用シーン">
           {qfd && <span id="読み方と使い方" />}
-          {tqm && <span id="学習の観点" />}
+          {studyGuide && <span id="学習の観点" />}
           {lesson.dialogue.map((pair, i) => {
             return <div className={styles.exchange} key={pair.cueQuestion} id={perspectives[i]}>
               {pair.perspective && <Perspective text={pair.perspective} />}
@@ -249,12 +261,13 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
           })}
         </div>
       </Chapter>
-      {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice" {...(numbered ? {id:"7-応用例企業事例"} : qfd || tqm ? {id:"実務試験での使い方"} : {})}>
+      {bom && <span id="実務で押さえるポイント" />}
+      {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice" {...(numbered ? {id:"7-応用例企業事例"} : qfd || studyGuide ? {id:"実務試験での使い方"} : {})}>
         <ol className={quest.points} id={numbered ? "8-今後の展望" : qfd ? "どんな場面で使うか" : undefined}>
           {lesson.practice.map((item, i) => {
             const [title, ...body] = item.split("：");
             const [before, focus, after] = body.join("：").split("==");
-            return <li key={title} id={numbered && i === 2 ? "4-技術士答案で使うときの論点" : undefined}>
+            return <li key={title} id={bom && i === 0 ? "どんな場面で使うか" : numbered && i === 2 ? "4-技術士答案で使うときの論点" : undefined}>
               <h3 id={lesson.practiceAnchors?.[i] ?? undefined}><span>0{i + 1}</span>{title}</h3>
               <p id={numbered && i === 2 ? "9-600字答案例" : undefined}>{before}<strong>{focus}</strong>{after}</p>
             </li>;
@@ -266,7 +279,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
           {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} openDefinition={compact} hint={eoq ? <EoqHint /> : undefined} />)}
         </div>
       </Chapter>
-      {(qfd || tqm) && <span id="関連づけて覚える" />}
+      {(qfd || studyGuide) && <span id="関連づけて覚える" />}
       {numbered && !bcp && <span id="10-関連キーワード" />}
       <KeywordConnections term={term} lesson={lesson} journey={journey} />
       {children}

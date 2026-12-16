@@ -20,6 +20,7 @@
 .lesson[data-format="compact"] .dialogue > div:last-child { grid-template-areas: ". speech speaker"; }
 .lesson[data-format="compact"] .dialogue dt { width: var(--speaker); }
 .lesson[data-format="compact"] .definitionComparisons > div { flex-wrap: wrap; gap: .1rem 1rem; }
+.lesson[data-format="compact"] .definitionComparisons dd { white-space: pre-line; }
 @media (max-width: 600px) {
   .lesson[data-format="compact"] { --speaker: 2.625rem; }
   .lesson[data-format="compact"] .dialogue dt { font-size: .75rem; }

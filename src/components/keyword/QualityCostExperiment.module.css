@@ -1,0 +1,25 @@
+.costs {
+  padding-inline: 0;
+  font-family: var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  container-type: inline-size;
+}
+.costs header { justify-content: center; flex-wrap: wrap; }
+.total { margin: 1rem 0 .25rem; text-align: center; font-weight: 700; }
+.total strong { display: inline-block; font-size: 1.45rem; border-bottom: 3px solid #e2c15a; }
+.costs svg { display: block; width: 100%; fill: #1c3b2b; font-size: 18px; font-weight: 650; }
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .45rem;
+  margin: .9rem 0;
+  text-align: center;
+}
+.values div { border-block: 1px solid #6c564055; padding-block: .35rem; }
+.values dt { font-size: .875rem; }
+.values i { display: inline-block; width: .7rem; height: .7rem; margin-right: .25rem; }
+.values dd { font-weight: 700; font-size: 1.1rem; }
+@container (max-width: 390px) {
+  .values { grid-template-columns: 1fr 1fr; }
+  .total strong { display: block; width: fit-content; margin-inline: auto; }
+}
