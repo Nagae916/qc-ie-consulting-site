@@ -1,19 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 162" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>単一障害点で全停止（脆弱）／複数調達＋安全在庫＋代替ルート（強靭）</title>
-  <rect x="1" y="2" width="151" height="156" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <rect x="168" y="2" width="151" height="156" fill="#F2E8CF" stroke="#1C3B2B" rx="3"/>
-  <path d="M22 43H62M88 43h42" stroke="#6C5640" stroke-width="2.4" fill="none"/>
-  <rect x="14" y="35" width="16" height="16" fill="#6C5640" stroke="#6C5640" rx="3"/>
-  <rect x="121" y="35" width="16" height="16" fill="none" stroke="#6C5640" rx="3"/>
-  <path d="M66 34l18 18M66 52l18-18" stroke="#6C5640" stroke-width="4" fill="none"/>
-  <path d="M195 25H215L238 43H288M195 61H215L238 43M215 25H288V43" stroke="#1C3B2B" stroke-width="2" fill="none"/>
-  <rect x="184" y="18" width="14" height="14" fill="#1C3B2B" stroke="#1C3B2B" rx="3"/>
-  <rect x="184" y="54" width="14" height="14" fill="#1C3B2B" stroke="#1C3B2B" rx="3"/>
-  <rect x="235" y="36" width="14" height="14" fill="#E2C15A" stroke="#1C3B2B" rx="3"/>
-  <rect x="282" y="36" width="14" height="14" fill="#1C3B2B" stroke="#1C3B2B" rx="3"/>
-  <text x="76" y="99" font-size="16" font-weight="700" fill="#6C5640">単一障害点で</text>
-  <text x="76" y="124" font-size="16" font-weight="700" fill="#6C5640">全停止（脆弱）</text>
-  <text x="244" y="92" font-size="16" font-weight="700" fill="#1C3B2B">複数調達＋</text>
-  <text x="244" y="116" font-size="16" font-weight="700" fill="#1C3B2B">安全在庫＋</text>
-  <text x="244" y="140" font-size="15" font-weight="700" fill="#1C3B2B">代替ルート（強靭）</text>
+  <g transform="translate(-2.5081 0)">
+    <g transform="translate(162 162) scale(1.8)"><path d="M11 -28L24 -41A21 21 0 0 1 54 -11L38 6M-11 28L-24 41A21 21 0 0 1 -54 11L-38 -6M-38 -32L-18 -13M18 13L38 32" stroke="#6C5640" stroke-width="7.2" fill="none" /></g>
+    <text x="162" y="323" font-size="38" fill="#1C3B2B">単一障害</text><g transform="translate(558 162) scale(1.8)"><path d="M-48 35L0 -42L48 35ZM0 -42V8M-48 35L0 8L48 35" stroke="#4A6252" stroke-width="4" fill="none" /><circle cx="-48" cy="35" r="15" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF" /><circle cx="48" cy="35" r="15" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF" /><circle cx="0" cy="-42" r="15" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF" /><circle cx="0" cy="8" r="20" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /></g>
+    <text x="558" y="323" font-size="38" fill="#1C3B2B">複数調達</text><path d="M360 61L360 339" stroke="#4A6252" stroke-width="3" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="170" r="42" stroke="none" stroke-width="4" fill="#E2C15A" />
+    <text x="360" y="182" font-size="35" fill="#1C3B2B">対</text>
+  </g>
 </svg>

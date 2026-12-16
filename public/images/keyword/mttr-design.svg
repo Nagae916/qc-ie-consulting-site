@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 134" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
-  <path fill="#6C5640" d="M3 15H163V119H3Z"/>
-  <path d="M168 67h23l-7-7m7 7-7 7" fill="none" stroke="#6C5640" stroke-width="3"/>
-  <path fill="#1C3B2B" d="M197 15H357V119H197Z"/>
-  <g fill="#F2E8CF">
-    <text x="83" y="47" font-size="19">設計</text>
-    <text x="277" y="47" font-size="19">保全現場</text>
-    <text x="83" y="77">（作るだけ）</text>
-    <text x="277" y="77">（狭くて工具が<tspan x="277" dy="20">入らない…）</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>設計（作るだけ） ──▶ 保全現場（狭くて工具が入らない…）</title>
+  <g transform="translate(-10.74 -4)">
+    <g transform="translate(157 161) scale(1.72)"><path d="M-40 -52H14L40 -26V54H-40ZM14 -52V-26H40" stroke="#1C3B2B" stroke-width="4.8" fill="#F2E8CF" /><path d="M-21 -8H21M-21 10H21M-21 28H5" stroke="#4A6252" stroke-width="4" fill="none" /><path d="M-21 -28L-5 -28" stroke="#E2C15A" stroke-width="5.6" fill="none" /></g>
+    <text x="157" y="323" font-size="38" fill="#1C3B2B">設計</text><g transform="translate(563 161) scale(1.72)"><path d="M12 -20L-48 32A12 12 0 0 0 -30 50L24 -7Q59 -3 51 -40L34 -23L20 -37L36 -53Q4 -60 12 -20Z" stroke="#1C3B2B" stroke-width="4.8" fill="#E2C15A" /></g>
+    <text x="563" y="323" font-size="38" fill="#1C3B2B">作業空間</text><path d="M268 160H452" stroke="#6C5640" stroke-width="3.2" fill="none" stroke-dasharray="10 12"/><path d="M330 130l60 60m0 -60l-60 60" stroke="#6C5640" stroke-width="8" fill="none" />
   </g>
 </svg>

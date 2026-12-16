@@ -162,7 +162,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     .map(({ exam, slug }) => ({ params: { exam, slug } }));
   for(const href of standalonePaths){
     const [, ,exam,slug]=href.split("/");
-    if(!slug || exam!=="engineer" || allGuides.some(g=>stablePath(g).url===href)) throw new Error("Conflicting standalone keyword (including drafts): "+href);
+    if(!slug || (exam!=="engineer" && exam!=="qc") || allGuides.some(g=>stablePath(g).url===href)) throw new Error("Conflicting standalone keyword (including drafts): "+href);
     paths.push({params:{exam,slug}});
   }
   return { paths, fallback: false };
@@ -212,7 +212,8 @@ export const getStaticProps: GetStaticProps<{
   // Complete lessons replace their MDX, including any embedded exercises.
   const isIndex = guide.url === "/guides/engineer/keywords";
   const replaced = isIndex || primary?.lessonPage?.lesson.inventory?.kind === "eoq"
-    || primary?.lessonPage?.lesson.workbench === "mttr" || primary?.term.termId === "term-086";
+    || primary?.lessonPage?.lesson.workbench === "mttr" || primary?.term.termId === "term-086"
+    || primary?.lessonPage?.lesson.format === "compact";
   const mdxCode = replaced ? null : (guide as { body?: { code?: string } })?.body?.code ?? null;
   const html = replaced || mdxCode ? null : await mdToHtml(guide.body.raw);
   const guideDates = guide as {
@@ -328,7 +329,7 @@ export default function GuidePage({
         {(mdxCode || html) && <aside aria-label="補足資料と出典" className="prose max-w-none">
           {mdxCode && !lessonPage.inlineSupplement ? <details><summary>補足資料と出典</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
         </aside>}
-        {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors) &&
+        {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors || lessonPage.lesson.format === "compact") &&
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}

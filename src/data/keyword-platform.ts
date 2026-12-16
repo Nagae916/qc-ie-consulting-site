@@ -10,6 +10,7 @@ export type DialogueFigure = { asset: string; alt: string; caption?: string };
 type Exchange = { perspective?: string; cueQuestion: string; questionConclusion?: string; aiAnswer: string; answerLink?: { label: string; href: string }; questionFigure?: DialogueFigure; answerFigure?: DialogueFigure; points?: string[] };
 
 export type KeywordPlatform = {
+  format?: "compact";
   chapterId?: string;
   skillTree?: {
     routes: { sources: TreeRef[]; relation: string; targets: TreeRef[] }[];
@@ -24,6 +25,10 @@ export type KeywordPlatform = {
   definitionSource?: string;
   plainSummary: string;
   workbench?:
+    | "control-chart"
+    | "oee"
+    | "cost-of-quality"
+    | "mtbf"
     | "mttr"
     | "safety-stock"
     | "xyz-analysis"
@@ -45,15 +50,16 @@ export type KeywordPlatform = {
     lead: string;
     formula?: string;
   } & (
+    | { kind: "motion" }
     | { kind: "illustration"; asset: string; alt?: string }
     | { kind: "flow" | "timeline"; segments: Segment[]; unit?: string }
     | { kind: "mean-bars"; segments: (Segment & { value: number })[]; unit: string; meanLabel?: string; axisLabel: string }
   );
   dialogueLead?: string;
   dialogue: [Exchange, Exchange];
-  quizzes: [TermQuiz, TermQuiz];
+  quizzes: [TermQuiz] | [TermQuiz, TermQuiz];
   practice?: string[];
-  practiceAnchors?: string[];
+  practiceAnchors?: (string | null)[];
   related: { prerequisites: string[]; extensions: string[] };
   simulator?: {
     formulaId: "availability";

@@ -82,7 +82,22 @@ async function main() {
       assert.equal((rendered.match(/data-motion-story="/g)||[]).length,1,id+': one motion figure');
       assert.ok(rendered.includes('data-state="finished"') && rendered.includes('↺ もう一度'),id+': accessible final frame');
       assert.ok(!rendered.includes('type="range"'),id+': no obsolete slider');
-      if (lesson.inventory?.kind !== 'eoq') {
+      if (lesson.workbench === 'mtbf') {
+        assert.equal(id, 'term-011');
+        assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'oee') {
+        assert.equal(id, 'term-047');
+        for (const marker of ['時間稼働率', '性能稼働率', '良品率', '85.7%', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
+      } else if (lesson.workbench === 'cost-of-quality') {
+        assert.equal(id, 'cost-of-quality');
+        for (const marker of ['予防','評価','内部失敗','外部失敗','総品質コスト','（最小）',lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
+      } else if (lesson.workbench === 'control-chart') {
+        assert.equal(id, 'term-008');
+        for (const marker of ['連の異常', 'UCL超過', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
+      } else if (lesson.inventory?.kind !== 'eoq') {
         const comparison = rendered.match(/<section [^>]*aria-labelledby="comparison-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(comparison, id+': missing comparison');
         assert.ok(!comparison.includes('aria-current=') && !comparison.includes('href="'+href+'"'), id+': self comparison');
@@ -119,6 +134,46 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
+      if (lesson.format === 'compact' || ['term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
+        assert.equal(lesson.format, 'compact');
+        assert.equal(props.get(pathname).mdxCode, null);
+        assert.ok(journey, id+': missing journey');
+        assert.equal(lesson.practice.length, 3);
+        assert.equal(lesson.quizzes.length, 1);
+        assert.equal(lesson.atlas.length, 4);
+        const markers = ['id="definition-formula"', lesson.diagram.kind === 'motion' ? 'data-motion-story=' : lesson.diagram.asset+'.svg',
+          'id="使用シーン"', 'id="practice"', 'QUEST CLEAR チャレンジ', 'id="glossary-related"'];
+        let previous = -1;
+        for (const marker of markers) {
+          const index = rendered.indexOf(marker);
+          assert.ok(index > previous, id+': section order '+marker);
+          previous = index;
+        }
+      }
+      if (id === 'term-006') {
+        for (const [key, fragment] of [['term-007','process-control'],['term-091','labor-capacity']]) {
+          assert.equal(entries.get(key)[2], pathname+'#'+fragment);
+          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
+        }
+      }
+      if (id === 'term-004') {
+        for (const [key,fragment] of [['002','required-quality'],['003','design-quality'],['005','qfd-example-title']]) {
+          assert.equal(entries.get('term-'+key)[2], pathname+'#'+fragment);
+          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
+        }
+      }
+      if (id === 'term-011' || id === 'term-087') {
+        const interval = id === 'term-011';
+        assert.equal(journey.id, interval ? 'd1-2' : 'd7-3');
+        if (!interval) assert.equal(lesson.diagram.asset, 'bcp-recovery');
+        const peer = interval ? '/guides/qc/mttr' : '/guides/engineer/resilience';
+        assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === peer)));
+        assert.ok(fs.readFileSync(pathFor(peer,'.html'),'utf8').includes('href="'+href+'"'));
+        if (!interval) {
+          assert.equal(entries.get('term-089')[2], pathname+'#disruption');
+          assert.equal(rendered.split('id="disruption"').length, 2);
+        }
+      }
       if (id === 'term-086') {
         assert.equal(pathname, '/guides/engineer/resilience');
         assert.equal(journey.id, 'd7-3');
@@ -204,14 +259,14 @@ async function main() {
       for(const row of lesson.comparison??[]) if(row[4]!==null) checkHref(row[4]);
       const samePlot = lesson.diagram.kind!=='illustration' || lesson.inventory?.kind==='eoq' || ['safety-stock','coefficient-of-variation','boxplot-five-number','safety-risk-assessment','histogram','pareto-chart'].includes(lesson.workbench);
       if(samePlot) assert.ok(!rendered.includes('/images/keyword/'+lesson.diagram.asset+'.svg'),id+': no duplicated concept plot');
-      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
+      for(const asset of [...(samePlot?[]:[lesson.diagram.asset]),...lesson.dialogue.flatMap(pair=>eoq||lesson.format==='compact'?[]:[pair.questionFigure.asset,pair.answerFigure.asset])])
         assert.ok(rendered.includes('/images/keyword/'+asset+'.svg'), id+': missing '+asset);
       assert.equal((rendered.match(/<h1\b/g)||[]).length,1,id+': page title');
       for(const point of lesson.practice ?? []) {
         const separator = point.indexOf('：');
         const title = point.slice(0, separator);
         const [before,focus,after] = point.slice(separator + 1).split('==');
-        assert.ok(rendered.includes(title) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing practice text or highlight');
+        assert.ok(rendered.includes(title.replaceAll('&','&amp;')) && rendered.includes(before+'<strong>'+focus+'</strong>'+after),id+': missing practice text or highlight');
       }
       assert.equal((rendered.match(/<h4>ここがポイント！<\/h4>/g)||[]).length,lesson.dialogue.filter(pair=>pair.points).length,id+': discussion summaries');
       assert.ok(!rendered.includes('href="https://www.google.com/search'),id+': noncanonical link');
@@ -237,7 +292,7 @@ async function main() {
       const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
       for(const pair of lesson.dialogue) if(pair.questionConclusion)
         assert.ok(rendered.includes('<strong>'+esc(pair.questionConclusion)+'</strong>'),id+': visible question conclusion');
-      const sprites = ['mascots/v4/kyu_worry','cast/ai_facing_left/ai_04_magnifying_glass'];
+      const sprites = ['mascots/v4/kyu_worry',lesson.format==='compact'?'mascots/v4/ai_idea':'cast/ai_facing_left/ai_04_magnifying_glass'];
       const summaries = (rendered.match(/<h[34]>ここがポイント！<\/h[34]>/g) || []).length;
       assert.ok(summaries > 0, id+': teacher summary');
       assert.equal((rendered.match(/<details id="definition-formula"[^>]*><summary>定義・公式を確認する<\/summary>/g)||[]).length,1,id+': definition toggle');

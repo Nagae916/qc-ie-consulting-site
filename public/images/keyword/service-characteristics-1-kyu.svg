@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 102" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>製造業：[作る] → [出荷検査で止める] → [顧客へ届く]</title>
-  <text x="160" y="20" font-size="16" font-weight="700" fill="#1C3B2B">製造業：</text>
-  <rect x="1" y="34" width="55" height="62" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="28" y="71" font-size="16" font-weight="700" fill="#1C3B2B">作る</text>
-  <path d="M61 65h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="80" y="34" width="106" height="62" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
-  <text x="133" y="59" font-size="16" font-weight="700" fill="#F2E8CF">出荷検査で</text>
-  <text x="133" y="82" font-size="16" font-weight="700" fill="#E2C15A">止める</text>
-  <path d="M191 65h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="210" y="34" width="109" height="62" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="264" y="71" font-size="16" font-weight="700" fill="#1C3B2B">顧客へ届く</text>
+  <g transform="translate(8.26 -11)">
+    <g transform="translate(124 169) scale(1.18)"><path d="M-61 46V-12L-20 -37V-12L19 -37V-12H34L36 -60H54L60 46Z" stroke="#1C3B2B" stroke-width="4.8" fill="#4A6252" /><path d="M-43 15h12M-8 15h12M29 15h12" stroke="#E2C15A" stroke-width="9.6" fill="none" /></g>
+    <text x="124" y="308" font-size="36" fill="#1C3B2B">製造</text><path d="M211 169L260 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(272 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(360 169) scale(1.18)"><circle cx="-11" cy="-11" r="40" stroke="#1C3B2B" stroke-width="6.4" fill="#F2E8CF" /><path d="M18 18L51 51" stroke="#1C3B2B" stroke-width="12.8" fill="none" /><path d="M-29 -10L-16 3L8 -23" stroke="#4A6252" stroke-width="5.6" fill="none" /></g>
+    <text x="360" y="308" font-size="36" fill="#1C3B2B">出荷検査</text><path d="M447 169L496 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(508 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(596 169) scale(1.18)"><circle cx="0" cy="-23" r="26" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /><path d="M-47 51Q-47 10 0 10T47 51Z" stroke="#1C3B2B" stroke-width="4" fill="#4A6252" /></g>
+    <text x="596" y="308" font-size="36" fill="#1C3B2B">顧客</text>
+  </g>
 </svg>

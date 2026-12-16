@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="184" viewBox="0 0 360 184" font-family="system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#16382C">
-<defs><pattern id="ticks" width="10" height="11" patternUnits="userSpaceOnUse"><path d="M0 0v11" stroke="#699181" stroke-width="1"/></pattern><pattern id="stop-dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#68491F"/></pattern></defs>
-<text x="6" y="14" >現状 MTBF 90h ＋ MTTR 10h</text><text x="354" y="14" text-anchor="end">90.0%</text><g shape-rendering="crispEdges"><rect x="6" y="22" width="348" height="11" fill="#16382C"/><rect x="6" y="22" width="348" height="11" fill="url(#ticks)"/><rect x="319.2" y="22" width="34.79999999999999" height="11" fill="#A47836"/><rect x="319.2" y="22" width="34.79999999999999" height="11" fill="url(#stop-dots)"/></g>
-<text x="6" y="59" >案1 MTBF 180h ＋ MTTR 10h</text><text x="354" y="59" text-anchor="end">94.7%</text><g shape-rendering="crispEdges"><rect x="6" y="67" width="348" height="11" fill="#16382C"/><rect x="6" y="67" width="348" height="11" fill="url(#ticks)"/><rect x="335.6842105263158" y="67" width="18.31578947368423" height="11" fill="#A47836"/><rect x="335.6842105263158" y="67" width="18.31578947368423" height="11" fill="url(#stop-dots)"/></g>
-<text x="6" y="104" >案2 MTBF 90h ＋ MTTR 5h</text><text x="354" y="104" text-anchor="end">94.7%</text><g shape-rendering="crispEdges"><rect x="6" y="112" width="348" height="11" fill="#16382C"/><rect x="6" y="112" width="348" height="11" fill="url(#ticks)"/><rect x="335.6842105263158" y="112" width="18.31578947368423" height="11" fill="#A47836"/><rect x="335.6842105263158" y="112" width="18.31578947368423" height="11" fill="url(#stop-dots)"/></g>
-<path d="M173 140 H342 v-2 h2 v-3 h2 v3 h2 v2 H352 v2 h2 V158 h-2 v2 H173 v-2 h-2 V142 h2 Z" stroke="#16382C" fill="#F7F6F1" shape-rendering="crispEdges"/><text x="262.5" y="154" text-anchor="middle">MTTR 半分でも同じ +4.7pt！</text>
-<text x="6" y="179" fill="#B91C1C" font-weight="700">MTTRを半分にしても同じ94.7%まで上がる</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>現状 MTBF 90h ＋ MTTR 10h：90.0%。案1 MTBF 180h ＋ MTTR 10h：94.7%。案2 MTBF 90h ＋ MTTR 5h：94.7%。</title>
+  <g transform="translate(2.1367 -3)">
+    <text x="151" y="126" font-size="31" fill="#1C3B2B">90h ＋ 10h</text><path d="M303 115L496 115" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 115L476 115" stroke="#4A6252" stroke-width="20.8" fill="none" />
+    <text x="601" y="128" font-size="38" fill="#1C3B2B">90.0%</text>
+    <text x="151" y="197" font-size="31" fill="#1C3B2B">180h ＋ 10h</text><path d="M303 186L496 186" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 186L486 186" stroke="#4A6252" stroke-width="20.8" fill="none" />
+    <text x="601" y="199" font-size="38" fill="#1C3B2B">94.7%</text>
+    <text x="151" y="268" font-size="31" fill="#1C3B2B">90h ＋ 5h</text><path d="M303 257L496 257" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 257L486 257" stroke="#4A6252" stroke-width="20.8" fill="none" />
+    <text x="601" y="270" font-size="38" fill="#1C3B2B">94.7%</text>
+    <text x="153" y="60" font-size="31" fill="#1C3B2B">MTBF ＋ MTTR</text>
+    <text x="579" y="60" font-size="32" fill="#1C3B2B">稼働割合</text><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="360" y="366" font-size="32" fill="#1C3B2B">故障間隔の延長 ⇄ 復旧の短縮</text>
+  </g>
 </svg>

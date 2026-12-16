@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 204" role="img" font-family="sans-serif"><title>セル生産方式</title><text x="112" y="31" fill="#16382C" font-size="16" text-anchor="middle">直線ライン</text><text x="342" y="31" fill="#16382C" font-size="16" text-anchor="middle">U字型セル</text><path d="M15 92h195" fill="none" stroke="#16382C" stroke-width="3" stroke-dasharray=""/><path d="M267 57v81h145V57" fill="none" stroke="#16382C" stroke-width="3" stroke-dasharray=""/><rect x="25" y="82" width="28" height="20" fill="#c9ddcf"/><rect x="72" y="82" width="28" height="20" fill="#c9ddcf"/><rect x="119" y="82" width="28" height="20" fill="#c9ddcf"/><rect x="166" y="82" width="28" height="20" fill="#c9ddcf"/><rect x="254" y="56" width="26" height="20" fill="#c9ddcf"/><rect x="254" y="107" width="26" height="20" fill="#c9ddcf"/><rect x="306" y="127" width="26" height="20" fill="#c9ddcf"/><rect x="375" y="127" width="26" height="20" fill="#c9ddcf"/><rect x="399" y="59" width="26" height="20" fill="#c9ddcf"/><text x="110" y="179" fill="#16382C" font-size="14" text-anchor="middle">固定人員・長い移動</text><text x="340" y="179" fill="#16382C" font-size="14" text-anchor="middle">省スペース・運搬ロス極小</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>セル生産方式</title>
+  <g transform="translate(0 9)">
+    <path d="M151 65V199C151 362 569 362 569 199V65" stroke="#4A6252" stroke-width="19" fill="none" /><g transform="translate(569 45) scale(2)"><g transform="rotate(-90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><circle cx="151" cy="96" r="32" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="151" y="107" font-size="32" fill="#1C3B2B">1</text><circle cx="151" cy="228" r="32" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="151" y="239" font-size="32" fill="#1C3B2B">2</text><circle cx="294" cy="306" r="32" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="294" y="317" font-size="32" fill="#1C3B2B">3</text><circle cx="426" cy="306" r="32" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="426" y="317" font-size="32" fill="#1C3B2B">4</text><circle cx="569" cy="225" r="32" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="569" y="236" font-size="32" fill="#1C3B2B">5</text><g transform="translate(360 159) scale(1.4)"><circle cx="0" cy="-23" r="26" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M-47 51Q-47 10 0 10T47 51Z" stroke="#1C3B2B" stroke-width="5" fill="#4A6252" /></g>
+    <text x="360" y="265" font-size="32" fill="#1C3B2B">多能工</text>
+    <text x="250" y="84" font-size="30" fill="#1C3B2B">投入</text>
+    <text x="468" y="84" font-size="30" fill="#1C3B2B">完成</text>
+  </g>
+</svg>

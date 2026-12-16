@@ -1,26 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>I：無形性（形がない → 事前評価が難しい）、H：異質性（ばらつく → 人・状況で品質がぶれる）、I：同時性（生産＝消費 → 事前検査ができない）、P：消滅性（在庫不可 → 繁忙・閑散の波に弱い）。⇒ これら4つの壁を乗り越える仕組みづくりが「サービス品質」の設計</title>
-  <rect x="1" y="1" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
-  <rect x="1" y="1" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
-  <text x="88" y="20" font-size="16" font-weight="700" fill="#F2E8CF">I：無形性</text>
-  <text x="88" y="48" font-size="15" font-weight="700" fill="#1C3B2B">形がない</text>
-  <text x="88" y="69" font-size="13" font-weight="600" fill="#4A6252">→ 事前評価が難しい</text>
-  <rect x="185" y="1" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
-  <rect x="185" y="1" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
-  <text x="272" y="20" font-size="16" font-weight="700" fill="#F2E8CF">H：異質性</text>
-  <text x="272" y="48" font-size="15" font-weight="700" fill="#1C3B2B">ばらつく</text>
-  <text x="272" y="69" font-size="13" font-weight="600" fill="#4A6252">→ 人・状況で品質がぶれる</text>
-  <rect x="1" y="85" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
-  <rect x="1" y="85" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
-  <text x="88" y="104" font-size="16" font-weight="700" fill="#F2E8CF">I：同時性</text>
-  <text x="88" y="132" font-size="15" font-weight="700" fill="#1C3B2B">生産＝消費</text>
-  <text x="88" y="153" font-size="13" font-weight="600" fill="#4A6252">→ 事前検査ができない</text>
-  <rect x="185" y="85" width="174" height="78" fill="#F2E8CF" stroke="#4A6252" rx="3"/>
-  <rect x="185" y="85" width="174" height="26" fill="#4A6252" stroke="#4A6252" rx="1"/>
-  <text x="272" y="104" font-size="16" font-weight="700" fill="#F2E8CF">P：消滅性</text>
-  <text x="272" y="132" font-size="15" font-weight="700" fill="#1C3B2B">在庫不可</text>
-  <text x="272" y="153" font-size="13" font-weight="600" fill="#4A6252">→ 繁忙・閑散の波に弱い</text>
-  <rect x="1" y="169" width="358" height="46" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
-  <text x="180" y="188" font-size="15" font-weight="700" fill="#F2E8CF">⇒ これら4つの壁を乗り越える</text>
-  <text x="180" y="207" font-size="15" font-weight="700" fill="#E2C15A">仕組みづくりが「サービス品質」の設計</text>
+  <g transform="translate(4.815 -3)">
+    <g transform="translate(90 163) scale(1.07)"><path d="M-54 -44H54Q62 -44 62 -34V20Q62 30 52 30H-3L-31 54V30H-54Q-62 30 -62 22V-36Q-62 -44 -54 -44Z" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /><circle cx="-24" cy="-6" r="6" stroke="none" stroke-width="5" fill="#1C3B2B" /><circle cx="0" cy="-6" r="6" stroke="none" stroke-width="5" fill="#1C3B2B" /><circle cx="24" cy="-6" r="6" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
+    <text x="90" y="293" font-size="32" fill="#1C3B2B">無形性</text><g transform="translate(190 162) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(270 163) scale(1.07)"><path d="M-62 12L-41 -23L-20 24L2 -48L24 40L43 -8L62 5" stroke="#4A6252" stroke-width="7" fill="none" /><circle cx="2" cy="-48" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="270" y="293" font-size="32" fill="#1C3B2B">異質性</text><g transform="translate(370 162) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(450 163) scale(1.07)"><path d="M-49 -15L49 -15" stroke="#1C3B2B" stroke-width="11" fill="none" /><path d="M-49 15L49 15" stroke="#1C3B2B" stroke-width="11" fill="none" /></g>
+    <text x="450" y="293" font-size="32" fill="#1C3B2B">同時性</text><g transform="translate(550 162) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(630 163) scale(1.07)"><circle cx="0" cy="0" r="53" stroke="#1C3B2B" stroke-width="7" fill="#F2E8CF" /><path d="M0 -35V0L29 16" stroke="#1C3B2B" stroke-width="8" fill="none" /><path d="M0 -53A53 53 0 0 1 53 0" stroke="#E2C15A" stroke-width="10" fill="none" /><circle cx="0" cy="0" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="630" y="293" font-size="32" fill="#1C3B2B">消滅性</text>
+  </g>
 </svg>

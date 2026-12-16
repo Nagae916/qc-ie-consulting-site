@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 119" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>PoC環境（きれいなデータ・専任担当） ──▶ 精度95%！</title>
-  <rect x="1" y="6" width="185" height="105" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="93" y="36" font-size="18" font-weight="700" fill="#1C3B2B">PoC環境</text>
-  <text x="93" y="67" font-size="15" font-weight="700" fill="#4A6252">（きれいなデータ・</text>
-  <text x="93" y="89" font-size="15" font-weight="700" fill="#4A6252">専任担当）</text>
-  <path d="M192 58h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="212" y="6" width="107" height="105" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
-  <text x="265" y="45" font-size="17" font-weight="700" fill="#F2E8CF">精度</text>
-  <text x="267" y="81" font-size="25" font-weight="700" fill="#E2C15A">95%！</text>
+  <g transform="translate(9.2813 -18)">
+    <g transform="translate(124 169) scale(1.18)"><path d="M-61 0L61 0" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M-60 9L-40 -6L-20 6L0 -8L20 5L40 -5L60 5" stroke="#1C3B2B" stroke-width="5.6" fill="none" /><circle cx="0" cy="-8" r="12" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /></g>
+    <text x="124" y="308" font-size="36" fill="#1C3B2B">整備データ</text><path d="M211 169L260 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(272 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(360 169) scale(1.18)"><circle cx="0" cy="-23" r="26" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /><path d="M-47 51Q-47 10 0 10T47 51Z" stroke="#1C3B2B" stroke-width="4" fill="#4A6252" /></g>
+    <text x="360" y="308" font-size="36" fill="#1C3B2B">専任</text><path d="M447 169L496 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(508 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(596 169) scale(1.18)"><path d="M-58 26A58 58 0 0 1 58 26" stroke="#4A6252" stroke-width="8.8" fill="none" /><path d="M28 -25A58 58 0 0 1 58 26" stroke="#E2C15A" stroke-width="8.8" fill="none" /><path d="M0 26L34 -8" stroke="#1C3B2B" stroke-width="5.6" fill="none" /><circle cx="0" cy="26" r="12" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /></g>
+    <text x="596" y="308" font-size="36" fill="#1C3B2B">精度95%</text>
+  </g>
 </svg>

@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 134" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
-  <path fill="#6C5640" d="M3 15H163V119H3Z"/>
-  <path d="M168 67h23l-7-7m7 7-7 7" fill="none" stroke="#6C5640" stroke-width="3"/>
-  <path fill="#1C3B2B" d="M197 15H357V119H197Z"/>
-  <g fill="#F2E8CF">
-    <text x="83" y="47" font-size="19">保全性設計</text>
-    <text x="277" y="47" font-size="19">現場で短時間復旧</text>
-    <text x="83" y="77">（モジュラー化・<tspan x="83" dy="20">点検口・自己診断）</tspan></text>
-    <text x="277" y="77">（MTTR大幅短縮）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>保全性設計（モジュラー化・点検口・自己診断） ──▶ 現場で短時間復旧（MTTR大幅短縮）</title>
+  <g transform="translate(-9 -15)">
+    <g transform="translate(124 169) scale(1.18)"><path d="M-40 45V-45H40V45H-40ZM-40 0H40M0 -45V45" stroke="#1C3B2B" stroke-width="4.8" fill="#F2E8CF" /><path d="M3 -42H37V-3H3Z" stroke="none" stroke-width="0" fill="#E2C15A" /></g>
+    <text x="124" y="308" font-size="36" fill="#1C3B2B">交換設計</text><path d="M211 169L260 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(272 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(360 169) scale(1.18)"><circle cx="-11" cy="-11" r="40" stroke="#1C3B2B" stroke-width="6.4" fill="#F2E8CF" /><path d="M18 18L51 51" stroke="#1C3B2B" stroke-width="12.8" fill="none" /><path d="M-29 -10L-16 3L8 -23" stroke="#4A6252" stroke-width="5.6" fill="none" /></g>
+    <text x="360" y="308" font-size="36" fill="#1C3B2B">自己診断</text><path d="M447 169L496 169" stroke="#6C5640" stroke-width="4.8" fill="none" /><g transform="translate(508 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(596 169) scale(1.18)"><circle cx="0" cy="0" r="53" stroke="#1C3B2B" stroke-width="5.6" fill="#F2E8CF" /><path d="M0 -35V0L29 16" stroke="#1C3B2B" stroke-width="6.4" fill="none" /><path d="M0 -53A53 53 0 0 1 53 0" stroke="#E2C15A" stroke-width="8" fill="none" /><circle cx="0" cy="0" r="12" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /></g>
+    <text x="596" y="308" font-size="36" fill="#1C3B2B">短時間復旧</text>
   </g>
 </svg>

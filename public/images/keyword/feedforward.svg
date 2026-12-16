@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>フィードバック制御（事後補正）：入力 → 工程 → 結果（不良・ズレ検知）→ 後ろから戻って条件修正（時間遅れが発生）。フィードフォワード制御（先読み予防）：入力・外乱（材料差・温度変化）を工程前で検知 → 事前に条件を自動補正 → 工程 → 安定した出力（不良を未然防止）。</title>
+  <g transform="translate(0 0)">
+    <path d="M97 194V101H357V131" stroke="#1C3B2B" stroke-width="7" fill="none" /><g transform="translate(357 141) scale(1)"><g transform="rotate(90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M623 206V299H357V270" stroke="#6C5640" stroke-width="7" fill="none" stroke-dasharray="10 12"/><g transform="translate(357 258) scale(1)"><g transform="rotate(-90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><path d="M99 200L275 200" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(287 200) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M421 200L599 200" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(611 200) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><circle cx="97" cy="200" r="56" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" /><circle cx="623" cy="200" r="56" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><circle cx="357" cy="200" r="66" stroke="#E2C15A" stroke-width="5" fill="#1C3B2B" />
+    <text x="97" y="212" font-size="34" fill="#1C3B2B">入力</text>
+    <text x="357" y="214" font-size="40" fill="#F2E8CF">工程</text>
+    <text x="623" y="212" font-size="34" fill="#1C3B2B">出力</text>
+    <text x="360" y="49" font-size="36" fill="#1C3B2B">フィードフォワード</text>
+    <text x="521" y="112" font-size="30" fill="#1C3B2B">事前補正</text>
+    <text x="201" y="310" font-size="30" fill="#6C5640">事後補正</text>
+    <text x="360" y="373" font-size="36" fill="#6C5640">フィードバック</text>
+  </g>
+</svg>

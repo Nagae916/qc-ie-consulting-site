@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>重大停止・安全事故から基本事象へ。ORゲートとANDゲートの対比</title>
+  <path d="M360 69V94M188 133V94H532V133M188 204V228M532 204V228M106 256V228H270V256M450 256V228H614V256" stroke="#6C5640" stroke-width="3" fill="none"/>
+  <path d="M203 17H517L538 46 517 75H203L182 46Z" stroke="#E2C15A" stroke-width="3"/>
+  <text x="360" y="56" font-size="29" fill="#F2E8CF">重大停止・安全事故</text>
+  <path d="M188 122Q242 148 250 214Q188 194 126 214Q134 148 188 122Z" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+  <path d="M470 211V179C470 104 594 104 594 179V211Z" fill="#4A6252" stroke="#1C3B2B" stroke-width="3"/>
+  <g font-size="30"><text x="188" y="184">OR</text><text x="532" y="184" fill="#F2E8CF">AND</text></g>
+  <g fill="#F2E8CF" stroke="#6C5640" stroke-width="3">
+    <circle cx="106" cy="281" r="30"/><circle cx="270" cy="281" r="30"/>
+    <circle cx="450" cy="281" r="30"/><circle cx="614" cy="281" r="30"/>
+  </g>
+  <g font-size="27">
+    <text x="106" y="291">A</text><text x="270" y="291">B</text>
+    <text x="450" y="291">A</text><text x="614" y="291">B</text>
+  </g>
+  <g font-size="20" fill="#6C5640"><text x="188" y="289">または</text><text x="532" y="289">かつ</text></g>
+  <path d="M26 332H350M370 332H694" stroke="#6C5640" stroke-width="1"/>
+  <g font-size="24">
+    <text x="188" y="372">1つで発生＝弱点</text>
+    <text x="532" y="372" textLength="320" lengthAdjust="spacingAndGlyphs">2つ重なりで発生＝二重化で防御</text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>大日程（数ヶ月・能力と人手確保）→ 中日程（週・月・MPSと資材手配）→ 小日程（日・時間・工程管理と現場指示）。需要（受注・予測）と供給能力（設備・人員）のバランス調整</title>
+  <g transform="translate(-5.5 0)">
+    <text x="438" y="56" font-size="34" fill="#1C3B2B">需要</text>
+    <text x="622" y="56" font-size="34" fill="#1C3B2B">能力</text><g transform="translate(530 127) scale(0.91)"><path d="M-45 72H45L0 -44Z" stroke="#1C3B2B" stroke-width="6" fill="#4A6252" /><path d="M-110 -44H110" stroke="#1C3B2B" stroke-width="8" fill="none" /><circle cx="0" cy="-44" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><g transform="translate(-92 -42) scale(1)"><path d="M-44 75L0 0L44 75" stroke="#6C5640" stroke-width="4" fill="none" /><path d="M-54 75H54Q0 144 -54 75Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g><g transform="translate(92 -42) scale(1)"><path d="M-44 75L0 0L44 75" stroke="#6C5640" stroke-width="4" fill="none" /><path d="M-54 75H54Q0 144 -54 75Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g></g><path d="M29 125H216V207H413V286H682" stroke="#1C3B2B" stroke-width="13" fill="none" /><g transform="translate(702 286) scale(1.2)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g>
+    <text x="113" y="99" font-size="35" fill="#1C3B2B">大日程</text><circle cx="113" cy="125" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="311" y="179" font-size="35" fill="#1C3B2B">中日程</text><circle cx="311" cy="205" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="546" y="259" font-size="35" fill="#1C3B2B">小日程</text><circle cx="546" cy="285" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="113" y="363" font-size="40" fill="#1C3B2B">年</text><path d="M160 349L238 349" stroke="#4A6252" stroke-width="6" fill="none" /><g transform="translate(250 349) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g>
+    <text x="311" y="363" font-size="40" fill="#1C3B2B">月</text><path d="M370 349L466 349" stroke="#4A6252" stroke-width="6" fill="none" /><g transform="translate(478 349) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g>
+    <text x="546" y="363" font-size="40" fill="#1C3B2B">日</text>
+  </g>
+</svg>

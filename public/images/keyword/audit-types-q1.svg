@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 116" width="460" height="116" role="img" font-family="sans-serif" data-rhythm="3"><title>身内チェックは形式だけでOK！</title><desc>社内の同僚同士がチェック表に丸を付けている甘い内部監査の図。</desc><rect x="12" y="10" width="436" height="52" rx="4" fill="#e6eee7"/><text x="230" y="32" fill="#16382C" font-size="13" font-weight="700" text-anchor="middle">同僚同士で「問題なしだね〜」とチェック表に丸付け</text><text x="230" y="54" fill="#5c6f68" font-size="12" text-anchor="middle">第三者審査だけ通れば、内部監査は形式的で済ませる状態</text><g transform="translate(0 78)"><rect x="8" y="0" width="444" height="30" rx="4" fill="#e7eee8"/><path d="M30 0h9l-9 -8Z" fill="#e7eee8"/><text x="230" y="20" fill="#16382C" font-size="14" font-weight="600" text-anchor="middle">身内チェックは形式だけでOK！</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>身内チェックは形式だけでOK！</title>
+  <g transform="translate(0 -10)">
+    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="-23" r="26" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /><path d="M-47 51Q-47 10 0 10T47 51Z" stroke="#1C3B2B" stroke-width="4" fill="#4A6252" /></g>
+    <text x="154" y="323" font-size="38" fill="#1C3B2B">自己点検</text><g transform="translate(566 163) scale(1.68)"><circle cx="0" cy="0" r="47" stroke="#1C3B2B" stroke-width="5.6" fill="none" /><circle cx="0" cy="0" r="22.56" stroke="none" stroke-width="4" fill="#1C3B2B" /></g>
+    <text x="566" y="323" font-size="38" fill="#1C3B2B">有効性</text><path d="M277 161H443" stroke="#6C5640" stroke-width="4" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="3.2" fill="#F2E8CF" />
+    <text x="360" y="186" font-size="70" fill="#6C5640">?</text>
+  </g>
+</svg>

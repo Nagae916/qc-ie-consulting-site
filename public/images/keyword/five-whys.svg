@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>作業者が確認を忘れた → 注意喚起・教育 → 再発しやすい。目視確認のみで抜けた → 治具に欠品検知がない → 作業標準と設計にポカヨケ基準がない → 治具の仕組み化・標準改訂</title>
+  <g transform="translate(0 1)">
+    <path d="M20 119H700V375H20Z" stroke="none" stroke-width="0" fill="#F2E8CF" /><path d="M40 118L152 24L211 67L238 49L336 118Z" stroke="#4A6252" stroke-width="5" fill="#E2C15A" /><path d="M40 118H336L292 271L194 374L106 288Z" stroke="#1C3B2B" stroke-width="5" fill="#1C3B2B" /><path d="M40 118L184 162L194 374L106 288Z" stroke="none" stroke-width="0" fill="#4A6252" /><path d="M336 118L267 148L194 374L292 271Z" stroke="none" stroke-width="0" fill="#6C5640" /><path d="M18 118H702" stroke="#4A6252" stroke-width="6" fill="none" /><path d="M193 77L370 77" stroke="#6C5640" stroke-width="3" fill="none" /><circle cx="193" cy="77" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="520" y="81" font-size="40" fill="#1C3B2B">組付け忘れ</text><path d="M372 147l30 30m0 -30l-30 30" stroke="#6C5640" stroke-width="10" fill="none" />
+    <text x="527" y="174" font-size="33" fill="#6C5640">犯人探し</text><path d="M365 192L365 271" stroke="#4A6252" stroke-width="6" fill="none" /><g transform="translate(365 283) scale(1)"><g transform="rotate(90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g><path d="M189 296L368 296" stroke="#E2C15A" stroke-width="5" fill="none" /><circle cx="189" cy="296" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><circle cx="387" cy="296" r="17" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="387" cy="296" r="8.16" stroke="none" stroke-width="5" fill="#1C3B2B" />
+    <text x="549" y="273" font-size="35" fill="#1C3B2B">仕組み・標準</text>
+    <text x="549" y="352" font-size="41" fill="#1C3B2B">真因</text>
+  </g>
+</svg>

@@ -15,14 +15,15 @@ export function PointSummary({ children }: { children: ReactNode }) {
   </div>;
 }
 
-export function DefinitionFormula({ lesson, children }: { lesson: KeywordPlatform; children?: ReactNode }) {
+export function DefinitionFormula({ lesson, children, bcp, numbered }: { lesson: KeywordPlatform; children?: ReactNode; bcp?: boolean; numbered?: boolean }) {
   return <details id="definition-formula" className={s.formula}>
     <summary>定義・公式を確認する</summary>
     <div>
-      <p><LessonText text={lesson.formalDefinition} /></p>
-      {lesson.definitionComparisons && <dl className={styles.definitionComparisons}>
+      <p id={numbered ? "2-定義原理" : undefined}><LessonText text={lesson.formalDefinition} /></p>
+      {bcp && <strong>押さえる3要素</strong>}
+      {lesson.definitionComparisons && <dl className={styles.definitionComparisons} id={numbered ? "3-特徴3つ" : undefined}>
         {lesson.definitionComparisons.map(([term, meaning]) =>
-          <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
+          <div key={term}><dt>{term}</dt><dd><LessonText text={meaning} /></dd></div>)}
       </dl>}
       {children}
       {lesson.definitionSource && <small>{lesson.inventory?.kind === "eoq" && "出典："}{lesson.definitionSource}</small>}
@@ -36,8 +37,8 @@ export function DefinitionLink({ children }: { children: ReactNode }) {
   }}>{children}</a>;
 }
 
-export function QuestQuestion({ quiz, number, hint }: {
-  quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode;
+export function QuestQuestion({ quiz, number, hint, openDefinition }: {
+  quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode; openDefinition?: boolean;
 }) {
   const name = useId();
   const [selected, select] = useState<number | null>(null);
@@ -48,7 +49,12 @@ export function QuestQuestion({ quiz, number, hint }: {
     <div className={s.commands}>
       {quiz.choices.map((choice, index) => (
         <label key={choice}>
-          <input type="radio" name={name} checked={selected === index} onChange={() => select(index)} />
+          <input type="radio" name={name} checked={selected === index} onChange={() => {
+            select(index);
+            if (openDefinition && index !== quiz.answerIndex) {
+              document.getElementById("definition-formula")?.setAttribute("open", "");
+            }
+          }} />
           <span>{String.fromCharCode(65 + index)}.</span>{choice}
         </label>
       ))}
@@ -74,6 +80,18 @@ export function QuestQuestion({ quiz, number, hint }: {
   </fieldset>;
 }
 
+// One shared trunk per gap. Equal-height rows put each branch at a half-step.
+function TreeJoint({ left, right }: { left: number; right: number }) {
+  const ends = (count: number) =>
+    Array.from({ length: count }, (_, i) => ((i + .5) * 100 / count) + "%");
+  const inset = 50 / Math.max(left, right);
+  return <svg className={s.joint} aria-hidden="true" focusable="false">
+    <line x1="50%" x2="50%" y1={inset + "%"} y2={(100 - inset) + "%"} />
+    {ends(left).map(y => <line key={"l" + y} x1="0" x2="50%" y1={y} y2={y} />)}
+    {ends(right).map(y => <line key={"r" + y} x1="50%" x2="100%" y1={y} y2={y} />)}
+  </svg>;
+}
+
 export function QuestTree({ lesson, currentHref }: { lesson: KeywordPlatform; currentHref: string }) {
   const groups = lesson.atlas ?? [];
   const explicit = groups.some(group => group.nodes.some(node => node.href === currentHref));
@@ -85,9 +103,10 @@ export function QuestTree({ lesson, currentHref }: { lesson: KeywordPlatform; cu
   ];
   return <nav aria-label="用語のつながり">
     <ol className={s.tree} data-columns={levels.length}>
-      {levels.map(({ label, nodes }) => (
+      {levels.map(({ label, nodes }, i) => (
         <li key={label}>
           <h3>{label}</h3>
+          {i > 0 && <TreeJoint left={levels[i - 1]!.nodes.length} right={nodes.length} />}
           <ul>
             {nodes.map(node => node.href === currentHref ? (
               <li key={node.href} aria-current="page">

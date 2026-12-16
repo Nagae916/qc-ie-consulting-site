@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>完成品（×1）→ ユニットA（×1）・ユニットB（×2）→ 部品・材料（員数表示）。E-BOM（設計・機能構造）→変換・連携→ M-BOM（製造・組立順＆購買単位）</title>
+  <g transform="translate(9.7344 9)">
+    <path d="M155 145H200V69H256M200 145V224H256M356 69H416V36H479M416 69V108H479M356 224H416V193H479M416 224V266H479" stroke="#4A6252" stroke-width="5" fill="none" /><g transform="translate(90 121) scale(1.13)"><path d="M0 -47L52 -20V32L0 58L-52 32V-20Z" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" /><path d="M0 7L52 -20V32L0 58Z" stroke="none" stroke-width="0" fill="#4A6252" /><path d="M-52 -20L0 7L52 -20L0 -47Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M0 7L0 58" stroke="#1C3B2B" stroke-width="4" fill="none" /></g>
+    <text x="90" y="239" font-size="32" fill="#1C3B2B">完成品 ×1</text>
+    <text x="305" y="36" font-size="28" fill="#1C3B2B">ユニット</text><g transform="translate(306 71) scale(0.56)"><path d="M0 -47L52 -20V32L0 58L-52 32V-20Z" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" /><path d="M0 7L52 -20V32L0 58Z" stroke="none" stroke-width="0" fill="#4A6252" /><path d="M-52 -20L0 7L52 -20L0 -47Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M0 7L0 58" stroke="#1C3B2B" stroke-width="4" fill="none" /></g>
+    <text x="306" y="139" font-size="30" fill="#1C3B2B">A ×1</text><g transform="translate(306 209) scale(0.56)"><path d="M0 -47L52 -20V32L0 58L-52 32V-20Z" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" /><path d="M0 7L52 -20V32L0 58Z" stroke="none" stroke-width="0" fill="#4A6252" /><path d="M-52 -20L0 7L52 -20L0 -47Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M0 7L0 58" stroke="#1C3B2B" stroke-width="4" fill="none" /></g>
+    <text x="306" y="277" font-size="30" fill="#1C3B2B">B ×2</text><circle cx="495" cy="36" r="16" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="611" y="48" font-size="34" fill="#1C3B2B">部品 ×2</text><circle cx="495" cy="108" r="16" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="611" y="120" font-size="34" fill="#1C3B2B">材料 ×1</text><circle cx="495" cy="193" r="16" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="611" y="205" font-size="34" fill="#1C3B2B">部品 ×1</text><circle cx="495" cy="266" r="16" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="611" y="278" font-size="34" fill="#1C3B2B">材料 ×3</text><path d="M32 307L688 307" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="360" y="362" font-size="35" fill="#1C3B2B">E-BOM（設計） ⇄ M-BOM（製造）</text>
+  </g>
+</svg>

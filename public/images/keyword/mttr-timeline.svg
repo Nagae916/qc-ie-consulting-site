@@ -1,25 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
-  <path d="M5 43H355" stroke="#6C5640" stroke-width="2"/>
-  <path fill="#1C3B2B" d="M4 27H79V60H4Z M280 27H356V60H280Z"/>
-  <path fill="#6C5640" d="M81 27H278V60H81Z"/>
-  <text x="80" y="17" font-size="14">故障発生</text>
-  <path fill="#E2C15A" stroke="#6C5640" d="M80 20l6 7-6 7-6-7z M279 20l6 7-6 7-6-7z"/>
-  <g fill="#F2E8CF" font-size="14">
-    <text x="41" y="49">稼働中</text>
-    <text x="180" y="49">修復時間：ここがMTTR</text>
-    <text x="318" y="49">稼働再開</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>稼働中 → 故障発生 → 修復時間：ここがMTTR（①異常検知・原因特定 → ②部品交換・修理 → ③動作確認・再稼働）→ 稼働再開</title>
+  <g transform="translate(0 13)">
+    <path d="M30 101L690 101" stroke="#1C3B2B" stroke-width="29" fill="none" /><path d="M138 101L582 101" stroke="#E2C15A" stroke-width="29" fill="none" />
+    <text x="360" y="56" font-size="39" fill="#1C3B2B">MTTR</text><circle cx="138" cy="101" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><circle cx="582" cy="101" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><g transform="translate(159 228) scale(1.12)"><path d="M-38 20Q-28 13 -28 -10A28 28 0 0 1 28 -10Q28 13 38 20Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M-52 -35Q-65 -14 -54 1M52 -35Q65 -14 54 1" stroke="#4A6252" stroke-width="6" fill="none" /><circle cx="0" cy="36" r="10" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
+    <text x="159" y="343" font-size="36" fill="#1C3B2B">検知</text><g transform="translate(360 228) scale(1.12)"><path d="M12 -20L-48 32A12 12 0 0 0 -30 50L24 -7Q59 -3 51 -40L34 -23L20 -37L36 -53Q4 -60 12 -20Z" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /></g>
+    <text x="360" y="343" font-size="36" fill="#1C3B2B">修理</text><g transform="translate(561 228) scale(1.12)"><path d="M-42 20A47 47 0 0 1 41 -23" stroke="#1C3B2B" stroke-width="8" fill="none" /><g transform="translate(46 -10) scale(1)"><g transform="rotate(68)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M42 -20A47 47 0 0 1 -41 23" stroke="#4A6252" stroke-width="8" fill="none" /><g transform="translate(-46 10) scale(1)"><g transform="rotate(-112)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g><circle cx="0" cy="0" r="14" stroke="none" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="561" y="343" font-size="36" fill="#1C3B2B">再稼働</text>
   </g>
-  <path d="M80 61v16m199-16v16M81 70H278" stroke="#6C5640" stroke-width="1.5"/>
-  <path fill="#6C5640" d="M81 70l9-5v10z M278 70l-9-5v10z"/>
-  <path d="M180 72v21M59 101H301M59 101v12M180 101v12M301 101v12" fill="none" stroke="#6C5640"/>
-  <g fill="#E2C15A" stroke="#6C5640">
-    <circle cx="59" cy="119" r="13"/><circle cx="180" cy="119" r="13"/><circle cx="301" cy="119" r="13"/>
-  </g>
-  <text x="59" y="125">1</text><text x="180" y="125">2</text><text x="301" y="125">3</text>
-  <g font-size="16">
-    <text x="59" y="158">異常検知・<tspan x="59" dy="22">原因特定</tspan></text>
-    <text x="180" y="158">部品交換・<tspan x="180" dy="22">修理</tspan></text>
-    <text x="301" y="158">動作確認・<tspan x="301" dy="22">再稼働</tspan></text>
-  </g>
-  <path d="M111 164h17l-6-6m6 6-6 6M232 164h17l-6-6m6 6-6 6" fill="none" stroke="#6C5640" stroke-width="2"/>
 </svg>
