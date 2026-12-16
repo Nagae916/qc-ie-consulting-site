@@ -1,3 +1,4 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import dynamic from "next/dynamic";
@@ -276,7 +277,17 @@ export default function GuidePage({
   const notes = [...new Map([...(selectedTerm?.relatedNotes ?? []), ...(guideNotes ?? [])].map(note => [note.url, note])).values()];
   const noteSection = notes.length ? <RelatedNotes notes={notes} /> : null;
   const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
-  const crumbs = reviewSeries ? [
+  // Keep historical MDX title fragments on the single page heading.
+  const articleAnchors: Record<string, string> = {
+    "/guides/engineer/psi-management": "psi管理",
+    "/guides/engineer/group-technology": "gtグループテクノロジー",
+    "/guides/stat/anova": "anova分散分析",
+    "/guides/stat/mmrm": "mmrm反復測定混合モデル",
+  };
+  const qualityStandards = url === "/guides/qc/how-to-set-quality-standards";
+  const crumbs = qualityStandards ? [
+    ["ホーム", "/"], ["ガイド", "/guides"], ["品質管理", "/guides/qc"], [guide.title, url]
+  ] : reviewSeries ? [
     ["ホーム", "/"], ["資格ロードマップ", "/roadmaps"], ["技術士（経営工学部門）", "/roadmaps/pe-ie"], [guide.title, url]
   ] : term && lessonPage?.lesson.inventory?.kind === "eoq" ? [
     ["トップ","/"],["02 生産・工場","/journeys/production#keywords"],[term.label,term.href]
@@ -368,7 +379,7 @@ export default function GuidePage({
   }
 
   return (
-    <main className={`mx-auto max-w-3xl px-4 py-8 ${lessonLayout ? termStyle.maintenance : ""}`}>
+    <main className={`mx-auto max-w-3xl px-4 py-8 ${qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
       <SiteMeta
         title={guide.title}
         description={description}
@@ -381,7 +392,7 @@ export default function GuidePage({
 
       {termJourneys?.[term?.href??url] && <JourneyMiniBar journey={termJourneys[term?.href??url]!} currentHref={term?.href??url}/>}
       {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
-      <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : undefined} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
+      <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : articleAnchors[url]} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 
       {term && <KeywordMetaBar term={term} />}
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">

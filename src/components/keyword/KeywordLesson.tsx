@@ -1,3 +1,4 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -260,6 +261,21 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         <AvailabilityExperiment simulator={simulator} />
         <RelatedWords lesson={lesson} current={term.href} />
       </Chapter>}
+      {term.termId === "term-012" && (
+        <Chapter title="MTTFとMTBFの違い" headingId="mttf-vs-mtbf">
+          <table className={practical.comparison} aria-labelledby="mttf-vs-mtbf">
+            <thead><tr><th>比較</th><th>MTTF<br/>平均故障時間</th><th><Link href="/guides/qc/mtbf">MTBF<br/>平均故障間隔</Link></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">対象例</th><td>故障したら交換する電球</td><td>修理して使い続ける包装機</td></tr>
+              <tr><th scope="row">区間</th><td>使い始めから最初の故障まで</td><td>稼働開始・復旧から次の故障まで。修復時間を除く</td></tr>
+              <tr><th scope="row">計算例</th><td>全数が故障した電球の寿命の合計 ÷ 個数</td><td>包装機の総稼働時間 ÷ 故障回数</td></tr>
+            </tbody>
+          </table>
+        </Chapter>
+      )}
+      {term.termId === "term-011" && (
+        <p className={practical.crosslink}><Link href="/guides/qc/mttf#mttf-vs-mtbf">MTTFとMTBFの違いを比較表で確認する</Link></p>
+      )}
       <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair || motion || eoq ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
         <div id="使用シーン">
           {qfd && <span id="読み方と使い方" />}

@@ -16,6 +16,16 @@ type SiteMetaProps = {
 const toAbsoluteUrl = (value: string) =>
   value.startsWith("http") ? value : `${siteIdentity.siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
 
+export function breadcrumbList(items: [name: string, path: string][]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], index) => ({
+      "@type": "ListItem", position: index + 1, name, item: toAbsoluteUrl(path),
+    })),
+  };
+}
+
 export function SiteSocialCard() {
   const imageUrl = toAbsoluteUrl("/images/og-torinome.png");
   return (

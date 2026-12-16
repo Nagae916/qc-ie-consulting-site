@@ -57,17 +57,17 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "quality-standard-before-production",
-    title: "実績ゼロから、品質規格をどう決めるか",
+    title: "量産前の品質規格・暫定規格の決め方【実務ケース】",
     subtitle: "製造実績がない新規製品における暫定的な判定基準と見直しプロセスの設計",
     question: "量産データがない段階で、出荷判定に使える基準をどう設計するか。",
     summary:
-      "顧客要求、試作結果、工程リスク、測定能力を分けて整理し、暫定的な判定基準と初期流動管理、データ蓄積後の見直し条件を一つの管理プロセスにするケースです。",
+      "量産実績のない新製品で、どこまで確認できれば出荷してよいのか。顧客要求、試作結果、工程リスク、測定能力を整理し、品質規格と暫定規格の決め方を具体化します。初期流動で集めるデータや判定基準の見直し条件も、成果物例で確認できます。",
     themes: ["quality", "data", "improvement"],
     contentType: "case-study",
     difficulty: "advanced",
     tags: ["品質規格", "初期流動管理", "出荷判定", "品質保証", "規格見直し"],
     publishedAt: "2026-08-01",
-    updatedAt: "2026-08-09",
+    updatedAt: "2026-12-16",
     confidentialityNote:
       "本事例は実務経験を基に、企業・取引先・製品・数値を特定できないよう再構成しています。公開している成果物は構造と目的のみで、実際の社内様式や機密情報は含みません。",
     scopeNote:

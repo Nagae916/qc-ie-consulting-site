@@ -1,3 +1,4 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 import { siteIdentity } from "@/data/n-ie-lab";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
@@ -29,6 +30,7 @@ export const getStaticProps: GetStaticProps<CasePageProps> = async ({ params }) 
 
 export default function CaseStudyPage({ study }: InferGetStaticPropsType<typeof getStaticProps>) {
   const path = `/cases/${study.slug}`;
+  const isQualityCase = study.slug === "quality-standard-before-production";
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -54,7 +56,7 @@ export default function CaseStudyPage({ study }: InferGetStaticPropsType<typeof 
   return (
     <>
       <SiteMeta title={study.title} description={study.summary} path={path} type="article" jsonLd={[articleJsonLd, breadcrumbJsonLd]} />
-      <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900">
+      <main id="main-content" className={isQualityCase ? practical.paper : "min-h-screen bg-slate-50 text-slate-900"}>
         <article>
           <header className="border-b border-slate-200 bg-white">
             <div className="mx-auto max-w-4xl px-4 py-12">
@@ -88,6 +90,12 @@ export default function CaseStudyPage({ study }: InferGetStaticPropsType<typeof 
           </header>
 
           <div className="mx-auto max-w-4xl px-4 py-12">
+            {isQualityCase && (
+              <p className={practical.crosslink}>
+                規格値と管理値をどう分けるか、どんな条件で本規格に移すかは、
+                <Link href="/guides/qc/how-to-set-quality-standards">品質規格の決め方と暫定規格の使い分け</Link>で確認できます。
+              </p>
+            )}
             {study.sections.map((section) => (
               <div key={section.title}>
                 <CaseSection section={section} />

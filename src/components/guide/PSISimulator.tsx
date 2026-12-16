@@ -48,22 +48,22 @@ export default function PSISimulator({
           {
             label: '期首在庫',
             data: [iStart, 0],
-            backgroundColor: 'rgba(16,185,129,.75)', // emerald-500
+            backgroundColor: 'rgba(28,59,43,.75)', // emerald-500
           },
           {
             label: '生産量',
             data: [production, 0],
-            backgroundColor: 'rgba(59,130,246,.75)', // sky-500
+            backgroundColor: 'rgba(74,98,82,.75)', // sky-500
           },
           {
             label: '販売量',
             data: [0, sales],
-            backgroundColor: 'rgba(245,158,11,.75)', // amber-500
+            backgroundColor: 'rgba(226,193,90,.75)', // amber-500
           },
           {
             label: '期末在庫',
             data: [0, iTarget],
-            backgroundColor: 'rgba(139,92,246,.75)', // violet-500
+            backgroundColor: 'rgba(108,86,64,.75)', // violet-500
           },
         ],
       },

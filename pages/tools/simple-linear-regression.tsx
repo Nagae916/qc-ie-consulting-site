@@ -1,8 +1,10 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 // pages/tools/simple-linear-regression.tsx
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 
-import { SiteMeta } from "@/components/site/SiteMeta";
+import { breadcrumbList, SiteMeta } from "@/components/site/SiteMeta";
 
 // Chart.js を先に動的ロードしてから Scatter を返す（登録漏れ防止）
 const Scatter = dynamic(
@@ -114,8 +116,8 @@ export default function SimpleLinearRegressionTool() {
           type: "scatter" as const,
           label: "観測点",
           data: points,
-          borderColor: "#3B82F6",
-          backgroundColor: "rgba(59,130,246,.35)",
+          borderColor: "#6C5640",
+          backgroundColor: "rgba(108,86,64,.35)",
           pointRadius: 4,
         },
         ...(line
@@ -123,8 +125,8 @@ export default function SimpleLinearRegressionTool() {
               type: "line" as const,
               label: "回帰直線",
               data: line,
-              borderColor: "#10B981",
-              backgroundColor: "rgba(16,185,129,.2)",
+              borderColor: "#1C3B2B",
+              backgroundColor: "rgba(28,59,43,.2)",
               borderWidth: 2,
               pointRadius: 0,
               tension: 0,
@@ -147,21 +149,22 @@ export default function SimpleLinearRegressionTool() {
   return (
     <>
       <SiteMeta
-        title="単回帰ツール"
-        description="入力データから散布図、回帰直線、分散分析、決定係数、F比を確認できるツールです。"
+        title="単回帰分析ツール｜ブラウザで無料計算・グラフ作成"
+        description="単回帰分析をブラウザで無料計算できるツールです。Excelなどから説明変数と目的変数を貼り付けると、散布図と回帰直線のグラフを作成。傾き・切片・決定係数に加え、分散分析の平方和や自由度、F比までまとめて確認できます。"
+        jsonLd={breadcrumbList([["トップ", "/"], ["ツール", "/tools"], ["単回帰分析", "/tools/simple-linear-regression"]])}
         path="/tools/simple-linear-regression"
       />
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">単回帰ツール</h1>
+      <main className={`mx-auto max-w-5xl px-4 py-8 ${practical.paper}`}>
+        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">単回帰分析ツール</h1>
         <p className="text-gray-600 mb-6">
-          左に <code>x y</code> 形式（空白/タブ/カンマ区切り）でデータを貼り付けると、散布図・回帰直線・ANOVA が更新されます。
+          入力欄に <code>x y</code> 形式（空白/タブ/カンマ区切り）でデータを貼り付けると、散布図・回帰直線・ANOVA が更新されます。
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
-            <label className="block text-sm font-semibold mb-2">データ入力（1行に x y）</label>
-            <textarea
+            <label htmlFor="points" className="block text-sm font-semibold mb-2">データ入力（1行に x y）</label>
+            <textarea id="points"
               value={raw}
               onChange={(e) => setRaw(e.target.value)}
               className="w-full h-64 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono text-sm"
@@ -212,6 +215,10 @@ export default function SimpleLinearRegressionTool() {
             </div>
           </div>
         </div>
+        <p className={practical.crosslink}>
+          平均値の差を比べたい場合は<Link href="/guides/stat/anova">分散分析</Link>へ。
+          <Link href="/guides/stat#method-selector">目的別に統計手法を選ぶ</Link>
+        </p>
       </main>
     </>
   );
