@@ -122,7 +122,7 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     texts(p.practice,count,count,at+".practice");
     for (const point of p.practice) assert.match(point,/^[^：=]+：[^=]*==[^=]+==[^=]*$/u,at+".practice");
   }
-  const compactMotion = { mtbf: "term-011", "control-chart": "term-008", "cost-of-quality": "cost-of-quality" };
+  const compactMotion = { oee: "term-047", mtbf: "term-011", "control-chart": "term-008", "cost-of-quality": "cost-of-quality" };
   if(p.workbench && Object.hasOwn(compactMotion, p.workbench)){
     const expected = compactMotion[p.workbench as keyof typeof compactMotion];
     assert.ok(id===expected && compact && p.diagram.kind==="motion" && !p.inventory && !p.simulator,at+".workbench");

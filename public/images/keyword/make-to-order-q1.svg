@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>在庫ゼロなら経営も安定？</title>
   <g transform="translate(-10.08 -10)">
-    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="0" r="49" stroke="#6C5640" stroke-width="5" fill="none" /></g>
-    <text x="154" y="323" font-size="38" fill="#1C3B2B">在庫ゼロ</text><g transform="translate(566 163) scale(1.68)"><path d="M-61 0L61 0" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M-60 9L-40 -6L-20 6L0 -8L20 5L40 -5L60 5" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="0" cy="-8" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
-    <text x="566" y="323" font-size="38" fill="#1C3B2B">経営安定</text><path d="M277 161H443" stroke="#6C5640" stroke-width="5" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="4" fill="#F2E8CF" />
+    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="0" r="49" stroke="#6C5640" stroke-width="4" fill="none" /></g>
+    <text x="154" y="323" font-size="38" fill="#1C3B2B">在庫ゼロ</text><g transform="translate(566 163) scale(1.68)"><path d="M-61 0L61 0" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M-60 9L-40 -6L-20 6L0 -8L20 5L40 -5L60 5" stroke="#1C3B2B" stroke-width="5.6" fill="none" /><circle cx="0" cy="-8" r="12" stroke="#1C3B2B" stroke-width="4" fill="#E2C15A" /></g>
+    <text x="566" y="323" font-size="38" fill="#1C3B2B">経営安定</text><path d="M277 161H443" stroke="#6C5640" stroke-width="4" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="3.2" fill="#F2E8CF" />
     <text x="360" y="186" font-size="70" fill="#6C5640">?</text>
   </g>
 </svg>

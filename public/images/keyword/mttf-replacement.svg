@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>電球Aは720h、Bは840h、Cは900h、平均MTTFは820h。800hで一斉交換する前にAが切れる。</title>
   <g transform="translate(0 -14)">
-    <text x="80" y="98" font-size="31" fill="#1C3B2B">A</text><path d="M147 87L456.6 87" stroke="#4A6252" stroke-width="22" fill="none" />
+    <text x="80" y="98" font-size="31" fill="#1C3B2B">A</text><path d="M147 87L456.6 87" stroke="#4A6252" stroke-width="17.6" fill="none" />
     <text x="603" y="98" font-size="30" fill="#1C3B2B">720h</text>
-    <text x="80" y="161" font-size="31" fill="#1C3B2B">B</text><path d="M147 150L508.2 150" stroke="#4A6252" stroke-width="22" fill="none" />
+    <text x="80" y="161" font-size="31" fill="#1C3B2B">B</text><path d="M147 150L508.2 150" stroke="#4A6252" stroke-width="17.6" fill="none" />
     <text x="603" y="161" font-size="30" fill="#1C3B2B">840h</text>
-    <text x="80" y="224" font-size="31" fill="#1C3B2B">C</text><path d="M147 213L534 213" stroke="#4A6252" stroke-width="22" fill="none" />
+    <text x="80" y="224" font-size="31" fill="#1C3B2B">C</text><path d="M147 213L534 213" stroke="#4A6252" stroke-width="17.6" fill="none" />
     <text x="603" y="224" font-size="30" fill="#1C3B2B">900h</text>
-    <text x="80" y="287" font-size="31" fill="#1C3B2B">平均</text><path d="M147 276L499.6 276" stroke="#1C3B2B" stroke-width="22" fill="none" />
-    <text x="603" y="287" font-size="30" fill="#1C3B2B">820h</text><path d="M491 48L491 307" stroke="#6C5640" stroke-width="4" fill="none" stroke-dasharray="10 12"/><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="80" y="287" font-size="31" fill="#1C3B2B">平均</text><path d="M147 276L499.6 276" stroke="#1C3B2B" stroke-width="17.6" fill="none" />
+    <text x="603" y="287" font-size="30" fill="#1C3B2B">820h</text><path d="M491 48L491 307" stroke="#6C5640" stroke-width="3.2" fill="none" stroke-dasharray="10 12"/><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
     <text x="360" y="366" font-size="32" fill="#1C3B2B">800hで一斉交換？</text>
   </g>
 </svg>

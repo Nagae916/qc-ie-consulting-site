@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>現状 MTBF 90h ＋ MTTR 10h：90.0%。案1 MTBF 180h ＋ MTTR 10h：94.7%。案2 MTBF 90h ＋ MTTR 5h：94.7%。</title>
-  <g transform="translate(0 -3)">
-    <text x="151" y="126" font-size="31" fill="#1C3B2B">90h ＋ 10h</text><path d="M303 115L496 115" stroke="#6C5640" stroke-width="26" fill="none" /><path d="M303 115L476 115" stroke="#4A6252" stroke-width="26" fill="none" />
+  <g transform="translate(2.1367 -3)">
+    <text x="151" y="126" font-size="31" fill="#1C3B2B">90h ＋ 10h</text><path d="M303 115L496 115" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 115L476 115" stroke="#4A6252" stroke-width="20.8" fill="none" />
     <text x="601" y="128" font-size="38" fill="#1C3B2B">90.0%</text>
-    <text x="151" y="197" font-size="31" fill="#1C3B2B">180h ＋ 10h</text><path d="M303 186L496 186" stroke="#6C5640" stroke-width="26" fill="none" /><path d="M303 186L486 186" stroke="#4A6252" stroke-width="26" fill="none" />
+    <text x="151" y="197" font-size="31" fill="#1C3B2B">180h ＋ 10h</text><path d="M303 186L496 186" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 186L486 186" stroke="#4A6252" stroke-width="20.8" fill="none" />
     <text x="601" y="199" font-size="38" fill="#1C3B2B">94.7%</text>
-    <text x="151" y="268" font-size="31" fill="#1C3B2B">90h ＋ 5h</text><path d="M303 257L496 257" stroke="#6C5640" stroke-width="26" fill="none" /><path d="M303 257L486 257" stroke="#4A6252" stroke-width="26" fill="none" />
+    <text x="151" y="268" font-size="31" fill="#1C3B2B">90h ＋ 5h</text><path d="M303 257L496 257" stroke="#6C5640" stroke-width="20.8" fill="none" /><path d="M303 257L486 257" stroke="#4A6252" stroke-width="20.8" fill="none" />
     <text x="601" y="270" font-size="38" fill="#1C3B2B">94.7%</text>
     <text x="153" y="60" font-size="31" fill="#1C3B2B">MTBF ＋ MTTR</text>
     <text x="579" y="60" font-size="32" fill="#1C3B2B">稼働割合</text><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />

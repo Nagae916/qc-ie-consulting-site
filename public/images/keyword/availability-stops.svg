@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>100時間のイメージ（稼働99h ＋ 停止1h）。数字上はアベイラビリティ99%</title>
-  <g transform="translate(23.6445 15)">
-    <circle cx="203" cy="200" r="129" stroke="#1C3B2B" stroke-width="38" fill="none" /><path d="M203 71A129 129 0 0 1 211 71.25" stroke="#E2C15A" stroke-width="38" fill="none" style="stroke-linecap:butt"/>
+  <g transform="translate(26.439 15)">
+    <circle cx="203" cy="200" r="129" stroke="#1C3B2B" stroke-width="30.4" fill="none" /><path d="M203 71A129 129 0 0 1 211 71.25" stroke="#E2C15A" stroke-width="30.4" fill="none" style="stroke-linecap:butt"/>
     <text x="203" y="223" font-size="61" fill="#1C3B2B">99%</text><path d="M215 65L454 65" stroke="#6C5640" stroke-width="3" fill="none" />
     <text x="540" y="78" font-size="34" fill="#6C5640">停止1h</text>
     <text x="514" y="215" font-size="42" fill="#1C3B2B">稼働99h</text>

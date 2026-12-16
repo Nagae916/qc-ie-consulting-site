@@ -26,6 +26,7 @@ export type KeywordPlatform = {
   plainSummary: string;
   workbench?:
     | "control-chart"
+    | "oee"
     | "cost-of-quality"
     | "mtbf"
     | "mttr"

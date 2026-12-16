@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>作業時間を均等に割り振る！　全体速度は最遅工程で決まる</title>
   <g transform="translate(0 -7)">
-    <text x="110" y="71" font-size="32" fill="#1C3B2B">工程A</text><path d="M219 60L636.0999999999999 60" stroke="#4A6252" stroke-width="27" fill="none" />
-    <text x="110" y="151.66666666666669" font-size="32" fill="#1C3B2B">工程B</text><path d="M219 140.66666666666669L636.0999999999999 140.66666666666669" stroke="#4A6252" stroke-width="27" fill="none" />
-    <text x="110" y="232.33333333333334" font-size="32" fill="#1C3B2B">工程C</text><path d="M219 221.33333333333334L636.0999999999999 221.33333333333334" stroke="#4A6252" stroke-width="27" fill="none" /><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="110" y="71" font-size="32" fill="#1C3B2B">工程A</text><path d="M219 60L636.0999999999999 60" stroke="#4A6252" stroke-width="21.6" fill="none" />
+    <text x="110" y="151.66666666666669" font-size="32" fill="#1C3B2B">工程B</text><path d="M219 140.66666666666669L636.0999999999999 140.66666666666669" stroke="#4A6252" stroke-width="21.6" fill="none" />
+    <text x="110" y="232.33333333333334" font-size="32" fill="#1C3B2B">工程C</text><path d="M219 221.33333333333334L636.0999999999999 221.33333333333334" stroke="#4A6252" stroke-width="21.6" fill="none" /><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
     <text x="360" y="366" font-size="32" fill="#1C3B2B">負荷の平準化</text><path d="M643 34L643 277" stroke="#1C3B2B" stroke-width="3" fill="none" stroke-dasharray="10 12"/>
   </g>
 </svg>

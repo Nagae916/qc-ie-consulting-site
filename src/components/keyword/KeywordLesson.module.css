@@ -54,7 +54,7 @@
 .lesson:is([data-term="term-010"], [data-term="term-086"], [data-format="compact"]) section[aria-label$="の学習記録"] button[aria-pressed="true"] {
   background: var(--ink); color: #f2e8cf; border-color: #e2c15a;
 }
-.lesson figcaption { font-weight: 700; margin-bottom: .85rem; }
+.lesson figcaption { text-align: center; font-weight: 700; margin-bottom: .85rem; }
 .lesson figure > p { margin-top: .7rem; }
 .lesson :global(.katex) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .track { display: flex; overflow: hidden; background: #f2e8cf; }
@@ -84,6 +84,7 @@
 .dialogueSupport { display: block; margin-top: .4rem; }
 .answerLink { font-weight: 700; text-decoration: underline; }
 .ending { white-space: nowrap; }
+.sketch img { max-width: 22.5rem; }
 .sketch { grid-area: diagram; min-width: 0; }
 .conceptArt, .sketch img { display: block; width: 100%; height: auto; margin-inline: auto; }
 .checklist {
@@ -120,4 +121,10 @@
   .checklist > img { grid-row: 1; }
   .checklist > img { align-self: start; width: 56px; height: 56px; }
   .lesson fieldset [role="status"] p { min-width: 0; }
+}
+.expandArt { display: block; position: relative; cursor: zoom-in; }
+.expandArt::after {
+  content: "+"; position: absolute; top: 0; left: 0;
+  width: 1.4rem; height: 1.4rem; border: 1px solid currentColor; border-radius: 50%;
+  text-align: center; color: #6c5640; font: 600 1rem/1.2 var(--torinome-sans);
 }

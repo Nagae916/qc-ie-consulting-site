@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>4区間すべて個数は同じ25%ずつ！　狭い区間ほどデータが高密度</title>
   <g transform="translate(0 -9)">
-    <path d="M73 132V201M73 166H646M646 132V201" stroke="#1C3B2B" stroke-width="6" fill="none" /><path d="M192 95H514V237H192Z" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /><path d="M285 95L285 237" stroke="#1C3B2B" stroke-width="8" fill="none" />
+    <path d="M73 132V201M73 166H646M646 132V201" stroke="#1C3B2B" stroke-width="4.8" fill="none" /><path d="M192 95H514V237H192Z" stroke="#1C3B2B" stroke-width="4.8" fill="#E2C15A" /><path d="M285 95L285 237" stroke="#1C3B2B" stroke-width="6.4" fill="none" />
     <text x="132" y="72" font-size="32" fill="#1C3B2B">25%</text>
     <text x="238" y="72" font-size="32" fill="#1C3B2B">25%</text>
     <text x="400" y="72" font-size="32" fill="#1C3B2B">25%</text>

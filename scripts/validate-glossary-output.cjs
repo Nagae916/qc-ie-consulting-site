@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'oee') {
+        assert.equal(id, 'term-047');
+        for (const marker of ['時間稼働率', '性能稼働率', '良品率', '85.7%', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.workbench === 'cost-of-quality') {
         assert.equal(id, 'cost-of-quality');
         for (const marker of ['予防','評価','内部失敗','外部失敗','総品質コスト','（最小）',lesson.diagram.lead])
@@ -130,7 +134,7 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (lesson.format === 'compact' || ['term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
+      if (lesson.format === 'compact' || ['term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
         assert.ok(journey, id+': missing journey');

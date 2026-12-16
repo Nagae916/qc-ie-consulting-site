@@ -25,6 +25,7 @@ const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExp
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const MtbfExperiment = dynamic(() => import("./MtbfExperiment"));
 const ControlChartExperiment = dynamic(() => import("./ControlChartExperiment"));
+const OeeExperiment = dynamic(() => import("./OeeExperiment"));
 const QualityCostExperiment = dynamic(() => import("./QualityCostExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
 const B03Experiment = dynamic(() => import("./B03Experiment"));
@@ -70,10 +71,17 @@ function Chapter({ title, lead, id, headingId, children }: {
 
 function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["diagram"]; availability: boolean; qfd: boolean }) {
   if (diagram.kind === "motion") return null;
-  if (diagram.kind === "illustration") return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
-    {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
-    <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />
-  </figure>;
+  if (diagram.kind === "illustration") {
+    const src = `/images/keyword/${diagram.asset}.svg`;
+    const art = <Image className={styles.conceptArt} src={src} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />;
+    const expandable = diagram.asset === "fmea-flow" || diagram.asset === "fta-tree";
+    return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
+      {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
+      {expandable
+        ? <a className={styles.expandArt} href={src} target="_blank" rel="noopener noreferrer" title="図を原寸で開く（新しいタブ）">{art}</a>
+        : art}
+    </figure>;
+  }
   const timeline = diagram.kind === "timeline";
   return (
     <figure>
@@ -146,6 +154,7 @@ const simulationHeading = "数値シミュレーション例";
 
 // Preserve MDX permalinks and the anchors for terms sharing one lesson.
 const titleAnchors: Record<string, string> = {
+  "term-074": "fmea", "term-075": "fta", "term-047": "oee",
   "term-087": "bcp", "term-008": "管理図",
   "term-255": "tqmスタディガイド", "term-006": "生産計画スタディガイド",
 };
@@ -167,7 +176,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
   const qfd = term.termId === "term-004";
   const studyGuide = term.termId === "term-255" || term.termId === "term-006";
   const bom = term.termId === "term-018";
-  const numbered = bcp || bom || lesson.workbench === "control-chart";
+  const numbered = ["term-074", "term-075", "term-047"].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
     : perspectiveAnchors[term.termId]
     ?? [repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02"];
@@ -210,7 +219,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
-        {lesson.workbench === "cost-of-quality" ? <QualityCostExperiment conclusion={lesson.diagram.lead} />
+        {lesson.workbench === "oee" ? <OeeExperiment conclusion={lesson.diagram.lead} />
+          : lesson.workbench === "cost-of-quality" ? <QualityCostExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "control-chart" ? <ControlChartExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "mtbf" ? <MtbfExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "mttr" ? <MttrExperiment /> : isB04Workbench(lesson.workbench)

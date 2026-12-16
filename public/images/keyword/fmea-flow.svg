@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>部品から積上げる FMEA（ボトムアップ）</title>
+  <path d="M18 308H190V254H360V200H530V146H702" fill="none" stroke="#6C5640" stroke-width="3"/>
+  <path d="M18 311H193V257H363V203H533V149H702V326H18Z" fill="#E2C15A" opacity=".2"/>
+  <g fill="none" stroke="#4A6252" stroke-width="5">
+    <path d="M151 160l57-19-14-6m14 6-7 15M321 106l57-19-14-6m14 6-7 15M491 52l57-19-14-6m14 6-7 15"/>
+  </g>
+  <g stroke="#1C3B2B" stroke-width="4">
+    <g transform="translate(104 182) rotate(-24)">
+      <path d="M-13-17V30L0 43 13 30V-17" fill="#F2E8CF"/>
+      <path d="M-13-3l26-7M-13 10l26-7M-13 23l26-7M-7 35l20-6"/>
+      <path d="M-29-36H29V-17H-29Z" fill="#E2C15A"/>
+      <path d="M0-36v10"/>
+    </g>
+    <g transform="translate(274 128)" fill="#E2C15A">
+      <circle r="38" fill="none" stroke-dasharray="3 9"/>
+      <circle r="24"/><path d="M0-13V3M0 12v1" stroke-width="6"/>
+    </g>
+    <path d="M401 95V73h20v22ZM434 95V56h20v39ZM467 95V37h20v58Z" fill="#E2C15A"/>
+    <g transform="translate(86 0) scale(.86)">
+      <path d="M614 12l36 12v26q0 24-36 42-36-18-36-42V24Z"/>
+      <path d="M595 50l14 14 24-30" fill="none" stroke="#E2C15A" stroke-width="7"/>
+    </g>
+  </g>
+  <g font-size="26">
+    <text x="104" y="261">故障モード</text>
+    <text x="274" y="207">影響</text>
+    <text x="444" y="147" textLength="142" lengthAdjust="spacingAndGlyphs">S・O・D 評価</text>
+    <text x="614" y="107">未然防止</text>
+  </g>
+  <g font-size="18" fill="#6C5640">
+    <text x="104" y="290">ネジ緩み・断線</text>
+    <text x="274" y="236" textLength="148" lengthAdjust="spacingAndGlyphs">上位システム・顧客</text>
+    <text x="444" y="178" textLength="158" lengthAdjust="spacingAndGlyphs">重大度・発生度・検出度</text>
+    <text x="614" y="135" textLength="151" lengthAdjust="spacingAndGlyphs">設計変更・ポカヨケ</text>
+  </g>
+  <text x="360" y="371" font-size="19" textLength="680" lengthAdjust="spacingAndGlyphs">部品から積上げる FMEA（ボトムアップ） ⇄ 事故から遡る FTA（トップダウン）</text>
+</svg>

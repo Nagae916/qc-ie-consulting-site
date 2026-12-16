@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>ケガなしだからノーカウント！</title>
   <g transform="translate(-9.24 -11)">
-    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="0" r="47" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="0" cy="0" r="22.56" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
-    <text x="154" y="323" font-size="38" fill="#1C3B2B">無傷</text><g transform="translate(566 163) scale(1.68)"><path d="M-46 -29L-36 53H36L46 -29M-58 -29H58M-16 -48H16M-13 -7V28M13 -7V28" stroke="#4A6252" stroke-width="8" fill="none" /></g>
-    <text x="566" y="323" font-size="38" fill="#1C3B2B">報告不要</text><path d="M277 161H443" stroke="#6C5640" stroke-width="5" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="4" fill="#F2E8CF" />
+    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="0" r="47" stroke="#1C3B2B" stroke-width="5.6" fill="none" /><circle cx="0" cy="0" r="22.56" stroke="none" stroke-width="4" fill="#1C3B2B" /></g>
+    <text x="154" y="323" font-size="38" fill="#1C3B2B">無傷</text><g transform="translate(566 163) scale(1.68)"><path d="M-46 -29L-36 53H36L46 -29M-58 -29H58M-16 -48H16M-13 -7V28M13 -7V28" stroke="#4A6252" stroke-width="6.4" fill="none" /></g>
+    <text x="566" y="323" font-size="38" fill="#1C3B2B">報告不要</text><path d="M277 161H443" stroke="#6C5640" stroke-width="4" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="3.2" fill="#F2E8CF" />
     <text x="360" y="186" font-size="70" fill="#6C5640">?</text>
   </g>
 </svg>
