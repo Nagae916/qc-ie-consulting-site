@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>MRP展開：3つの入力と2つの指示</title>
+  <g fill="none" stroke="#6C5640" stroke-width="4">
+    <path d="M202 66C263 66 237 146 281 146M202 200H251M202 334C263 334 237 254 281 254"/>
+    <path d="M446 155C508 155 476 108 528 108M446 245C508 245 476 292 528 292"/>
+  </g>
+  <path d="M235 189l17 11-17 11ZM512 97l17 11-17 11ZM512 281l17 11-17 11Z" fill="#6C5640"/>
+  <g transform="translate(110 48)" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF">
+    <rect x="-34" y="-22" width="68" height="48" rx="4"/>
+    <path d="M-34-9H34M-18-28V-17M18-28V-17"/>
+    <path d="M-24 3H-4M-11 15H22" stroke="#4A6252" stroke-width="7"/>
+  </g>
+  <g transform="translate(110 174)" stroke="#1C3B2B" stroke-width="4">
+    <path d="M0-8V15M-34 15V2H34V15" fill="none"/>
+    <circle cy="-17" r="12" fill="#E2C15A"/>
+    <path d="M-43 12h18v18h-18ZM-9 12H9v18H-9ZM25 12h18v18H25Z" fill="#4A6252"/>
+  </g>
+  <g transform="translate(110 305)" stroke="#1C3B2B" stroke-width="3" fill="#F2E8CF">
+    <path d="M-40 0H0V33H-40ZM0 0H40V33H0ZM-20-33H20V0H-20Z"/>
+    <path d="M0-30v9M-20 3v9M20 3v9" stroke="#E2C15A" stroke-width="9"/>
+  </g>
+  <circle cx="360" cy="200" r="100" stroke="#E2C15A" stroke-width="9"/>
+  <circle cx="360" cy="200" r="90" fill="none" stroke="#E2C15A" stroke-width="2"/>
+  <text x="360" y="177" fill="#E2C15A" font-size="33">MRP展開</text>
+  <path d="M299 194H421" stroke="#E2C15A"/>
+  <g fill="#F2E8CF" font-size="20">
+    <text x="360" y="219">在庫差引</text>
+    <text x="360" y="244" font-size="17">リードタイム逆算</text>
+  </g>
+  <g transform="translate(610 78)" stroke="#1C3B2B" stroke-width="4" fill="none">
+    <path d="M-43-27h12l13 46h49M-25-16H39L30 8H-20Z"/>
+    <circle cx="-10" cy="30" r="6" fill="#E2C15A"/><circle cx="22" cy="30" r="6" fill="#E2C15A"/>
+    <path d="M7-36v28m-9-8 9 9 9-9" stroke="#6C5640"/>
+  </g>
+  <g transform="translate(610 263)" stroke="#1C3B2B" stroke-width="4">
+    <path d="M-41 30V-6l24-16v16L7-22v16L25-18v-16h13V30Z" fill="#4A6252"/>
+    <path d="M-30 8h11m11 0H3m11 0H25" stroke="#E2C15A" stroke-width="9"/>
+  </g>
+  <g font-size="24">
+    <text x="110" y="101">基準生産計画</text><text x="110" y="129" font-size="19">（MPS）</text>
+    <text x="110" y="237" font-size="18">部品表（BOM）</text>
+    <text x="110" y="373">在庫データ</text>
+    <text x="610" y="150">購買発注指示</text><text x="610" y="332">製造着手指示</text>
+  </g>
+</svg>

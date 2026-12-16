@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>ボトルネックと全体スループット</title>
+  <defs>
+    <g id="unit" stroke="#1C3B2B" stroke-width="2">
+      <circle r="10" fill="#E2C15A"/>
+    </g>
+  </defs>
+  <g transform="translate(0 6.5)">
+  <g font-size="26">
+    <text x="200" y="44">非制約を速める</text>
+    <text x="538" y="44">仕掛が詰まる</text>
+    <text x="200" y="236">制約工程を拡幅</text>
+    <text x="538" y="236">スループット増加</text>
+  </g>
+  <path d="M360 34m-11-11 22 22m0-22-22 22" stroke="#6C5640" stroke-width="7"/>
+  <circle cx="360" cy="226" r="15" stroke="#1C3B2B" stroke-width="4" fill="none"/><circle cx="360" cy="226" r="8" fill="#1C3B2B"/>
+  <g fill="#4A6252" fill-opacity=".11" stroke="#1C3B2B" stroke-width="6">
+    <path d="M32 72H290L345 110H403L458 72H688V176H458L403 138H345L290 176H32Z"/>
+    <path d="M32 264H290L345 276H403L458 264H688V368H458L403 356H345L290 368H32Z"/>
+  </g>
+  <path d="M344 110h60m-60 28h60M344 276h60m-60 80h60" stroke="#E2C15A" stroke-width="8"/>
+  <g fill="none" stroke="#4A6252" stroke-width="6">
+    <path d="M57 124H167m-22-16 22 16-22 16M525 124h96m-17-12 17 12-17 12"/>
+    <path d="M57 316h89m-17-12 17 12-17 12M568 288h91m-15-9 15 9-15 9M568 316h91m-15-9 15 9-15 9M568 344h91m-15-9 15 9-15 9"/>
+  </g>
+  <g>
+    <g transform="translate(0 124)"><use href="#unit" x="205"/><use href="#unit" x="234"/><use href="#unit" x="263"/><use href="#unit" x="292"/><use href="#unit" x="321"/><use href="#unit" x="374"/><use href="#unit" x="485"/></g>
+    <g transform="translate(0 97)"><use href="#unit" x="220"/><use href="#unit" x="249"/><use href="#unit" x="278"/></g>
+    <g transform="translate(0 151)"><use href="#unit" x="220"/><use href="#unit" x="249"/><use href="#unit" x="278"/></g>
+    <g transform="translate(0 290)"><use href="#unit" x="192"/><use href="#unit" x="253"/><use href="#unit" x="314"/><use href="#unit" x="375"/><use href="#unit" x="436"/><use href="#unit" x="497"/></g>
+    <g transform="translate(0 316)"><use href="#unit" x="192"/><use href="#unit" x="253"/><use href="#unit" x="314"/><use href="#unit" x="375"/><use href="#unit" x="436"/><use href="#unit" x="497"/></g>
+    <g transform="translate(0 342)"><use href="#unit" x="192"/><use href="#unit" x="253"/><use href="#unit" x="314"/><use href="#unit" x="375"/><use href="#unit" x="436"/><use href="#unit" x="497"/></g>
+  </g>
+  </g>
+</svg>

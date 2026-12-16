@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'bullwhip-effect') {
+        assert.equal(id, 'term-101');
+        for (const marker of ['±5%', '±8%', '小売', '卸', '工場・部品', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.workbench === 'process-capability') {
         assert.equal(id, 'term-054');
         for (const marker of ['Cp', 'Cpk', 'LSL', 'USL', '1.33', lesson.diagram.lead])
@@ -139,7 +143,7 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (lesson.format === 'compact' || ['term-052','term-054','term-017','term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
+      if (lesson.format === 'compact' || ['term-019','term-020','term-094','term-101','term-052','term-054','term-017','term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
         assert.ok(journey, id+': missing journey');

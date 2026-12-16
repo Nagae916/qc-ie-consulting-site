@@ -5,6 +5,11 @@ import { socialChannels } from "@/data/site";
 import { SiteLogo } from "./SiteLogo";
 import s from "./SiteFooter.module.css";
 
+const footerChannels = [
+  ...socialChannels,
+  { name: "TikTok", href: "https://www.tiktok.com/@torinome_ie" },
+];
+
 const sections = [
   {
     heading: "学ぶ",
@@ -45,7 +50,7 @@ export function SiteFooter() {
       </div>
       <div className={s.bar}>
         <nav aria-label="SNS・外部メディア">
-          {socialChannels.map(channel => (
+          {footerChannels.map(channel => (
             <a key={channel.name} href={channel.href} aria-label={channel.name + "（新しいタブで開く）"}
               target="_blank" rel="noopener noreferrer">
               <span aria-hidden="true" style={{ maskImage: "url(/images/home/social-pixel-" + channel.name.toLowerCase() + ".svg)" }} />
