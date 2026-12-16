@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'smed') {
+        assert.equal(id, 'term-016');
+        for (const marker of ['8分', 'シングル達成！', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.workbench === 'bullwhip-effect') {
         assert.equal(id, 'term-101');
         for (const marker of ['±5%', '±8%', '小売', '卸', '工場・部品', lesson.diagram.lead])
@@ -158,6 +162,10 @@ async function main() {
           assert.ok(index > previous, id+': section order '+marker);
           previous = index;
         }
+      }
+      if (id === 'term-064') {
+        for (const anchor of ['ロジックモデルで因果を確認する', '11-参考資料'])
+          assert.equal(rendered.split('id="' + anchor + '"').length, 2, id+': '+anchor);
       }
       if (id === 'term-015') {
         const review = pathname + '#capa-review';

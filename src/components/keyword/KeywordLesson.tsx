@@ -25,6 +25,7 @@ const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExp
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const MtbfExperiment = dynamic(() => import("./MtbfExperiment"));
 const ControlChartExperiment = dynamic(() => import("./ControlChartExperiment"));
+const SmedExperiment = dynamic(() => import("./SmedExperiment"));
 const BullwhipExperiment = dynamic(() => import("./BullwhipExperiment"));
 const ProcessCapabilityExperiment = dynamic(() => import("./ProcessCapabilityExperiment"));
 const OeeExperiment = dynamic(() => import("./OeeExperiment"));
@@ -77,9 +78,9 @@ function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["dia
     const src = `/images/keyword/${diagram.asset}.svg`;
     const art = <Image className={styles.conceptArt} src={src} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />;
     const expandable = ["fmea-flow", "fta-tree", "qc-seven-tools", "hypothesis-rejection", "mrp", "scm", "toc",
-      "capa", "quality-fraud-prevention", "engineering-ethics"].includes(diagram.asset);
+      "capa", "quality-fraud-prevention", "engineering-ethics", "jit", "kpi-management", "dx"].includes(diagram.asset);
     return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
-      {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
+      {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : diagram.asset === "kpi-management" ? "ロジックモデルで因果を確認する" : undefined}>{diagram.lead}</figcaption>}
       {expandable
         ? <a className={styles.expandArt} href={src} target="_blank" rel="noopener noreferrer" title="図を原寸で開く（新しいタブ）">{art}</a>
         : art}
@@ -157,6 +158,7 @@ const simulationHeading = "数値シミュレーション例";
 
 // Preserve MDX permalinks and the anchors for terms sharing one lesson.
 const titleAnchors: Record<string, string> = {
+  "term-048": "jit", "term-016": "smed", "term-064": "kpiマネジメント", "term-056": "dx",
   "term-015": "是正処置予防処置capa", "term-096": "品質不正防止", "term-097": "技術者倫理",
   "term-019": "mrp", "term-020": "scm", "term-094": "toc理論", "term-101": "ブルウィップ効果",
   "term-052": "qc七つ道具", "term-054": "工程能力", "term-017": "仮説検定スタディガイド",
@@ -185,6 +187,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
   const numbered = [
     "term-074", "term-075", "term-047", "term-052", "term-054", "term-019",
     "term-020", "term-094", "term-101", "term-015", "term-096", "term-097",
+    "term-048", "term-016", "term-064", "term-056",
   ].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
     : perspectiveAnchors[term.termId]
@@ -228,7 +231,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
-        {lesson.workbench === "bullwhip-effect" ? <BullwhipExperiment conclusion={lesson.diagram.lead} />
+        {lesson.workbench === "smed" ? <SmedExperiment conclusion={lesson.diagram.lead} />
+          : lesson.workbench === "bullwhip-effect" ? <BullwhipExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "process-capability" ? <ProcessCapabilityExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "oee" ? <OeeExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "cost-of-quality" ? <QualityCostExperiment conclusion={lesson.diagram.lead} />
@@ -291,6 +295,9 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       {(qfd || studyGuide) && <span id="関連づけて覚える" />}
       {numbered && !bcp && <span id="10-関連キーワード" />}
       <KeywordConnections term={term} lesson={lesson} journey={journey} />
+      {term.termId === "term-064" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
+        <a href="https://www.cdc.gov/tb-programs/php/evaluation/logic-model.html" target="_blank" rel="noopener noreferrer">CDC: Logic Models</a>
+      </nav>}
       {term.termId === "term-020" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
         <a href="https://sheffi.mit.edu/sites/sheffi.mit.edu/files/2021-12/Building%20a%20Resilient%20Supply%20Chain_2007.pdf" target="_blank" rel="noopener noreferrer">
           MIT Center for Transportation and Logistics: Building a Resilient Supply Chain
