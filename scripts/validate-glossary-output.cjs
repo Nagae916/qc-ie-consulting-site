@@ -143,7 +143,7 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (lesson.format === 'compact' || ['term-019','term-020','term-094','term-101','term-052','term-054','term-017','term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
+      if (lesson.format === 'compact' || ['term-015','term-096','term-097','term-019','term-020','term-094','term-101','term-052','term-054','term-017','term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
         assert.ok(journey, id+': missing journey');
@@ -158,6 +158,13 @@ async function main() {
           assert.ok(index > previous, id+': section order '+marker);
           previous = index;
         }
+      }
+      if (id === 'term-015') {
+        const review = pathname + '#capa-review';
+        assert.equal(entries.get('term-044')[2], review);
+        assert.equal(rendered.split('id="capa-review"').length, 2, 'CAPA review anchor must be unique');
+        assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === review)));
+        assert.ok(rendered.includes('href="' + review + '"'), 'CAPA tree must link to the review');
       }
       if (id === 'term-006') {
         for (const [key, fragment] of [['term-007','process-control'],['term-091','labor-capacity']]) {

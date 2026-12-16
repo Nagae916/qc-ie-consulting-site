@@ -76,7 +76,8 @@ function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["dia
   if (diagram.kind === "illustration") {
     const src = `/images/keyword/${diagram.asset}.svg`;
     const art = <Image className={styles.conceptArt} src={src} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />;
-    const expandable = ["fmea-flow", "fta-tree", "qc-seven-tools", "hypothesis-rejection", "mrp", "scm", "toc"].includes(diagram.asset);
+    const expandable = ["fmea-flow", "fta-tree", "qc-seven-tools", "hypothesis-rejection", "mrp", "scm", "toc",
+      "capa", "quality-fraud-prevention", "engineering-ethics"].includes(diagram.asset);
     return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
       {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
       {expandable
@@ -156,6 +157,7 @@ const simulationHeading = "数値シミュレーション例";
 
 // Preserve MDX permalinks and the anchors for terms sharing one lesson.
 const titleAnchors: Record<string, string> = {
+  "term-015": "是正処置予防処置capa", "term-096": "品質不正防止", "term-097": "技術者倫理",
   "term-019": "mrp", "term-020": "scm", "term-094": "toc理論", "term-101": "ブルウィップ効果",
   "term-052": "qc七つ道具", "term-054": "工程能力", "term-017": "仮説検定スタディガイド",
   "term-074": "fmea", "term-075": "fta", "term-047": "oee",
@@ -180,7 +182,10 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
   const qfd = term.termId === "term-004";
   const studyGuide = ["term-255", "term-006", "term-017"].includes(term.termId);
   const bom = term.termId === "term-018";
-  const numbered = ["term-074", "term-075", "term-047", "term-052", "term-054", "term-019", "term-020", "term-094", "term-101"].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
+  const numbered = [
+    "term-074", "term-075", "term-047", "term-052", "term-054", "term-019",
+    "term-020", "term-094", "term-101", "term-015", "term-096", "term-097",
+  ].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
     : perspectiveAnchors[term.termId]
     ?? [repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02"];
