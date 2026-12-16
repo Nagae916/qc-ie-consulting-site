@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>不正のトライアングルと3つの防波堤</title>
+  <g transform="translate(0 9.5)">
+  <path d="M360 95 132 263H588Z" stroke="#4A6252" stroke-width="6" fill="#E2C15A" fill-opacity=".18"/>
+  <g stroke="#1C3B2B" stroke-width="4" fill="#E2C15A">
+    <circle cx="360" cy="95" r="11"/>
+    <circle cx="132" cy="263" r="11"/>
+    <circle cx="588" cy="263" r="11"/>
+  </g>
+  <g transform="translate(360 201)">
+    <path d="M0-43Q22-30 41-30V-6Q41 24 0 47Q-41 24-41-6V-30Q-22-30 0-43Z"/>
+    <path fill="none" stroke="#E2C15A" stroke-width="6" d="M-18-4-5 11 20-15"/>
+  </g>
+  <g font-size="28">
+    <text x="360" y="140">動機</text>
+    <text x="130" y="166">機会</text>
+    <text x="590" y="166">正当化</text>
+  </g>
+  <g font-size="21" fill="#6C5640">
+    <text x="462" y="106">無理な納期</text>
+    <text x="117" y="199">手入力・単独承認</text>
+    <text x="603" y="199">実害なし意識</text>
+  </g>
+  <g fill="none" stroke="#1C3B2B" stroke-width="8">
+    <path d="M202 74Q360 45 518 74M24 288Q183 320 298 296M422 296Q537 320 696 288"/>
+  </g>
+  <path d="M202 67Q360 38 518 67M24 295Q183 327 298 303M422 303Q537 327 696 295" stroke="#E2C15A" stroke-width="5" fill="none"/>
+  <g font-size="24">
+    <text x="360" y="39">相談ルート・適正計画</text>
+    <text x="168" y="358">データ自動取得・権限分離</text>
+    <text x="552" y="358">ガバナンス・技術者倫理</text>
+  </g>
+  </g>
+</svg>

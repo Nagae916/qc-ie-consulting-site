@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>供給連鎖をつなぐモノと情報の流れ</title>
+  <path d="M648 98C648 10 72 10 72 98" fill="none" stroke="#E2C15A" stroke-width="10"/>
+  <path d="M52 88l20 30 20-30Z" fill="#E2C15A"/>
+  <text x="360" y="89" font-size="28">需要・POS情報の流れ</text>
+  <g fill="#4A6252" stroke="#1C3B2B" stroke-width="4">
+    <g transform="translate(72 175)">
+      <path d="M-41-18 0-39 41-18V24L0 45-41 24Z" fill="#F2E8CF"/>
+      <path d="M-41-18 0 3 41-18M0 3V45M-21-28 20-8V8" fill="none"/>
+    </g>
+    <path d="M167 218v-49l32-24v24l31-24v24l19-16v-24h18v89Z"/>
+    <path d="M181 193h12m15 0h12m15 0h12" stroke="#E2C15A" stroke-width="12"/>
+    <path d="M311 218v-62l49-28 49 28v62Z"/>
+    <path d="M330 218v-45h60v45" fill="#F2E8CF"/>
+    <path d="M339 218v-23h42v23ZM360 195v23" fill="#E2C15A"/>
+    <path d="M462 154h84v64h-84Z" fill="#F2E8CF"/>
+    <path d="M458 158l10-25h72l10 25q-11 25-23 0-11 25-23 0-11 25-23 0-11 25-23 0Z"/>
+    <path d="M479 185h22v33h-22ZM514 185h19v14h-19Z" fill="#E2C15A"/>
+    <circle cx="648" cy="151" r="23"/>
+    <path d="M607 218q0-39 41-39t41 39Z"/>
+  </g>
+  <g font-size="25">
+    <text x="72" y="259">調達</text><text x="216" y="259">工場</text>
+    <text x="360" y="259">物流・倉庫</text><text x="504" y="259">販売</text><text x="648" y="259">顧客</text>
+  </g>
+  <path d="M72 299H650" stroke="#1C3B2B" stroke-width="12"/>
+  <path d="M642 278l42 21-42 21Z"/>
+  <g fill="#E2C15A" stroke="#1C3B2B" stroke-width="5">
+    <circle cx="72" cy="299" r="12"/><circle cx="216" cy="299" r="12"/><circle cx="360" cy="299" r="12"/><circle cx="504" cy="299" r="12"/>
+  </g>
+  <text x="360" y="359" font-size="28">モノの流れ</text>
+</svg>

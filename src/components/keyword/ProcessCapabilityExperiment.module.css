@@ -1,0 +1,15 @@
+svg.chart text {
+  font: 600 18px var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-anchor: middle;
+}
+[data-motion-story]:has(.chart) > dl > div {
+  padding: .3rem .6rem;
+  border-left: 2px solid #6C5640;
+  background: #4A625210;
+}
+[data-state="finished"]:has(.chart) > dl > div {
+  border-color: #E2C15A;
+  background: #E2C15A33;
+}
+[data-state="finished"]:has(.chart) > dl dd { color: #1C3B2B; }

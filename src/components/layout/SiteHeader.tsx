@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { indexPath } from "@/data/term-hierarchy";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { primaryNavigation, siteIdentity } from "@/data/n-ie-lab";
+import { primaryNavigation } from "@/data/n-ie-lab";
+import { SiteLogo } from "./SiteLogo";
 import styles from "./SiteHeader.module.css";
 
 function SearchIcon() {
@@ -48,7 +49,7 @@ export function SiteHeader() {
   return <header className={styles.header}>
     <div className={styles.bar}>
       <Link className={styles.brand} href="/">
-        <strong>{siteIdentity.name}</strong><span>{siteIdentity.subtitle}</span>
+        <SiteLogo priority />
       </Link>
       <nav className={styles.desktop} aria-label="主要ナビゲーション">{links}</nav>
       <HeaderSearch key={asPath} closeMenu={() => { if (menu.current) menu.current.open = false; }} />

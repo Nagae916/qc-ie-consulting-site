@@ -1,0 +1,23 @@
+[data-motion-story]:has(.chart) > header strong {
+  min-height: 3lh;
+  text-wrap: balance;
+}
+[data-motion-story]:has(.chart) > dl > div {
+  padding: .3rem .5rem;
+  background: #4a625210;
+  box-shadow: inset 2px 0 #6c5640;
+}
+svg.chart text {
+  font: 600 19px var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-anchor: middle;
+}
+svg.chart text:last-child {
+  font-size: 23px;
+  font-weight: 700;
+}
+[data-state="finished"]:has(.chart) > dl > div:last-child {
+  background: #e2c15a33;
+  box-shadow: inset 3px 0 #e2c15a;
+}
+[data-state="finished"]:has(.chart) > dl dd { color: #1c3b2b; }

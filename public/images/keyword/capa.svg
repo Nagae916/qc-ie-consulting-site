@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>修正・是正処置・予防処置と効果確認</title>
+  <g transform="translate(0 4)">
+  <g stroke="#6C5640" stroke-width="4" fill="none">
+    <path d="M160 104Q215 42 281 78M430 78Q474 20 525 34"/>
+    <path d="M260 80l21-2-8-20M504 42l21-8-11-18"/>
+  </g>
+  <g stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF">
+    <circle cx="99" cy="153" r="66"/>
+    <circle cx="350" cy="112" r="66"/>
+    <circle cx="582" cy="87" r="66" fill="#1C3B2B"/>
+  </g>
+  <g transform="translate(99 153)" stroke="#1C3B2B" stroke-width="4">
+    <path d="M-43-21 0-41 43-21V21L0 43-43 21Z" fill="#E2C15A"/>
+    <path d="M-43-21 0 0 43-21M0 0V43M-20-31 20-11V4" fill="none"/>
+    <circle cx="29" cy="27" r="20"/>
+    <path d="M18 27h22" stroke="#F2E8CF" stroke-width="6"/>
+  </g>
+  <g transform="translate(350 112)" stroke="#1C3B2B" stroke-width="5" fill="none">
+    <circle cx="-9" cy="-9" r="39" fill="#E2C15A" fill-opacity=".4"/>
+    <path d="M20 20 45 45" stroke-width="12"/>
+    <path d="M-9-18V1M-29 10V-1H11V10" stroke="#4A6252"/>
+    <circle cx="-9" cy="-22" r="9" fill="#E2C15A"/>
+    <circle cx="-29" cy="10" r="5"/><circle cx="11" cy="10" r="5"/>
+  </g>
+  <g transform="translate(582 87)">
+    <circle r="59" fill="none" stroke="#E2C15A" stroke-width="2"/>
+    <path d="M0-43Q19-31 38-30V-5Q37 26 0 46Q-37 26-38-5V-30Q-19-31 0-43" fill="#E2C15A"/>
+    <path d="M-19-2-5 13 21-15" fill="none" stroke="#1C3B2B" stroke-width="8"/>
+  </g>
+  <g font-size="27">
+    <text x="99" y="257">①修正</text>
+    <text x="350" y="217">②是正処置</text>
+    <text x="582" y="192" font-size="24">③予防処置・横展開</text>
+  </g>
+  <g font-size="23" fill="#6C5640">
+    <text x="99" y="289">不良を止める</text>
+    <text x="350" y="249">真因を潰す</text>
+    <text x="582" y="224">類似リスクを防ぐ</text>
+  </g>
+  <path d="M582 247V310Q582 350 555 350H159Q99 350 99 316" fill="none" stroke="#4A6252" stroke-width="5"/>
+  <path d="M85 323l14-20 14 20Z" fill="#4A6252"/>
+  <path d="M184 350l18-26h316l18 26-18 26H202Z"/>
+  <text x="360" y="359" font-size="23" fill="#E2C15A">効果確認（CAPAレビュー）</text>
+  </g>
+</svg>

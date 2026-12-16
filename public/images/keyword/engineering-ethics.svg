@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>技術者倫理の優先順位：公衆の安全・健康・福利（公益）を最優先</title>
+  <g stroke="#6C5640" stroke-width="3" fill="none">
+    <path d="M75 228V56M53 81l22-25 22 25M645 228V56M623 81l22-25 22 25"/>
+  </g>
+  <g fill="#E2C15A">
+    <path d="M360 20 536 150H184Z"/>
+    <path d="M75 119l9 11-9 11-9-11ZM645 119l9 11-9 11-9-11Z"/>
+    <path d="M184 150H536L552 172H168Z"/>
+  </g>
+  <path d="M162 180H558L598 240H122Z"/>
+  <path d="M116 248H604L644 308H76Z" fill="#4A6252"/>
+  <path d="M70 316H650L692 380H28Z" fill="#6C5640"/>
+  <g transform="translate(360 68)">
+    <path d="M0-24 6-6 29 0 6 6 0 24-6 6-29 0-6-6Z"/>
+    <circle r="3" fill="#E2C15A"/>
+  </g>
+  <text x="360" y="120" font-size="29">公衆の安全・</text>
+  <text x="360" y="155" font-size="26">健康・福利（公益）</text>
+  <g font-size="28" fill="#F2E8CF">
+    <text x="360" y="220">法令・規格遵守</text>
+    <text x="360" y="288">事実に基づく誠実な判断</text>
+    <text x="360" y="358">組織利益・納期との調整</text>
+  </g>
+</svg>

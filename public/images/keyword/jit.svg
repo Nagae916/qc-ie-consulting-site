@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>押し込み型と後工程引取り型の比較</title>
+  <defs>
+    <g id="plant">
+      <path d="M-42 27V-8l27-17v17l27-17v17h9l2-27h15l4 62z"/>
+      <path d="M-31 6h12m9 0H2m9 0h12" stroke="#F2E8CF" stroke-width="9" stroke-linecap="butt"/>
+    </g>
+    <g id="part" stroke="#1C3B2B" stroke-width="2">
+      <path d="M-17-13H17V13H-17z"/>
+      <path d="M-5-13H5V-2H-5z" fill="#F2E8CF" stroke="none"/>
+    </g>
+    <path id="arrow" d="M0-4h85v-10l25 14-25 14V4H0z"/>
+  </defs>
+  <g font-size="30">
+    <text x="360" y="48" fill="#4A6252">押し込み型（プッシュ）</text>
+    <text x="360" y="232">後工程引取り型（プル／JIT）</text>
+  </g>
+  <g fill="#4A6252">
+    <use href="#plant" x="94" y="109"/><use href="#plant" x="626" y="109"/>
+    <use href="#arrow" x="160" y="110"/><use href="#arrow" x="450" y="110"/>
+    <use href="#part" x="360" y="70"/>
+    <use href="#part" x="340" y="100"/><use href="#part" x="380" y="100"/>
+    <use href="#part" x="320" y="130"/><use href="#part" x="360" y="130"/><use href="#part" x="400" y="130"/>
+  </g>
+  <g font-size="24" fill="#6C5640">
+    <text x="94" y="170">前工程</text><text x="360" y="174">仕掛の山</text><text x="626" y="170">後工程</text>
+  </g>
+  <path d="M26 190H694" stroke="#6C5640" stroke-opacity=".55" stroke-width="2"/>
+  <use href="#plant" x="94" y="287"/><use href="#plant" x="626" y="287"/>
+  <use href="#arrow" x="160" y="286"/><use href="#arrow" x="450" y="286"/>
+  <use href="#part" x="360" y="286" fill="#E2C15A"/>
+  <path d="M626 326v29H112" fill="none" stroke="#1C3B2B" stroke-width="5"/>
+  <path d="M90 355l26-14v28z"/>
+  <path d="M287 329H433L447 355 433 381H287L273 355z" fill="#E2C15A" stroke="#1C3B2B" stroke-width="2"/>
+  <text x="360" y="365" font-size="27">かんばん</text>
+</svg>

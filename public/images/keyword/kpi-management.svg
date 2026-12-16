@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>KGIから行動KPIへの因果分解</title>
+  <g font-size="26">
+    <text x="150" y="41">経営ゴール</text>
+    <text x="342" y="41">中間ドライバー</text>
+    <text x="577" y="41">行動KPI</text>
+  </g>
+  <g fill="none" stroke="#4A6252" stroke-width="4">
+    <path d="M116 206C240 206 202 107 289 107M116 206H289M116 206C240 206 202 305 289 305"/>
+    <path d="M370 107H482M370 206H482M370 305H482"/>
+  </g>
+  <circle cx="116" cy="206" r="84"/>
+  <circle cx="116" cy="206" r="77" fill="none" stroke="#E2C15A" stroke-width="2"/>
+  <g fill="#F2E8CF">
+    <text x="116" y="194" font-size="34">KGI</text>
+    <text x="116" y="232" font-size="23">顧客満足</text>
+  </g>
+  <g fill="#4A6252">
+    <circle cx="330" cy="107" r="43"/><circle cx="330" cy="206" r="43"/><circle cx="330" cy="305" r="43"/>
+  </g>
+  <g font-size="23" fill="#F2E8CF">
+    <text x="330" y="115">品質</text><text x="330" y="214">生産性</text><text x="330" y="313">納期</text>
+  </g>
+  <g fill="#E2C15A" stroke="#6C5640" stroke-width="1.5">
+    <path d="M466 107l25-28h197v56H491z"/><path d="M466 206l25-28h197v56H491z"/>
+    <path d="M466 305l25-28h197v56H491z"/>
+  </g>
+  <g font-size="24">
+    <text x="585" y="115">不良率・Cpk</text><text x="585" y="214">OEE・段取時間</text><text x="585" y="313">リードタイム</text>
+    <text x="116" y="377" fill="#6C5640">遅行指標</text><text x="577" y="377">先行指標</text>
+  </g>
+</svg>
