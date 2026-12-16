@@ -1,10 +1,10 @@
 .chart {
-  width: min(calc(100% - 1.25rem), 36rem);
+  width: 100%;
   margin: .75rem auto 0;
   padding-block: .85rem;
-  border-block: 1px solid var(--rule, #c2d0cb);
+  border-block: 1px solid var(--rule, #6C5640);
   background: transparent;
-  color: var(--ink, #16382c);
+  color: var(--ink, #1C3B2B);
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.45;
 }
@@ -30,22 +30,22 @@
 .track {
   grid-column: 2;
   height: .9rem;
-  background: #e1e8e1;
+  background: #4A625226;
 }
 
 .bar {
   display: block;
   height: 100%;
-  background: var(--green, #20634e);
+  background: #1C3B2B;
 }
 
-.average { background: #855a1a; }
+.average { background: #E2C15A; border: 1px solid #6C5640; }
 .axis {
   grid-column: 2;
   text-align: center;
   padding-top: .35rem;
   border-top: 1px solid currentColor;
-  color: var(--quiet, #496164);
+  color: #4A6252;
   font-size: .78rem;
 }
 

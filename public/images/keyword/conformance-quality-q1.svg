@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="108" viewBox="0 0 360 108" shape-rendering="crispEdges" font-family="sans-serif" data-rhythm="3"><title>図面どおり100%なら完璧？</title><g transform="translate(0 -4.00)"><text x="9" y="19" fill="#16382C" font-size="12" font-weight="500">図面・仕様との一致度：100%</text><rect x="9" y="30" width="286" height="8" fill="#16382C"/></g><g transform="translate(0 6.00)"><text x="158" y="55" fill="#16382C" font-size="12" font-weight="500">適合品質バッチリ！</text></g><g transform="translate(0 10.00)"><path fill="#F7F6F1" stroke="#16382C" d="M11 73h8v-5l6 5h148v3h3v17h-3v3H11v-3H8V76h3z"/><text x="17" y="89" fill="#16382C" font-size="12" font-weight="500">図面どおり100%なら完璧？</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>図面どおり100%なら完璧？</title>
+  <g transform="translate(-0.255 -11)">
+    <g transform="translate(154 163) scale(1.68)"><circle cx="0" cy="0" r="47" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="0" cy="0" r="22.56" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
+    <text x="154" y="323" font-size="38" fill="#1C3B2B">適合100%</text><g transform="translate(566 163) scale(1.68)"><path d="M0 51L-45 5C-85 -39 -28 -71 0 -29C28 -71 85 -39 45 5Z" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /></g>
+    <text x="566" y="323" font-size="38" fill="#1C3B2B">顧客満足</text><path d="M277 161H443" stroke="#6C5640" stroke-width="5" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="161" r="48" stroke="#6C5640" stroke-width="4" fill="#F2E8CF" />
+    <text x="360" y="186" font-size="70" fill="#6C5640">?</text>
+  </g>
+</svg>

@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 141" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>頑丈な防壁で100%防御 → 想定外が壁を越えると… → 復旧手順がなく大混乱</title>
-  <rect x="21" y="3" width="278" height="34" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="160" y="26" font-size="16" font-weight="700" fill="#1C3B2B">頑丈な防壁で100%防御</text>
-  <path d="M160 40v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="21" y="54" width="278" height="34" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="160" y="77" font-size="16" font-weight="700" fill="#1C3B2B">想定外が壁を越えると…</text>
-  <path d="M160 91v10m-5-5 5 5 5-5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="21" y="105" width="278" height="34" fill="#6C5640" stroke="#6C5640" rx="3"/>
-  <text x="160" y="128" font-size="16" font-weight="700" fill="#F2E8CF">復旧手順がなく大混乱</text>
+  <g transform="translate(-5.91 -11)">
+    <g transform="translate(124 169) scale(1.18)"><path d="M0 -57Q31 -40 51 -40Q51 35 0 60Q-51 35 -51 -40Q-27 -40 0 -57Z" stroke="#1C3B2B" stroke-width="6" fill="#4A6252" /><path d="M-24 0L-6 18L26 -17" stroke="#E2C15A" stroke-width="10" fill="none" /></g>
+    <text x="124" y="308" font-size="36" fill="#1C3B2B">防壁</text><path d="M211 169L260 169" stroke="#6C5640" stroke-width="6" fill="none" /><g transform="translate(272 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(360 169) scale(1.18)"><path d="M17 -60L-48 6H-5L-26 61L48 -17H7Z" stroke="none" stroke-width="0" fill="#E2C15A" /><path d="M17 -60L-48 6H-5L-26 61L48 -17H7Z" stroke="#1C3B2B" stroke-width="5" fill="none" /></g>
+    <text x="360" y="308" font-size="36" fill="#1C3B2B">想定外</text><path d="M447 169L496 169" stroke="#6C5640" stroke-width="6" fill="none" /><g transform="translate(508 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(596 169) scale(1.18)"><path d="M-22 -51H22L51 -22V22L22 51H-22L-51 22V-22Z" stroke="#1C3B2B" stroke-width="6" fill="#4A6252" /><path d="M-24 0L24 0" stroke="#F2E8CF" stroke-width="13" fill="none" /></g>
+    <text x="596" y="308" font-size="36" fill="#1C3B2B">復旧不能</text>
+  </g>
 </svg>

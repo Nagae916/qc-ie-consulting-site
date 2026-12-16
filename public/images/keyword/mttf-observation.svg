@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 360 180" width="360" height="180" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#16382C">
-<text x="1" y="36" text-anchor="start">電球A</text><text x="290.4" y="19" text-anchor="end">720h・故障</text><rect x="114" y="26" width="176.39999999999998" height="10" fill="#69937c"/>
-<text x="1" y="80" text-anchor="start">電球B</text><text x="319.79999999999995" y="63" text-anchor="end">840h・故障</text><rect x="114" y="70" width="205.79999999999995" height="10" fill="#69937c"/>
-<text x="1" y="124" text-anchor="start">電球C</text><text x="319.79999999999995" y="107" text-anchor="end">840h・未故障</text><rect x="114" y="114" width="205.79999999999995" height="10" fill="#a9bfae"/>
-<line x1="305.1" y1="126" x2="305.1" y2="148" stroke="#16382C" stroke-width="1.5" stroke-dasharray="3 4"/><text x="300.1" y="148" text-anchor="end">A・Bの平均 780h</text><text x="305.1" y="174" text-anchor="end" fill="#B91C1C" font-weight="700">Cを除くと平均が短くズレる</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>840hで観測終了。Aは720h、Bは840hで故障。未故障のCを除くと故障した2個だけの平均780hになり、長く動く個体が反映されない。</title>
+  <g transform="translate(0 -14)">
+    <text x="80" y="98" font-size="31" fill="#1C3B2B">A</text><path d="M147 87L456.6 87" stroke="#4A6252" stroke-width="22" fill="none" />
+    <text x="603" y="98" font-size="30" fill="#1C3B2B">720h</text>
+    <text x="80" y="161" font-size="31" fill="#1C3B2B">B</text><path d="M147 150L508.2 150" stroke="#4A6252" stroke-width="22" fill="none" />
+    <text x="603" y="161" font-size="30" fill="#1C3B2B">840h</text>
+    <text x="80" y="224" font-size="31" fill="#1C3B2B">C</text><path d="M147 213L508.2 213" stroke="#6C5640" stroke-width="22" fill="none" />
+    <text x="603" y="224" font-size="30" fill="#1C3B2B">≧840h</text><path d="M508.2 48L508.2 307" stroke="#6C5640" stroke-width="4" fill="none" stroke-dasharray="10 12"/><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="360" y="366" font-size="32" fill="#1C3B2B">840hで観測終了</text>
+  </g>
 </svg>

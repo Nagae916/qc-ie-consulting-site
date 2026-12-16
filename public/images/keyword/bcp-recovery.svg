@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 292" fill="none" font-family="var(--torinome-sans, sans-serif)" font-size="18">
-  <path d="M12 15h36" stroke="#1C3B2B" stroke-width="4"/>
-  <path d="M194 15h36" stroke="#4A6252" stroke-dasharray="7 3" stroke-width="3"/>
-  <g fill="#1C3B2B" font-weight="700">
-    <text x="56" y="21">BCPあり</text><text x="238" y="21">BCPなし</text>
-    <text x="6" y="49">操業レベル</text>
-    <text x="347" y="285" text-anchor="end">発災からの経過時間</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>BCPあり：初動の落ち込みを抑え、RTO（目標復旧時間）以内に最低限の操業レベルへ回復。BCPなし：復旧が長期化し、許容限界を下回って顧客離反・事業継続危機に陥る。</title>
+  <g transform="translate(-8 -2)">
+    <path d="M52 327L52 34" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(52 22) scale(1)"><g transform="rotate(-90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M52 327L686 327" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(698 327) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g>
+    <text x="144" y="46" font-size="30" fill="#1C3B2B">操業水準</text>
+    <text x="633" y="373" font-size="32" fill="#1C3B2B">時間</text><path d="M56 184L683 184" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M380 69L380 327" stroke="#4A6252" stroke-width="4" fill="none" stroke-dasharray="10 12"/><path d="M56 76H161L195 290Q435 300 655 84" stroke="#6C5640" stroke-width="8" fill="none" stroke-dasharray="10 12"/><path d="M56 76H161L195 235Q247 247 341 161T655 76" stroke="#1C3B2B" stroke-width="10" fill="none" /><circle cx="315" cy="184" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="305" y="80" font-size="32" fill="#1C3B2B">BCPあり</text>
+    <text x="486" y="297" font-size="31" fill="#6C5640">BCPなし</text>
+    <text x="618" y="235" font-size="30" fill="#6C5640">最低水準</text>
+    <text x="380" y="375" font-size="33" fill="#1C3B2B">RTO</text>
+    <text x="157" y="373" font-size="32" fill="#1C3B2B">発災</text><path d="M161 82L161 325" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/>
   </g>
-  <path d="M16 60v202h335m-339-196 4-6 4 6m325 192 6 4-6 4" stroke="#1C3B2B" stroke-width="1.6"/>
-  <path d="M16 149H348" stroke="#6C5640" stroke-dasharray="3 3"/>
-  <path d="M16 77C24 125 22 233 64 239S208 244 253 218S306 121 347 97" stroke="#4A6252" stroke-width="3" stroke-dasharray="7 5"/>
-  <path d="M16 77C24 127 35 191 78 191S132 170 155 149S209 77 274 77H347" stroke="#1C3B2B" stroke-width="4"/>
-  <path d="M183 63V261" stroke="#E2C15A" stroke-width="3"/>
-  <g stroke="#1C3B2B" fill="#E2C15A" stroke-width="1.5">
-    <circle cx="155" cy="149" r="5"/><circle cx="183" cy="149" r="5"/>
-  </g>
-  <text x="183" y="52" fill="#1C3B2B" font-weight="700" text-anchor="middle">RTO</text>
-  <text x="251" y="119" text-anchor="middle" fill="#1C3B2B">最低限の<tspan x="251" dy="19">操業レベル</tspan></text>
-  <text x="194" y="173" fill="#6C5640">許容限界</text>
-  <text x="43" y="219" fill="#6C5640" font-weight="700">顧客離反・事業継続危機</text>
 </svg>

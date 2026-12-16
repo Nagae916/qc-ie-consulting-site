@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="94" viewBox="0 0 360 94" font-family="system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#16382C">
-<defs><pattern id="ticks" width="10" height="11" patternUnits="userSpaceOnUse"><path d="M0 0v11" stroke="#699181" stroke-width="1"/></pattern><pattern id="stop-dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#68491F"/></pattern></defs>
-<text x="6" y="14" >100時間のイメージ（稼働99h ＋ 停止1h）</text><g shape-rendering="crispEdges"><rect x="6" y="22" width="348" height="11" fill="#16382C"/><rect x="6" y="22" width="348" height="11" fill="url(#ticks)"/><rect x="178.26" y="22" width="3.48" height="11" fill="#A47836"/><rect x="178.26" y="22" width="3.48" height="11" fill="url(#stop-dots)"/></g>
-<path d="M48 50 H177 v-2 h2 v-3 h2 v3 h2 v2 H188 v2 h2 V68 h-2 v2 H48 v-2 h-2 V52 h2 Z" stroke="#16382C" fill="#F7F6F1" shape-rendering="crispEdges"/><text x="118" y="64" text-anchor="middle">停止1hだけなら安心？</text>
-<text x="6" y="89" fill="#B91C1C" font-weight="700">数字上はアベイラビリティ99%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>100時間のイメージ（稼働99h ＋ 停止1h）。数字上はアベイラビリティ99%</title>
+  <g transform="translate(23.6445 15)">
+    <circle cx="203" cy="200" r="129" stroke="#1C3B2B" stroke-width="38" fill="none" /><path d="M203 71A129 129 0 0 1 211 71.25" stroke="#E2C15A" stroke-width="38" fill="none" style="stroke-linecap:butt"/>
+    <text x="203" y="223" font-size="61" fill="#1C3B2B">99%</text><path d="M215 65L454 65" stroke="#6C5640" stroke-width="3" fill="none" />
+    <text x="540" y="78" font-size="34" fill="#6C5640">停止1h</text>
+    <text x="514" y="215" font-size="42" fill="#1C3B2B">稼働99h</text>
+    <text x="514" y="283" font-size="34" fill="#4A6252">全100h</text>
+  </g>
 </svg>

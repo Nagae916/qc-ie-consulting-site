@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 204" role="img" font-family="sans-serif"><title>一元的品質</title><path d="M45 111h358 M218 176V26" fill="none" stroke="#16382C" stroke-width="1" stroke-dasharray=""/><path d="M70 167L367 36" fill="none" stroke="#16382C" stroke-width="3" stroke-dasharray=""/><path d="M70 110Q282 108 367 30 M70 173Q119 103 364 102" fill="none" stroke="#899e91" stroke-width="2" stroke-dasharray="4 3"/><text x="223" y="19" fill="#16382C" font-size="14" text-anchor="middle">顧客満足度</text><text x="378" y="135" fill="#16382C" font-size="14" text-anchor="middle">物理的充足度</text><text x="323" y="22" fill="#16382C" font-size="14" text-anchor="middle">一元的品質</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>一元的品質</title>
+  <g transform="translate(-6.5 0)">
+    <path d="M90 202L661 202" stroke="#4A6252" stroke-width="4" fill="none" /><g transform="translate(673 202) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g><path d="M360 335L360 80" stroke="#4A6252" stroke-width="4" fill="none" /><g transform="translate(360 68) scale(1)"><g transform="rotate(-90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#4A6252" /></g></g>
+    <text x="358" y="46" font-size="32" fill="#1C3B2B">満足</text>
+    <text x="360" y="375" font-size="30" fill="#6C5640">不満</text>
+    <text x="624" y="254" font-size="30" fill="#1C3B2B">充足</text>
+    <text x="91" y="174" font-size="30" fill="#1C3B2B">不足</text><path d="M121 190Q515 190 579 41" stroke="#1C3B2B" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M122 341Q165 219 585 214" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M129 341L581 40" stroke="#4A6252" stroke-width="10" fill="none" />
+    <text x="245" y="358" font-size="30" fill="#4A6252">一元</text>
+  </g>
+</svg>

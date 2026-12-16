@@ -1,24 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 316" role="img" aria-labelledby="title desc">
-  <title id="title">品質の家（House of Quality）</title>
-  <desc id="desc">要求品質（顧客の声）と品質特性（設計指標）の関係マトリクス（◎○△）、特性間のトレードオフ、設計目標値</desc>
-  <style>
-    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
-    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
-  </style>
-  <path d="M114 90 234 5 354 90" fill="#4A6252" stroke="#1C3B2B" stroke-width="2"/>
-  <text x="234" y="53" class="light">特性間の</text>
-  <text x="234" y="76" class="light">トレードオフ</text>
-  <path d="M114 90H354V145H114Z" fill="#1C3B2B"/>
-  <path d="M6 145H354V264H6Z" fill="#F2E8CF" stroke="#6C5640" stroke-width="1.5"/>
-  <path d="M6 145H114V264H6Z" fill="#E2C15A" fill-opacity=".45"/>
-  <path d="M114 145V264M114 183H354M114 223H354M194 183V264M274 183V264" fill="none" stroke="#6C5640"/>
-  <text x="234" y="113" class="light">品質特性</text>
-  <text x="234" y="135" class="light">（設計指標）</text>
-  <text x="60" y="199">要求品質</text>
-  <text x="60" y="222" class="small">（顧客の声）</text>
-  <text x="234" y="170">関係マトリクス</text>
-  <text x="154" y="211">◎</text><text x="234" y="211">○</text><text x="314" y="211">△</text>
-  <text x="154" y="251">△</text><text x="234" y="251">◎</text><text x="314" y="251">○</text>
-  <path d="M114 265H354V309H114Z" fill="#E2C15A"/>
-  <text x="234" y="293">設計目標値</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>要求品質（顧客の声）と品質特性（設計指標）の関係マトリクス（◎○△）、特性間のトレードオフ、設計目標値</title>
+  <g transform="translate(0 -1)">
+    <path d="M213 126L360 19L507 126Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" />
+    <text x="360" y="103" font-size="30" fill="#1C3B2B">相反</text><path d="M213 126H507V310H213Z" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" />
+    <text x="360" y="168" font-size="31" fill="#1C3B2B">品質特性</text><path d="M214 189L506 189" stroke="#1C3B2B" stroke-width="5" fill="none" /><path d="M35 247L188 247" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(200 247) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g>
+    <text x="114" y="223" font-size="35" fill="#1C3B2B">要求品質</text>
+    <text x="114" y="297" font-size="28" fill="#6C5640">顧客の声</text>
+    <text x="270" y="234" font-size="35" fill="#1C3B2B">◎</text>
+    <text x="360" y="234" font-size="35" fill="#1C3B2B">○</text>
+    <text x="450" y="234" font-size="35" fill="#1C3B2B">△</text>
+    <text x="270" y="289" font-size="35" fill="#1C3B2B">△</text>
+    <text x="360" y="289" font-size="35" fill="#1C3B2B">◎</text>
+    <text x="450" y="289" font-size="35" fill="#1C3B2B">○</text><path d="M520 247L673 247" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(685 247) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g>
+    <text x="610" y="222" font-size="35" fill="#1C3B2B">設計目標</text>
+    <text x="610" y="296" font-size="29" fill="#6C5640">数値化</text>
+    <text x="360" y="369" font-size="35" fill="#1C3B2B">関係マトリクス</text>
+  </g>
 </svg>

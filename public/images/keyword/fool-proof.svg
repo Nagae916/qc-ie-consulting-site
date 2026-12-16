@@ -1,32 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 282" role="img" aria-labelledby="title desc">
-  <title id="title">注意喚起に頼る設計 vs フールプルーフ設計</title>
-  <desc id="desc">注意喚起に頼る設計（誤挿入が起きる）vs フールプルーフ設計（非対称形状・ガイドピンで物理的に逆差しできない）</desc>
-  <style>
-    text { font: 600 17px var(--torinome-sans, sans-serif); text-anchor: middle; fill: #1C3B2B }
-    .light { fill: #F2E8CF } .small { font-size: 15px } .muted { fill: #6C5640 }
-  </style>
-  <path d="M180 4V278" stroke="#6C5640" opacity=".55"/>
-  <text x="88" y="25" class="muted">注意喚起に頼る設計</text>
-  <text x="272" y="25">フールプルーフ設計</text>
-  <g stroke="#6C5640" stroke-width="2" fill="#F2E8CF">
-    <rect x="34" y="51" width="108" height="44"/>
-    <path d="M34 135V182H142V135M24 135H34M142 135H152" fill="none" stroke-width="6"/>
-    <path d="M54 58V87M69 58V87M108 58V87M123 58V87"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>注意喚起に頼る設計（誤挿入が起きる）vs フールプルーフ設計（非対称形状・ガイドピンで物理的に逆差しできない）</title>
+  <g transform="translate(-23 4)">
+    <path d="M360 25L360 295" stroke="#6C5640" stroke-width="2" fill="none" stroke-dasharray="10 12"/><g transform="translate(179 73) scale(1)"><path d="M-72 -44H72V44H-72Z" stroke="#1C3B2B" stroke-width="6" fill="#1C3B2B" /><path d="M-40 -15h80M-40 15h80" stroke="#F2E8CF" stroke-width="6" fill="none" /><path d="M20 44h32v25H20Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g><g transform="translate(179 193) scale(1)"><path d="M-95 -56V32H95V-56H70V-33H-70V-56Z" stroke="#4A6252" stroke-width="5" fill="#4A6252" /><path d="M-58 -34v28h44v-28Z" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF" /></g><path d="M256 131l38 38m0 -38l-38 38" stroke="#6C5640" stroke-width="10" fill="none" /><g transform="translate(541 193) scale(1)"><path d="M-95 -56V32H95V-56H70V-33H-70V-56Z" stroke="#4A6252" stroke-width="5" fill="#4A6252" /><path d="M-58 -34v28h44v-28Z" stroke="#1C3B2B" stroke-width="4" fill="#F2E8CF" /></g><g transform="translate(541 116) scale(1)"><path d="M-72 -44H72V44H-72Z" stroke="#1C3B2B" stroke-width="6" fill="#1C3B2B" /><path d="M-40 -15h80M-40 15h80" stroke="#F2E8CF" stroke-width="6" fill="none" /><path d="M-52 44h32v25H-52Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g><path d="M420 100l-20 -12M420 145l-20 12M662 100l20 -12M662 145l20 12" stroke="#6C5640" stroke-width="6" fill="none" /><circle cx="641" cy="50" r="26" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="641" cy="50" r="12.48" stroke="none" stroke-width="5" fill="#1C3B2B" />
+    <text x="179" y="283" font-size="41" fill="#6C5640">逆向き</text>
+    <text x="541" y="283" font-size="41" fill="#1C3B2B">正方向</text>
+    <text x="179" y="354" font-size="33" fill="#6C5640">突起が干渉</text>
+    <text x="541" y="354" font-size="33" fill="#1C3B2B">ぴったり嵌合</text>
   </g>
-  <path d="M78 66H98L88 82Z" fill="#6C5640"/>
-  <path d="M78 169H98L88 153Z" fill="#6C5640"/>
-  <path d="M88 102V139M79 130L88 139 97 130" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="5 2"/>
-  <g stroke="#1C3B2B" stroke-width="2" fill="#F2E8CF">
-    <path d="M218 51H326V95H309V80H292V95H218Z"/>
-    <path d="M218 135V182H326V135M208 135H218M326 135H336" fill="none" stroke-width="6"/>
-    <path d="M235 180V135H252V180" fill="#E2C15A"/>
-    <path d="M235 62V84M250 62V84M277 62V84"/>
-    <path d="M272 103V126M264 118L272 126 280 118" fill="none" stroke-width="3"/>
-  </g>
-  <path d="M230 130H288" stroke="#E2C15A" stroke-width="5"/>
-  <text x="88" y="225" class="muted">誤挿入が起きる</text>
-  <text x="272" y="213" class="small">非対称形状・</text>
-  <text x="272" y="232" class="small">ガイドピンで</text>
-  <path d="M188 242H356V278H188Z" fill="#1C3B2B"/>
-  <text x="272" y="266" class="light small">物理的に逆差しできない</text>
 </svg>

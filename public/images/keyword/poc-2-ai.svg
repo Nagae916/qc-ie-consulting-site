@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 119" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>PoCの理想条件 vs 本番の現場（データ欠損・例外処理・運用負荷）</title>
-  <rect x="1" y="6" width="133" height="105" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
-  <text x="67" y="51" font-size="17" font-weight="700" fill="#F2E8CF">PoCの</text>
-  <text x="67" y="75" font-size="18" font-weight="700" fill="#E2C15A">理想条件</text>
-  <text x="149" y="65" font-size="17" font-weight="700" fill="#4A6252">vs</text>
-  <rect x="164" y="6" width="155" height="105" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="241" y="32" font-size="17" font-weight="700" fill="#1C3B2B">本番の現場</text>
-  <text x="241" y="56" font-size="15" font-weight="700" fill="#4A6252">（データ欠損・</text>
-  <text x="241" y="78" font-size="15" font-weight="700" fill="#4A6252">例外処理・</text>
-  <text x="241" y="99" font-size="15" font-weight="700" fill="#4A6252">運用負荷）</text>
+  <g transform="translate(-0.9 3)">
+    <g transform="translate(162 162) scale(1.8)"><path d="M-61 0L61 0" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="10 12"/><path d="M-60 9L-40 -6L-20 6L0 -8L20 5L40 -5L60 5" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="0" cy="-8" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="162" y="323" font-size="38" fill="#1C3B2B">検証環境</text><g transform="translate(558 162) scale(1.8)"><path d="M-62 12L-41 -23L-20 24L2 -48L24 40L43 -8L62 5" stroke="#4A6252" stroke-width="7" fill="none" /><circle cx="2" cy="-48" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="558" y="323" font-size="38" fill="#1C3B2B">本番環境</text><path d="M360 61L360 339" stroke="#4A6252" stroke-width="3" fill="none" stroke-dasharray="10 12"/><circle cx="360" cy="170" r="42" stroke="none" stroke-width="5" fill="#E2C15A" />
+    <text x="360" y="182" font-size="35" fill="#1C3B2B">対</text>
+  </g>
 </svg>

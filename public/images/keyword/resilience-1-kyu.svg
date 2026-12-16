@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 105" text-anchor="middle" font-family="var(--torinome-sans, system-ui), sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
   <title>1社集中調達 → 在庫ほぼゼロ → 平時はコスト最小！</title>
-  <rect x="1" y="16" width="83" height="70" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="42" y="44" font-size="18" font-weight="700" fill="#1C3B2B">1社</text>
-  <text x="42" y="67" font-size="16" font-weight="700" fill="#1C3B2B">集中調達</text>
-  <path d="M89 51h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="108" y="16" width="83" height="70" fill="#F2E8CF" stroke="#6C5640" rx="3"/>
-  <text x="149" y="44" font-size="16" font-weight="700" fill="#1C3B2B">在庫</text>
-  <text x="149" y="67" font-size="16" font-weight="700" fill="#1C3B2B">ほぼゼロ</text>
-  <path d="M196 51h14m-5-5 5 5-5 5" stroke="#6C5640" stroke-width="2" fill="none"/>
-  <rect x="215" y="16" width="104" height="70" fill="#1C3B2B" stroke="#E2C15A" rx="3"/>
-  <text x="267" y="44" font-size="16" font-weight="700" fill="#F2E8CF">平時は</text>
-  <text x="267" y="67" font-size="16" font-weight="700" fill="#E2C15A">コスト最小！</text>
+  <g transform="translate(-0.01 -11)">
+    <g transform="translate(124 169) scale(1.18)"><path d="M-61 46V-12L-20 -37V-12L19 -37V-12H34L36 -60H54L60 46Z" stroke="#1C3B2B" stroke-width="6" fill="#4A6252" /><path d="M-43 15h12M-8 15h12M29 15h12" stroke="#E2C15A" stroke-width="12" fill="none" /></g>
+    <text x="124" y="308" font-size="36" fill="#1C3B2B">1社集中</text><path d="M211 169L260 169" stroke="#6C5640" stroke-width="6" fill="none" /><g transform="translate(272 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(360 169) scale(1.18)"><circle cx="0" cy="0" r="49" stroke="#6C5640" stroke-width="5" fill="none" /></g>
+    <text x="360" y="308" font-size="36" fill="#1C3B2B">在庫最少</text><path d="M447 169L496 169" stroke="#6C5640" stroke-width="6" fill="none" /><g transform="translate(508 169) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><g transform="translate(596 169) scale(1.18)"><circle cx="0" cy="0" r="53" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /><circle cx="0" cy="0" r="42" stroke="#6C5640" stroke-width="2" fill="none" /><path d="M-19 -25L0 2L19 -25M-20 1H20M-20 15H20M0 2V30" stroke="#1C3B2B" stroke-width="7" fill="none" /></g>
+    <text x="596" y="308" font-size="36" fill="#1C3B2B">低コスト</text>
+  </g>
 </svg>

@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" fill="#1C3B2B" text-anchor="middle" font-size="17" font-weight="650" style="font-family:var(--torinome-sans,system-ui,sans-serif);font-variant-numeric:lining-nums tabular-nums">
-  <path fill="#6C5640" d="M4 61H76V94H4Z M78 61H156V94H78Z M158 61H243V94H158Z"/>
-  <path fill="#1C3B2B" d="M245 61H300V94H245Z"/>
-  <path fill="#4A6252" d="M302 61H356V94H302Z"/>
-  <path d="M40 61V44h10M117 94v23M200 61V44M272 94v23M329 61V44h-17" fill="none" stroke="#6C5640" stroke-width="2"/>
-  <text x="53" y="34">検知・連絡</text><text x="117" y="139">原因特定</text>
-  <text x="194" y="34">予備品待ち</text><text x="272" y="139">修理作業</text>
-  <text x="311" y="18">試運転・<tspan x="311" dy="20">確認</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>検知・連絡、原因特定、予備品待ち、修理作業、試運転・確認</title>
+  <g transform="translate(0 -22)">
+    <g transform="translate(96 110) scale(0.86)"><path d="M-38 20Q-28 13 -28 -10A28 28 0 0 1 28 -10Q28 13 38 20Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><path d="M-52 -35Q-65 -14 -54 1M52 -35Q65 -14 54 1" stroke="#4A6252" stroke-width="6" fill="none" /><circle cx="0" cy="36" r="10" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
+    <text x="96" y="257" font-size="29" fill="#1C3B2B">検知</text><path d="M43 190L147 190" stroke="#4A6252" stroke-width="17" fill="none" /><g transform="translate(228 110) scale(0.86)"><circle cx="-11" cy="-11" r="40" stroke="#1C3B2B" stroke-width="8" fill="#F2E8CF" /><path d="M18 18L51 51" stroke="#1C3B2B" stroke-width="16" fill="none" /><path d="M-29 -10L-16 3L8 -23" stroke="#4A6252" stroke-width="7" fill="none" /></g>
+    <text x="228" y="257" font-size="29" fill="#1C3B2B">特定</text><path d="M175 190L279 190" stroke="#4A6252" stroke-width="17" fill="none" /><g transform="translate(360 110) scale(0.86)"><circle cx="0" cy="0" r="53" stroke="#1C3B2B" stroke-width="7" fill="#F2E8CF" /><path d="M0 -35V0L29 16" stroke="#1C3B2B" stroke-width="8" fill="none" /><path d="M0 -53A53 53 0 0 1 53 0" stroke="#E2C15A" stroke-width="10" fill="none" /><circle cx="0" cy="0" r="12" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /></g>
+    <text x="360" y="257" font-size="29" fill="#1C3B2B">部品待ち</text><path d="M307 190L411 190" stroke="#E2C15A" stroke-width="17" fill="none" /><g transform="translate(492 110) scale(0.86)"><path d="M12 -20L-48 32A12 12 0 0 0 -30 50L24 -7Q59 -3 51 -40L34 -23L20 -37L36 -53Q4 -60 12 -20Z" stroke="#1C3B2B" stroke-width="6" fill="#E2C15A" /></g>
+    <text x="492" y="257" font-size="29" fill="#1C3B2B">修理</text><path d="M439 190L543 190" stroke="#4A6252" stroke-width="17" fill="none" /><g transform="translate(624 110) scale(0.86)"><circle cx="0" cy="0" r="47" stroke="#1C3B2B" stroke-width="7" fill="none" /><circle cx="0" cy="0" r="22.56" stroke="none" stroke-width="5" fill="#1C3B2B" /></g>
+    <text x="624" y="257" font-size="29" fill="#1C3B2B">確認</text><path d="M571 190L675 190" stroke="#4A6252" stroke-width="17" fill="none" /><path d="M34 314L686 314" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="360" y="366" font-size="32" fill="#1C3B2B">発生から復旧まで</text>
+  </g>
 </svg>

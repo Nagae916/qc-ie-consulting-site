@@ -72,7 +72,7 @@ function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["dia
   if (diagram.kind === "motion") return null;
   if (diagram.kind === "illustration") return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
     {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
-    <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={360} height={216} unoptimized />
+    <Image className={styles.conceptArt} src={`/images/keyword/${diagram.asset}.svg`} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />
   </figure>;
   const timeline = diagram.kind === "timeline";
   return (
@@ -181,19 +181,6 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
     || lesson.workbench === "pareto-chart";
   return (
     <main className={`${quest.page} ${styles.lesson}`} id="main-content" data-term={term.termId} data-format={lesson.format}>
-      {/* Recolor warm warning ink only in legacy illustrations. Preserve source SVGs and transparency. */}
-      <svg aria-hidden="true" width="0" height="0" className={styles.palette}>
-        <defs>
-          <filter id="lesson-sepia" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="
-              0 .66 0 0 .35
-              0 .72 0 0 .26
-              0 .68 0 0 .17
-              22 -22 0 0 -.35" />
-            <feComposite in2="SourceGraphic" operator="atop" />
-          </filter>
-        </defs>
-      </svg>
       <nav className={quest.crumb} aria-label="パンくずリスト">
         <Link href="/">トップ</Link> / {station && <><Link href={`/journeys/${domain}#keywords`}>{station.number} {station.name}</Link> / </>}
         <span aria-current="page">{lesson.term}</span>

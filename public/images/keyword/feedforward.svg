@@ -1,28 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 384" role="img" aria-labelledby="title desc">
-  <title id="title">フィードバック制御とフィードフォワード制御</title>
-  <desc id="desc">フィードバック制御（事後補正）：入力 → 工程 → 結果（不良・ズレ検知）→ 後ろから戻って条件修正（時間遅れが発生）。フィードフォワード制御（先読み予防）：入力・外乱（材料差・温度変化）を工程前で検知 → 事前に条件を自動補正 → 工程 → 安定した出力（不良を未然防止）。</desc>
-  <style>
-    text { font: 600 18px var(--torinome-sans, sans-serif); fill: #1C3B2B; text-anchor: middle }
-    .light { fill: #F2E8CF } .small { font-size: 16px } .muted { fill: #6C5640 }
-    .branch { fill: none; stroke: #4A6252; stroke-width: 2 }
-  </style>
-  <path fill="#6C5640" d="M4 4H356V44H4Z"/>
-  <text class="light" x="180" y="30">フィードバック制御（事後補正）</text>
-  <path fill="#F2E8CF" stroke="#6C5640" d="M5 61H70V119H5ZM103 61H168V119H103ZM201 61H355V119H201Z"/>
-  <text x="38" y="97">入力</text><text x="136" y="97">工程</text>
-  <text x="278" y="85">結果</text><text x="278" y="107" class="small">不良・ズレ検知</text>
-  <path fill="#6C5640" d="M74 88H90V82L100 90 90 98V92H74ZM172 88H188V82L198 90 188 98V92H172Z"/>
-  <path d="M278 119V140H136V126" fill="none" stroke="#6C5640" stroke-width="2.5" stroke-dasharray="5 3"/>
-  <path fill="#6C5640" d="M129 130L136 120 143 130Z"/>
-  <text class="muted" x="180" y="168">条件修正（時間遅れが発生）</text>
-  <path fill="#1C3B2B" d="M4 192H356V232H4Z"/>
-  <text class="light" x="180" y="218">フィードフォワード制御（先読み予防）</text>
-  <path fill="#F2E8CF" stroke="#4A6252" d="M5 248H163V305H5ZM94 326H159V380H94ZM193 326H355V380H193Z"/>
-  <text x="84" y="271">入力・外乱</text><text x="84" y="293" class="small">材料差・温度変化</text>
-  <path fill="#E2C15A" d="M192 248H355V305H192Z"/>
-  <text x="274" y="271">工程前で検知</text><text x="274" y="293" class="small">事前に条件を自動補正</text>
-  <path class="branch" d="M274 305V315H127V321"/>
-  <path fill="#1C3B2B" d="M166 274H179V268L189 276 179 284V278H166ZM120 317L127 326 134 317ZM163 351H180V345L190 353 180 361V355H163Z"/>
-  <text x="126" y="359">工程</text>
-  <text x="274" y="348">安定した出力</text><text class="small" x="274" y="370">不良を未然防止</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-sans, sans-serif)" text-rendering="geometricPrecision" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+  <title>フィードバック制御（事後補正）：入力 → 工程 → 結果（不良・ズレ検知）→ 後ろから戻って条件修正（時間遅れが発生）。フィードフォワード制御（先読み予防）：入力・外乱（材料差・温度変化）を工程前で検知 → 事前に条件を自動補正 → 工程 → 安定した出力（不良を未然防止）。</title>
+  <g transform="translate(0 0)">
+    <path d="M97 194V101H357V131" stroke="#1C3B2B" stroke-width="7" fill="none" /><g transform="translate(357 141) scale(1)"><g transform="rotate(90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M623 206V299H357V270" stroke="#6C5640" stroke-width="7" fill="none" stroke-dasharray="10 12"/><g transform="translate(357 258) scale(1)"><g transform="rotate(-90)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#6C5640" /></g></g><path d="M99 200L275 200" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(287 200) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><path d="M421 200L599 200" stroke="#1C3B2B" stroke-width="6" fill="none" /><g transform="translate(611 200) scale(1)"><g transform="rotate(0)"><path d="M0 0L-24 -14L-19 0L-24 14Z" stroke="none" stroke-width="0" fill="#1C3B2B" /></g></g><circle cx="97" cy="200" r="56" stroke="#1C3B2B" stroke-width="5" fill="#F2E8CF" /><circle cx="623" cy="200" r="56" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A" /><circle cx="357" cy="200" r="66" stroke="#E2C15A" stroke-width="5" fill="#1C3B2B" />
+    <text x="97" y="212" font-size="34" fill="#1C3B2B">入力</text>
+    <text x="357" y="214" font-size="40" fill="#F2E8CF">工程</text>
+    <text x="623" y="212" font-size="34" fill="#1C3B2B">出力</text>
+    <text x="360" y="49" font-size="36" fill="#1C3B2B">フィードフォワード</text>
+    <text x="521" y="112" font-size="30" fill="#1C3B2B">事前補正</text>
+    <text x="201" y="310" font-size="30" fill="#6C5640">事後補正</text>
+    <text x="360" y="373" font-size="36" fill="#6C5640">フィードバック</text>
+  </g>
 </svg>
