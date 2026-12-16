@@ -85,6 +85,11 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'process-capability') {
+        assert.equal(id, 'term-054');
+        for (const marker of ['Cp', 'Cpk', 'LSL', 'USL', '1.33', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
+        assert.equal((rendered.match(/<dd>1\.50<\/dd>/g) || []).length, 2, 'Final Cp and Cpk');
       } else if (lesson.workbench === 'oee') {
         assert.equal(id, 'term-047');
         for (const marker of ['時間稼働率', '性能稼働率', '良品率', '85.7%', lesson.diagram.lead])
@@ -134,7 +139,7 @@ async function main() {
       assert.ok(lesson.atlas, id+': common lesson tree');
       const rendered=html.get(pathname);
       const eoq = pathname === '/guides/engineer/eoq';
-      if (lesson.format === 'compact' || ['term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
+      if (lesson.format === 'compact' || ['term-052','term-054','term-017','term-074','term-075','term-047','term-011','term-087','term-004','term-008','term-255','fool-proof','fail-safe','five-whys','term-006','term-018','feedforward','cost-of-quality'].includes(id)) {
         assert.equal(lesson.format, 'compact');
         assert.equal(props.get(pathname).mdxCode, null);
         assert.ok(journey, id+': missing journey');

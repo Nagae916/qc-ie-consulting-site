@@ -25,6 +25,7 @@ const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExp
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const MtbfExperiment = dynamic(() => import("./MtbfExperiment"));
 const ControlChartExperiment = dynamic(() => import("./ControlChartExperiment"));
+const ProcessCapabilityExperiment = dynamic(() => import("./ProcessCapabilityExperiment"));
 const OeeExperiment = dynamic(() => import("./OeeExperiment"));
 const QualityCostExperiment = dynamic(() => import("./QualityCostExperiment"));
 const BatchExperiment = dynamic(() => import("./BatchExperiment"));
@@ -74,7 +75,7 @@ function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["dia
   if (diagram.kind === "illustration") {
     const src = `/images/keyword/${diagram.asset}.svg`;
     const art = <Image className={styles.conceptArt} src={src} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />;
-    const expandable = diagram.asset === "fmea-flow" || diagram.asset === "fta-tree";
+    const expandable = ["fmea-flow", "fta-tree", "qc-seven-tools", "hypothesis-rejection"].includes(diagram.asset);
     return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
       {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : undefined}>{diagram.lead}</figcaption>}
       {expandable
@@ -154,6 +155,7 @@ const simulationHeading = "数値シミュレーション例";
 
 // Preserve MDX permalinks and the anchors for terms sharing one lesson.
 const titleAnchors: Record<string, string> = {
+  "term-052": "qc七つ道具", "term-054": "工程能力", "term-017": "仮説検定スタディガイド",
   "term-074": "fmea", "term-075": "fta", "term-047": "oee",
   "term-087": "bcp", "term-008": "管理図",
   "term-255": "tqmスタディガイド", "term-006": "生産計画スタディガイド",
@@ -174,9 +176,9 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
   const { simulator } = lesson;
   const bcp = term.termId === "term-087";
   const qfd = term.termId === "term-004";
-  const studyGuide = term.termId === "term-255" || term.termId === "term-006";
+  const studyGuide = ["term-255", "term-006", "term-017"].includes(term.termId);
   const bom = term.termId === "term-018";
-  const numbered = ["term-074", "term-075", "term-047"].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
+  const numbered = ["term-074", "term-075", "term-047", "term-052", "term-054"].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
     : perspectiveAnchors[term.termId]
     ?? [repair ? "修復にかかった時間を探る" : simulator ? "chapter-03" : "chapter-02"];
@@ -219,7 +221,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
-        {lesson.workbench === "oee" ? <OeeExperiment conclusion={lesson.diagram.lead} />
+        {lesson.workbench === "process-capability" ? <ProcessCapabilityExperiment conclusion={lesson.diagram.lead} />
+          : lesson.workbench === "oee" ? <OeeExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "cost-of-quality" ? <QualityCostExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "control-chart" ? <ControlChartExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "mtbf" ? <MtbfExperiment conclusion={lesson.diagram.lead} />
@@ -279,6 +282,11 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
       {(qfd || studyGuide) && <span id="関連づけて覚える" />}
       {numbered && !bcp && <span id="10-関連キーワード" />}
       <KeywordConnections term={term} lesson={lesson} journey={journey} />
+      {term.termId === "term-017" && <nav id="関連リンク" aria-label="関連リンク" className={quest.returns}>
+        <Link href="/guides/stat/anova">ANOVA（分散分析）</Link>
+        <Link href="/guides/stat/ancova">ANCOVA（共分散分析）</Link>
+        <Link href="/guides/stat/mmrm">MMRM（反復測定混合モデル）</Link>
+      </nav>}
       {children}
     </main>
   );

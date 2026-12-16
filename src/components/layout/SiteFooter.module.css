@@ -15,12 +15,11 @@
   margin: auto;
   white-space: nowrap;
 }
-.brand a, .columns h2 {
+.columns h2 {
   color: var(--tm-gold);
   font: 700 1.1rem/1.4 var(--torinome-serif);
 }
-.brand a { font-size: 1.85rem; }
-.brand p { font-size: .88rem; }
+.brand a { display: block; width: min(19rem, 100%); }
 .columns ul { margin-top: .5rem; }
 .columns li a { display: inline-block; padding: .35rem 0; }
 .columns a:hover { color: var(--tm-gold); text-decoration: underline; text-underline-offset: .22em; }
@@ -45,7 +44,8 @@
     padding: 1.5rem .75rem 1.2rem;
     font-size: .875rem;
   }
-  .brand { grid-column: 1 / -1; text-align: center; }
+  /* Let the navigation size the max-content tracks, not the intrinsic logo width. */
+  .brand { grid-column: 1 / -1; width: min(18rem, 100%); min-width: 0; contain: inline-size; justify-self: center; }
   .columns h2 { font-size: 1rem; }
   .columns li a { padding: .52rem 0; }
   .bar { flex-direction: column; gap: .6rem; }

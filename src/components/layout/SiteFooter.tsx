@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { siteIdentity } from "@/data/n-ie-lab";
 import { socialChannels } from "@/data/site";
+import { SiteLogo } from "./SiteLogo";
 import s from "./SiteFooter.module.css";
 
 const sections = [
@@ -29,8 +30,7 @@ export function SiteFooter() {
     <footer className={s.footer}>
       <div className={s.columns}>
         <div className={s.brand}>
-          <Link href="/">{siteIdentity.name}</Link>
-          <p>{siteIdentity.subtitle}</p>
+          <Link href="/"><SiteLogo /></Link>
         </div>
         {sections.map(({ heading, links }) => (
           <nav key={heading} aria-label={heading}>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>QC七つ道具：集める → 絞る → 掘る → 見張る</title>
+  <g transform="translate(0 -3)">
+    <path d="M34 54H686" stroke="#6C5640" stroke-width="2"/>
+    <path d="M174 43l14 11-14 11M353 43l14 11-14 11M532 43l14 11-14 11" fill="none" stroke="#6C5640" stroke-width="4"/>
+    <g font-size="28">
+      <ellipse cx="96" cy="54" rx="72" ry="31"/><text x="96" y="64" fill="#F2E8CF">集める</text>
+      <ellipse cx="272" cy="54" rx="72" ry="31"/><text x="272" y="64" fill="#F2E8CF">絞る</text>
+      <ellipse cx="448" cy="54" rx="72" ry="31"/><text x="448" y="64" fill="#F2E8CF">掘る</text>
+      <ellipse cx="624" cy="54" rx="72" ry="31"/><text x="624" y="64" fill="#F2E8CF">見張る</text>
+    </g>
+    <g stroke="#1C3B2B" stroke-width="3.5" fill="none">
+      <g transform="translate(96 151)">
+        <path d="M-49-36H49V36H-49ZM-49-12H49M-49 12H49M-18-36V36"/>
+        <path d="M-42-25l6 6 10-11M-42-1l6 6L-26-6M-9-24H37M-9 0H32M-9 24H37" stroke="#4A6252"/>
+      </g>
+      <g transform="translate(96 296)">
+        <path d="M-57 17L0 45 57 17 0-11Z" fill="#4A6252"/>
+        <path d="M-57-1L0 27 57-1 0-29Z" fill="#F2E8CF"/>
+        <path d="M-57-19L0 9 57-19 0-47Z" fill="#E2C15A"/>
+      </g>
+      <g transform="translate(272 151)">
+        <path d="M-61 37V-18h25v55M-29 37V1h25v36M3 37V15h25v22M35 37V27h25v10" fill="#4A6252"/>
+        <path d="M-64 37H64"/>
+        <path d="M-62 35L-36-14-4-32 28-40 60-44" stroke="#6C5640"/>
+        <g fill="#E2C15A" stroke-width="2"><circle cx="-36" cy="-14" r="6"/><circle cx="-4" cy="-32" r="6"/><circle cx="28" cy="-40" r="6"/><circle cx="60" cy="-44" r="6"/></g>
+      </g>
+      <g transform="translate(272 297)">
+        <path d="M-60 40V23h20V3h20v-31H0v-12h20v22h20V17h20v23Z" fill="#E2C15A"/>
+        <path d="M-40 23V40M-20 3V40M0-28V40M20-18V40M40 17V40"/>
+      </g>
+      <g transform="translate(448 148)">
+        <path d="M-68 0H60M-49-37L-23 0-49 37M-8-37L18 0-8 37M-54-20H-37M-14 20H4"/>
+        <path d="M50-12L69 0 50 12Z" fill="#E2C15A"/>
+      </g>
+      <g transform="translate(448 297)">
+        <path d="M-58-42V40H61"/>
+        <path d="M-46 29L53-36" stroke="#6C5640" stroke-width="2" stroke-dasharray="5 6"/>
+        <g fill="#4A6252" stroke="none">
+          <circle cx="-42" cy="18" r="6"/><circle cx="-22" cy="27" r="6"/><circle cx="-18" cy="5" r="6"/><circle cx="0" cy="-9" r="6"/>
+          <circle cx="10" cy="3" r="6"/><circle cx="23" cy="-24" r="6"/><circle cx="45" cy="-16" r="6"/><circle cx="48" cy="-39" r="6"/>
+        </g>
+      </g>
+      <g transform="translate(624 214)">
+        <path d="M-72-62H72M-72 62H72" stroke="#6C5640" stroke-dasharray="7 6"/>
+        <path d="M-72 0H72" stroke="#4A6252" stroke-width="2"/>
+        <path d="M-70 17L-45-25-21 28 1-7 24 11 46-82 70-14"/>
+        <circle cx="46" cy="-82" r="10" fill="#E2C15A"/>
+      </g>
+    </g>
+    <g font-size="23">
+      <text x="96" y="225" textLength="144" lengthAdjust="spacingAndGlyphs">チェックシート</text>
+      <text x="272" y="225">パレート図</text><text x="448" y="225">特性要因図</text>
+      <text x="96" y="376">層別</text><text x="272" y="376">ヒストグラム</text>
+      <text x="448" y="376">散布図</text><text x="624" y="325">管理図</text>
+    </g>
+  </g>
+</svg>
