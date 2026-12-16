@@ -85,6 +85,10 @@ async function main() {
       if (lesson.workbench === 'mtbf') {
         assert.equal(id, 'term-011');
         assert.ok(rendered.includes('96.0%') && rendered.includes('48時間') && rendered.includes(lesson.diagram.lead));
+      } else if (lesson.workbench === 'inventory-optimization') {
+        assert.equal(id, 'term-024');
+        for (const marker of ['95.0%', '100個', '総コスト', '総和最小', lesson.diagram.lead])
+          assert.ok(rendered.includes(marker), id+': missing '+marker);
       } else if (lesson.workbench === 'smed') {
         assert.equal(id, 'term-016');
         for (const marker of ['8分', 'シングル達成！', lesson.diagram.lead])
@@ -163,6 +167,7 @@ async function main() {
           previous = index;
         }
       }
+      if (id === 'term-045') assert.ok(rendered.includes('id="related-notes-title"'), id+': related note');
       if (id === 'term-064') {
         for (const anchor of ['ロジックモデルで因果を確認する', '11-参考資料'])
           assert.equal(rendered.split('id="' + anchor + '"').length, 2, id+': '+anchor);

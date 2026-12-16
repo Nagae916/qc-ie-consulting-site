@@ -3,7 +3,7 @@ import s from "./ExperimentShell.module.css";
 
 export type Frame = { name:string; value:number; caption:string };
 export type Story = { frames:readonly [Frame, Frame, Frame, ...Frame[]]; conclusion:string };
-type Reading = { input:string; inputValue:string; output:string; outputValue:string; graph:ReactNode };
+type Reading = { input:string; inputValue:string; output:string; outputValue:string; extra?:{ label:string; value:string }; graph:ReactNode };
 type State = "ready" | "playing" | "paused" | "finished";
 const duration = 7200;
 const ease = (t:number)=>t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
@@ -71,6 +71,7 @@ export function ExperimentShell({story,read}:{story:Story;read:(value:number)=>R
     </header>
     <div className={s.track} aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>
     <dl className={s.metrics}><div><dt>{r.input}</dt><dd>{r.inputValue}</dd></div>
+      {r.extra && <div><dt>{r.extra.label}</dt><dd>{r.extra.value}</dd></div>}
       <div><dt>{r.output}</dt><dd>{r.outputValue}</dd></div></dl>
     <div className={s.plot}>{r.graph}</div>
     <p className={s.caption}>{frame.caption}</p>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>デザインレビューの4ゲートと下流の修正コスト</title>
+  <defs>
+    <g id="gate">
+      <path d="M-49 43V-37H49V43H37V-25H-37V43Z" fill="#1C3B2B"/>
+      <path d="M-60-38H60" stroke="#E2C15A" stroke-width="8"/>
+      <circle r="19" cy="7" fill="#E2C15A"/>
+      <path d="M-9 6l7 7 12-14" fill="none" stroke="#1C3B2B" stroke-width="5"/>
+    </g>
+    <path id="next" d="M-18-3H6V-12L22 0 6 12V3H-18Z" fill="#4A6252"/>
+  </defs>
+  <g font-size="27">
+    <text x="108" y="45">企画</text><text x="276" y="45">構想</text>
+    <text x="444" y="45">詳細</text><text x="612" y="45">量産移行</text>
+  </g>
+  <use href="#gate" x="108" y="100"/><use href="#next" x="192" y="105"/>
+  <use href="#gate" x="276" y="100"/><use href="#next" x="360" y="105"/>
+  <use href="#gate" x="444" y="100"/><use href="#next" x="528" y="105"/>
+  <use href="#gate" x="612" y="100"/>
+  <g font-size="26">
+    <text x="108" y="174">DR0</text><text x="276" y="174">DR1</text>
+    <text x="444" y="174">DR2</text><text x="612" y="174">DR3</text>
+  </g>
+  <path d="M48 381H672" stroke="#6C5640" stroke-width="2"/>
+  <path d="M108 360C185 360 228 359 276 358S390 354 444 341S552 301 612 208" fill="none" stroke="#6C5640" stroke-width="6"/>
+  <g fill="#E2C15A" stroke="#1C3B2B" stroke-width="3">
+    <circle cx="276" cy="358" r="8"/><circle cx="444" cy="341" r="9"/><circle cx="612" cy="208" r="11"/>
+  </g>
+  <g font-size="28">
+    <text x="175" y="248" fill="#6C5640">修正コスト</text>
+    <text x="276" y="330">1倍</text><text x="444" y="309">10倍</text><text x="539" y="228">100倍</text>
+  </g>
+</svg>

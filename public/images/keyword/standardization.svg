@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>標準化で改善の成果に歯止めをかける</title>
+  <defs>
+    <g id="wheel">
+      <circle r="51" fill="#1C3B2B"/>
+      <path d="M-34-24A42 42 0 1 1-34 24" stroke="#E2C15A" fill="none" stroke-width="4"/>
+      <path d="M-40 13L-43 34-22 26Z" fill="#E2C15A"/>
+    </g>
+    <path id="wedge" d="M-77 51L-77 12-28 51Z" fill="#E2C15A" stroke="#6C5640" stroke-width="2"/>
+    <path id="up" d="M0 0l49-36m-22-2 22 2-4 22" stroke="#1C3B2B" stroke-width="5" fill="none"/>
+  </defs>
+  <path d="M30 277H250V201H470V125H690" stroke="#1C3B2B" stroke-width="6" fill="none"/>
+  <use href="#wheel" x="144" y="223"/><use href="#wedge" x="144" y="223"/>
+  <use href="#up" x="204" y="167"/>
+  <use href="#wheel" x="364" y="147"/>
+  <use href="#up" x="424" y="91"/>
+  <use href="#wheel" x="584" y="71"/><use href="#wedge" x="584" y="71"/>
+  <g fill="#F2E8CF" font-size="23">
+    <text x="144" y="231">SDCA</text><text x="364" y="155">PDCA</text><text x="584" y="79">新標準</text>
+  </g>
+  <g font-size="26">
+    <text x="144" y="315">標準の維持</text><text x="364" y="239">改善</text><text x="584" y="163">歯止め</text>
+  </g>
+  <g stroke="#4A6252" stroke-width="4" fill="none">
+    <path d="M651 214Q567 365 160 365" stroke-dasharray="9 10"/>
+    <path d="M183 351l-23 14 23 15"/>
+    <circle cx="581" cy="257" r="24"/>
+    <path d="M564 240l34 34m-34 0 34-34"/>
+  </g>
+  <text x="384" y="323" font-size="25" fill="#4A6252">標準なし</text>
+</svg>
