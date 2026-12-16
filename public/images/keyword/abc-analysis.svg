@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" preserveAspectRatio="xMidYMid meet" role="img" font-family="var(--torinome-serif, 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif)" text-rendering="geometricPrecision" font-weight="600" style="font-variant-numeric:lining-nums tabular-nums" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round" fill="#1C3B2B">
+  <title>ABC区分パレート図</title>
+  <g font-size="23">
+    <text x="197" y="45">品目別金額</text>
+    <path d="M94 33v9m12-15v15m12-21v21" stroke="#4A6252" stroke-width="7" stroke-linecap="butt"/>
+    <path d="M419 36h54" stroke="#6C5640" stroke-width="5"/>
+    <circle cx="446" cy="36" r="6" fill="#6C5640"/>
+    <text x="554" y="45" fill="#6C5640">累積構成比</text>
+  </g>
+  <path d="M32 308H620V88" fill="none" stroke="#6C5640" stroke-width="2"/>
+  <g fill="#6C5640" font-size="21">
+    <text x="656" y="95">100%</text><text x="656" y="148">76%</text><text x="656" y="315">0%</text>
+  </g>
+  <g stroke-width="1.5" stroke="#6C5640" stroke-dasharray="5 6" fill="none">
+    <path d="M140 140.8H620M159 141V308M273 108V308"/>
+  </g>
+  <path d="M49 308v-165h30v165z" fill="#E2C15A"/>
+  <path d="M87 308v-125h30v125z" fill="#E2C15A"/>
+  <path d="M125 308v-90h30v90z" fill="#E2C15A"/>
+  <path d="M163 308v-30h30v30z" fill="#1C3B2B"/>
+  <path d="M201 308v-25h30v25z" fill="#1C3B2B"/>
+  <path d="M239 308v-20h30v20z" fill="#1C3B2B"/>
+  <path d="M277 308v-10h30v10z" fill="#4A6252"/>
+  <path d="M315 308v-8h30v8z" fill="#4A6252"/>
+  <path d="M353 308v-6.5h30v6.5z" fill="#4A6252"/>
+  <path d="M391 308v-5.5h30v5.5z" fill="#4A6252"/>
+  <path d="M429 308v-4.5h30v4.5z" fill="#4A6252"/>
+  <path d="M467 308v-4h30v4z" fill="#4A6252"/>
+  <path d="M505 308v-3h30v3z" fill="#4A6252"/>
+  <path d="M543 308v-2.5h30v2.5z" fill="#4A6252"/>
+  <path d="M581 308v-1h30v1z" fill="#4A6252"/>
+  <polyline points="64,235.4 102,180.4 140,140.8 178,127.6 216,116.6 254,107.8 292,103.4 330,99.88 368,97.02 406,94.6 444,92.62 482,90.86 520,89.54 558,88.44 596,88" stroke="#6C5640" stroke-width="5" fill="none"/>
+  <g fill="#F2E8CF" stroke="#6C5640" stroke-width="3">
+    <circle cx="64" cy="235.4" r="5"/>
+    <circle cx="102" cy="180.4" r="5"/>
+    <circle cx="140" cy="140.8" r="5"/>
+    <circle cx="178" cy="127.6" r="5"/>
+    <circle cx="216" cy="116.6" r="5"/>
+    <circle cx="254" cy="107.8" r="5"/>
+    <circle cx="292" cy="103.4" r="5"/>
+    <circle cx="330" cy="99.88" r="5"/>
+    <circle cx="368" cy="97.02" r="5"/>
+    <circle cx="406" cy="94.6" r="5"/>
+    <circle cx="444" cy="92.62" r="5"/>
+    <circle cx="482" cy="90.86" r="5"/>
+    <circle cx="520" cy="89.54" r="5"/>
+    <circle cx="558" cy="88.44" r="5"/>
+    <circle cx="596" cy="88" r="5"/>
+  </g>
+  <g font-size="22">
+    <path d="M32 329H254" stroke="#E2C15A" stroke-width="9"/>
+    <path d="M279 329H441" stroke="#1C3B2B" stroke-width="9"/>
+    <path d="M466 329H688" stroke="#4A6252" stroke-width="9"/>
+    <text x="143" y="372">A：厳密・毎日管理</text>
+    <text x="360" y="372">B：定期管理</text>
+    <text x="577" y="372">C：簡素・自動発注</text>
+  </g>
+</svg>

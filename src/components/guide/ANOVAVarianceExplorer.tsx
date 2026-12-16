@@ -3,9 +3,8 @@
 import { useState } from 'react';
 
 type GroupData = {
-  label: string;
+  label: 'A' | 'B' | 'C';
   values: number[];
-  color: string;
 };
 
 type Scenario = {
@@ -19,15 +18,17 @@ type Scenario = {
   point: string;
 };
 
+const groupColors = { A: '#1C3B2B', B: '#6C5640', C: '#E2C15A' };
+
 const scenarios: Scenario[] = [
   {
     id: 'small-between-small-within',
     label: '群間差小・群内ばらつき小',
     summary: '平均値は少し違うが、群どうしはかなり近い例です。',
     groups: [
-      { label: 'A', values: [48, 50, 51, 49, 52], color: '#2563eb' },
-      { label: 'B', values: [51, 52, 53, 50, 54], color: '#059669' },
-      { label: 'C', values: [50, 52, 54, 53, 51], color: '#d97706' },
+      { label: 'A', values: [48, 50, 51, 49, 52] },
+      { label: 'B', values: [51, 52, 53, 50, 54] },
+      { label: 'C', values: [50, 52, 54, 53, 51] },
     ],
     between: '群平均は近く、群間の違いは小さく見えます。',
     within: '各群の点もまとまっており、群内ばらつきは小さいです。',
@@ -39,9 +40,9 @@ const scenarios: Scenario[] = [
     label: '群間差大・群内ばらつき小',
     summary: '群平均が離れ、各群の点がまとまっている例です。',
     groups: [
-      { label: 'A', values: [44, 45, 46, 45, 47], color: '#2563eb' },
-      { label: 'B', values: [54, 55, 56, 55, 57], color: '#059669' },
-      { label: 'C', values: [64, 65, 66, 65, 67], color: '#d97706' },
+      { label: 'A', values: [44, 45, 46, 45, 47] },
+      { label: 'B', values: [54, 55, 56, 55, 57] },
+      { label: 'C', values: [64, 65, 66, 65, 67] },
     ],
     between: '群平均がはっきり離れており、群間の違いが大きく見えます。',
     within: '各群の点はまとまっており、群内ばらつきは小さいです。',
@@ -53,9 +54,9 @@ const scenarios: Scenario[] = [
     label: '群間差大・群内ばらつき大',
     summary: '平均値は離れているが、各群の点も大きく散らばる例です。',
     groups: [
-      { label: 'A', values: [35, 42, 46, 52, 59], color: '#2563eb' },
-      { label: 'B', values: [45, 52, 56, 62, 69], color: '#059669' },
-      { label: 'C', values: [55, 62, 66, 72, 79], color: '#d97706' },
+      { label: 'A', values: [35, 42, 46, 52, 59] },
+      { label: 'B', values: [45, 52, 56, 62, 69] },
+      { label: 'C', values: [55, 62, 66, 72, 79] },
     ],
     between: '群平均は離れているため、群間差は大きく見えます。',
     within: 'ただし各群の点も広く散らばり、群内ばらつきが大きいです。',
@@ -128,7 +129,7 @@ export default function ANOVAVarianceExplorer() {
                       <span
                         key={`${group.label}-${value}-${index}`}
                         className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full ring-2 ring-white"
-                        style={{ left: `${((value - min) / span) * 100}%`, backgroundColor: group.color }}
+                        style={{ left: `${((value - min) / span) * 100}%`, backgroundColor: groupColors[group.label] }}
                         title={`${value}`}
                       />
                     ))}

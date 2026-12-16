@@ -1,3 +1,4 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -25,6 +26,7 @@ const EoqExperiment = dynamic(() => import("./EoqExperiment").then(m => m.EoqExp
 const MttrExperiment = dynamic(() => import("./MttrExperiment"));
 const MtbfExperiment = dynamic(() => import("./MtbfExperiment"));
 const ControlChartExperiment = dynamic(() => import("./ControlChartExperiment"));
+const InventoryOptimizationExperiment = dynamic(() => import("./InventoryOptimizationExperiment"));
 const SmedExperiment = dynamic(() => import("./SmedExperiment"));
 const BullwhipExperiment = dynamic(() => import("./BullwhipExperiment"));
 const ProcessCapabilityExperiment = dynamic(() => import("./ProcessCapabilityExperiment"));
@@ -78,7 +80,8 @@ function Diagram({ diagram, availability, qfd }: { diagram: KeywordPlatform["dia
     const src = `/images/keyword/${diagram.asset}.svg`;
     const art = <Image className={styles.conceptArt} src={src} alt={diagram.alt ?? diagram.lead} width={720} height={400} unoptimized />;
     const expandable = ["fmea-flow", "fta-tree", "qc-seven-tools", "hypothesis-rejection", "mrp", "scm", "toc",
-      "capa", "quality-fraud-prevention", "engineering-ethics", "jit", "kpi-management", "dx"].includes(diagram.asset);
+      "capa", "quality-fraud-prevention", "engineering-ethics", "jit", "kpi-management", "dx",
+      "abc-analysis", "design-review", "standardization"].includes(diagram.asset);
     return <figure id={qfd ? "qfd-table" : diagram.asset === "bom-tree" ? "図で理解する台車を親から子へたどる" : undefined}>
       {!diagram.formula && <figcaption id={qfd ? "qfd-example-title" : diagram.asset === "kpi-management" ? "ロジックモデルで因果を確認する" : undefined}>{diagram.lead}</figcaption>}
       {expandable
@@ -158,6 +161,7 @@ const simulationHeading = "数値シミュレーション例";
 
 // Preserve MDX permalinks and the anchors for terms sharing one lesson.
 const titleAnchors: Record<string, string> = {
+  "term-027": "abc分析", "term-024": "在庫最適化", "term-073": "デザインレビュー", "term-045": "標準化",
   "term-048": "jit", "term-016": "smed", "term-064": "kpiマネジメント", "term-056": "dx",
   "term-015": "是正処置予防処置capa", "term-096": "品質不正防止", "term-097": "技術者倫理",
   "term-019": "mrp", "term-020": "scm", "term-094": "toc理論", "term-101": "ブルウィップ効果",
@@ -188,6 +192,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
     "term-074", "term-075", "term-047", "term-052", "term-054", "term-019",
     "term-020", "term-094", "term-101", "term-015", "term-096", "term-097",
     "term-048", "term-016", "term-064", "term-056",
+    "term-027", "term-024", "term-073", "term-045",
   ].includes(term.termId) || bcp || bom || lesson.workbench === "control-chart";
   const perspectives = numbered ? ["5-実務上の問題点3つ", "6-対策改善策"]
     : perspectiveAnchors[term.termId]
@@ -231,7 +236,8 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
-        {lesson.workbench === "smed" ? <SmedExperiment conclusion={lesson.diagram.lead} />
+        {lesson.workbench === "inventory-optimization" ? <InventoryOptimizationExperiment conclusion={lesson.diagram.lead} />
+          : lesson.workbench === "smed" ? <SmedExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "bullwhip-effect" ? <BullwhipExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "process-capability" ? <ProcessCapabilityExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "oee" ? <OeeExperiment conclusion={lesson.diagram.lead} />
@@ -255,6 +261,21 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         <AvailabilityExperiment simulator={simulator} />
         <RelatedWords lesson={lesson} current={term.href} />
       </Chapter>}
+      {term.termId === "term-012" && (
+        <Chapter title="MTTFとMTBFの違い" headingId="mttf-vs-mtbf">
+          <table className={practical.comparison} aria-labelledby="mttf-vs-mtbf">
+            <thead><tr><th>比較</th><th>MTTF<br/>平均故障時間</th><th><Link href="/guides/qc/mtbf">MTBF<br/>平均故障間隔</Link></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">対象例</th><td>故障したら交換する電球</td><td>修理して使い続ける包装機</td></tr>
+              <tr><th scope="row">区間</th><td>使い始めから最初の故障まで</td><td>稼働開始・復旧から次の故障まで。修復時間を除く</td></tr>
+              <tr><th scope="row">計算例</th><td>全数が故障した電球の寿命の合計 ÷ 個数</td><td>包装機の総稼働時間 ÷ 故障回数</td></tr>
+            </tbody>
+          </table>
+        </Chapter>
+      )}
+      {term.termId === "term-011" && (
+        <p className={practical.crosslink}><Link href="/guides/qc/mttf#mttf-vs-mtbf">MTTFとMTBFの違いを比較表で確認する</Link></p>
+      )}
       <Chapter title="ここが“トリノメ”！" lead={lesson.dialogueLead} id={repair || motion || eoq ? "事例で理解する" : simulator ? "トリノメのポイント" : "計算と結果の読み方"} headingId="chapter-01">
         <div id="使用シーン">
           {qfd && <span id="読み方と使い方" />}

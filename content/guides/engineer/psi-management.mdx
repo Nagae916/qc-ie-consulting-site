@@ -1,16 +1,14 @@
 ---
-title: "PSI管理｜販売・生産・在庫をつなぐ計画管理"
+title: "PSI管理とは？Excelでの作り方・見える化とERP連携で課題解決"
 exam: "engineer"
 slug: "psi-management"
 section: "技術士"
-description: "PSI管理を、販売計画・生産計画・在庫計画をつなぎ、欠品と過剰在庫を防ぐための経営工学の考え方として整理します。"
+description: "PSI管理とは、生産・販売・在庫を一つの表で見える化する方法です。Excelでの作り方を計算式と数値例で紹介。欠品や過剰在庫の課題解決に向け、販売計画と生産能力の調整方法、手作業からERP連携へ切り替える判断基準を解説します。"
 tags: ["技術士", "経営工学", "PSI", "生産管理", "在庫管理"]
 status: "published"
 date: "2025-09-16"
-updatedAt: "2026-05-21"
+updatedAt: "2026-12-16"
 ---
-
-# PSI管理
 
 ## このページで学ぶこと
 
@@ -18,41 +16,13 @@ PSI管理は、販売計画、生産計画、在庫計画をつなげて、需�
 
 このページでは、PSI管理を次の観点で整理します。
 
-<div className="grid gap-4 md:grid-cols-3">
-  <div className="rounded-2xl border bg-white p-5 shadow-sm">
-    <p className="text-sm font-semibold text-blue-700">S：Sales</p>
-    <h3 className="mt-1 text-lg font-bold">販売計画</h3>
-    <p className="mt-2 text-sm text-slate-700">需要予測、受注、販促、顧客要求を整理します。</p>
-  </div>
-  <div className="rounded-2xl border bg-white p-5 shadow-sm">
-    <p className="text-sm font-semibold text-green-700">P：Production</p>
-    <h3 className="mt-1 text-lg font-bold">生産計画</h3>
-    <p className="mt-2 text-sm text-slate-700">能力、負荷、調達、MRP条件を確認します。</p>
-  </div>
-  <div className="rounded-2xl border bg-white p-5 shadow-sm">
-    <p className="text-sm font-semibold text-orange-700">I：Inventory</p>
-    <h3 className="mt-1 text-lg font-bold">在庫計画</h3>
-    <p className="mt-2 text-sm text-slate-700">安全在庫、欠品、過剰在庫を見ます。</p>
-  </div>
-</div>
-
-凡例：青＝販売計画、緑＝生産計画、オレンジ＝在庫計画。
+- **生産計画（P）**：工場の能力、負荷、資材の調達、MRPの条件を確認します。
+- **販売計画（S）**：需要予測、受注、販促、顧客要求を整理します。
+- **在庫計画（I）**：安全在庫に対して不足や余剰がないかを確認します。
 
 ## PSIの関係
 
-<div className="rounded-2xl border bg-slate-50 p-5 shadow-sm">
-  <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-700">
-    <span className="rounded-full bg-blue-100 px-3 py-1">販売計画</span>
-    <span>→</span>
-    <span className="rounded-full bg-white px-3 py-1">必要数量</span>
-    <span>→</span>
-    <span className="rounded-full bg-green-100 px-3 py-1">生産計画</span>
-    <span>→</span>
-    <span className="rounded-full bg-orange-100 px-3 py-1">在庫水準</span>
-    <span>→</span>
-    <span className="rounded-full bg-white px-3 py-1">欠品・過剰在庫の調整</span>
-  </div>
-</div>
+期末在庫 ＝ 期首在庫 ＋ 生産数 − 販売数。目標とする期末在庫から逆算すると、必要生産数 ＝ 販売数 ＋ 目標在庫 − 期首在庫です。
 
 ## PSI管理とは
 
@@ -60,7 +30,33 @@ PSIは、Production、Sales、Inventoryの頭文字です。日本語では、�
 
 販売計画だけを優先すると、工場の能力を超えた計画になりやすくなります。一方で、生産側だけで在庫を多めに持つと、資金負担、保管スペース、陳腐化リスクが増えます。PSI管理では、販売数量、生産数量、在庫水準を同じ表で確認し、部門ごとの部分最適を避けます。
 
+## 現場でよくあるPSI管理の課題と解決アプローチ
+
+- **月末には在庫があるのに欠品する。** 月合計では生産と出荷の前後関係が見えません。出荷日と完成予定日を週別、必要なら日別に並べ、最初に残高が不足する日を探します。
+- **予測と確定受注を二重に数える。** 営業と生産管理で、受注分を予測から差し引く単位と更新の締め時刻を決めます。
+- **必要生産数が能力を超える。** 負荷を工程別に確認し、前倒しできる数量と納期調整が必要な数量に分けます。資材の手配可否は[MRP](/guides/engineer/mrp)で確かめます。
+
+## Excelで作るPSI管理表の基本構成と「見える化」のポイント
+
+品目ごとに単位をそろえ、1行目に列名、2行目から週ごとの数量を入力します。下の例はすべて個数です。
+
+| A 週 | B 期首 | C 生産 | D 販売 | E 期末 | F 目標 | G 差 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 30 | 80 | 100 | 10 | 20 | −10 |
+| 2 | 10 | 110 | 100 | 20 | 20 | 0 |
+
+E2には `=B2+C2-D2`、G2には `=E2-F2`、翌週の期首B3には `=E2` を入れ、下の行へコピーします。第1週は在庫が10個残るので、目標には10個足りませんが、週末残高はマイナスではありません。
+
+条件付き書式で、E列が負なら「供給不足」、E列が非負でG列が負なら「目標未達」と区別します。生産と販売を棒、期末在庫と目標を折れ線にすると、いつ補充が必要かを追えます。
+
 <PSISimulator />
+
+## Excel運用の限界とERP／専用ソリューション導入の判断基準
+
+品目が少なく、担当者が一つの表を締め時刻までに更新できるなら、まずExcelで計算と判断ルールを固めます。移行の目安は行数だけでなく、更新の遅れが意思決定に与える影響です。
+
+- **転記や版違いが多い場合**：ERPの受注・在庫・生産実績を品目コードと拠点で結び、更新時刻を統一します。計画と実績を別列に残して差の原因を追います。
+- **複数工場の能力や調達制約を同時に扱う場合**：専用の計画ツールで、納期や負荷を変えた複数案を比較します。代表品目で試し、計画作成時間・欠品件数・在庫量の変化を導入費用と比べます。
 
 ## 技術士二次試験でどう使うか
 

@@ -1,3 +1,6 @@
+import stations from "public/images/fields/stations.json";
+import { questPath } from "@/data/keyword-journey";
+import { journeys } from "@/lib/journeys";
 import updates from "@/data/.catalog/updates.json";
 import { standalonePaths } from "@/data/keywords-summary";
 import type { GetServerSideProps } from "next";
@@ -60,6 +63,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   const entries: Array<{ path: string; lastmod?: string }> = [
     ...staticRoutes.map((path) => ({ path })),
+    ...Object.keys(stations).map(domain => ({ path: `/journeys/${domain}` })),
+    ...journeys.map(journey => ({ path: questPath(journey) })),
     ...updates.notes.map(({ id, publishDate }) => ({ path: "/notes/" + id, lastmod: publishDate })),
     ...themes.map((theme) => ({ path: `/themes/${theme.slug}` })),
     ...caseStudies.map((study) => ({ path: `/cases/${study.slug}`, lastmod: `${study.updatedAt}T00:00:00.000Z` })),

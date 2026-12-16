@@ -89,8 +89,8 @@ const scenarios: Scenario[] = [
 ];
 
 const colors = {
-  A: '#2563eb',
-  B: '#916D17',
+  A: '#1C3B2B',
+  B: '#6C5640',
 };
 
 function xForTime(time: number): number {
@@ -142,11 +142,11 @@ export default function MMRMRepeatedMeasuresExplorer() {
           <h3 className="text-base font-bold text-slate-900">複数時点データの推移</h3>
           <p className="mt-1 text-sm leading-6 text-slate-600">{scenario.summary}</p>
           <svg viewBox="0 0 330 230" role="img" aria-label="反復測定データの推移グラフ" className="mt-3 h-64 w-full rounded-lg bg-white">
-            <line x1="36" y1="190" x2="300" y2="190" stroke="#cbd5e1" strokeWidth="2" />
-            <line x1="36" y1="30" x2="36" y2="190" stroke="#cbd5e1" strokeWidth="2" />
+            <line x1="36" y1="190" x2="300" y2="190" stroke="#6C5640" strokeWidth="2" />
+            <line x1="36" y1="30" x2="36" y2="190" stroke="#6C5640" strokeWidth="2" />
             {[0, 1, 2, 3].map((time) => (
               <g key={time}>
-                <line x1={xForTime(time)} y1="188" x2={xForTime(time)} y2="194" stroke="#94a3b8" />
+                <line x1={xForTime(time)} y1="188" x2={xForTime(time)} y2="194" stroke="#E2C15A" />
                 <text x={xForTime(time)} y="212" textAnchor="middle" className="fill-slate-500 text-[11px]">T{time}</text>
               </g>
             ))}
@@ -159,7 +159,7 @@ export default function MMRMRepeatedMeasuresExplorer() {
                     cx={xForTime(value.time)}
                     cy={value.missing ? 202 : yForValue(value.value)}
                     r={value.missing ? 4 : 5}
-                    fill={value.missing ? '#94a3b8' : colors[line.group]}
+                    fill={value.missing ? '#E2C15A' : colors[line.group]}
                     opacity={value.missing ? 0.7 : 0.9}
                   />
                 ))}
@@ -167,9 +167,9 @@ export default function MMRMRepeatedMeasuresExplorer() {
             ))}
           </svg>
           <div className="mt-3 flex flex-wrap gap-4 text-xs font-semibold text-slate-600">
-            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-blue-600" />A群</span>
-            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#916D17]" />B群</span>
-            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-slate-400" />欠測</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#1C3B2B]" />A群</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#6C5640]" />B群</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#E2C15A]" />欠測</span>
           </div>
         </div>
 

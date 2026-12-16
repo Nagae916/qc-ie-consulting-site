@@ -1,9 +1,10 @@
+import practical from "@/components/guide/PracticalGuide.module.css";
 import Link from "next/link";
 import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import type { Guide } from "contentlayer/generated";
-import { SiteMeta } from "@/components/site/SiteMeta";
+import { breadcrumbList, SiteMeta } from "@/components/site/SiteMeta";
 import { classifyContent, classificationLabels, type ContentClassification } from "@/lib/content-classification";
 import { isPublishedGuideStatus, normalizeGuideStatus } from "@/lib/frontmatter-normalization";
 
@@ -247,9 +248,18 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
   return (
     <>
-      <SiteMeta title={`${EXAM_LABEL[exam]}ガイド一覧`} description={EXAM_DESCRIPTION[exam]} path={`/guides/${exam}`} />
+      {exam === "stat" ? (
+        <SiteMeta
+          title="統計手法の選び方早見表｜比較・予測・因果・経時データ"
+          description="平均値を比べたい、数値を予測したい、同じ対象の変化を追いたい。分析の目的とデータの取り方から統計手法を選べる早見表です。分散分析、共分散分析、MMRM、単回帰分析ツールに進み、品質管理の実務例や計算方法を確認できます。"
+          path="/guides/stat"
+          jsonLd={breadcrumbList([["トップ", "/"], ["ガイド", "/guides"], ["統計", "/guides/stat"]])}
+        />
+      ) : (
+        <SiteMeta title={`${EXAM_LABEL[exam]}ガイド一覧`} description={EXAM_DESCRIPTION[exam]} path={`/guides/${exam}`} />
+      )}
 
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className={`mx-auto max-w-6xl px-4 py-10 ${exam === "stat" ? practical.paper : ""}`}>
         <div className="text-sm text-gray-500">
           <Link href="/" className="underline">トップ</Link> / <Link href="/guides" className="underline">ガイド</Link> / {EXAM_LABEL[exam]}
         </div>
@@ -258,7 +268,7 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
           <div className={`h-1 w-24 rounded-full ${t.accent}`} />
           <h1 className={`mt-4 text-2xl font-extrabold md:text-3xl ${t.title}`}>{EXAM_LABEL[exam]}ガイド一覧</h1>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-700">
-            {exam === "engineer"
+            {exam === "stat" ? "どんな違いを知りたいか、何を繰り返し測ったかを手がかりに、分析方法を選びます。" : exam === "engineer"
               ? "このページは、技術士第二次試験・経営工学部門の学習入口です。過去問傾向、設問形式、答案骨子、白書・キーワード、模範答案例、答案型別練習を順に使い、合格答案に近い構成で書く力を養います。"
               : `${EXAM_DESCRIPTION[exam]} ここでは個別テーマを学ぶページを主表示にし、ロードマップや演習ツールは補助枠に分けています。`}
           </p>
@@ -266,7 +276,7 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         {exam === "engineer" ? <EngineerEntryNavigation primaryItems={engineerPrimaryItems} supportItems={engineerSupportItems} /> : null}
 
-        {exam === "stat" ? <StatLearningPath /> : null}
+        {exam === "stat" ? <><MethodSelector /><StatLearningPath /></> : null}
 
         <section className="mt-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -443,6 +453,25 @@ function AuxiliaryLinks({ title, description, items, themeLink }: { title: strin
           </Link>
         ))}
       </div>
+    </section>
+  );
+}
+
+function MethodSelector() {
+  return (
+    <section id="method-selector" aria-labelledby="method-title" className="mt-8">
+      <h2 id="method-title" className="text-xl font-bold">目的別・統計手法の選び方早見表</h2>
+      <table className={practical.comparison} aria-labelledby="method-title">
+        <thead><tr><th>目的</th><th>データと問い</th><th>手法・ツール</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">比較</th><td>3本のラインで平均寸法に差があるか</td><td><Link href="/guides/stat/anova">分散分析（ANOVA）</Link></td></tr>
+          <tr><th scope="row">調整</th><td>処理前の値の違いを調整して群を比べたい</td><td><Link href="/guides/stat/ancova">共分散分析（ANCOVA）</Link></td></tr>
+          <tr><th scope="row">予測</th><td>温度と寸法の関係を直線で表したい</td><td><Link href="/tools/simple-linear-regression">単回帰分析ツール</Link></td></tr>
+          <tr><th scope="row">因果</th><td>温度を変えた効果を他の要因と切り分けたい</td><td><Link href="/guides/engineer/design-of-experiments">実験計画法</Link></td></tr>
+          <tr><th scope="row">経時</th><td>同じ試料を繰り返し測り、群ごとの変化を比べたい</td><td><Link href="/guides/stat/mmrm">反復測定混合モデル（MMRM）</Link></td></tr>
+        </tbody>
+      </table>
+      <p className="text-sm">相関だけでは因果関係を判断できません。条件の割り付けや、ほかの要因の影響も確認します。</p>
     </section>
   );
 }

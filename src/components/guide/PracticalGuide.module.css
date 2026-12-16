@@ -1,0 +1,129 @@
+.paper {
+  color: #1c3b2b;
+  font-family: var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+  accent-color: #1c3b2b;
+}
+
+.paper :is(h1, h2, h3) {
+  color: #1c3b2b;
+  font-family: var(--torinome-serif);
+  text-wrap: balance;
+}
+
+.paper :is([id], h2, h3) { scroll-margin-top: 6rem; }
+.paper :global(.prose) > :is(h2, h3) {
+  margin: 1.7em 0 .65em;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.paper :global(.prose) > h3 { font-size: 1.1rem; }
+.paper :global(.prose) > :is(h2, h3) a:not(:hover) { text-decoration: none; }
+.paper :global(.prose) > :is(p, ul, ol) { line-height: 1.85; margin-block: .8rem; }
+.paper :global(.prose) > :is(ul, ol) { padding-inline-start: 1.4rem; }
+.paper :global(.prose) > ol { list-style: decimal; }
+.paper :global(.prose) > ul { list-style: disc; }
+.paper :global(.prose) > :is(ul, ol) li + li { margin-top: .45rem; }
+
+.paper :is(h1, h2) {
+  padding-bottom: .45rem;
+  border-bottom: 2px solid #e2c15a;
+}
+
+.paper :is(p, li, small, code, strong, label, [class*="text-slate-"], [class*="text-gray-"], [class*="text-sky-"], [class*="text-amber-"], [class*="text-teal-"]) {
+  color: #1c3b2b;
+}
+
+.paper :is(input, textarea, button, [class*="border-"]) {
+  border-color: rgb(108 86 64 / 40%);
+}
+
+.paper :is(input, textarea, button, [class~="bg-white"], [class*="bg-slate-50"], [class*="bg-sky-50"], [class*="bg-teal-50"], [class*="bg-amber-50"], :global(.case-deliverable-card), :global(.case-diagram), :global(.content-diagram)) {
+  border-radius: 0;
+  box-shadow: none;
+  background: rgb(242 232 207 / 65%);
+}
+
+.paper :is(input, textarea) {
+  min-width: 0;
+  color: #1c3b2b;
+}
+
+.paper input[type="number"] { flex-shrink: 0; }
+.paper [class~="grid"] > * { min-width: 0; }
+
+.paper a, .crosslink a, .comparison a {
+  color: #1c3b2b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #6c5640;
+  text-underline-offset: .2em;
+}
+.paper a:hover, .crosslink a:hover, .comparison a:hover { text-decoration-color: #e2c15a; }
+.paper :is(a, button)[class~="text-white"] {
+  color: #f2e8cf;
+  background: #1c3b2b;
+  border: 1px solid #e2c15a;
+  text-decoration: none;
+}
+
+.paper :global(.quality-summary), .crosslink {
+  margin: 1.25rem 0;
+  border-left: 3px solid #e2c15a;
+  background: rgb(226 193 90 / 10%);
+  padding: .7rem 1rem;
+  line-height: 1.85;
+  color: #1c3b2b;
+}
+.paper :global(.prose) > :global(ol.quality-summary) { padding-left: 2.3rem; }
+.paper :global(.quality-summary) li { margin: .3rem 0; }
+.paper :global(.quality-summary) li::marker { color: #6c5640; font-weight: bold; }
+
+.paper table, .comparison {
+  width: 100%;
+  margin: 1.2rem auto;
+  border-collapse: collapse;
+  font: 1rem/1.65 var(--torinome-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #1c3b2b;
+  text-align: left;
+}
+.paper table :is(th, td), .comparison :is(th, td) {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid rgb(108 86 64 / 35%);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.paper table thead th, .comparison thead th, .comparison thead a {
+  background: #1c3b2b;
+  color: #f2e8cf;
+  border-color: #e2c15a;
+  text-decoration-color: #e2c15a;
+}
+.comparison th:first-child { width: 17%; white-space: nowrap; }
+.comparison td { width: 41.5%; }
+.paper tbody tr:nth-child(even), .comparison tbody tr:nth-child(even) {
+  background: rgb(108 86 64 / 6%);
+}
+
+.paper :is(:global(.content-flow), :global(.case-diagram__items)) li {
+  border-radius: 0;
+  background: rgb(226 193 90 / 9%);
+  border-color: rgb(108 86 64 / 40%);
+}
+.paper :global(.content-flow) li > span, .paper :global(.case-diagram__index) {
+  background: #1c3b2b;
+  color: #f2e8cf;
+}
+.paper :global(.content-flow) li::after, .paper figcaption span,
+.paper :global(.case-deliverable-card) :is(dt, dd) { color: #6c5640; }
+.paper > [class~="h-1"], .paper section > [class~="h-1"] { background: #e2c15a; }
+.paper [class*="text-emerald-"] { color: #1c3b2b; }
+
+@media (max-width: 767px) {
+  .paper table, .comparison { font-size: .875rem; }
+  .paper table :is(th, td), .comparison :is(th, td) { padding: .55rem .32rem; }
+  .paper table:has(th:nth-child(7)) { font-size: .8rem; table-layout: fixed; }
+  .paper table:has(th:nth-child(7)) :is(th, td) { padding-inline: .1rem; text-align: center; }
+}
