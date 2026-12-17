@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { WorldMap } from "./WorldMap";
 import styles from "./JourneyIntro.module.css";
 
@@ -44,51 +44,6 @@ const members = [
     bridge: "「専門を深めたいときは資格マップで比べるピヨ。受ける試験が決まったら、合格ロードマップで学ぶ順番を確かめるピヨ。」",
   },
 ] as const;
-
-function OpeningStory() {
-  const [line, setLine] = useState(0);
-  const last = story.length - 1;
-  const complete = line >= last;
-
-  useEffect(() => {
-    if (complete) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number;
-    const schedule = () => {
-      window.clearTimeout(timer);
-      if (!reduce.matches) timer = window.setTimeout(() => setLine(line + 1), 4800);
-    };
-    schedule();
-    reduce.addEventListener("change", schedule);
-    return () => {
-      window.clearTimeout(timer);
-      reduce.removeEventListener("change", schedule);
-    };
-  }, [line, complete]);
-
-  return (
-    <section className={styles.story} aria-label="はじまりの物語" data-expanded={line > last}>
-      <div className={styles.steps} aria-hidden="true">
-        {story.map(([start], i) => <i key={start} data-current={line === i} />)}
-      </div>
-      <div className={styles.lines}>
-        {story.map((sentence, i) => (
-          <p key={sentence[0]} data-current={line === i}>
-            {sentence.map((phrase, j) => (
-              <span key={phrase}>{phrase}{j === sentence.length - 1 && <span aria-hidden="true" className={styles.cursor}>▼</span>}</span>
-            ))}
-          </p>
-        ))}
-      </div>
-      <button type="button" className={styles.advance}
-        aria-label={complete ? (line === last ? "物語を全文表示" : "最後の文に戻る") : "次の文へ"}
-        onClick={() => setLine(line > last ? last : line + 1)} />
-      <button type="button" className={styles.replay} onClick={() => setLine(complete ? 0 : last)}>
-        {complete ? "↺ もういちど" : "スキップ"}
-      </button>
-    </section>
-  );
-}
 
 type Member = (typeof members)[number];
 
@@ -135,14 +90,17 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
           <p>{member.job}</p>
           <span>LV {member.level}</span>
         </div>
-        <dl className={styles.stats}>
-          {member.stats.map((value, i) => (
-            <div key={attributes[i]}>
-              <dt>{attributes[i]}</dt>
-              <dd>{value}<span aria-hidden="true"><i style={{ width: Math.round(value / 10) * 10 + "%" }} /></span></dd>
-            </div>
-          ))}
-        </dl>
+        <section className={styles.abilities} aria-labelledby="party-abilities">
+          <h2 id="party-abilities">のうりょく</h2>
+          <dl className={styles.stats}>
+            {member.stats.map((value, i) => (
+              <div key={attributes[i]}>
+                <dt>{attributes[i]}</dt>
+                <dd>{value}<span aria-hidden="true"><i style={{ width: Math.round(value / 10) * 10 + "%" }} /></span></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <section className={styles.skills} aria-labelledby="party-skills">
           <h2 id="party-skills">とくぎ</h2>
           <dl>
@@ -216,10 +174,13 @@ export function JourneyIntro() {
         <div className={styles.heading}>
           <h1 id="workshop-title">品質管理って面白い。</h1>
         </div>
-        <OpeningStory />
-        <div className={styles.guidepost} aria-hidden="true">▼</div>
+        <section className={styles.story} aria-label="はじまりの物語">
+          {story.map(sentence => (
+            <p key={sentence[0]}>{sentence.map(phrase => <span key={phrase}>{phrase}</span>)}</p>
+          ))}
+        </section>
         <Party member={member} setMember={setMember} />
-        <p className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</p>
+        <p className={styles.depart}>それでは、経営工学の世界を見に行こう…… <span aria-hidden="true">▼</span></p>
       </header>
       <WorldMap guide={<EntryGuide member={member} message="guide" />} />
       <ExamQuest member={member} />

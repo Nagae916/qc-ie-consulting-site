@@ -22,6 +22,35 @@
 .axis :is(a,summary):focus-visible { outline:2px solid var(--tm-ink); outline-offset:2px; }
 .step b { font:700 .8rem/1.4 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums; }
 .hubLink { display:inline-block; margin:0 1rem 1rem; font-weight:700; }
+.paper {
+  composes: axis;
+  border: 0;
+  border-block: 1px solid rgb(108 86 64 / 45%);
+  background: linear-gradient(rgb(252 249 240 / 38%), transparent);
+}
+.paper .heading {
+  background: transparent;
+  color: #1c3b2b;
+  border-bottom: 3px double rgb(201 164 73 / 65%);
+}
+.paper .heading h2 { font-family: var(--torinome-serif); text-wrap: balance; }
+.paper .number {
+  color: #6c5640;
+  background: transparent;
+  border-right: 1px solid #c9a449;
+  padding-right: .6rem;
+}
+.paper .label { color: #6c5640; }
+.paper .flow { gap: 1.4rem; }
+.paper .stage {
+  padding: 0;
+  color: #1c3b2b;
+  border: 0;
+}
+.paper .step { gap: .65rem; }
+.paper .step::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, #c9a449, transparent); }
+.paper .stage .step b { color: #6c5640; padding: 0; background: transparent; }
+.paper .paths { border-color: rgb(108 86 64 / 35%); }
 @media(max-width:767px){
  .flow {display:flex;flex-direction:column;}
  .heading {grid-template-columns:auto minmax(0,1fr);gap:.2rem .65rem;}

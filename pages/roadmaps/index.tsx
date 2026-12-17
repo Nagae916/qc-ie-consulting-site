@@ -46,6 +46,10 @@ export default function Roadmaps({axes: catalog}: InferGetStaticPropsType<typeof
     <main id="main-content" className={styles.page}>
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
+      <div className={styles.lead}>
+        <p>経営工学に関わる主要資格のつながりと、合格までの道筋をまとめた案内図です。</p>
+        <p>資格を「ゴール」ではなく現場と理論をつなぐ羅針盤として、実務で説明できる力へ変えていくために活用してください。</p>
+      </div>
       <RoadmapDialogue />
       <SkillTree axes={axes} />
       <div className={styles.chapters}>

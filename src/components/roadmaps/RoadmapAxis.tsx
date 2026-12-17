@@ -5,7 +5,7 @@ import type { RoadmapAxisData } from "@/lib/roadmap-hub";
 import styles from "./RoadmapAxis.module.css";
 
 export function RoadmapAxis({axis:a, showHubLink=false, children}: {axis:RoadmapAxisData; showHubLink?:boolean; children?:ReactNode}) {
-  return <section id={a.certId} tabIndex={-1} aria-labelledby={"title-"+a.certId} className={styles.axis}>
+  return <section id={a.certId} tabIndex={-1} aria-labelledby={"title-"+a.certId} className={showHubLink ? styles.axis : styles.paper}>
         <header className={styles.heading}><span className={styles.number}>{String(a.number).padStart(2,"0")}</span><h2 id={"title-"+a.certId}>{a.title}</h2><span className={styles.label}>{a.axis}</span></header>
         <ol className={styles.flow} style={ {gridTemplateColumns:`repeat(${a.levels.length}, minmax(0, 1fr))`} }>
           {a.levels.map((s,j)=><li key={s.level} className={styles.stage}>

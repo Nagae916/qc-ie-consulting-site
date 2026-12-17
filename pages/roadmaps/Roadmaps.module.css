@@ -3,6 +3,8 @@
 .page :is(a,summary):focus-visible { outline:2px solid var(--tm-ink); outline-offset:2px; }
 .crumb { color:var(--tm-sepia); font-size:.85rem; }
 .page h1 { margin:1.3rem 0 .8rem; font-size:2.15rem; font-weight:800; line-height:1.25; }
+.lead { color: #4a6252; line-height: 1.9; word-break: auto-phrase; }
+.lead p + p { margin-top: .25rem; }
 .tree, .route { scroll-margin-top: 6rem; }
 .tree {
   --wire: 1px solid #c9a449;
@@ -17,33 +19,32 @@
   align-items: center;
   gap: .35rem;
   padding: 1.1rem .55rem;
+  background: linear-gradient(115deg, rgb(252 249 240 / 60%), rgb(242 232 207 / 50%));
+  border: 1px solid rgb(108 86 64 / 70%);
+  box-shadow: inset 0 0 0 4px #f2e8cf, inset 0 0 0 5px #c9a449;
 }
-.general {
-  background: #1c3b2b;
-  color: #f2e8cf;
-  border: 1px solid #1c3b2b;
-  box-shadow: inset 0 0 0 3px #1c3b2b, inset 0 0 0 4px #c9a449;
-}
+.general { padding-block: 1.4rem; }
 .caption { color: #6c5640; font-size: .87rem; font-weight: 600; }
-.general .caption { color: #e2c15a; }
 .node { color: #1c3b2b; font: 700 1.3rem/1.45 var(--guide-serif); }
-.general .node { color: #fcf9f0; font-size: 1.55rem; }
+.general .node { font-size: 1.55rem; }
 .tree a.node { text-decoration: none; }
 .tree a.node:hover { text-decoration: underline; }
-.tree .general a:focus-visible { outline-color: #e2c15a; }
 .node small { display: block; font: .87rem/1.65 var(--torinome-sans); }
 .levels { font-size: .9rem; }
-.tree a:last-child {
-  margin: .45rem 0 0;
+.tree a:last-child, .chapters > section > a {
   padding: .5rem .75rem;
   font-size: .87rem;
-  color: #fcf9f0;
-  background: #1c3b2b;
-  border: 3px double #e2c15a;
+  color: #1c3b2b;
+  background: rgb(252 249 240 / 60%);
+  border: 1px solid #6c5640;
+  box-shadow: inset 0 0 0 3px #f2e8cf, inset 0 0 0 4px #c9a449;
   text-decoration: none;
 }
-.tree .general a:last-child { background: #f2e8cf; color: #1c3b2b; border-color: #6c5640; }
-.tree a:last-child:hover { text-decoration: underline; }
+.tree a:last-child { margin: .45rem 0 0; }
+.tree a:last-child:hover, .chapters > section > a:hover {
+  background: #fcf9f0;
+  text-decoration: underline;
+}
 .routes {
   position: relative;
   display: grid;
@@ -52,11 +53,6 @@
   margin: 0;
   padding: 2rem 0 0;
   list-style: none;
-}
-.route {
-  background: rgb(252 249 240 / 60%);
-  border: 1px solid rgb(108 86 64 / 45%);
-  border-top: 2px solid #c9a449;
 }
 .pending {
   margin: auto 0;
@@ -79,8 +75,8 @@
   border: none;
   border-top: var(--wire);
 }
-.route::before { top: calc(-1rem - 2px); }
-.chapters { display:grid; gap:5rem; margin:2.5rem 0; }
+.route::before { top: calc(-1rem - 1px); }
+.chapters { display:grid; gap:3rem; margin:2.5rem 0; }
 .back { font-weight:700; }
 @media (max-width: 1050px) {
   .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -101,5 +97,5 @@
     border: none;
     border-top: var(--wire);
   }
-  .chapters { gap: 3.5rem; }
+  .chapters { gap: 2rem; }
 }

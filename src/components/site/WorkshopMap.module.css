@@ -89,7 +89,7 @@
 .channel { display:grid; grid-row:span 3; grid-template-rows:subgrid; padding-inline:1.1rem; font-size:.9rem; }
 .channel + .channel { border-left:1px solid #6c564059; }
 .channel h3 a { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; text-decoration:none; }
-.channel h3 a:hover, .shortcuts a:hover { text-decoration:underline; }
+.channel h3 a:hover { text-decoration:underline; }
 .channel small { display:block; color:var(--muted); font-weight:500; font-size:.8rem; }
 .channel .highlight {
   display:flex; gap:.65rem; align-items:center; padding:.4rem .6rem;
@@ -100,31 +100,10 @@
 .highlight small { margin-bottom:.15rem; font-variant-numeric:lining-nums tabular-nums; }
 .highlight span[aria-hidden] { margin-left:auto; color:var(--tm-sepia); }
 .channel .highlight:hover, .channel .highlight:focus-visible { background:#e2c15a38; text-decoration:underline; }
-.shortcuts {
-  max-width: 70rem;
-  margin: .5rem auto 1.75rem;
-  padding: .9rem 1rem 1rem;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  text-align: center;
-  row-gap: .7rem;
-  background: linear-gradient(90deg, transparent, rgb(252 249 240 / 38%), transparent);
-  border-block: 1px solid rgb(108 86 64 / 30%);
-}
-.shortcuts h2[id] {
-  grid-column: 1 / -1;
-  font: 700 1.05rem/1.5 var(--torinome-serif);
-  color: #6c5640;
-}
-.shortcuts a { font-weight: 700; text-decoration: none; padding: .2rem 0; }
-.shortcuts a + a { border-left: 1px solid rgb(108 86 64 / 30%); }
-.shortcuts small { display: block; color: #6c5640; font-size: .82rem; font-weight: 500; }
 @media (max-width:839px) {
   .channels { grid-template-columns:1fr; margin-top:0; }
   .channel { padding:.75rem 0; }
   .channel + .channel { border:0; border-top:1px solid #6c564059; }
-  .shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); margin-inline:1rem; padding-inline:0; font-size:.9rem; }
-  .shortcuts a:nth-of-type(odd) { border-left: 0; }
   .home .journal h2 { font-size:1.15rem; }
 }
 @media (min-width:600px) {

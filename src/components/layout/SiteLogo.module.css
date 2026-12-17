@@ -1,0 +1,36 @@
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: fit-content;
+  color: #fcf9f0;
+  font: 700 1.75rem/1.1 var(--torinome-serif);
+  text-align: center;
+}
+
+/* The first 580px of the 1706 x 326 official lockup contain just the winged eye. */
+.logo::before {
+  content: "";
+  flex: none;
+  width: 2.8em;
+  aspect-ratio: 580 / 326;
+  background: url("/images/brand/torinome-sns-dot-light.webp") left center / auto 100% no-repeat;
+}
+.logo small {
+  display: block;
+  margin-top: .18rem;
+  color: #f2e8cf;
+  font: 600 .46em/1.25 var(--torinome-sans);
+}
+@container (max-width: 16rem) {
+  .logo { font-size: 1.42rem; }
+}
+@container (max-width: 13.5rem) {
+  .logo { font-size: 1.22rem; gap: .25rem; }
+}
+@container (max-width: 11.5rem) {
+  .logo { font-size: 1rem; }
+  .logo::before { width: 2.25em; }
+  .logo small { max-width: 12em; font-size: .6rem; white-space: normal; text-wrap: balance; }
+}

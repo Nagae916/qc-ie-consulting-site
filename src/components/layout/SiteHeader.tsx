@@ -3,7 +3,7 @@ import { indexPath } from "@/data/term-hierarchy";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { primaryNavigation } from "@/data/n-ie-lab";
-import { siteIdentity } from "@/data/n-ie-lab";
+import { SiteLogo } from "./SiteLogo";
 import styles from "./SiteHeader.module.css";
 
 function SearchIcon() {
@@ -49,7 +49,7 @@ export function SiteHeader() {
   return <header className={styles.header}>
     <div className={styles.bar}>
       <Link className={styles.brand} href="/">
-        <span>{siteIdentity.name}<small>経営工学図解ラボ</small></span>
+        <SiteLogo />
       </Link>
       <nav className={styles.desktop} aria-label="主要ナビゲーション">{links}</nav>
       <HeaderSearch key={asPath} closeMenu={() => { if (menu.current) menu.current.open = false; }} />

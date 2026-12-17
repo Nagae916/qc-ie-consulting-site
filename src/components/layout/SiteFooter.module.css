@@ -19,7 +19,7 @@
   color: var(--tm-gold);
   font: 700 1.1rem/1.4 var(--torinome-serif);
 }
-.brand a { display: block; width: min(19rem, 100%); }
+.brand a { display: grid; justify-items: center; width: min(19rem, 100%); container-type: inline-size; }
 .columns p {
   margin-top: .65rem;
   color: #f2e8cf;
