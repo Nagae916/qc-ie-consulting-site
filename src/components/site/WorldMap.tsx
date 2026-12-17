@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { worldStations } from "@/data/world-stations";
 import { AtlasCorners } from "./AtlasCorners";
 import { DialogueTurn } from "./DialogueTurn";
@@ -11,7 +11,7 @@ function dialogue(phrases: string[], ending: string) {
   ));
 }
 
-export function WorldMap() {
+export function WorldMap({ guide }: { guide: ReactNode }) {
   const [active, setActive] = useState(0);
   const tabList = useRef<HTMLDivElement>(null);
   const pending = useRef<HTMLAnchorElement | null>(null);
@@ -95,6 +95,7 @@ export function WorldMap() {
         })}
       </div>
       <div className={styles.ground}>
+        {guide}
         {worldStations.map((s,i) => (
           <section key={s.id} hidden={active !== i} className={styles.window}
             role="tabpanel" id={"panel-" + s.id} aria-labelledby={"tab-" + s.id} tabIndex={0}>

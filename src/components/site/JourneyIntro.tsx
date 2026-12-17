@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { WorldMap } from "./WorldMap";
 import styles from "./JourneyIntro.module.css";
 
 const story = [
@@ -19,7 +20,9 @@ const members = [
       ["まずやってみる", "専門用語に戸惑いながらも一歩踏み出す"],
       ["コツコツきろく", "覚えた言葉を少しずつ自分のものにする"],
     ],
-    quote: "「専門用語ばっかりで迷子になりそうだけど、仕組みがわかると楽しいキュ！一緒に地図を歩くキュ！」",
+    quote: "むずかしい言葉も、地図で歩けば楽しいキュ！気になる場所から自由に覗いてみるキュ。",
+    guide: "気になる領域を、どこからでもタップして覗いてみるキュ！",
+    bridge: "資格試験に挑むなら、こちらの地図も役立つキュ！",
   },
   {
     id: "ai", name: "アイ", job: "トリノメの案内役", level: 99,
@@ -29,7 +32,9 @@ const members = [
       ["うごく図解", "複雑な数式や理屈を直感的なイメージに変える"],
       ["2視点かいせつ", "現場目線・経営目線の両方から本質を解きほぐす"],
     ],
-    quote: "「品質管理って、つながりが見えた瞬間にぐっと面白くなるピヨ。気になる場所から覗いてみよう！」",
+    quote: "つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。気になる拠点から自由に開いてみよう。",
+    guide: "知りたいテーマの拠点から、どこからでも自由に学べるピヨ。",
+    bridge: "合格から逆算して学びたいときは、4資格のロードマップへ進むピヨ。",
   },
 ] as const;
 
@@ -76,8 +81,9 @@ function OpeningStory() {
   );
 }
 
-function Party() {
-  const [member, setMember] = useState<(typeof members)[number]>(members[0]);
+type Member = (typeof members)[number];
+
+function Party({ member, setMember }: { member: Member; setMember: (next: Member) => void }) {
   const tabs = useRef<HTMLDivElement>(null);
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -103,26 +109,22 @@ function Party() {
           <button key={m.id} type="button" role="tab" id={`member-${m.id}`}
             aria-selected={m === member} aria-controls="party-status" tabIndex={m === member ? 0 : -1}
             onClick={() => setMember(m)} onKeyDown={e => move(e, i)}>
-            <span aria-hidden="true">▶</span> {m.name}
+            <span className={styles.pointer} aria-hidden="true">▼</span>
+            <span className={styles.sprite} aria-hidden="true">
+              {["normal", "happy"].map(pose => (
+                <Image key={pose} src={`/images/mascots/v4/${m.id}_${pose}.png`}
+                  alt="" width={88} height={88} unoptimized loading="eager" />
+              ))}
+            </span>
+            {m.name}
           </button>
         ))}
       </div>
       <div role="tabpanel" id="party-status" aria-labelledby={`member-${member.id}`} className={styles.status} tabIndex={0}>
-        <div className={styles.portrait}>
-          <Image key={member.id} src={`/images/portraits/${member.id}.webp`} alt={member.name}
-            width={member.id === "kyu" ? 502 : 505} height={580} unoptimized loading="eager" />
-        </div>
         <div className={styles.name}>
-          <div key={member.id} className={styles.sprite} aria-hidden="true">
-            {["normal", "happy"].map(pose => (
-              <Image key={pose} src={`/images/mascots/v4/${member.id}_${pose}.png`}
-                alt="" width={72} height={72} unoptimized loading="eager" />
-            ))}
-          </div>
-          <div>
-            <p><strong>{member.name}</strong> <span>LV {member.level}</span></p>
-            <p>{member.job}</p>
-          </div>
+          <strong>{member.name}</strong>
+          <span>LV {member.level}</span>
+          <p>{member.job}</p>
         </div>
         <dl className={styles.stats}>
           {member.stats.map((value, i) => (
@@ -140,22 +142,45 @@ function Party() {
             ))}
           </dl>
         </section>
-        <p className={styles.quote}><span>ひとこと</span>{member.quote}</p>
+        <p className={styles.quote}>{member.quote}</p>
       </div>
+      <Image key={member.id} className={styles.portrait} src={`/images/portraits/${member.id}.webp`} alt={member.name}
+        width={member.id === "kyu" ? 502 : 505} height={580} unoptimized loading="eager" />
     </section>
   );
 }
 
-export function JourneyIntro() {
+function PartnerLine({ member, message }: { member: Member; message: "guide" | "bridge" }) {
   return (
-    <header className={styles.intro}>
-      <div className={styles.heading}>
-        <h1 id="workshop-title">品質管理って面白い。</h1>
-        <Link href="/about">▶ TORINOMEについて詳しく</Link>
+    <p className={styles.partnerLine}>
+      <Image src={`/images/mascots/v4/${member.id}_normal.png`} alt={member.name} width={40} height={40} unoptimized />
+      <span>{member[message]}</span>
+    </p>
+  );
+}
+
+export function JourneyIntro() {
+  const [member, setMember] = useState<Member>(members[0]);
+
+  return (
+    <>
+      <header className={styles.intro}>
+        <div className={styles.heading}>
+          <h1 id="workshop-title">品質管理って面白い。</h1>
+          <Link href="/about">▶ TORINOMEについて詳しく</Link>
+        </div>
+        <OpeningStory />
+        <div className={styles.guidepost} aria-hidden="true">▼</div>
+        <Party member={member} setMember={setMember} />
+        <a href="#process-board" className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</a>
+      </header>
+      <WorldMap guide={<PartnerLine member={member} message="guide" />} />
+      <div className={styles.bridge}>
+        <PartnerLine member={member} message="bridge" />
+        <Link href="/roadmaps">
+          ▶ 資格マップ・合格ロードマップ<small>（技術士・QC検定・統計検定・生産管理）</small>
+        </Link>
       </div>
-      <OpeningStory />
-      <Party />
-      <a href="#process-board" className={styles.depart}>▶ それでは、経営工学の世界を見に行こう。</a>
-    </header>
+    </>
   );
 }

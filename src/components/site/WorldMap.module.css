@@ -69,7 +69,7 @@
 /* Blend only the very bottom of the terrain; the atlas remains the 16:9 hit-test surface. */
 .ground {
   position: relative;
-  padding: 2rem 6% 2.65rem;
+  padding: .75rem 6% 2.65rem;
   background:
     url("/images/ui/map-ground.svg"),
     linear-gradient(#e2c15a36, #e2c15a1a),
@@ -79,7 +79,7 @@
 @media (min-width:768px) {
   .ground {
     margin-top: -10px;
-    padding-top: calc(2rem + 10px);
+    padding-top: calc(.75rem + 10px);
     mask-image: linear-gradient(transparent, #000 9px);
   }
   .ground::before {
@@ -217,7 +217,7 @@
   }
   .ground {
     background: linear-gradient(transparent, #e2c15a22 5rem), linear-gradient(transparent, #6c564060 5rem, #6c564075);
-    padding: 1.3rem .6rem 1.65rem;
+    padding: .65rem .6rem 1.65rem;
     margin-inline: -4px;
   }
   .world .windowTitle { font-size: 1.08rem; gap: .4rem; }

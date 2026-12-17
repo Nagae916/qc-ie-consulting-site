@@ -1,8 +1,6 @@
-import Link from "next/link";
 import atlas from "./AtlasFront.module.css";
 import { useEffect, type ReactNode } from "react";
 import { JourneyIntro } from "./JourneyIntro";
-import { WorldMap } from "./WorldMap";
 
 import { glossaryIndexHref } from "@/data/term-hierarchy";
 import { destinations, phases } from "@/data/workshop-phases";
@@ -40,11 +38,6 @@ export function HomeFrame({ children }: { children: ReactNode }) {
     }}>
       <div className={styles.shell}>
         <JourneyIntro />
-        <WorldMap />
-        <Link href="/roadmaps" className={`torinome-frame ${atlas.banner}`}>
-          <strong>▶ 資格マップ・合格ロードマップへ</strong>
-          <span>技術士・QC検定・統計検定・生産管理</span>
-        </Link>
       </div>
       <LegacyProcessLinks />
       {children}
