@@ -15,7 +15,7 @@
   padding: 2.25rem 0 1.1rem;
 }
 .intro button { font: inherit; cursor: pointer; }
-.heading { position: relative; text-align: center; }
+.heading { text-align: center; }
 .heading h1[id] {
   display: flex;
   justify-content: center;
@@ -31,22 +31,13 @@
   background: url("/images/ui/plaque-wing.svg") center/contain no-repeat;
 }
 .heading h1::after { transform: scaleX(-1); }
-.heading a[href] {
-  position: absolute;
-  right: .4rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #6c5640;
-  font: 600 .82rem/1.6 var(--torinome-sans);
-  text-decoration: none;
-}
-.heading a[href]:hover { text-decoration: underline; }
 
 .story {
   position: relative;
   display: grid;
   margin: 1.35rem auto .8rem;
-  padding: 0 7rem;
+  max-width: 56rem;
+  padding-inline: 7rem;
 }
 .steps, .replay { position: absolute; }
 .steps { left: 1rem; top: 50%; display: flex; gap: .45rem; transform: translateY(-50%); }
@@ -55,6 +46,7 @@
 /* One shared grid track reserves the tallest sentence, including after a manual skip. */
 .lines { display: grid; text-align: center; font-size: 1.125rem; }
 .lines p { grid-area: 1 / 1; align-self: center; opacity: 0; text-wrap: balance; word-break: auto-phrase; }
+.lines p > span { display: inline-block; max-width: 100%; }
 .lines [data-current="true"] { opacity: 1; animation: appear .42s ease-out; }
 .cursor {
   color: #e2c15a;
@@ -150,9 +142,10 @@
 }
 
 .status {
+  container-type: inline-size;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
   gap: .38rem .85rem;
   padding: .7rem 1.1rem;
   font: 1rem/1.3 "DotGothic16", var(--torinome-sans);
@@ -191,7 +184,7 @@
 .stats span {
   height: .56rem;
   background: rgb(108 86 64 / 18%);
-  mask: repeating-linear-gradient(90deg, #1c3b2b 0 calc(4% - 2px), transparent calc(4% - 2px) 4%);
+  mask: repeating-linear-gradient(90deg, #1c3b2b 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
 }
 .stats i {
   display: block;
@@ -227,12 +220,21 @@
   text-align: center;
   border-top: 1px solid var(--rule);
   padding-top: .35rem;
-  padding-inline: max(0px, (100% - 34em) / 2);
+  word-break: auto-phrase;
   color: var(--green);
   font-weight: 700;
   font-size: .94rem;
   line-height: 1.5;
   text-wrap: balance;
+}
+@container (max-width: 26rem) {
+  .quote { font-size: .8125rem; }
+}
+@container (max-width: 22rem) {
+  .quote { font-size: .75rem; margin-inline: -.32rem; }
+}
+@container (max-width: 19.75rem) {
+  .quote { min-height: calc(3lh + .35rem + 1px); }
 }
 .portrait {
   width: 100%;
@@ -240,17 +242,16 @@
   object-fit: contain;
 }
 .status, .portrait, .partnerLine { animation: appear 160ms ease-out; }
-.intro .depart[href] {
+.intro .depart {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 1.1rem auto 0;
+  margin: 1.1rem auto 1.6rem;
   text-align: center;
   text-decoration: none;
   color: var(--green);
   text-wrap: balance;
 }
-.intro .depart:hover { text-decoration: underline; }
 .entryGuide {
   max-width: 54rem;
   margin: 0 auto 1rem;
@@ -271,18 +272,21 @@
 }
 .entryGuide h2::after { transform: scaleX(-1); }
 .partnerLine {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   justify-content: center;
   gap: .65rem;
-  max-width: 45rem;
+  width: fit-content;
+  max-width: min(45rem, 100%);
   margin: .65rem auto 0;
   font-size: .96rem;
   color: #4a6252;
-  text-align: left;
+  text-align: center;
   text-wrap: balance;
 }
-.partnerLine img { flex: none; image-rendering: pixelated; }
+.partnerLine img { image-rendering: pixelated; }
+.partnerLine::after { content: ""; width: 48px; }
 .partnerLine span { min-width: 0; word-break: auto-phrase; }
 .bridge {
   max-width: 54rem;
@@ -300,6 +304,19 @@
   gap: 1.5rem;
   text-align: center;
 }
+.examList {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: .85rem;
+  gap: .25rem 0;
+  font-size: .85rem;
+  color: #6c5640;
+}
+.examList span { padding-inline: .6rem; }
+.examList span + span { border-left: 1px solid rgb(108 86 64 / 40%); }
+.commands:has(details[open]) + .examList span:not(:last-child) { display: none; }
+.commands:has(details[open]) + .examList span:last-child { border: 0; }
 .commands p { font-size: .92rem; color: #6c5640; margin-bottom: .45rem; }
 .commands .command {
   display: flex;
@@ -330,15 +347,15 @@
   .status { padding-inline: 1rem; }
 }
 @media (max-width: 970px) {
-  .heading a[href] { position: static; display: inline-block; transform: none; }
   .heading h1[id] { font-size: 1.875rem; }
-  .story { padding-inline: 3rem 6.5rem; }
+  .story { padding-inline: 6.5rem; }
   .steps { left: .3rem; }
   .tabs { flex-direction: column; }
   .tabs button { width: 100%; }
   .sprite { width: 4rem; }
   .party { grid-template-columns: 1fr 4fr 1.4fr; }
   .stats { font-size: .85rem; }
+  .stats div { grid-template-columns: 5.2em 1fr; }
   .stats dd { gap: .45rem; }
   .skills { padding-left: .55rem; }
   .commands { gap: 1rem; }
@@ -347,7 +364,6 @@
   .intro { padding-top: 1.65rem; }
   .heading h1[id] { font-size: 1.625rem; gap: .3rem; }
   .heading h1::before, .heading h1::after { width: 1.5rem; }
-  .heading a[href] { margin-top: .5rem; }
   .story { margin: 1.25rem auto .15rem; padding: 0 .25rem 2.35rem; max-width: 32rem; }
   .lines { font-size: 1rem; }
   .steps { top: auto; bottom: .9rem; left: .6rem; }
@@ -367,11 +383,13 @@
     .skills dd { min-height: 1lh; }
   }
   .portrait { width: 10.5rem; height: 12.15rem; justify-self: center; }
-  .intro .depart[href] { margin-top: .4rem; font-size: .94rem; }
+  .intro .depart { margin-top: .4rem; font-size: .94rem; }
   .partnerLine { font-size: .9rem; gap: .45rem; }
   .bridge { margin-top: 2.35rem; }
   .entryGuide h2[id] { font-size: 1.12rem; gap: .6rem; }
   .partnerLine img { width: 2.5rem; height: 2.5rem; }
+  .partnerLine::after { width: 2.5rem; }
+  .examList span:last-child { border: 0; flex-basis: 100%; }
   .entryGuide:not(.bridge *) .partnerLine { min-height: 3.1em; }
   .commands { grid-template-columns: minmax(0, 1fr); max-width: 26rem; margin-inline: auto; }
   .commands p { font-size: .85rem; }
@@ -382,7 +400,7 @@
   .name strong { font-size: 1.12rem; }
   .skills dt { font-size: .82rem; }
   .skills dl div { grid-template-columns: 6.5rem 1fr; }
-  .quote { font-size: .8125rem; line-height: 1.65; }
+  .quote { line-height: 1.65; }
 }
 @media (max-width: 360px) {
   .heading h1[id] { font-size: 1.38rem; }
@@ -392,7 +410,7 @@
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .intro *, .sprite::before, .partnerLine { animation: none !important; }
   .commands .command:is(:hover, :focus-visible), .commands .command { transition: none; transform: none; }
-  .story { padding: .7rem; }
+  .story { padding: .7rem; max-width: 42rem; }
   .lines { gap: .5rem; }
   .lines p { grid-area: auto; opacity: 1; }
   .story :is(button,.cursor,.steps) { display: none; }

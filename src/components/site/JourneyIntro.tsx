@@ -5,17 +5,17 @@ import { WorldMap } from "./WorldMap";
 import styles from "./JourneyIntro.module.css";
 
 const story = [
-  "この世界は、設計・工場・物流・経営・データ……無数の「しくみ」が歯車のように噛み合って動いている。",
-  "むずかしそうに見える専門用語も、ひとつずつ紐解いて「鳥の目」でつなげると、現場と経営が一枚の地図になって見えてくる。",
-  "さあ、見習いのキューと、案内役のアイと一緒に、ものづくりの世界を旅してみよう。",
+  ["この世界は、", "設計・工場・物流・", "経営・データ……", "無数の「しくみ」が", "歯車のように", "噛み合って動いている。"],
+  ["むずかしそうに見える専門用語も、", "ひとつずつ紐解いて", "「鳥の目」でつなげると、", "現場と経営が", "一枚の地図になって見えてくる。"],
+  ["さあ、見習いのキューと、", "案内役のアイと一緒に、", "ものづくりの世界を旅してみよう。"],
 ];
 
 const attributes = ["げんば力", "ぶんせき力", "ふかん力", "こうきしん"];
 const exams = [
   ["pe-ie", "技術士"],
   ["qc", "QC検定"],
-  ["statistics", "統計検定"],
   ["production", "生産管理"],
+  ["statistics", "統計検定"],
 ] as const;
 
 const members = [
@@ -27,7 +27,7 @@ const members = [
       ["まずやってみる", "専門用語に戸惑いながらも一歩踏み出す"],
       ["コツコツきろく", "覚えた言葉を少しずつ自分のものにする"],
     ],
-    quote: "むずかしい言葉も、地図で歩けば楽しいキュ！気になる場所から自由に覗いてみるキュ。",
+    quote: ["むずかしい言葉も、地図で歩けば楽しいキュ！", "気になる場所から自由に覗いてみるキュ。"],
     guide: "気になる領域を、どこからでもタップして覗いてみるキュ！",
     bridge: "「技術士やQC検定など、合格したい試験が決まっているならここが近道だキュ！試験ごとの範囲や学ぶ順番がわかるキュ。」",
   },
@@ -39,9 +39,9 @@ const members = [
       ["うごく図解", "複雑な数式や理屈を直感的なイメージに変える"],
       ["2視点かいせつ", "現場目線・経営目線の両方から本質を解きほぐす"],
     ],
-    quote: "つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。気になる拠点から自由に開いてみるピヨ。",
+    quote: ["つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。", "気になる拠点から自由に開いてみよう。"],
     guide: "知りたいテーマの拠点から、どこからでも自由に学べるピヨ。",
-    bridge: "「『何から学べば合格に届く？』と迷ったときは、ここから逆算するピヨ。技術士・QC検定・統計検定・生産管理の4資格ごとに道筋を整理しているピヨ。」",
+    bridge: "「専門を深めたいときは資格マップで比べるピヨ。受ける試験が決まったら、合格ロードマップで学ぶ順番を確かめるピヨ。」",
   },
 ] as const;
 
@@ -69,12 +69,14 @@ function OpeningStory() {
   return (
     <section className={styles.story} aria-label="はじまりの物語" data-expanded={line > last}>
       <div className={styles.steps} aria-hidden="true">
-        {story.map((sentence, i) => <i key={sentence} data-current={line === i} />)}
+        {story.map(([start], i) => <i key={start} data-current={line === i} />)}
       </div>
       <div className={styles.lines}>
         {story.map((sentence, i) => (
-          <p key={sentence} data-current={line === i}>
-            {sentence}<span aria-hidden="true" className={styles.cursor}>▼</span>
+          <p key={sentence[0]} data-current={line === i}>
+            {sentence.map((phrase, j) => (
+              <span key={phrase}>{phrase}{j === sentence.length - 1 && <span aria-hidden="true" className={styles.cursor}>▼</span>}</span>
+            ))}
           </p>
         ))}
       </div>
@@ -137,7 +139,7 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
           {member.stats.map((value, i) => (
             <div key={attributes[i]}>
               <dt>{attributes[i]}</dt>
-              <dd>{value}<span aria-hidden="true"><i style={{ width: value === 99 ? "100%" : value + "%" }} /></span></dd>
+              <dd>{value}<span aria-hidden="true"><i style={{ width: Math.round(value / 10) * 10 + "%" }} /></span></dd>
             </div>
           ))}
         </dl>
@@ -149,7 +151,7 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
             ))}
           </dl>
         </section>
-        <p className={styles.quote}>{member.quote}</p>
+        <p className={styles.quote}>{member.quote[0]}<br />{member.quote[1]}</p>
       </div>
       <Image key={`portrait-${member.id}`} className={styles.portrait} src={`/images/portraits/${member.id}.webp`} alt={member.name}
         width={member.id === "kyu" ? 502 : 505} height={580} unoptimized loading="eager" />
@@ -178,13 +180,13 @@ function ExamQuest({ member }: { member: Member }) {
       <EntryGuide member={member} message="bridge" />
       <div className={styles.commands}>
         <div>
-          <p>今の仕事に近い資格を探したいとき</p>
-          <Link href="/roadmaps#skill-tree" className={styles.command}>
+          <p>仕事や目的に合う資格を比べる</p>
+          <Link href="/roadmaps" className={styles.command}>
             <span aria-hidden="true">▶</span> 資格マップを見る
           </Link>
         </div>
         <div>
-          <p>受ける試験の範囲と学ぶ順番を知りたいとき</p>
+          <p>試験範囲と学ぶ順番を確かめる</p>
           <details>
             <summary className={styles.command}>
               <span aria-hidden="true">▶</span> 合格ロードマップを見る
@@ -197,6 +199,10 @@ function ExamQuest({ member }: { member: Member }) {
           </details>
         </div>
       </div>
+      <p className={styles.examList}>
+        {exams.map(([slug, label]) => <span key={slug}>{label}</span>)}
+        <span>DS検定（本編準備中）</span>
+      </p>
     </section>
   );
 }
@@ -209,12 +215,11 @@ export function JourneyIntro() {
       <header className={styles.intro}>
         <div className={styles.heading}>
           <h1 id="workshop-title">品質管理って面白い。</h1>
-          <Link href="/about">▶ TORINOMEについて詳しく</Link>
         </div>
         <OpeningStory />
         <div className={styles.guidepost} aria-hidden="true">▼</div>
         <Party member={member} setMember={setMember} />
-        <a href="#process-board" className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</a>
+        <p className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</p>
       </header>
       <WorldMap guide={<EntryGuide member={member} message="guide" />} />
       <ExamQuest member={member} />

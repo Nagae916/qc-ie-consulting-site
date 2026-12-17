@@ -12,8 +12,8 @@ export function RoadmapDialogue({management=false}: {management?:boolean}) {
     ["/images/cast/domains/kyu_domain_04_management.png", "技術士（経営工学部門）は一次から口頭まで長い道のりだけど、どこから手をつければいいのかな。"],
     ["/images/cast/domains/ai_domain_04_management.png", "まずは一次の過去問とテキストの一元化から始めて、業務の棚卸し→約8ヶ月の論述対策→復元論文と模擬面接の4ステップで走り切ろう。"]
   ] : [
-    [mascotExpression("kyu","worry"), "どの資格から始めればいいか迷うけど、まずは自分の仕事に近い分野から選べばいいんだね。"],
-    [mascotExpression("ai","idea"), "そうだよ。基礎から順に積み上げて、最終的には経営工学の全体像を技術士へつなげていこう。"]
+    [mascotExpression("kyu","worry"), "どの資格から始めればいいか迷うけど、まずは自分の仕事に近い分野から選べばいいんだキュ？"],
+    [mascotExpression("ai","idea"), "そうピヨ！全体を広く見渡す「技術士（経営工学部門）」と、それぞれの専門を深める4つの資格（QC検定・生産管理・統計検定・DS検定）を、今の目的に合わせて選べるピヨ。"]
   ];
   return <GuideDialogue turns={turns} />;
 }

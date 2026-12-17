@@ -1,4 +1,3 @@
-import { AtlasCorners } from "@/components/site/AtlasCorners";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { SiteMeta } from "@/components/site/SiteMeta";
@@ -10,39 +9,40 @@ import styles from "./Roadmaps.module.css";
 export const getStaticProps: GetStaticProps<RoadmapHub> = async () => ({props:buildRoadmapHub()});
 
 function SkillTree({axes}: Pick<RoadmapHub, "axes">) {
-  const goal = axes.find(axis => axis.certId === "pe-ie");
-  const routes = axes.filter(axis => axis !== goal);
+  const general = axes.find(axis => axis.certId === "pe-ie");
+  const specialties = axes.filter(axis => axis !== general);
   return <nav className={styles.tree} id="skill-tree" aria-label="資格別の進路">
-    <div className={styles.map}>
-      <ul className={styles.routes}>
-        {routes.map(axis => <li key={axis.certId} className={styles.branch}>
-          <i className={styles.junction} aria-hidden="true" />
-          <div className={styles.route}>
-            <span className={styles.caption}>{axis.axis.replace(/軸$/, "ルート")}</span>
-            <div className={styles.routeMain}>
-              <a className={styles.node} href={"#"+axis.certId}><span aria-hidden="true">▶</span> {axis.shortTitle}</a>
-              <span className={styles.levels}>{axis.levels.map(s => s.level).join(" → ")}</span>
-            </div>
-            <RoadmapLink href={axis.detailHref} />
-            {axis.certId === "toukei-2" && <a className={styles.ds} href="#ds-preview">DS検定（準備中）</a>}
-          </div>
-        </li>)}
-      </ul>
-      {goal && <div className={styles.goal}>
-        <AtlasCorners kind="plate" />
-        <svg className={styles.arrowhead} aria-hidden="true" viewBox="0 0 20 16"><path d="M1 1 18 8 1 15l5-7z" fill="#d6b457" stroke="#806432"/><path d="m6 8 10 0" stroke="#806432"/></svg>
-        <span className={styles.goalBadge}>GOAL</span>
-        <a className={styles.node} href={"#"+goal.certId}><span aria-hidden="true">▶</span> {goal.title}</a>
-        <span className={styles.levels}>{goal.levels.map(s => s.level).join(" → ")}</span>
-        <RoadmapLink href={goal.detailHref} />
-      </div>}
-    </div>
+    {general && <div className={styles.general}>
+      <span className={styles.caption}>経営工学全体を俯瞰する総合資格</span>
+      <a className={styles.node} href={"#" + general.certId}>{general.title}</a>
+      <span className={styles.levels}>{general.levels.map(s => s.level).join(" → ")}</span>
+      <RoadmapLink href={general.detailHref} />
+    </div>}
+    <ul className={styles.routes} aria-label="専門を深める4資格">
+      {specialties.map(axis => <li key={axis.certId} className={styles.route}>
+        <span className={styles.caption}>{axis.axis.replace(/軸$/, "ルート")}</span>
+        <a className={styles.node} href={"#" + axis.certId}>{axis.shortTitle}</a>
+        <span className={styles.levels}>{axis.levels.map(s => s.level).join(" → ")}</span>
+        <RoadmapLink href={axis.detailHref} />
+      </li>)}
+      <li className={styles.route} id="ds-preview">
+        <span className={styles.caption}>データ活用ルート</span>
+        <strong className={styles.node}>DS検定<small>（データサイエンティスト）</small></strong>
+        <span className={styles.pending}>準備中</span>
+      </li>
+    </ul>
   </nav>;
 }
 
-export default function Roadmaps({axes}: InferGetStaticPropsType<typeof getStaticProps>) {
+// Keep the shared exam data in catalog order; only the map and its chapters use this order.
+const displayOrder = ["pe-ie", "qc-kentei", "biz-career-production", "toukei-2"];
+
+export default function Roadmaps({axes: catalog}: InferGetStaticPropsType<typeof getStaticProps>) {
+  const axes = [...catalog]
+    .sort((a, b) => displayOrder.indexOf(a.certId) - displayOrder.indexOf(b.certId))
+    .map((axis, i) => ({...axis, number: i + 1, axis: axis.certId === "pe-ie" ? "総合資格" : axis.axis}));
   return <>
-    <SiteMeta title="資格ロードマップ" path="/roadmaps" description="品質管理・生産・統計・経営工学の4軸から、資格の段階に合わせて重要用語と学習ステップをたどります。" />
+    <SiteMeta title="資格ロードマップ" path="/roadmaps" description="経営工学全体を俯瞰する技術士と、専門を深めるQC検定・生産管理・統計検定・DS検定を比較。公開中の4資格は、試験ごとに重要用語と学習ステップをたどれます。" />
     <main id="main-content" className={styles.page}>
       <nav aria-label="パンくず" className={styles.crumb}><Link href="/">トップ</Link> / 資格ロードマップ</nav>
       <h1>資格ロードマップ</h1>
@@ -50,10 +50,6 @@ export default function Roadmaps({axes}: InferGetStaticPropsType<typeof getStati
       <SkillTree axes={axes} />
       <div className={styles.chapters}>
         {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis}><RoadmapLink href={axis.detailHref} /></RoadmapAxis>)}
-        <section className={styles.preview} aria-labelledby="ds-preview">
-          <small>準備中 ／ Coming Soon</small>
-          <h2 id="ds-preview">DS検定（データサイエンティスト検定）</h2>
-        </section>
       </div>
       <a className={styles.back} href="#skill-tree">資格別の進路へ戻る</a>
     </main>
