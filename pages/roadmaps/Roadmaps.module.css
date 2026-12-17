@@ -16,6 +16,7 @@
 .routeMain { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:0 .6rem; }
 .node {color:var(--tm-ink);font:750 1.15rem/1.5 var(--guide-serif);font-variant-numeric:lining-nums tabular-nums;}
 .node span { display:inline-block; font-size:.7em; }
+.tree { scroll-margin-top: 6rem; }
 .tree a:hover { text-decoration-thickness:2px; }
 .levels { font-size:.88rem; color:var(--tm-muted); }
 .route .levels {color:#5a4935;font-weight:650;}

@@ -11,6 +11,13 @@ const story = [
 ];
 
 const attributes = ["げんば力", "ぶんせき力", "ふかん力", "こうきしん"];
+const exams = [
+  ["pe-ie", "技術士"],
+  ["qc", "QC検定"],
+  ["statistics", "統計検定"],
+  ["production", "生産管理"],
+] as const;
+
 const members = [
   {
     id: "kyu", name: "キュー", job: "見習い品質管理メンバー", level: 1,
@@ -22,7 +29,7 @@ const members = [
     ],
     quote: "むずかしい言葉も、地図で歩けば楽しいキュ！気になる場所から自由に覗いてみるキュ。",
     guide: "気になる領域を、どこからでもタップして覗いてみるキュ！",
-    bridge: "資格試験に挑むなら、こちらの地図も役立つキュ！",
+    bridge: "「技術士やQC検定など、合格したい試験が決まっているならここが近道だキュ！試験ごとの範囲や学ぶ順番がわかるキュ。」",
   },
   {
     id: "ai", name: "アイ", job: "トリノメの案内役", level: 99,
@@ -34,7 +41,7 @@ const members = [
     ],
     quote: "つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。気になる拠点から自由に開いてみよう。",
     guide: "知りたいテーマの拠点から、どこからでも自由に学べるピヨ。",
-    bridge: "合格から逆算して学びたいときは、4資格のロードマップへ進むピヨ。",
+    bridge: "「『何から学べば合格に届く？』と迷ったときは、ここから逆算するピヨ。技術士・QC検定・統計検定・生産管理の4資格ごとに道筋を整理しているピヨ。」",
   },
 ] as const;
 
@@ -120,11 +127,11 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="party-status" aria-labelledby={`member-${member.id}`} className={styles.status} tabIndex={0}>
+      <div key={member.id} role="tabpanel" id="party-status" aria-labelledby={`member-${member.id}`} className={styles.status} tabIndex={0}>
         <div className={styles.name}>
           <strong>{member.name}</strong>
-          <span>LV {member.level}</span>
           <p>{member.job}</p>
+          <span>LV {member.level}</span>
         </div>
         <dl className={styles.stats}>
           {member.stats.map((value, i) => (
@@ -144,7 +151,7 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
         </section>
         <p className={styles.quote}>{member.quote}</p>
       </div>
-      <Image key={member.id} className={styles.portrait} src={`/images/portraits/${member.id}.webp`} alt={member.name}
+      <Image key={`portrait-${member.id}`} className={styles.portrait} src={`/images/portraits/${member.id}.webp`} alt={member.name}
         width={member.id === "kyu" ? 502 : 505} height={580} unoptimized loading="eager" />
     </section>
   );
@@ -152,10 +159,40 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
 
 function PartnerLine({ member, message }: { member: Member; message: "guide" | "bridge" }) {
   return (
-    <p className={styles.partnerLine}>
+    <p key={member.id} className={styles.partnerLine}>
       <Image src={`/images/mascots/v4/${member.id}_normal.png`} alt={member.name} width={40} height={40} unoptimized />
       <span>{member[message]}</span>
     </p>
+  );
+}
+
+function ExamQuest({ member }: { member: Member }) {
+  return (
+    <section className={styles.bridge} aria-labelledby="exam-quest">
+      <h2 id="exam-quest"><span aria-hidden="true">◆</span> 試験というクエストに挑むなら</h2>
+      <PartnerLine member={member} message="bridge" />
+      <div className={styles.commands}>
+        <div>
+          <p>今の仕事に近い資格を探したいとき</p>
+          <Link href="/roadmaps#skill-tree" className={styles.command}>
+            <span aria-hidden="true">▶</span> 資格マップを見る
+          </Link>
+        </div>
+        <div>
+          <p>受ける試験の範囲と学ぶ順番を知りたいとき</p>
+          <details>
+            <summary className={styles.command}>
+              <span aria-hidden="true">▶</span> 合格ロードマップを見る
+            </summary>
+            <nav aria-label="資格ごとの合格ロードマップ">
+              {exams.map(([slug, name]) => (
+                <Link key={slug} href={`/roadmaps/${slug}`} prefetch={false}>{name}</Link>
+              ))}
+            </nav>
+          </details>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -175,12 +212,7 @@ export function JourneyIntro() {
         <a href="#process-board" className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</a>
       </header>
       <WorldMap guide={<PartnerLine member={member} message="guide" />} />
-      <div className={styles.bridge}>
-        <PartnerLine member={member} message="bridge" />
-        <Link href="/roadmaps">
-          ▶ 資格マップ・合格ロードマップ<small>（技術士・QC検定・統計検定・生産管理）</small>
-        </Link>
-      </div>
+      <ExamQuest member={member} />
     </>
   );
 }
