@@ -8,7 +8,7 @@
 .footer a:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 3px; }
 .columns {
   display: grid;
-  grid-template-columns: 1.6fr 1fr auto;
+  grid-template-columns: 1.2fr minmax(max-content, .8fr) 1.25fr;
   gap: 2rem;
   max-width: 66rem;
   padding: 2rem;
@@ -20,6 +20,14 @@
   font: 700 1.1rem/1.4 var(--torinome-serif);
 }
 .brand a { display: block; width: min(19rem, 100%); }
+.columns p {
+  margin-top: .65rem;
+  color: #f2e8cf;
+  white-space: normal;
+  font-size: .875rem;
+  text-wrap: pretty;
+}
+.columns [id] { scroll-margin-top: 6rem; }
 .columns ul { margin-top: .5rem; }
 .columns li a { display: inline-block; padding: .35rem 0; }
 .columns a:hover { color: var(--tm-gold); text-decoration: underline; text-underline-offset: .22em; }
@@ -29,16 +37,15 @@
 .bar a {
   width: 44px;
   height: 44px;
-  background: #4a62523d;
-  border: 1px solid #e2c15aa6;
-  border-radius: 4px;
+  color: #f2e8cf;
+  background: transparent;
 }
-.bar span { width: 32px; height: 32px; mask-size: contain; background: currentColor; }
-.bar a:is(:hover, :focus-visible) { border-color: var(--tm-gold); color: var(--tm-gold); background: var(--tm-muted); }
+.bar span { width: 34px; height: 34px; mask-size: contain; background: currentColor; }
+.bar a:is(:hover, :focus-visible) { color: #e2c15a; }
 .bar small { font-size: .8rem; }
 @media (max-width: 767px) {
   .columns {
-    grid-template-columns: max-content max-content;
+    grid-template-columns: max-content minmax(0, 19rem);
     justify-content: space-evenly;
     gap: 1.35rem 1rem;
     padding: 1.5rem .75rem 1.2rem;
@@ -47,6 +54,7 @@
   /* Let the navigation size the max-content tracks, not the intrinsic logo width. */
   .brand { grid-column: 1 / -1; width: min(18rem, 100%); min-width: 0; contain: inline-size; justify-self: center; }
   .columns h2 { font-size: 1rem; }
+  .columns p { font-size: .81rem; }
   .columns li a { padding: .52rem 0; }
   .bar { flex-direction: column; gap: .6rem; }
 }

@@ -39,7 +39,7 @@ const members = [
       ["うごく図解", "複雑な数式や理屈を直感的なイメージに変える"],
       ["2視点かいせつ", "現場目線・経営目線の両方から本質を解きほぐす"],
     ],
-    quote: "つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。気になる拠点から自由に開いてみよう。",
+    quote: "つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。気になる拠点から自由に開いてみるピヨ。",
     guide: "知りたいテーマの拠点から、どこからでも自由に学べるピヨ。",
     bridge: "「『何から学べば合格に届く？』と迷ったときは、ここから逆算するピヨ。技術士・QC検定・統計検定・生産管理の4資格ごとに道筋を整理しているピヨ。」",
   },
@@ -157,20 +157,25 @@ function Party({ member, setMember }: { member: Member; setMember: (next: Member
   );
 }
 
-function PartnerLine({ member, message }: { member: Member; message: "guide" | "bridge" }) {
+function EntryGuide({ member, message }: { member: Member; message: "guide" | "bridge" }) {
+  const map = message === "guide";
   return (
-    <p key={member.id} className={styles.partnerLine}>
-      <Image src={`/images/mascots/v4/${member.id}_normal.png`} alt={member.name} width={40} height={40} unoptimized />
-      <span>{member[message]}</span>
-    </p>
+    <div className={styles.entryGuide}>
+      <h2 id={map ? "process-board" : "exam-quest"}>
+        {map ? "学びたいテーマから選ぶなら" : "資格・試験から選ぶなら"}
+      </h2>
+      <p key={member.id} className={styles.partnerLine}>
+        <Image src={`/images/mascots/v4/${member.id}_normal.png`} alt={member.name} width={48} height={48} unoptimized />
+        <span>{member[message]}</span>
+      </p>
+    </div>
   );
 }
 
 function ExamQuest({ member }: { member: Member }) {
   return (
     <section className={styles.bridge} aria-labelledby="exam-quest">
-      <h2 id="exam-quest"><span aria-hidden="true">◆</span> 試験というクエストに挑むなら</h2>
-      <PartnerLine member={member} message="bridge" />
+      <EntryGuide member={member} message="bridge" />
       <div className={styles.commands}>
         <div>
           <p>今の仕事に近い資格を探したいとき</p>
@@ -211,7 +216,7 @@ export function JourneyIntro() {
         <Party member={member} setMember={setMember} />
         <a href="#process-board" className={styles.depart}><span aria-hidden="true">▼</span> それでは、経営工学の世界を見に行こう。</a>
       </header>
-      <WorldMap guide={<PartnerLine member={member} message="guide" />} />
+      <WorldMap guide={<EntryGuide member={member} message="guide" />} />
       <ExamQuest member={member} />
     </>
   );

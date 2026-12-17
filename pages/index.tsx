@@ -1,4 +1,3 @@
-import { MascotPair } from "@/components/site/MascotPair";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { HomeFrame } from "@/components/site/WorkshopMap";
 import { FieldUpdates } from "@/components/site/FieldUpdates";
@@ -76,20 +75,12 @@ export default function HomePage({ entries }: InferGetStaticPropsType<typeof get
             </div>
           </div></section>
           <FieldUpdates {...updates} />
-          <nav className={styles.shortcuts} aria-label="学習の入口">
+          <nav className={styles.shortcuts} aria-labelledby="learning-links">
+            <h2 id="learning-links">学習の入口</h2>
             {entries.map(item => <Link key={item.href} prefetch={false} href={item.href}>
               {item.title}<small>{item.hint}</small>
             </Link>)}
           </nav>
-          <section className={styles.aboutBand} aria-labelledby="home-portfolio"><div className={styles.shell}>
-            <div className={styles.byline}><div>
-              <MascotPair decorative />
-              <h2 id="home-portfolio">このサイトについて</h2></div><div>
-              <p>製造業の課題を、現場と社内勉強会の視点から図解と計算ツールにまとめています。</p>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <p className={styles.hubLinks}><Link prefetch={false} href="/about">運営者・制作方針（About）</Link><a id="open-services" href="/services">支援領域（Services）</a><Link prefetch={false} href="/contact">お問い合わせ</Link></p>
-            </div></div>
-          </div></section>
         </HomeFrame>
       </main>
     </>
