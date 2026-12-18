@@ -78,10 +78,15 @@ async function verify(){
     const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
+    const homeDoc=await document('/');
     const pe = await document('/roadmaps/pe-ie');
     for (const slug of ['pe-ie','qc','statistics','production']) {
       const route='/roadmaps/'+slug;
-      assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,2,'hub links '+route);
+      const {certId}=hub.axes.find(axis=>axis.detailHref===route);
+      assert.equal(elements(homeDoc,'a').filter(a=>a.href==='/roadmaps#'+certId).length,1,'home job '+certId);
+      assert.equal(elements(hubDoc,'a').filter(a=>a.href==='#'+certId && a['aria-controls']===certId).length,1,'hub job '+certId);
+      assert.equal(elements(hubDoc,'details').filter(d=>d.id===certId && d.open===undefined).length,1,'closed chapter '+certId);
+      assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,1,'unique detail link '+route);
       if (slug !== 'pe-ie') {
         const detail = await document(route);
         const anchors = elements(detail,'a').filter(a => /^#step-\d+$/.test(a.href));

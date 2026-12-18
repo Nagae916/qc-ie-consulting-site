@@ -46,7 +46,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
           )}</ul> : <small>順次追加予定</small>}
         </div>)}
       </section>
-      <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
+      <Link href="/roadmaps" className={styles.return}>← 資格ロードマップへ戻る</Link>
     </main>
   </>;
 }

@@ -43,7 +43,7 @@ export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof get
         <a href={p.officialUrl} target="_blank" rel="noopener noreferrer"><SchedulePhrase text={p.officialLabel} /></a>
       </section>
       <RoadmapSteps steps={p.steps} compactTimeline />
-      <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
+      <Link href="/roadmaps" className={styles.return}>← 資格ロードマップへ戻る</Link>
     </main>
   </>;
 }

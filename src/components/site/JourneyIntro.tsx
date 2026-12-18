@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
+import { JobMap } from "@/components/roadmaps/JobMap";
 import { WorldMap } from "./WorldMap";
 import styles from "./JourneyIntro.module.css";
 
@@ -11,12 +12,6 @@ const story = [
 ];
 
 const attributes = ["げんば力", "ぶんせき力", "ふかん力", "こうきしん"];
-const exams = [
-  ["pe-ie", "技術士"],
-  ["qc", "QC検定"],
-  ["production", "生産管理"],
-  ["statistics", "統計検定"],
-] as const;
 
 const members = [
   {
@@ -29,7 +24,7 @@ const members = [
     ],
     quote: ["むずかしい言葉も、地図で歩けば楽しいキュ！", "気になる場所から自由に覗いてみるキュ。"],
     guide: "気になる領域を、どこからでもタップして覗いてみるキュ！",
-    bridge: "「技術士やQC検定など、合格したい試験が決まっているならここが近道だキュ！試験ごとの範囲や学ぶ順番がわかるキュ。」",
+    bridge: "基礎から固めても、いきなり総合職に挑んでもOKだキュ！なりたいジョブを選んでみるキュ。",
   },
   {
     id: "ai", name: "アイ", job: "トリノメの案内役", level: 99,
@@ -41,7 +36,7 @@ const members = [
     ],
     quote: ["つながりが見えた瞬間、品質管理はぐっと面白くなるピヨ。", "気になる拠点から自由に開いてみよう。"],
     guide: "知りたいテーマの拠点から、どこからでも自由に学べるピヨ。",
-    bridge: "「専門を深めたいときは資格マップで比べるピヨ。受ける試験が決まったら、合格ロードマップで学ぶ順番を確かめるピヨ。」",
+    bridge: "専門ジョブで現場の武器を磨くことも、総合資格で全体をつなぐこともできるピヨ。気になる資格から覗いてみるピヨ。",
   },
 ] as const;
 
@@ -136,31 +131,10 @@ function ExamQuest({ member }: { member: Member }) {
   return (
     <section className={styles.bridge} aria-labelledby="exam-quest">
       <EntryGuide member={member} message="bridge" />
-      <div className={styles.commands}>
-        <div>
-          <p>仕事や目的に合う資格を比べる</p>
-          <Link href="/roadmaps" className={styles.command}>
-            <span aria-hidden="true">▶</span> 資格マップを見る
-          </Link>
-        </div>
-        <div>
-          <p>試験範囲と学ぶ順番を確かめる</p>
-          <details>
-            <summary className={styles.command}>
-              <span aria-hidden="true">▶</span> 合格ロードマップを見る
-            </summary>
-            <nav aria-label="資格ごとの合格ロードマップ">
-              {exams.map(([slug, name]) => (
-                <Link key={slug} href={`/roadmaps/${slug}`} prefetch={false}>{name}</Link>
-              ))}
-            </nav>
-          </details>
-        </div>
-      </div>
-      <p className={styles.examList}>
-        {exams.map(([slug, label]) => <span key={slug}>{label}</span>)}
-        <span>DS検定（本編準備中）</span>
-      </p>
+      <JobMap />
+      <Link href="/roadmaps" className={styles.command}>
+        <span aria-hidden="true">▶</span> 資格ロードマップを見る
+      </Link>
     </section>
   );
 }
@@ -180,7 +154,7 @@ export function JourneyIntro() {
           ))}
         </section>
         <Party member={member} setMember={setMember} />
-        <p className={styles.depart}>それでは、経営工学の世界を見に行こう…… <span aria-hidden="true">▼</span></p>
+        <p className={styles.depart}>それでは、経営工学の世界を見に行こう……</p>
       </header>
       <WorldMap guide={<EntryGuide member={member} message="guide" />} />
       <ExamQuest member={member} />
