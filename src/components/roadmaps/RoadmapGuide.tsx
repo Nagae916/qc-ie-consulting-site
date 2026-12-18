@@ -2,28 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { mascotExpression } from "@/lib/mascot-expression";
 import styles from "./RoadmapGuide.module.css";
+import hub from "../../../pages/roadmaps/Roadmaps.module.css";
 
-export function RoadmapLink({href}:{href:string}) {
-  return <Link className={styles.action} href={href}>▶ 合格ロードマップ本編を見る</Link>;
+function spoken(text: string) {
+  return text.split(/(キュ[？！。]|キュ……|ピヨ[！。])/).map((part, i) =>
+    i % 2 ? <span key={i} className={styles.ending}>{part}</span> : part
+  );
 }
 
-export function RoadmapDialogue({management=false}: {management?:boolean}) {
-  const turns: [string,string][] = management ? [
-    ["/images/cast/domains/kyu_domain_04_management.png", "技術士（経営工学部門）は一次から口頭まで長い道のりだけど、どこから手をつければいいのかな。"],
-    ["/images/cast/domains/ai_domain_04_management.png", "まずは一次の過去問とテキストの一元化から始めて、業務の棚卸し→約8ヶ月の論述対策→復元論文と模擬面接の4ステップで走り切ろう。"]
-  ] : [
-    [mascotExpression("ai","idea"), "全部を追いかける必要はないピヨ！ 全体を広く見渡す「技術士」と、専門を深める4つの資格から、いまの現場に近いひとつから始めればいいピヨ。試験の勉強が、そのまま現場の「なぜ？」を解く武器になるピヨ！"]
-  ];
-  return <GuideDialogue turns={turns} />;
-}
-
-export function GuideDialogue({turns}:{turns:readonly [string,string][]}) {
-  return <aside className={styles.dialogue} aria-label={turns.length === 1 ? "アイの案内" : "キューとアイの案内"}>
-    {turns.map(([src,line], i) => <div key={src} className={styles.turn}>
-      <Image unoptimized width={72} height={72} src={src} alt={turns.length === 1 || i ? "アイ" : "キュー"} />
-      <p>{line.split(/(キュ？|キュ！|ピヨ。|ピヨ！)/).map((part, j) =>
-        j % 2 ? <span key={j} className={styles.ending}>{part}</span> : part
-      )}</p>
-    </div>)}
-  </aside>;
+export function RoadmapIntro({title, kyu, ai}: {title:string; kyu:readonly [string,string]; ai:readonly [string,string]}) {
+  return <>
+    <nav aria-label="パンくず" className={hub.crumb}>
+      <Link href="/">トップ</Link> / <Link href="/#exam-quest">資格マップ</Link> / {title}
+    </nav>
+    <h1>{title}</h1>
+    <aside className={styles.dialogue} aria-label="キューとアイの案内">
+      {([["kyu", kyu], ["ai", ai]] as const).map(([speaker, [lead, detail]]) =>
+        <div key={speaker} className={styles.turn}>
+          <Image unoptimized width={80} height={80} src={mascotExpression(speaker, "normal")} alt={speaker === "kyu" ? "キュー" : "アイ"} />
+          <p><strong>{spoken(lead)}</strong><br />{spoken(detail)}</p>
+        </div>
+      )}
+    </aside>
+  </>;
 }

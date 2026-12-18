@@ -16,7 +16,7 @@ const sections = [
     links: [
       { label: "用語索引", href: "/glossary" },
       { label: "キーワード検索", href: "/guides/engineer/keywords#term-index" },
-      { label: "資格ロードマップ", href: "/roadmaps" },
+      { label: "資格学習", href: "/#exam-quest" },
       { label: "トリノメ日記・ニュース", href: "/notes" },
     ],
   },

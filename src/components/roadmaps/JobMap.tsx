@@ -4,15 +4,15 @@ import { general, specialists, type Job } from "@/data/certification-jobs";
 import styles from "./JobMap.module.css";
 
 function JobCard({ job }: { job: Job }) {
-  const { id, sprite, name, focus } = job;
+  const { slug, sprite, name, focus } = job;
   const content = <>
     <span className={styles.medal}>
       <Image src={`/images/jobs/torinome_job_kyu_${sprite}_v3.png`} width={96} height={96} alt="" unoptimized />
     </span>
     <span className={styles.copy}><strong>{name}</strong><small>{focus}</small></span>
   </>;
-  return id
-    ? <Link className={styles.card} href={"/roadmaps#" + id} prefetch={false}>{content}</Link>
+  return slug
+    ? <Link className={styles.card} href={"/roadmaps/" + slug} prefetch={false}>{content}</Link>
     : <div className={styles.pending}>{content}</div>;
 }
 

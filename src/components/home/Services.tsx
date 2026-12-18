@@ -21,7 +21,7 @@ export default function Services() {
 
       <div>
         <Link
-          href="/roadmaps"
+          href="/#exam-quest"
           className="inline-block rounded-lg bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700"
         >
           学習コンテンツを開く

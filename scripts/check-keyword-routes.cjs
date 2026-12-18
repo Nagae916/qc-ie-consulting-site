@@ -41,15 +41,24 @@ async function verify(){
       const actual=elements(doc,'a').map(a=>a.href).filter(href=>targets.has(href));
       assert.deepEqual(actual.sort(),expected.map(t=>t.href).sort(),url+' domain membership');
     }
-    const legacy=await fetch(base+'/learn',{redirect:'manual'});
-    assert.equal(legacy.status,301);
-    assert.equal(new URL(legacy.headers.get('location'),base).href,base+'/roadmaps');
-    const hubs=['/','/roadmaps','/roadmaps/pe-ie','/roadmaps/qc','/roadmaps/statistics','/roadmaps/production','/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
+    for (const legacy of ['/learn','/roadmaps']) {
+      const res=await fetch(base+legacy,{redirect:'manual'});
+      assert.equal(res.status,301,legacy);
+      assert.equal(new URL(res.headers.get('location'),base).href,base+'/#exam-quest');
+    }
+    const sitemap=await fetch(base+'/sitemap.xml');
+    assert.equal(sitemap.status,200);
+    const locations=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+    const roadmaps=['/roadmaps/pe-ie','/roadmaps/qc','/roadmaps/statistics','/roadmaps/production'];
+    assert.deepEqual(locations.filter(url=>url.startsWith(canonical+'/roadmaps')).sort(),roadmaps.map(r=>canonical+r).sort());
+    const hubs=['/',...roadmaps,'/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
     for(const href of hubs){
       const doc=await document(href);
       for(const a of elements(doc,'a')){
         if(!a.href||!/^\/(?!\/)/.test(a.href))continue;
-        const u=new URL(a.href,base); if(href.startsWith('/roadmaps')||u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
+        const u=new URL(a.href,base);
+        assert.notEqual(u.pathname,"/roadmaps",href+" links to retired hub");
+        if(href.startsWith('/roadmaps')||u.pathname.startsWith('/guides/')||u.pathname==='/learn'||(href==='/'&&u.pathname.startsWith('/journeys/')))targets.add(u.pathname+u.hash);
       }
     }
     for(const href of targets){
@@ -74,24 +83,21 @@ async function verify(){
       }
     }
     const homeBytes=fs.statSync(pages+'/index.json').size;assert.ok(homeBytes<2699,'Home Page Data must be below 2699 bytes: '+homeBytes);
-    const roadmapBytes=fs.statSync(pages+'/roadmaps.json').size;
-    const hub=JSON.parse(fs.readFileSync(pages+'/roadmaps.json','utf8')).pageProps;
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
-    const hubDoc=await document('/roadmaps');
     const homeDoc=await document('/');
-    assert.ok(hasId(hubDoc,'skill-tree'));
+    assert.ok(hasId(homeDoc,'exam-quest'));
     const jobIcons=doc=>elements(doc,'img').filter(img=>img.src?.startsWith('/images/jobs/'));
     assert.deepEqual(jobIcons(homeDoc).map(img=>img.src), ['pe','qc','production','stat','ds'].map(job=>'/images/jobs/torinome_job_kyu_'+job+'_v3.png'));
-    assert.equal(jobIcons(hubDoc).length,0,'job map belongs only on the home page');
+    assert.equal(elements(homeDoc,'a').filter(a=>a.href?.startsWith('/roadmaps/')).length,4);
     const pe = await document('/roadmaps/pe-ie');
     for (const slug of ['pe-ie','qc','statistics','production']) {
       const route='/roadmaps/'+slug;
-      const {certId}=hub.axes.find(axis=>axis.detailHref===route);
-      assert.equal(elements(homeDoc,'a').filter(a=>a.href==='/roadmaps#'+certId).length,1,'home job '+certId);
-      assert.equal(elements(hubDoc,'details').filter(d=>d.id===certId && d.open===undefined).length,1,'closed chapter '+certId);
-      assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,1,'unique detail link '+route);
+      const detail=await document(route);
+      assert.equal(jobIcons(detail).length,0);
+      assert.equal(elements(homeDoc,'a').filter(a=>a.href===route).length,1,'home job '+route);
+      assert.ok(elements(detail,'a').some(a=>a.href==='/#exam-quest'),route+' map return');
+      assert.equal(elements(detail,'h1').length,1);
       if (slug !== 'pe-ie') {
-        const detail = await document(route);
         const anchors = elements(detail,'a').filter(a => /^#step-\d+$/.test(a.href));
         assert.equal(anchors.length,slug === 'production' ? 4 : 3,route);
         anchors.forEach((a,i) => {
@@ -104,39 +110,36 @@ async function verify(){
     for(const id of ['foundation','experience','essay','interview']){
       assert.ok(hasId(pe,id) && elements(pe,'a').some(a=>a.href==='#'+id),'PE timeline '+id);
     }
-    assert.deepEqual(hub.axes.map(a=>a.certId),['pe-ie','qc-kentei','toukei-2','biz-career-production']);
-    assert.deepEqual(hub.axes.map(a=>a.number),[1,2,3,4]);
-    assert.deepEqual(hub.axes.map(a=>a.levels.length),[3,3,3,2]);
-    assert.ok(hasId(hubDoc,'ds-preview'));
     const keywordLinks = new Set(summaries.map(term => term.href));
-    for (const {href} of elements(hubDoc,'a')) {
-      if (href?.startsWith('/guides')) assert.ok(href === index+'#term-index' || keywordLinks.has(href), 'Unexpected roadmap guide: '+href);
-    }
-    for (const slug of ['pe-ie','qc','statistics','production']) {
-      const {steps} = JSON.parse(fs.readFileSync(pages+'/roadmaps/'+slug+'.json')).pageProps;
-      for (const {links} of steps) assert.ok(links.length && links.every(link => link.href.startsWith('/journeys/')), slug+' learning steps');
-    }
     for(const [exam,certId] of Object.entries({qc:'qc-kentei',stat:'toukei-2',engineer:'pe-ie',production:'biz-career-production'})){
       const route='/guides/'+exam;
       const json=fs.readFileSync(pages+route+'.json');
       assert.ok(json.length<128000,'Page Data too large: '+route);
       const axis=JSON.parse(json).pageProps.roadmap;
       assert.equal(axis.certId,certId);
-      assert.deepEqual(axis,hub.axes.find(a=>a.certId===certId));
       assert.ok(hasId(await document(route),certId),'Missing roadmap: '+route);
       console.log(route+' Page Data: '+json.length+' bytes');
-    }
-    for(const axis of hub.axes){
-      assert.ok(hasId(hubDoc,axis.certId),'missing certification anchor '+axis.certId);
+      const detail=await document(axis.detailHref);
+      const data=fs.readFileSync(pages+axis.detailHref+'.json');
+      assert.ok(data.length<50000,axis.detailHref+' Page Data');
+      const {steps}=JSON.parse(data).pageProps;
+      for (const step of steps) {
+        assert.ok(step.links.length && step.links.every(link => link.href.startsWith('/journeys/')));
+        assert.ok(step.terms.every(t => t.href===null || keywordLinks.has(t.href)));
+      }
+      const links=new Set(elements(detail,'a').map(a=>a.href));
+      assert.equal(axis.levels.length,exam==='production'?2:3);
       assert.ok(!("dsGuide" in axis));
       for(const step of axis.levels){
         for(const term of step.terms)assert.equal(term.href,byId.get(term.termId)??null);
         assert.ok(step.terms.length>=3&&step.terms.length<=4&&step.paths.length>0);
+        for (const ref of [...step.terms, ...step.paths]) {
+          if (ref.href) assert.ok(links.has(ref.href),axis.detailHref+' missing '+ref.href);
+          else assert.ok(steps.some(s=>s.terms.some(t=>t.label===ref.label && t.href===null)),ref.label);
+        }
         assert.ok(!("related" in step));
       }
     }
-    assert.ok(roadmapBytes<50000,'Roadmap Page Data must be below 50 kB: '+roadmapBytes);
-    console.log('Roadmap Page Data: '+roadmapBytes+' bytes');
     console.log(`HTTP/canonical OK: ${summaries.length} catalog entries, ${targets.size} destinations, ${cache.size} pages; home ${homeBytes} bytes`);
   }finally{server.closeAllConnections();await new Promise(ok=>server.close(ok));await app.close();}
 }

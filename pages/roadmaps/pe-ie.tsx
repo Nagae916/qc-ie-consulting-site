@@ -2,7 +2,7 @@ import { RoadmapSteps } from "@/components/roadmaps/RoadmapSteps";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
-import { RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
+import { RoadmapIntro } from "@/components/roadmaps/RoadmapGuide";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { buildPeRoadmap } from "@/lib/roadmap-hub";
 import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
@@ -13,16 +13,15 @@ export const getStaticProps: GetStaticProps<{steps:ReturnType<typeof buildPeRoad
   props:{steps:buildPeRoadmap(), reviews:buildPeAnswerReviews()}
 });
 
-const title = "技術士（経営工学部門）合格ロードマップ";
+const title = "技術士（経営工学部門）の学習ロードマップ";
 export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
     <SiteMeta title={title} path="/roadmaps/pe-ie" description="一次試験の基礎固め、業務の棚卸し、論述対策、口頭試験対策の4ステップを、実際の復元論文とともにたどります。" />
     <main id="main-content" className={hub.page}>
-      <nav aria-label="パンくず" className={hub.crumb}><Link href="/">トップ</Link> / <Link href="/roadmaps">資格ロードマップ</Link> / 技術士（経営工学部門）</nav>
-      <header className={styles.intro}>
-        <h1>{title}</h1>
-      </header>
-      <RoadmapDialogue management />
+      <RoadmapIntro title={title}
+        kyu={["「技術士（経営工学部門）って、すごく難しそうな上位資格だキュ……」","一次試験に二次筆記、口頭試問まであって、全体像がつかめないキュ！"]}
+        ai={["「設計・生産・物流・品質・経営を丸ごと俯瞰して課題を解く、総合職の資格ピヨ！」","いきなり全部を完璧にする必要はないピヨ。まずは一次試験の基礎から二次・口頭試問までの流れを押さえて、今ある現場経験を一つずつ整理していくピヨ！"]}
+      />
       <section className={styles.schedule} aria-labelledby="exam-schedule">
         <h2 id="exam-schedule">試験スケジュール例<span>（年1回）</span></h2>
         <ol aria-label="受験スケジュール">{["11月 一次試験","翌年4月 二次申込","7月 二次筆記（直後に復元論文）","12〜1月 口頭試験","3月 合格発表"].map(event=><li key={event}>{event}</li>)}</ol>
@@ -46,7 +45,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
           )}</ul> : <small>順次追加予定</small>}
         </div>)}
       </section>
-      <Link href="/roadmaps" className={styles.return}>← 資格ロードマップへ戻る</Link>
+      <Link href="/#exam-quest" className={styles.return}>← 資格マップへ戻る</Link>
     </main>
   </>;
 }

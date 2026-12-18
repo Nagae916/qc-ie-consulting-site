@@ -214,6 +214,7 @@
   text-align: center;
 }
 .entryGuide h2[id] {
+  scroll-margin-top: 6rem;
   display: flex;
   align-items: center;
   gap: 1rem;

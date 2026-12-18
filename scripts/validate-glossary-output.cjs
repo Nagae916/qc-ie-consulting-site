@@ -45,7 +45,10 @@ async function main() {
 
   const html = new Map(), props = new Map();
   function checkHref(href, certId) {
-    if (certId) assert.ok(href==='/roadmaps#'+certId || href==='/roadmaps/'+certId, href);
+    if (certId) {
+      const slug = {'pe-ie':'pe-ie','qc-kentei':'qc','biz-career-production':'production','toukei-2':'statistics'}[certId];
+      assert.equal(href,'/roadmaps/'+slug,certId);
+    }
     else assert.ok(href.startsWith('/guides/'), href);
     const [pathname, fragment] = href.split('#');
     if (!html.has(pathname)) html.set(pathname, fs.readFileSync(pathFor(pathname, '.html'), 'utf8'));

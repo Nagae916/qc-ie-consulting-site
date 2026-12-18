@@ -13,7 +13,7 @@ export const siteSections: SiteSection[] = [
     key: "learning",
     title: "学習方針",
     description: "何をどの順で学び、試験や実務へどう接続するかを確認する入口です。",
-    href: "/roadmaps",
+    href: "/#exam-quest",
     examples: ["経営工学 学習マップ", "技術士第一次試験ロードマップ", "統計学習ロードマップ"],
   },
   {

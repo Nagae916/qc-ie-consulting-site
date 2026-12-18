@@ -351,7 +351,7 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
             <AuxiliaryLinks title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
           </section>
         )}
-        <div className="mt-12"><RoadmapAxis axis={roadmap} showHubLink /></div>
+        <div className="mt-12"><RoadmapAxis axis={roadmap} /></div>
       </main>
     </>
   );

@@ -22,59 +22,10 @@
 .axis :is(a,summary):focus-visible { outline:2px solid var(--tm-ink); outline-offset:2px; }
 .step b { font:700 .8rem/1.4 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums; }
 .hubLink { display:inline-block; margin:0 1rem 1rem; font-weight:700; }
-.paper {
-  composes: axis;
-  border: 0;
-  border-block: 1px solid rgb(108 86 64 / 45%);
-  background: linear-gradient(rgb(252 249 240 / 38%), transparent);
-}
-.paper summary { list-style: none; cursor: pointer; }
-.paper summary::-webkit-details-marker { display: none; }
-.paper summary:hover { background: rgb(252 249 240 / 46%); }
-.paper .heading {
-  position: relative;
-  margin: 0;
-  padding-right: 3rem;
-  font: 800 1.4rem/1.35 var(--torinome-serif);
-  text-wrap: balance;
-  background: transparent;
-  color: #1c3b2b;
-}
-.paper[open] .heading { border-bottom: 3px double rgb(201 164 73 / 65%); }
-.paper .heading::after {
-  content: "";
-  position: absolute;
-  right: 1.25rem;
-  top: 50%;
-  width: .62rem;
-  height: .62rem;
-  border: solid #6c5640;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-75%) rotate(45deg);
-}
-.paper[open] .heading::after { transform: translateY(-25%) rotate(225deg); }
-.paper .number {
-  color: #6c5640;
-  background: transparent;
-  border-right: 1px solid #c9a449;
-  padding-right: .6rem;
-}
-.paper .label { color: #6c5640; }
-.phrase { display: inline-block; max-width: 100%; }
-.paper .flow { gap: 1.4rem; }
-.paper .stage {
-  padding: 0;
-  color: #1c3b2b;
-  border: 0;
-}
-.paper .step { gap: .65rem; }
-.paper .step::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, #c9a449, transparent); }
-.paper .stage .step b { color: #6c5640; padding: 0; background: transparent; }
-.paper .paths { border-color: rgb(108 86 64 / 35%); }
 @media(max-width:767px){
  .flow {display:flex;flex-direction:column;}
  .heading {grid-template-columns:auto minmax(0,1fr);gap:.2rem .65rem;}
- .heading h2, .paper .heading {font-size:1.2rem;}
+ .heading h2 {font-size:1.2rem;}
  .number {grid-row:span 2;}
  .label {grid-column:2;}
  .flow {padding:.7rem;}

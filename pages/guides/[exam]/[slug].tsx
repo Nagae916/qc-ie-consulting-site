@@ -288,7 +288,7 @@ export default function GuidePage({
   const crumbs = qualityStandards ? [
     ["ホーム", "/"], ["ガイド", "/guides"], ["品質管理", "/guides/qc"], [guide.title, url]
   ] : reviewSeries ? [
-    ["ホーム", "/"], ["資格ロードマップ", "/roadmaps"], ["技術士（経営工学部門）", "/roadmaps/pe-ie"], [guide.title, url]
+    ["ホーム", "/"], ["資格マップ", "/#exam-quest"], ["技術士（経営工学部門）の学習ロードマップ", "/roadmaps/pe-ie"], [guide.title, url]
   ] : term && lessonPage?.lesson.inventory?.kind === "eoq" ? [
     ["トップ","/"],["02 生産・工場","/journeys/production#keywords"],[term.label,term.href]
   ] : term ? [
@@ -370,7 +370,7 @@ export default function GuidePage({
             ? <span key={href} aria-current="page">{label}</span>
             : <Link key={href} href={href}>{label}</Link>
           )}
-          <Link href="/roadmaps/pe-ie#answer-reviews">技術士ロードマップへ戻る</Link>
+          <Link href="/roadmaps/pe-ie#answer-reviews">技術士の学習ロードマップへ戻る</Link>
         </nav>
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}

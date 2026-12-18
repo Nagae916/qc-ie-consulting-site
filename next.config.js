@@ -30,7 +30,8 @@ const baseConfig = {
   async redirects() {
     return [
       { source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true },
-      { source: '/learn', destination: '/roadmaps', statusCode: 301 },
+      { source: '/learn', destination: '/#exam-quest', statusCode: 301 },
+      { source: '/roadmaps', destination: '/#exam-quest', statusCode: 301 },
     ];
   },
 

@@ -52,28 +52,27 @@ export function buildExamRoadmap(exam:keyof typeof examCertIds) {
   return buildAxis(plan,index);
 }
 
-export function buildRoadmapHub() {
-  return {axes:roadmapPlan.map(buildAxis)};
-}
 export type RoadmapAxisData = ReturnType<typeof buildAxis>;
-export type RoadmapHub = ReturnType<typeof buildRoadmapHub>;
 
 export function buildCertificateRoadmap(slug: CertificateSlug) {
   const {steps,...intro} = certificateRoadmaps[slug];
   const plan = roadmapPlan.find(axis => axis.slug === slug);
   if (!plan) throw new Error("Missing roadmap: " + slug);
+  const { levels } = buildAxis(plan, roadmapPlan.indexOf(plan));
   return {...intro, slug, steps:steps.map((step,index) => {
-    const paths = "journeys" in step ? step.journeys : plan.stages[index]?.journeys;
+    // Production splits each grade into operations and planning, with its own references.
+    const level = "journeys" in step ? undefined : levels[index];
+    const paths = "journeys" in step ? step.journeys.map(journeyLink) : level?.paths;
     if (!paths?.length) throw new Error("Missing learning steps: "+slug+" step "+(index+1));
     return {
       title:step.title, duration:step.duration, tasks:step.tasks,
       id:"step-"+(index+1), badge:"STEP "+(index+1), scope:"",
-      terms:step.termIds.map(id => {
+      terms:[...step.termIds.map(id => {
         const term = catalog.get(id);
         if (!term) throw new Error("Missing roadmap keyword: "+id);
         return {label:displayTerm(term.title),href:term.href};
-      }),
-      links:paths.map(journeyLink)
+      }), ...(level?.terms.filter(t => !step.termIds.includes(t.termId)) ?? [])],
+      links:paths
     };
   })};
 }
