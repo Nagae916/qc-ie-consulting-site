@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { JobMap } from "@/components/roadmaps/JobMap";
 import { WorldMap } from "./WorldMap";
@@ -132,9 +131,6 @@ function ExamQuest({ member }: { member: Member }) {
     <section className={styles.bridge} aria-labelledby="exam-quest">
       <EntryGuide member={member} message="bridge" />
       <JobMap />
-      <Link href="/roadmaps" className={styles.command}>
-        <span aria-hidden="true">▶</span> 資格ロードマップを見る
-      </Link>
     </section>
   );
 }

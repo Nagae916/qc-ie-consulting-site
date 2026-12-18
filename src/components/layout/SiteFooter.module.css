@@ -8,7 +8,7 @@
 .footer a:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 3px; }
 .columns {
   display: grid;
-  grid-template-columns: 1.2fr minmax(max-content, .8fr) 1.25fr;
+  grid-template-columns: 1.35fr minmax(max-content, .9fr) minmax(max-content, .9fr);
   gap: 2rem;
   max-width: 66rem;
   padding: 2rem;
@@ -19,13 +19,15 @@
   color: var(--tm-gold);
   font: 700 1.1rem/1.4 var(--torinome-serif);
 }
-.brand a { display: grid; justify-items: center; width: min(19rem, 100%); container-type: inline-size; }
+.brand { width: min(19rem, 100%); }
+.brand a { display: grid; justify-items: center; container-type: inline-size; }
 .columns p {
   margin-top: .65rem;
   color: #f2e8cf;
   white-space: normal;
   font-size: .875rem;
-  text-wrap: pretty;
+  text-wrap: balance;
+  text-align: center;
 }
 .columns [id] { scroll-margin-top: 6rem; }
 .columns ul { margin-top: .5rem; }
@@ -45,7 +47,7 @@
 .bar small { font-size: .8rem; }
 @media (max-width: 767px) {
   .columns {
-    grid-template-columns: max-content minmax(0, 19rem);
+    grid-template-columns: repeat(2, max-content);
     justify-content: space-evenly;
     gap: 1.35rem 1rem;
     padding: 1.5rem .75rem 1.2rem;

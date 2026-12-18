@@ -1,7 +1,7 @@
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { useEffect } from "react";
-import { JobMap, jobOrder } from "@/components/roadmaps/JobMap";
+import { jobOrder } from "@/data/certification-jobs";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
 import { RoadmapLink, RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
@@ -39,15 +39,13 @@ export default function Roadmaps({axes: catalog}: InferGetStaticPropsType<typeof
         <p>資格を「ゴール」ではなく現場と理論をつなぐ羅針盤として、実務で説明できる力へ変えていくために活用してください。</p>
       </div>
       <RoadmapDialogue />
-      <JobMap onSelect={openChapter} />
-      <div className={styles.chapters}>
+      <div id="skill-tree" className={styles.chapters}>
         {axes.map(axis=><RoadmapAxis key={axis.certId} axis={axis}><RoadmapLink href={axis.detailHref} /></RoadmapAxis>)}
-        <details className={styles.pending}>
+        <details id="ds-preview" className={styles.pending}>
           <summary>DS検定（データサイエンティスト）<span>準備中</span></summary>
           <p>データ活用ルートの合格ロードマップ本編は準備中です。</p>
         </details>
       </div>
-      <a className={styles.back} href="#skill-tree">資格マップへ戻る</a>
     </main>
   </>;
 }

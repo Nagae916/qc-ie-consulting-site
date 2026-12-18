@@ -21,10 +21,10 @@ const sections = [
     ],
   },
   {
-    heading: "ラボについて",
-    description: "製造業の課題を、現場と社内勉強会の視点から図解と計算ツールにまとめています。",
+    heading: "サイトについて",
+    id: "home-portfolio",
     links: [
-      { label: "運営者・制作方針", href: "/about" },
+      { label: "このサイトについて", href: "/about" },
       { label: "ご相談・支援領域", href: "/services" },
       { label: "お問い合わせ", href: "/contact" },
     ],
@@ -37,11 +37,11 @@ export function SiteFooter() {
       <div className={s.columns}>
         <div className={s.brand}>
           <Link href="/"><SiteLogo /></Link>
+          <p>製造業の課題を、現場と社内勉強会の視点から図解と計算ツールにまとめています。</p>
         </div>
-        {sections.map(({ heading, description, links }) => (
+        {sections.map(({ heading, id, links }) => (
           <nav key={heading} aria-label={heading}>
-            <h2 id={description ? "home-portfolio" : undefined}>{heading}</h2>
-            {description && <p>{description}</p>}
+            <h2 id={id}>{heading}</h2>
             <ul>
               {links.map(({ label, href }) => (
                 <li key={href}>

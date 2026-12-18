@@ -79,12 +79,15 @@ async function verify(){
     const byId=new Map(summaries.map(t=>[t.id,t.href]));
     const hubDoc=await document('/roadmaps');
     const homeDoc=await document('/');
+    assert.ok(hasId(hubDoc,'skill-tree'));
+    const jobIcons=doc=>elements(doc,'img').filter(img=>img.src?.startsWith('/images/jobs/'));
+    assert.deepEqual(jobIcons(homeDoc).map(img=>img.src), ['pe','qc','production','stat','ds'].map(job=>'/images/jobs/torinome_job_kyu_'+job+'_v3.png'));
+    assert.equal(jobIcons(hubDoc).length,0,'job map belongs only on the home page');
     const pe = await document('/roadmaps/pe-ie');
     for (const slug of ['pe-ie','qc','statistics','production']) {
       const route='/roadmaps/'+slug;
       const {certId}=hub.axes.find(axis=>axis.detailHref===route);
       assert.equal(elements(homeDoc,'a').filter(a=>a.href==='/roadmaps#'+certId).length,1,'home job '+certId);
-      assert.equal(elements(hubDoc,'a').filter(a=>a.href==='#'+certId && a['aria-controls']===certId).length,1,'hub job '+certId);
       assert.equal(elements(hubDoc,'details').filter(d=>d.id===certId && d.open===undefined).length,1,'closed chapter '+certId);
       assert.equal(elements(hubDoc,'a').filter(a=>a.href===route).length,1,'unique detail link '+route);
       if (slug !== 'pe-ie') {

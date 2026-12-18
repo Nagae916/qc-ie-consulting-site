@@ -5,7 +5,8 @@
 .page h1 { margin:1.3rem 0 .8rem; font-size:2.15rem; font-weight:800; line-height:1.25; }
 .lead { color: #4a6252; line-height: 1.9; word-break: auto-phrase; }
 .lead p + p { margin-top: .25rem; }
-.chapters { display: grid; gap: .75rem; margin: 2.5rem 0 1.5rem; }
+.chapters { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.chapters, .pending { scroll-margin-top: 5.25rem; }
 .chapters > details > a {
   padding: .5rem .75rem;
   font-size: .87rem;
@@ -32,7 +33,6 @@
 .pending span::after { content: " ＋"; }
 .pending[open] span::after { content: " −"; }
 .pending p { padding: 0 1rem 1rem; font-size: .9rem; }
-.back { font-weight: 700; }
 @media (max-width: 767px) {
   .page h1 { font-size: 1.8rem; }
 }
