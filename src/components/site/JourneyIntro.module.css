@@ -12,7 +12,7 @@
 .intro {
   --green: #1c3b2b;
   --rule: rgb(108 86 64 / 32%);
-  padding: 3.25rem 0 1.1rem;
+  padding: 4.25rem 0 5.5rem;
 }
 .intro button { font: inherit; cursor: pointer; }
 .heading { text-align: center; }
@@ -22,9 +22,9 @@
 }
 .story {
   display: grid;
-  gap: 1.35rem;
+  gap: 1.75rem;
   max-width: 39em;
-  margin: 2rem auto 1.6rem;
+  margin: 2.75rem auto 3.5rem;
   padding-inline: 1rem;
   font-size: 1.1rem;
   line-height: 1.85;
@@ -202,7 +202,7 @@
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 1.75rem auto 1.6rem;
+  margin: 3.5rem auto 0;
   text-align: center;
   text-decoration: none;
   color: var(--green);
@@ -286,9 +286,9 @@
   .skills { padding-left: .55rem; }
 }
 @media (max-width: 767px) {
-  .intro { padding-top: 2.25rem; }
+  .intro { padding-block: 2.75rem 4rem; }
   .heading h1[id] { font-size: 2rem; }
-  .story { max-width: 32rem; margin: 1.5rem auto 1.25rem; gap: 1.1rem; font-size: 1rem; line-height: 1.75; }
+  .story { max-width: 32rem; margin: 2rem auto 2.5rem; gap: 1.375rem; font-size: 1rem; }
   .stats { margin-top: .3rem; }
   .party { grid-template-columns: minmax(0,1fr); max-width: 32rem; margin-inline: auto; }
   .tabs { flex-direction: row; gap: 2.5rem; justify-content: center; }
@@ -304,7 +304,7 @@
     .skills dd { min-height: 1lh; }
   }
   .portrait { width: 10.5rem; height: 12.15rem; justify-self: center; }
-  .intro .depart { margin-top: 1rem; font-size: .94rem; }
+  .intro .depart { margin-top: 2.5rem; font-size: .94rem; }
   .partnerLine { font-size: .9rem; gap: .45rem; }
   .bridge { margin-top: 2.35rem; }
   .entryGuide h2[id] { font-size: 1.12rem; gap: .6rem; }
