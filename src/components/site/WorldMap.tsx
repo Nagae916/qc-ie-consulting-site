@@ -1,6 +1,5 @@
-import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, type CSSProperties, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { worldStations } from "@/data/world-stations";
-import { AtlasCorners } from "./AtlasCorners";
 import { DialogueTurn } from "./DialogueTurn";
 import styles from "./WorldMap.module.css";
 import { worldMapLayout } from "./world-map-layout";
@@ -11,7 +10,7 @@ function dialogue(phrases: string[], ending: string) {
   ));
 }
 
-export function WorldMap() {
+export function WorldMap({ guide }: { guide: ReactNode }) {
   const [active, setActive] = useState(0);
   const tabList = useRef<HTMLDivElement>(null);
   const pending = useRef<HTMLAnchorElement | null>(null);
@@ -62,9 +61,8 @@ export function WorldMap() {
     document.getElementById("tab-" + worldStations[next]?.id)?.focus({preventScroll:true});
   }
   return <section className={styles.world} aria-labelledby="process-board">
+    {guide}
     <div className={styles.map}>
-      <AtlasCorners kind="map" />
-      <h2 id="process-board" className={styles.cartouche}>ものづくりワールドマップ</h2>
       <nav className={styles.atlas} aria-label="領域別クエスト一覧">
         {worldStations.map((station,i)=>{
           const {box:[left,top,width,height],plate:[x,y],clip} = worldMapLayout[station.domainId];

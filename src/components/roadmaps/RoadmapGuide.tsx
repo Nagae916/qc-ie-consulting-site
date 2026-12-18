@@ -2,27 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { mascotExpression } from "@/lib/mascot-expression";
 import styles from "./RoadmapGuide.module.css";
+import hub from "../../../pages/roadmaps/Roadmaps.module.css";
 
-export function RoadmapLink({href}:{href:string}) {
-  return <Link className={styles.action} href={href}>▶ 合格ロードマップ本編を見る</Link>;
+function spoken(text: string) {
+  return text.split(/(キュ[？！。]|キュ……|ピヨ[！。])/).map((part, i) =>
+    i % 2 ? <span key={i} className={styles.ending}>{part}</span> : part
+  );
 }
 
-export function RoadmapDialogue({management=false}: {management?:boolean}) {
-  const turns: [string,string][] = management ? [
-    ["/images/cast/domains/kyu_domain_04_management.png", "技術士（経営工学部門）は一次から口頭まで長い道のりだけど、どこから手をつければいいのかな。"],
-    ["/images/cast/domains/ai_domain_04_management.png", "まずは一次の過去問とテキストの一元化から始めて、業務の棚卸し→約8ヶ月の論述対策→復元論文と模擬面接の4ステップで走り切ろう。"]
-  ] : [
-    [mascotExpression("kyu","worry"), "どの資格から始めればいいか迷うけど、まずは自分の仕事に近い分野から選べばいいんだね。"],
-    [mascotExpression("ai","idea"), "そうだよ。基礎から順に積み上げて、最終的には経営工学の全体像を技術士へつなげていこう。"]
-  ];
-  return <GuideDialogue turns={turns} />;
-}
-
-export function GuideDialogue({turns}:{turns:readonly [string,string][]}) {
-  return <aside className={styles.dialogue} aria-label="キューとアイの案内">
-    {turns.map(([src,line], i) => <div key={src} className={styles.turn}>
-      <Image unoptimized width={72} height={72} src={src} alt={i ? "アイ" : "キュー"} />
-      <p>{line}</p>
-    </div>)}
-  </aside>;
+export function RoadmapIntro({title, kyu, ai}: {title:string; kyu:readonly [string,string]; ai:readonly [string,string]}) {
+  return <>
+    <nav aria-label="パンくず" className={hub.crumb}>
+      <Link href="/">トップ</Link> / <Link href="/#exam-quest">資格マップ</Link> / {title}
+    </nav>
+    <h1>{title}</h1>
+    <aside className={styles.dialogue} aria-label="キューとアイの案内">
+      {([["kyu", kyu], ["ai", ai]] as const).map(([speaker, [lead, detail]]) =>
+        <div key={speaker} className={styles.turn}>
+          <Image unoptimized width={80} height={80} src={mascotExpression(speaker, "normal")} alt={speaker === "kyu" ? "キュー" : "アイ"} />
+          <p><strong>{spoken(lead)}</strong><br />{spoken(detail)}</p>
+        </div>
+      )}
+    </aside>
+  </>;
 }

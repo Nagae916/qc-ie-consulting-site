@@ -6,8 +6,8 @@ export const peSteps = [
       { heading: "テキスト1冊に知識を集約する", detail: "自分に合ったテキストを1冊決め、学びや気づきを書き溜めて知識を一元化する" },
       { heading: "不明用語を図解で確実に潰す", detail: "適性科目（技術者倫理）と専門科目（経営工学）のわからない用語をTORINOMEで理解する" }
     ],
-    terms:[["term-097","技術者倫理"],["term-019","MRP"],["term-045","標準化"],["term-052","QC七つ道具"]],
-    journeys:["d2-2"]
+    terms:[["term-097","技術者倫理"],["term-019","MRP"],["term-045","標準化"],["term-052","QC七つ道具"],["term-099","線形計画法・MIP"]],
+    journeys:["d2-2","d6-5"]
   },
   {
     id:"experience", badge:"STEP 2", title:"業務の棚卸し", scope:"（申込書・経歴整理）", duration:"約1ヶ月",
@@ -26,8 +26,8 @@ export const peSteps = [
       { heading: "必須Ⅰ・選択Ⅲで骨子と時間内執筆を鍛える", detail: "テーマが広い必須Ⅰ・選択Ⅲへ進み、課題抽出→解決策→リスク・波及効果の骨子を作って書き切る演習を積む" },
       { heading: "自分で骨子を書いてから復元論文と見比べる", detail: "自力で骨子・答案を作成したあとに下部の復元論文レビューと照合し、構成の甘さや論点の抜けを直す" }
     ],
-    terms:[["term-074","FMEA"],["term-077","VE/VA"],["term-087","BCP"],["term-055","実験計画法"]],
-    journeys:["d3-2"]
+    terms:[["term-074","FMEA"],["term-077","VE/VA"],["term-087","BCP"],["term-055","実験計画法"],["term-088","SCMリスク"],["customer-value","顧客価値（価値＝便益−コスト）"]],
+    journeys:["d3-2","d5-1"]
   },
   {
     id:"interview", badge:"STEP 4", title:"口頭試験対策", scope:"", duration:"1〜2ヶ月",

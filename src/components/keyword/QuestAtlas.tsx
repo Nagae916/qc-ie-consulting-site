@@ -55,7 +55,7 @@ export function JourneyMap({ map }: { map: MapData }) {
       )}</ol>
     </section>
     <nav className={s.back} aria-label="関連する学習入口">
-      <Link href={map.listHref}>この領域のキーワード一覧へ</Link><Link href="/roadmaps">資格ロードマップへ戻る</Link>
+      <Link href={map.listHref}>この領域のキーワード一覧へ</Link><Link href="/#exam-quest">資格マップへ戻る</Link>
     </nav>
   </main>;
 }

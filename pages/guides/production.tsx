@@ -271,7 +271,7 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
             </div>
           </section>
         </div>
-        <div className="px-4 py-10 bg-[var(--tm-paper)]"><RoadmapAxis axis={roadmap} showHubLink /></div>
+        <div className="px-4 py-10 bg-[var(--tm-paper)]"><RoadmapAxis axis={roadmap} /></div>
       </main>
     </>
   );

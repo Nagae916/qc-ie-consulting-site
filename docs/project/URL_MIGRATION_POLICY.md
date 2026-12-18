@@ -52,3 +52,4 @@ URL変更時はDecision Logに理由と検証結果を記録し、必要に応�
 
 | 旧URL | 新URL | 理由 | Redirect | canonical | 確認日 |
 |---|---|---|---|---|---|
+| `/roadmaps`・`/learn` | `/#exam-quest` | 資格選択をトップに集約 | 301 | `https://n-ie-qclab.com/` | 2026-12-18 |

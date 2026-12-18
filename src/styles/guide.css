@@ -147,8 +147,8 @@
 }
 
 .guide-quiz__answer.is-wrong {
-  background: #fff7ed;
-  color: #9a3412;
+  background: #f2e8cf;
+  color: #6c5640;
 }
 
 .guide-grid {

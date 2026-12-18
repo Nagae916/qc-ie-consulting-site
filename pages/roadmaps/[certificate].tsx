@@ -1,6 +1,6 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
-import { GuideDialogue } from "@/components/roadmaps/RoadmapGuide";
+import { RoadmapIntro } from "@/components/roadmaps/RoadmapGuide";
 import { RoadmapSteps } from "@/components/roadmaps/RoadmapSteps";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { certificateRoadmaps, type CertificateSlug } from "@/data/certificate-roadmaps";
@@ -25,14 +25,9 @@ function SchedulePhrase({text}:{text:string}) {
 
 export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof getStaticProps>) {
   return <>
-    <SiteMeta title={p.title} path={"/roadmaps/"+p.slug} description={p.ai} />
+    <SiteMeta title={p.title} path={"/roadmaps/"+p.slug} description={p.title+"。"+p.ai[1]} />
     <main id="main-content" className={hub.page}>
-      <nav aria-label="パンくず" className={hub.crumb}><Link href="/">トップ</Link> / <Link href="/roadmaps">資格ロードマップ</Link> / {p.title.replace(/\s*合格ロードマップ$/, "")}</nav>
-      <header className={styles.intro}><h1>{p.title}</h1></header>
-      <GuideDialogue turns={[
-        ["/images/cast/domains/kyu_domain_"+p.costume+".png",p.kyu],
-        ["/images/cast/domains/ai_domain_"+p.costume+".png",p.ai]
-      ]} />
+      <RoadmapIntro title={p.title} kyu={p.kyu} ai={p.ai} />
       <section className={styles.schedule} aria-labelledby="exam-schedule">
         <h2 id="exam-schedule">{p.schedule}</h2>
         {Array.isArray(p.dates) ? <p className={styles.sessions}>{p.dates.map((date,i) =>
@@ -43,7 +38,7 @@ export default function CertificateRoadmap(p: InferGetStaticPropsType<typeof get
         <a href={p.officialUrl} target="_blank" rel="noopener noreferrer"><SchedulePhrase text={p.officialLabel} /></a>
       </section>
       <RoadmapSteps steps={p.steps} compactTimeline />
-      <Link href="/roadmaps" className={styles.return}>◀ 資格マップ（全体一覧）へ戻る</Link>
+      <Link href="/#exam-quest" className={styles.return}>← 資格マップへ戻る</Link>
     </main>
   </>;
 }

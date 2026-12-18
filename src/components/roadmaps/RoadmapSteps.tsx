@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import styles from "../../../pages/roadmaps/PeRoadmap.module.css";
@@ -7,7 +6,7 @@ type Reference = {href:string; label:string};
 type Step = {
   id:string; badge:string; title:string; scope:string; duration:string;
   tasks:readonly {heading:string | string[]; detail:string}[];
-  terms:readonly Reference[]; links:readonly Reference[];
+  terms:readonly {href:string|null; label:string}[]; links:readonly Reference[];
 };
 
 function CertificateTitle({title}:{title:string}) {
@@ -20,10 +19,9 @@ function CertificateTitle({title}:{title:string}) {
 
 export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step[]; compactTimeline?:boolean}) {
   return <>
-      <nav aria-label="学習ステップ" className={styles.timeline} data-compact={compactTimeline || undefined} style={{"--step-count":compactTimeline && steps.length === 4 ? 2 : steps.length} as CSSProperties}><ol>
-        {steps.map((s,i)=><li key={s.id}>
+      <nav aria-label="学習ステップ" className={styles.timeline} data-compact={compactTimeline || undefined}><ol>
+        {steps.map((s)=><li key={s.id}>
           <a href={"#"+s.id}><small>{s.badge}</small><strong>{compactTimeline ? <CertificateTitle title={s.title}/> : <>{s.title}<em>{s.scope}</em></>}</strong>{!compactTimeline && <span>{s.duration}</span>}</a>
-          {i<steps.length-1 && <svg aria-hidden="true" viewBox="0 0 24 14"><path d="M1 5h13V1l9 6-9 6V9H1z" fill="#e2c15a" stroke="#846523"/></svg>}
         </li>)}
       </ol></nav>
       <div className={styles.cards} data-compact={compactTimeline || undefined}>
@@ -37,7 +35,9 @@ export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step
                 <span className={styles.phrase} key={part}>{part}</span>)}</strong><p>{detail}</p></div></li>
             )}</ol>
             <h3>重要キーワード</h3>
-            <ul className={styles.pills}>{s.terms.map(t=><li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}</ul>
+            <ul className={styles.pills}>{s.terms.map(t=><li key={t.href ?? t.label}>
+              {t.href ? <Link href={t.href}>{t.label}</Link> : <span>{t.label} <small>準備中</small></span>}
+            </li>)}</ul>
             <h3>関連する学習ステップ</h3>
             <ul className={styles.links}>{s.links.map(l=><li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </div>

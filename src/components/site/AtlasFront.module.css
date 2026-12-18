@@ -12,30 +12,12 @@
 .corners i:nth-child(2) {top:0;right:0;transform:scaleX(-1);}
 .corners i:nth-child(3) {bottom:0;left:0;transform:scaleY(-1);}
 .corners i:last-child {bottom:0;right:0;transform:scale(-1);}
-.intro {display:grid;justify-items:center;align-content:center;gap:.35rem;min-height:108px;padding:1rem 0 1.25rem;text-align:center;}
-.intro h1[id] {font:700 1.75rem/1.35 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;color:var(--tm-ink);text-wrap:balance;}
-.sublead {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .75rem;color:#5A4935;font-size:.95rem;}
 /* Old guide fragments still open the matching process without a permanent home section. */
 .legacyTarget:not(:has(:target)) {display:none;}
-.sublead a {padding:.12rem .65rem;border:1px solid #b59862;border-radius:999px;background:#faf5e6;font-size:.8rem;text-decoration:none;}
-.sublead a:hover {border-color:var(--tm-ink);text-decoration:underline;}
-.banner[href] {--frame-ink:var(--tm-gold);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem 1.3rem;min-height:58px;padding:.75rem 2.5rem;margin:1rem 0;background:var(--atlas-metal);color:var(--tm-cream);text-decoration:none;text-align:center;box-shadow:0 0 0 1px #8a6920,0 3px 8px #44341c22;}
-.banner::before {content:"";position:absolute;inset:5px 10px;pointer-events:none;background:url("/images/ui/plaque-wing.svg") left center/20px auto no-repeat;}
-.banner span::after {content:"";position:absolute;right:10px;top:50%;width:20px;height:20px;transform:translateY(-50%) scaleX(-1);pointer-events:none;background:url("/images/ui/plaque-wing.svg") center/contain no-repeat;}
-.banner strong {font-size:1.12rem;}
-.banner span {color:var(--tm-gold);font-size:.86rem;}
-.banner[href]:hover strong {text-decoration:underline;text-underline-offset:.2em;}
 @media(max-width:1199px){.pageCorners {--size:70px;}}
 @media(max-width:767px){
  .atlas-page-frame {margin:.35rem;padding:.5rem 0 1.75rem;}
  .pageCorners {--size:52px;}
  .mapCorners {--size:32px;}
- .intro {padding:1rem .65rem 1.1rem;}
- .intro h1[id] {font-size:1.25rem;}
- .sublead {font-size:.88rem;}
- .banner[href] {flex-direction:column;padding-inline:1.35rem;}
- .banner strong {font-size:1rem;}
- .banner::before {left:3px;background-size:14px auto;}
- .banner span::after {right:3px;width:14px;}
 }
 

@@ -41,7 +41,7 @@ export function SiteHeader() {
   const path = asPath.split(/[?#]/)[0];
   function current(href:string) {
     if (asPath === href || (path !== "/" && path === href.split("#")[0])) return "page";
-    if (href === "/roadmaps" && /^\/guides\/(engineer|stat|qc|production)$/.test(path ?? "")) return "location";
+    if (href === "/#exam-quest" && (path?.startsWith("/roadmaps/") || /^\/guides\/(engineer|stat|qc|production)$/.test(path ?? ""))) return "location";
     return undefined;
   }
   const links = primaryNavigation.map(item =>
@@ -49,7 +49,7 @@ export function SiteHeader() {
   return <header className={styles.header}>
     <div className={styles.bar}>
       <Link className={styles.brand} href="/">
-        <SiteLogo priority />
+        <SiteLogo />
       </Link>
       <nav className={styles.desktop} aria-label="主要ナビゲーション">{links}</nav>
       <HeaderSearch key={asPath} closeMenu={() => { if (menu.current) menu.current.open = false; }} />

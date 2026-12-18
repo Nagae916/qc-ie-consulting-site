@@ -1,11 +1,9 @@
-import { MascotPair } from "@/components/site/MascotPair";
-import type { GetStaticProps, InferGetStaticPropsType } from "next";
+import type { GetStaticProps } from "next";
 import { HomeFrame } from "@/components/site/WorkshopMap";
 import { FieldUpdates } from "@/components/site/FieldUpdates";
 import highlights from "../data/sns-highlights.json";
 import updates from "@/data/.catalog/home-updates.json";
 import styles from "@/components/site/WorkshopMap.module.css";
-import Link from "next/link";
 
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { siteIdentity } from "@/data/n-ie-lab";
@@ -15,14 +13,7 @@ const homeDescription = "品質・生産・データ・CSRをつなぐ経営工�
 
 export const getStaticProps = (() => ({
   revalidate: 1800,
-  props: {
-    entries: [
-      { title: "資格ロードマップ", href: "/roadmaps", hint: "4資格の進路" },
-      { title: "用語索引", href: "/glossary", hint: "五十音・英数順" },
-      { title: "キーワード検索", href: "/guides/engineer/keywords#term-index", hint: "条件で絞る" },
-      { title: "7領域マップ", href: "/#process-board", hint: "仕事から探す" },
-    ],
-  },
+  props: {},
 })) satisfies GetStaticProps;
 
 const channels = [
@@ -32,7 +23,7 @@ const channels = [
 ] as const;
 
 
-export default function HomePage({ entries }: InferGetStaticPropsType<typeof getStaticProps>) {
+export default function HomePage() {
   return (
     <>
       <SiteMeta
@@ -76,20 +67,6 @@ export default function HomePage({ entries }: InferGetStaticPropsType<typeof get
             </div>
           </div></section>
           <FieldUpdates {...updates} />
-          <nav className={styles.shortcuts} aria-label="学習の入口">
-            {entries.map(item => <Link key={item.href} prefetch={false} href={item.href}>
-              {item.title}<small>{item.hint}</small>
-            </Link>)}
-          </nav>
-          <section className={styles.aboutBand} aria-labelledby="home-portfolio"><div className={styles.shell}>
-            <div className={styles.byline}><div>
-              <MascotPair decorative />
-              <h2 id="home-portfolio">このサイトについて</h2></div><div>
-              <p>製造業の課題を、現場と社内勉強会の視点から図解と計算ツールにまとめています。</p>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <p className={styles.hubLinks}><Link prefetch={false} href="/about">運営者・制作方針（About）</Link><a id="open-services" href="/services">支援領域（Services）</a><Link prefetch={false} href="/contact">お問い合わせ</Link></p>
-            </div></div>
-          </div></section>
         </HomeFrame>
       </main>
     </>

@@ -7,7 +7,7 @@ const { parse } = require('parse5');
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 260 + standalonePaths.length + journeyCount;
+const EXPECTED_PRERENDER_ROUTES = 259 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -52,7 +52,7 @@ function main() {
   const failures = [];
   const pageData = {};
 
-  if (!routes.includes('/roadmaps')) failures.push('missing qualification roadmap hub');
+  if (routes.includes('/roadmaps')) failures.push('retired qualification hub should redirect');
   if (!routes.includes('/glossary')) failures.push('missing glossary');
   if (!routes.includes('/notes')) failures.push('missing field notes');
   const home = readJson('src/data/.catalog/home-updates.json');
@@ -109,7 +109,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 276 + standalonePaths.length + journeyCount + published.length,
+    staticPageBaseline: 274 + standalonePaths.length + journeyCount + published.length,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

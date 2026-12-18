@@ -70,7 +70,7 @@ export default function AboutPage() {
           <ProfileLinks />
         </section>
         <nav aria-label="学びと相談の入口" className={s.actions}>
-          <Link href="/roadmaps">資格学習</Link>
+          <Link href="/#exam-quest">資格学習</Link>
           <Link href="/glossary">五十音・英数字の用語索引</Link>
           <Link href="/services">相談できる内容</Link>
           <Link className={s.button} href="/contact">お問い合わせ</Link>

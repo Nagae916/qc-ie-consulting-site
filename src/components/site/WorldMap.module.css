@@ -1,24 +1,20 @@
 .world { width:100%; min-width:0; }
 .map {
- position:relative; isolation:isolate; padding:4px; margin:1.55rem 0 1.4rem;
- border:6px solid #1C3B2B; background:var(--tm-sepia);
- box-shadow:0 0 0 2px #E2C15A,0 0 0 5px #8A6920,0 14px 28px rgba(45,34,18,.24),inset 0 0 22px rgba(28,59,43,.28);
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 1.4rem;
+  /* Fade only the terrain margin outside the building and dialogue controls. */
+  --edge: min(3%, 1.7rem);
+  mask-image:
+    linear-gradient(to right, transparent, #1c3b2b var(--edge), #1c3b2b calc(100% - var(--edge)), transparent),
+    linear-gradient(transparent, #1c3b2b var(--edge), #1c3b2b calc(100% - var(--edge)), transparent);
+  mask-composite: intersect;
 }
-.world h2.cartouche {
- position:absolute;z-index:4;inset:0 auto auto 50%;transform:translate(-50%,-55%);
- width:max-content;max-width:calc(100% - 88px);padding:.35rem 1.4rem;
- background:var(--atlas-metal);color:#F6E6A8;border:2px solid #D9B452;
- box-shadow:0 0 0 2px #163022,0 0 0 3.5px #B68F34,0 6px 14px rgba(28,59,43,.35);
- font:700 1.1rem/1.25 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;text-align:center;
-}
-.cartouche::before,.cartouche::after {content:"";position:absolute;pointer-events:none;top:50%;right:100%;width:44px;aspect-ratio:56/48;transform:translateY(-50%);background:url("/images/ui/plaque-wing.svg") center/contain no-repeat;}
-.cartouche::after {left:100%;right:auto;transform:translateY(-50%) scaleX(-1);}
-@media(max-width:767px){.map {padding-top:1.55rem;background:#f2e8cf;} .world h2.cartouche {max-width:calc(100% - 54px);padding:.35rem .65rem;font-size:1rem;} .cartouche::before,.cartouche::after {width:28px;}}
 @media(min-width:768px){.atlas::after {content:"";position:absolute;left:2%;top:2%;width:clamp(96px,9%,108px);aspect-ratio:1;background:url("/images/ui/compass-rose-antique.svg") center/contain no-repeat;opacity:.78;pointer-events:none;}}
 
 .tabs button {background:var(--tm-cream);color:var(--tm-ink);border:2px solid var(--tm-muted);font:700 .94rem/1.3 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
 .tabs button span {display:flex;gap:.4rem;align-items:center;justify-content:center}
-.tabs b {display:grid;place-items:center;width:1.35rem;height:1.35rem;color:white;background:var(--tm-ink);font:700 .86rem/1 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums}
+.tabs b {display:grid;place-items:center;width:1.35rem;height:1.35rem;color:#fcf9f0;background:var(--tm-ink);font:700 .86rem/1 var(--torinome-sans);font-variant-numeric:lining-nums tabular-nums}
 .tabs button[aria-selected=true] {border-color:var(--tm-ink)}
 .tabs button[aria-selected=true] b {background:var(--tm-gold);color:var(--tm-ink)}
 .atlas {display:none}
@@ -46,7 +42,7 @@
 
  .plate b {display:grid;place-items:center;min-width:1.3em;height:1.3em;background:var(--tm-ink);color:var(--tm-cream);font:inherit}
  .hitbox[aria-current=true] {z-index:2}
- .hitbox[aria-current=true] .plate {color:white;background:var(--tm-ink);border:3px solid var(--tm-gold)}
+ .hitbox[aria-current=true] .plate {color:#fcf9f0;background:var(--tm-ink);border:3px solid var(--tm-gold)}
  .hitbox[aria-current=true] .plate b {background:var(--tm-gold);color:var(--tm-ink)}
  .hitbox[aria-current=true] .plate::after {content:"";width:.42rem;height:.42rem;border-radius:50%;background:var(--tm-gold)}
  @media(min-width:1024px){.plate{font-size:16px;padding:4px 9px}}
@@ -69,7 +65,7 @@
 /* Blend only the very bottom of the terrain; the atlas remains the 16:9 hit-test surface. */
 .ground {
   position: relative;
-  padding: 2rem 6% 2.65rem;
+  padding: 1.5rem 6% 2rem;
   background:
     url("/images/ui/map-ground.svg"),
     linear-gradient(#e2c15a36, #e2c15a1a),
@@ -79,7 +75,7 @@
 @media (min-width:768px) {
   .ground {
     margin-top: -10px;
-    padding-top: calc(2rem + 10px);
+    padding-top: calc(1.5rem + 10px);
     mask-image: linear-gradient(transparent, #000 9px);
   }
   .ground::before {
@@ -211,14 +207,16 @@
 }
 @media (max-width: 767px) {
   .map {
+    --edge: .65rem;
+    padding: 1rem 0 0;
     background:
       linear-gradient(#f2e8cf 0, #f2e8cf88 22rem, transparent 32rem),
       url("/images/ui/map-ground.svg"), #f2e8cf url("/images/ui/parchment-tile.webp") center/512px;
   }
+  .tabs { margin-inline: .95rem; }
   .ground {
     background: linear-gradient(transparent, #e2c15a22 5rem), linear-gradient(transparent, #6c564060 5rem, #6c564075);
-    padding: 1.3rem .6rem 1.65rem;
-    margin-inline: -4px;
+    padding: .85rem .95rem 1.65rem;
   }
   .world .windowTitle { font-size: 1.08rem; gap: .4rem; }
   .window { padding: .85rem .6rem .7rem; }

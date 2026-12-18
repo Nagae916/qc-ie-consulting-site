@@ -1,6 +1,14 @@
 .header { position:sticky; top:0; z-index:40; background:var(--tm-ink); color:var(--tm-cream); border-bottom:2px solid #D9B452; box-shadow:0 4px 12px rgba(20,38,28,.25); }
 .bar { display:flex; align-items:center; gap:.6rem; max-width:72rem; min-height:66px; margin:auto; padding:.45rem 1rem; }
-.brand { display: grid; align-items: center; margin-right: auto; width: min(16.5rem, 100%); min-width: 0; min-height: 44px; }
+.brand {
+  display: grid;
+  align-items: center;
+  margin-right: auto;
+  width: min(16.5rem, 100%);
+  min-width: 0;
+  min-height: 44px;
+  container-type: inline-size;
+}
 .desktop { display:flex; gap:1.2rem; }
 .header nav a { color:var(--tm-cream); font-size:.9rem; font-weight:650; }
 .header nav a:is(:hover,[aria-current]) { color:var(--tm-gold); text-decoration:underline; text-underline-offset:.3em; }

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import atlas from "./AtlasFront.module.css";
 import { useEffect, type ReactNode } from "react";
-import { WorldMap } from "./WorldMap";
+import { JourneyIntro } from "./JourneyIntro";
 
 import { glossaryIndexHref } from "@/data/term-hierarchy";
 import { destinations, phases } from "@/data/workshop-phases";
@@ -38,18 +37,7 @@ export function HomeFrame({ children }: { children: ReactNode }) {
       }
     }}>
       <div className={styles.shell}>
-        <header className={atlas.intro}>
-          <h1 id="workshop-title">経営工学を「鳥の目」でつないでいく図解マップ。</h1>
-          <div className={atlas.sublead}>
-            <p>資格学習サポートから、実務の課題解決まで。</p>
-            <Link href="/about">▶ TORINOMEについて詳しく</Link>
-          </div>
-        </header>
-        <WorldMap />
-        <Link href="/roadmaps" className={`torinome-frame ${atlas.banner}`}>
-          <strong>▶ 資格マップ・合格ロードマップへ</strong>
-          <span>技術士・QC検定・統計検定・生産管理</span>
-        </Link>
+        <JourneyIntro />
       </div>
       <LegacyProcessLinks />
       {children}
