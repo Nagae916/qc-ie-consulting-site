@@ -50,3 +50,6 @@ on
 
 # Built from the per-keyword data modules by validate:data
 /src/data/.catalog/
+/tmp/remaining_terms_for_aliases.txt
+/scripts/__pycache__/
+/reports/unlinked_similar_candidates.csv
