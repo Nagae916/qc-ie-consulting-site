@@ -44,6 +44,8 @@
 
 ## 5. 一般記事メタデータ
 
+全ページの共有画像は `SiteSocialCard` で管理し、`og:image` と `twitter:image` に同じ1200×630のPNGの絶対URLを出力する。画像更新時はファイル名を変え、旧URLから新画像へ301転送する。
+
 現行ContentlayerのGuideは次を正本とする。
 
 - `title`: 公開タイトル。必須。

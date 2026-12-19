@@ -27,7 +27,7 @@ export function breadcrumbList(items: [name: string, path: string][]) {
 }
 
 export function SiteSocialCard() {
-  const imageUrl = toAbsoluteUrl("/images/og-torinome.png");
+  const imageUrl = toAbsoluteUrl("/images/og-torinome-v24.png");
   return (
     <Head>
       <meta property="og:image" content={imageUrl} />
@@ -55,6 +55,7 @@ export function SiteMeta({
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <meta name="robots" content={noIndex ? "noindex,nofollow" : "index,follow"} />
       <meta property="og:type" content={type} />

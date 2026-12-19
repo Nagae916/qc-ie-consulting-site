@@ -32,6 +32,7 @@ const baseConfig = {
       { source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true },
       { source: '/learn', destination: '/#exam-quest', statusCode: 301 },
       { source: '/roadmaps', destination: '/#exam-quest', statusCode: 301 },
+      { source: '/images/og-torinome.png', destination: '/images/og-torinome-v24.png', statusCode: 301 },
     ];
   },
 
