@@ -364,7 +364,9 @@ export default function GuidePage({
           <p>{updatedYmd && `更新 ${updatedYmd}`}{guideMeta.version ? ` / v${String(guideMeta.version)}` : ""}</p>
         </div>
         <LearningArticleHeader title={guide.title} result={result} />
-        {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
+        {guide.slug === "study-strategy" ? (
+          <article className={editorial.strategy}><MDX components={components} /></article>
+        ) : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
         <nav className={editorial.series} aria-label="2026年度の復元答案レビュー">
           {reviewSeries?.map(({ href, label }) => href === url
             ? <span key={href} aria-current="page">{label}</span>

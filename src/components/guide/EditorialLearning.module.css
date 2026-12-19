@@ -44,7 +44,7 @@
 }
 .hero p { display: flex; gap: .5rem 1rem; align-items: center; justify-content: center; flex-wrap: wrap; font-size: .92rem; font-weight: 650; }
 .hero strong { border: 1px solid; padding: .15rem .7rem; font-size: .82rem; line-height: 1.5; }
-.hero h1 { color: var(--paper); margin-top: .55rem; font-size: 1.85rem; }
+.hero h1 { color: var(--paper); margin-top: .55rem; font-size: 1.85rem; word-break: auto-phrase; }
 .layout { display: grid; grid-template-columns: 14rem minmax(0, 44rem); gap: 3rem; margin-top: 2rem; }
 .sidebar { position: sticky; top: 6.5rem; }
 .sidebar p, .mobile summary {
@@ -84,8 +84,16 @@
   font: 700 1rem/1.6 var(--torinome-sans);
 }
 .chapter h3 { font-size: 1.12rem; border-left: 3px solid var(--tm-gold); padding-left: .65rem; }
-.condition strong { color: var(--tm-sepia); }
-.condition + .condition { margin-top: .75rem; }
+.pass {
+  margin: 1.5rem auto 0;
+  text-align: center;
+  color: var(--tm-ink);
+  font-weight: 700;
+  text-wrap: balance;
+}
+.reasoning { scroll-margin-top: 6.5rem; }
+.reasoning p + p { margin-top: .85rem; }
+.diagram svg { display: block; margin: auto; width: min(100%, 36rem); }
 .question { display: inline-block; margin-top: .75rem; color: var(--tm-sepia); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
 .keywordLabel, .diagram figcaption { font-weight: 700; color: var(--tm-sepia); margin-bottom: .65rem; }
 .keywords { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -110,7 +118,7 @@
   border-block: var(--rule);
   font-size: .94rem;
 }
-.flow strong, .effect {
+.flow strong {
   display: grid;
   align-content: center;
   text-align: center;
@@ -124,7 +132,7 @@
 .flow ul { padding: .45rem .85rem; }
 .flow ul li { padding: .2rem 0; text-wrap: pretty; word-break: auto-phrase; }
 .flow ul li + li { border-top: 1px dashed #6c56404d; }
-.flow > li:not(:last-child)::after, .fishbone ul::after {
+.flow > li:not(:last-child)::after {
   content: "";
   position: absolute;
   width: 1.2rem;
@@ -133,38 +141,6 @@
   background: var(--tm-sepia);
 }
 .flow > li:not(:last-child)::after { left: 4.15rem; top: calc(100% + .28rem); transform: rotate(90deg); }
-.fishbone { display: grid; grid-template-columns: 1fr 10rem; gap: 1.2rem; align-items: center; }
-.fishbone ul {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3.2rem 1rem;
-  background: linear-gradient(var(--tm-ink),var(--tm-ink)) left center / 100% 3px no-repeat;
-}
-.fishbone ul::after { background: var(--tm-ink); left: calc(100% - .2rem); top: calc(50% - .45rem); }
-.fishbone li { position: relative; }
-.fishbone li > div {
-  height: 100%;
-  background: #f2e8cfcc;
-  padding: .5rem;
-  border-block: var(--rule);
-  text-align: center;
-  font-size: .93rem;
-}
-.fishbone li strong { display: block; color: var(--tm-sepia); margin-bottom: .3rem; }
-.fishbone li::after {
-  content: "";
-  position: absolute;
-  border-left: 2px solid var(--tm-sepia);
-  height: 1.7rem;
-  top: 100%;
-  left: 50%;
-  transform-origin: top;
-  transform: skewX(35deg);
-}
-.fishbone li:nth-child(n+3)::after { top: auto; bottom: 100%; transform-origin: bottom; transform: skewX(-35deg); }
-.effect { border: 2px solid var(--tm-gold); padding: .8rem; }
-.effect span { color: var(--paper); font-size: .86rem; margin-bottom: .3rem; }
 .outline li {
   display: flex;
   align-items: baseline;
@@ -182,7 +158,45 @@
 }
 .answer :is(div,p) { font-size: 1rem; line-height: inherit; }
 .answer .note { color: var(--tm-sepia); font-size: .9rem; line-height: 1.75; padding-bottom: .9rem; border-bottom: var(--rule); margin-bottom: 1.3rem; }
-.reflection { margin-top: 1.6rem; padding: 1rem; background: #e2c15a26; scroll-margin-top: 6.5rem; }
+.answer h3:not(:first-child) { margin-top: 1.75rem; }
+.answer :is(p,ul,h3) + :is(p,ul), .answer li + li { margin-top: .7rem; }
+.answer p > strong:first-child:last-child { display: block; }
+.answer a:not([href^="#"]), .strategy a:not([href^="#"]) {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--tm-sepia);
+  text-underline-offset: .22em;
+}
+.strategy { max-width: 44rem; margin: 2rem auto; }
+.strategy > * + * { margin-top: 1rem; }
+.strategy h2 {
+  margin-top: 2.5rem;
+  padding-bottom: .45rem;
+  border-bottom: 3px double var(--tm-sepia);
+  font-size: 1.35rem;
+  scroll-margin-top: 6.5rem;
+}
+.strategy h3, .strategy blockquote {
+  border-left: 3px solid var(--tm-gold);
+  padding-left: .8rem;
+}
+.strategy h3 { margin-top: 1.65rem; font-size: 1.1rem; }
+.strategy blockquote { color: #4a6252; }
+.strategy :is(ol,ul) { padding-left: 1.45rem; list-style: disc; }
+.strategy ol { list-style: decimal; }
+.strategy li + li { margin-top: .6rem; }
+.strategy li::marker { color: var(--tm-sepia); }
+.strategy a[href^="https://note.com/"] {
+  display: inline-block;
+  padding: .75rem 1rem;
+  background: var(--tm-ink);
+  color: var(--paper);
+  border: 3px double var(--tm-gold);
+  text-align: center;
+  text-decoration: none;
+}
+.reflection h3:not(:first-child) { margin-top: 1.25rem; }
+.reflection { padding: 1rem; background: #e2c15a26; scroll-margin-top: 6.5rem; }
 .reflection h3 { margin-bottom: .5rem; }
 .series {
   display: flex;
@@ -220,30 +234,7 @@
   .flow > li { grid-template-columns: 1fr; }
   .flow strong { border: 0; border-bottom: 2px solid var(--tm-gold); padding: .35rem; }
   .flow > li:not(:last-child)::after { left: calc(50% - .6rem); }
-  .fishbone { grid-template-columns: 1fr; gap: 1.35rem; }
-  .fishbone ul {
-    gap: .85rem 0;
-    background-size: 2px 100%;
-    background-position: center;
-  }
-  .fishbone ul::after { top: calc(100% + .25rem); left: calc(50% - .6rem); transform: rotate(90deg); }
-  .fishbone li:nth-child(odd) { padding-right: .85rem; }
-  .fishbone li:nth-child(even) { padding-left: .85rem; }
-  .fishbone li > div { font-size: .89rem; padding: .55rem .4rem; text-wrap: pretty; }
-  .fishbone li:nth-child(n)::after {
-    height: 0;
-    width: .85rem;
-    left: auto;
-    right: 0;
-    top: 50%;
-    border: 0;
-    border-top: 2px solid var(--tm-sepia);
-    transform-origin: left;
-    transform: skewY(35deg);
-  }
-  .fishbone li:nth-child(even)::after { left: 0; right: auto; transform-origin: right; transform: skewY(-35deg); }
-  .effect { padding: .5rem; }
-  .outline li { gap: 0; }
+  .outline li { gap: .55rem; }
   .chapter h3 { font-size: 1.05rem; }
   .chapter + .chapter { margin-top: 2.5rem; }
   .answer { padding: .8rem; }
