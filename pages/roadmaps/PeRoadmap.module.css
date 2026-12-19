@@ -1,3 +1,6 @@
+.strategy { display:grid; gap:.25rem; border-left:3px solid #e2c15a; padding-left:1rem; margin-top:1.5rem; }
+.strategy a { color:#1c3b2b; font-weight:700; text-decoration:underline; text-underline-offset:.22em; }
+.strategy span { color:#6c5640; font-size:.9rem; }
 .pills {display:flex;flex-wrap:wrap;gap:.4rem;}
 .schedule {line-height:1.8;padding:.55rem 0;border-block:1px solid #baaa86;font-size:.85rem;}
 .schedule h2 {font:700 1rem/1.5 var(--guide-serif);font-variant-numeric:lining-nums tabular-nums;}

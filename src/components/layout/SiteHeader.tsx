@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { loadSearchIndex, searchTerms } from "@/lib/searchTerms";
 import { indexPath } from "@/data/term-hierarchy";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -12,25 +13,84 @@ function SearchIcon() {
 
 function HeaderSearch({ closeMenu }: { closeMenu: () => void }) {
   const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState<Awaited<ReturnType<typeof loadSearchIndex>>>();
+  const [query, setQuery] = useState("");
+  const [suggest, setSuggest] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [failed, setFailed] = useState(false);
+  const results = useMemo(() => index ? searchTerms(index, query) : [], [index, query]);
+  const visible = suggest && !!query.trim();
+  const list = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
 
+  useEffect(() => {
+    if (active < 0) list.current?.scrollTo(0, 0);
+    else list.current?.children[active]?.scrollIntoView({block: "nearest"});
+  }, [active, query]);
+
+  function showSuggestions() {
+    setSuggest(true);
+    setActive(-1);
+    if (!index) {
+      setFailed(false);
+      void loadSearchIndex().then(setIndex, () => setFailed(true));
+    }
+  }
+
   return <div className={styles.search} onBlur={event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-  }} onKeyDown={event => {
-    if (open && event.key === "Escape") {
-      event.preventDefault();
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setSuggest(false);
       setOpen(false);
-      toggle.current?.focus();
+    }
+  }} onKeyDown={event => {
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setSuggest(false);
+      if (open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
     }
   }}>
     <button type="button" className={styles.searchToggle} ref={toggle} aria-label="キーワード検索" aria-controls="header-search" aria-expanded={open}
-      onClick={() => { closeMenu(); setOpen(!open); }}><SearchIcon /></button>
+      onClick={() => { closeMenu(); setSuggest(false); setOpen(!open); }}><SearchIcon /></button>
     <form id="header-search" className={styles.searchForm} data-open={open}
       action={indexPath + "#term-index"} method="get" role="search" aria-label="キーワード索引">
-      <input ref={input} aria-label="検索する用語" type="search" name="q" placeholder="用語を検索…" maxLength={120} />
+      <input ref={input} aria-label="検索する用語" type="search" name="q" placeholder="用語を検索…" maxLength={120}
+        role="combobox" aria-autocomplete="list" aria-expanded={visible && results.length > 0}
+        aria-controls={visible && results.length ? "term-suggestions" : undefined}
+        aria-activedescendant={visible && results[active] ? "suggestion-" + active : undefined}
+        onFocus={showSuggestions}
+        onChange={event => { setQuery(event.currentTarget.value); showSuggestions(); }}
+        onKeyDown={event => {
+          if (event.nativeEvent.isComposing || !results.length) return;
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setSuggest(true);
+            const next = event.key === "ArrowDown" ? active + 1 : active - 1;
+            setActive(next < 0 ? results.length - 1 : next % results.length);
+          } else if (visible && active >= 0 && event.key === "Enter") {
+            event.preventDefault();
+            list.current?.querySelector<HTMLAnchorElement>("#suggestion-" + active)?.click();
+          }
+        }} />
       <button type="submit" aria-label="検索を実行" title="検索を実行"><SearchIcon /></button>
+      {visible && (results.length ?
+        <div id="term-suggestions" ref={list} role="listbox" aria-label="用語候補" className={styles.suggestions}>
+          {results.map((term, i) => (
+            <a key={term.id} id={"suggestion-" + i} href={term.href} tabIndex={-1}
+              role="option" aria-selected={active === i} onMouseDown={e => e.preventDefault()}>
+              <strong>{term.title}</strong><span>{term.domain}</span>
+              <small>{term.summary}</small>
+            </a>
+          ))}
+        </div> :
+        <div role="status" className={styles.suggestions}>
+          {failed ? "候補を取得できません。検索ボタンで索引へ移動できます。" : index ? "該当する用語はありません" : "検索中…"}
+        </div>)}
     </form>
   </div>;
 }

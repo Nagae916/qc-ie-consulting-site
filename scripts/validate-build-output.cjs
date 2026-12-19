@@ -7,7 +7,7 @@ const { parse } = require('parse5');
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 259 + standalonePaths.length + journeyCount;
+const EXPECTED_PRERENDER_ROUTES = 260 + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -35,6 +35,8 @@ function checkGuideMarkup(routes, failures) {
         failures.push(`unexpected paragraph repair: ${route}`);
       }
       if (node.tagName === 'a') {
+        // A link inside an auto-linked MDX heading implicitly closes the outer anchor.
+        if (!node.sourceCodeLocation?.endTag) failures.push(`unexpected anchor repair: ${route}`);
         const href = node.attrs.find(a => a.name === 'href')?.value;
         if (href?.startsWith('/guides/') && !destinations.has(href.split(/[?#]/)[0])) {
           failures.push(`missing guide: ${route} -> ${href}`);
@@ -82,7 +84,7 @@ function main() {
   if (routes.includes('/guides/stat/xxx')) failures.push('stat template published');
   checkGuideMarkup(routes, failures);
 
-  for (const slug of [...REVIEW_SLUGS, 'keyword-priority-100']) {
+  for (const slug of [...REVIEW_SLUGS, 'study-strategy', 'keyword-priority-100']) {
     const route = `/guides/engineer/${slug}`;
     const file = path.join(process.cwd(), '.next', 'server', 'pages', 'guides', 'engineer', `${slug}.json`);
     if (!routes.includes(route)) failures.push(`missing route=${route}`);
@@ -109,7 +111,7 @@ function main() {
 
   console.log(JSON.stringify({
     prerenderRoutes: routes.length,
-    staticPageBaseline: 274 + standalonePaths.length + journeyCount + published.length,
+    staticPageBaseline: 275 + standalonePaths.length + journeyCount + published.length,
     pageData,
     draftGenerated: false,
     prototypeInSitemapSource: false,

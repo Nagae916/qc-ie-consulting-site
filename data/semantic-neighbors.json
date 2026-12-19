@@ -1,0 +1,1519 @@
+{
+  "model": "cl-nagoya/ruri-v3-30m",
+  "revision": "24899e5de370b56d179604a007c0d727bf144504",
+  "digest": "e1d144cd21cfd30c74d80d5220b8ec15cb02d6393899be2c5339f1d918a85173",
+  "neighbors": {
+    "andon": [
+      "qa-network",
+      "kanban",
+      "quality-assurance-system",
+      "term-048",
+      "jidoka",
+      "term-008"
+    ],
+    "assemble-to-order": [
+      "make-to-order",
+      "make-to-stock",
+      "term-006",
+      "cell-production",
+      "term-019",
+      "integral-architecture"
+    ],
+    "attractive-quality": [
+      "kano-model",
+      "must-be-quality",
+      "one-dimensional-quality",
+      "kansei-quality",
+      "target-quality",
+      "service-characteristics"
+    ],
+    "audit-types": [
+      "term-096",
+      "term-039",
+      "quality-assurance-system",
+      "term-040",
+      "service-characteristics",
+      "term-097"
+    ],
+    "boxplot-five-number": [
+      "histogram",
+      "mean-median-mode",
+      "variance-std-dev",
+      "descriptive-vs-inferential",
+      "pareto-chart",
+      "population-vs-sample"
+    ],
+    "cell-production": [
+      "line-production",
+      "term-006",
+      "make-to-order",
+      "assemble-to-order",
+      "term-048",
+      "modular-design"
+    ],
+    "coefficient-of-variation": [
+      "xyz-analysis",
+      "scale-of-measurement",
+      "variance-std-dev",
+      "term-017",
+      "descriptive-vs-inferential",
+      "population-vs-sample"
+    ],
+    "concurrent-engineering": [
+      "front-loading",
+      "feedforward",
+      "term-073",
+      "modular-design",
+      "assemble-to-order",
+      "term-016"
+    ],
+    "conformance-quality": [
+      "realized-quality",
+      "term-054",
+      "term-001",
+      "term-004",
+      "target-quality",
+      "term-005"
+    ],
+    "cost-of-quality": [
+      "term-096",
+      "quality-assurance-system",
+      "term-004",
+      "term-255",
+      "five-whys",
+      "term-015"
+    ],
+    "cross-functional-management": [
+      "term-255",
+      "hoshin-kanri",
+      "quality-assurance-system",
+      "daily-management",
+      "term-096",
+      "double-bin"
+    ],
+    "customer-satisfaction": [
+      "customer-value",
+      "conformance-quality",
+      "kansei-quality",
+      "kano-model",
+      "attractive-quality",
+      "voc"
+    ],
+    "customer-value": [
+      "value-formula",
+      "attractive-quality",
+      "kansei-quality",
+      "ve-function-analysis",
+      "term-077",
+      "customer-satisfaction"
+    ],
+    "cycle-counting": [
+      "periodic-review",
+      "term-027",
+      "double-bin",
+      "inventory-days",
+      "reorder-point",
+      "dead-stock"
+    ],
+    "daily-management": [
+      "pdca-vs-sdca",
+      "hoshin-kanri",
+      "qc-circle",
+      "iso-9001",
+      "realized-quality",
+      "term-045"
+    ],
+    "dead-stock": [
+      "term-024",
+      "periodic-review",
+      "term-048",
+      "cycle-counting",
+      "make-to-stock",
+      "double-bin"
+    ],
+    "descriptive-vs-inferential": [
+      "population-vs-sample",
+      "variance-std-dev",
+      "term-017",
+      "mean-median-mode",
+      "histogram",
+      "term-052"
+    ],
+    "double-bin": [
+      "periodic-review",
+      "reorder-point",
+      "kanban",
+      "term-048",
+      "term-024",
+      "term-006"
+    ],
+    "ergonomics": [
+      "term-003",
+      "inherently-safe-design",
+      "term-005",
+      "term-002",
+      "term-072",
+      "cell-production"
+    ],
+    "fail-safe": [
+      "fool-proof",
+      "inherently-safe-design",
+      "term-074",
+      "term-075",
+      "ohs-management",
+      "feedforward"
+    ],
+    "feedforward": [
+      "front-loading",
+      "qa-network",
+      "term-015",
+      "five-whys",
+      "term-074",
+      "term-056"
+    ],
+    "fishbone-diagram": [
+      "term-052",
+      "five-whys",
+      "pareto-chart",
+      "qc-story",
+      "term-053",
+      "histogram"
+    ],
+    "five-whys": [
+      "term-015",
+      "fool-proof",
+      "term-052",
+      "term-044",
+      "term-074",
+      "term-075"
+    ],
+    "fool-proof": [
+      "fail-safe",
+      "five-whys",
+      "human-error-swiss-cheese",
+      "inherently-safe-design",
+      "term-096",
+      "hiyari-hatto"
+    ],
+    "frequency-severity-rate": [
+      "safety-risk-assessment",
+      "heinrichs-law",
+      "ohs-management",
+      "term-011",
+      "human-error-swiss-cheese",
+      "histogram"
+    ],
+    "front-loading": [
+      "concurrent-engineering",
+      "feedforward",
+      "term-006",
+      "qa-network",
+      "term-048",
+      "term-016"
+    ],
+    "global-sourcing": [
+      "term-020",
+      "term-088",
+      "periodic-review",
+      "reorder-point",
+      "procurement-strategy",
+      "term-093"
+    ],
+    "heinrichs-law": [
+      "human-error-swiss-cheese",
+      "hiyari-hatto",
+      "ohs-management",
+      "frequency-severity-rate",
+      "safety-risk-assessment",
+      "fool-proof"
+    ],
+    "histogram": [
+      "mean-median-mode",
+      "term-052",
+      "boxplot-five-number",
+      "scale-of-measurement",
+      "term-008",
+      "variance-std-dev"
+    ],
+    "hiyari-hatto": [
+      "ohs-management",
+      "qc-circle",
+      "human-error-swiss-cheese",
+      "fool-proof",
+      "five-whys",
+      "safety-risk-assessment"
+    ],
+    "hoshin-kanri": [
+      "daily-management",
+      "qc-circle",
+      "term-255",
+      "feedforward",
+      "qc-story",
+      "term-064"
+    ],
+    "human-error-swiss-cheese": [
+      "fool-proof",
+      "hiyari-hatto",
+      "heinrichs-law",
+      "ohs-management",
+      "inherently-safe-design",
+      "safety-risk-assessment"
+    ],
+    "industrial-safety-health-act": [
+      "ohs-management",
+      "term-097",
+      "inherently-safe-design",
+      "hiyari-hatto",
+      "safety-risk-assessment",
+      "work-environment-management"
+    ],
+    "inherently-safe-design": [
+      "fail-safe",
+      "fool-proof",
+      "ohs-management",
+      "human-error-swiss-cheese",
+      "poka-yoke",
+      "iso-9001"
+    ],
+    "initial-flow-control": [
+      "feedforward",
+      "daily-management",
+      "realized-quality",
+      "term-016",
+      "dead-stock",
+      "term-048"
+    ],
+    "integral-architecture": [
+      "modular-design",
+      "assemble-to-order",
+      "term-006",
+      "front-loading",
+      "cell-production",
+      "make-to-order"
+    ],
+    "inventory-days": [
+      "cycle-counting",
+      "term-025",
+      "term-048",
+      "safety-stock",
+      "periodic-review",
+      "dead-stock"
+    ],
+    "iso-9001": [
+      "term-037",
+      "management-review",
+      "term-255",
+      "term-001",
+      "ohs-management",
+      "quality-assurance-system"
+    ],
+    "jidoka": [
+      "cell-production",
+      "line-production",
+      "term-048",
+      "seven-wastes",
+      "term-016",
+      "kanban"
+    ],
+    "job-shop-production": [
+      "line-production",
+      "term-016",
+      "term-006",
+      "term-048",
+      "push-vs-pull",
+      "cell-production"
+    ],
+    "kanban": [
+      "term-048",
+      "safety-stock",
+      "double-bin",
+      "reorder-point",
+      "line-production",
+      "periodic-review"
+    ],
+    "kano-model": [
+      "one-dimensional-quality",
+      "attractive-quality",
+      "must-be-quality",
+      "kansei-quality",
+      "quality-assurance-system",
+      "realized-quality"
+    ],
+    "kansei-quality": [
+      "attractive-quality",
+      "one-dimensional-quality",
+      "kano-model",
+      "term-005",
+      "term-003",
+      "conformance-quality"
+    ],
+    "kyt": [
+      "hiyari-hatto",
+      "fool-proof",
+      "ohs-management",
+      "safety-risk-assessment",
+      "poka-yoke",
+      "feedforward"
+    ],
+    "line-production": [
+      "job-shop-production",
+      "cell-production",
+      "term-016",
+      "term-048",
+      "term-006",
+      "push-vs-pull"
+    ],
+    "make-to-order": [
+      "assemble-to-order",
+      "make-to-stock",
+      "term-006",
+      "term-019",
+      "cell-production",
+      "term-048"
+    ],
+    "make-to-stock": [
+      "make-to-order",
+      "assemble-to-order",
+      "term-048",
+      "term-006",
+      "term-019",
+      "push-vs-pull"
+    ],
+    "management-review": [
+      "iso-9001",
+      "term-255",
+      "term-064",
+      "term-001",
+      "quality-assurance-system",
+      "feedforward"
+    ],
+    "market-in-vs-product-out": [
+      "qc-story",
+      "service-characteristics",
+      "must-be-quality",
+      "term-056",
+      "feedforward",
+      "front-loading"
+    ],
+    "mean-median-mode": [
+      "histogram",
+      "variance-std-dev",
+      "scale-of-measurement",
+      "boxplot-five-number",
+      "descriptive-vs-inferential",
+      "population-vs-sample"
+    ],
+    "modular-design": [
+      "integral-architecture",
+      "cell-production",
+      "assemble-to-order",
+      "concurrent-engineering",
+      "term-098",
+      "make-to-order"
+    ],
+    "must-be-quality": [
+      "one-dimensional-quality",
+      "attractive-quality",
+      "kano-model",
+      "service-characteristics",
+      "quality-assurance-system",
+      "term-001"
+    ],
+    "ohs-management": [
+      "hiyari-hatto",
+      "industrial-safety-health-act",
+      "safety-risk-assessment",
+      "iso-9001",
+      "inherently-safe-design",
+      "human-error-swiss-cheese"
+    ],
+    "one-dimensional-quality": [
+      "kano-model",
+      "must-be-quality",
+      "attractive-quality",
+      "realized-quality",
+      "kansei-quality",
+      "target-quality"
+    ],
+    "ooda-loop": [
+      "qc-story",
+      "market-in-vs-product-out",
+      "hoshin-kanri",
+      "feedforward",
+      "fool-proof",
+      "pdca-vs-sdca"
+    ],
+    "pareto-chart": [
+      "term-027",
+      "term-052",
+      "term-008",
+      "histogram",
+      "qa-network",
+      "term-054"
+    ],
+    "pdca-vs-sdca": [
+      "daily-management",
+      "term-015",
+      "five-whys",
+      "term-045",
+      "term-052",
+      "quality-assurance-system"
+    ],
+    "periodic-review": [
+      "reorder-point",
+      "term-206",
+      "term-027",
+      "double-bin",
+      "cycle-counting",
+      "term-019"
+    ],
+    "persona-design": [
+      "seven-tools-product-planning",
+      "market-in-vs-product-out",
+      "voc",
+      "term-004",
+      "term-073",
+      "target-quality"
+    ],
+    "poc": [
+      "fool-proof",
+      "term-054",
+      "feedforward",
+      "hoshin-kanri",
+      "term-013",
+      "poka-yoke"
+    ],
+    "poka-yoke": [
+      "fool-proof",
+      "inherently-safe-design",
+      "ohs-management",
+      "feedforward",
+      "fail-safe",
+      "human-error-swiss-cheese"
+    ],
+    "population-vs-sample": [
+      "sampling-methods",
+      "variance-std-dev",
+      "descriptive-vs-inferential",
+      "term-017",
+      "realized-quality",
+      "mean-median-mode"
+    ],
+    "procurement-strategy": [
+      "reorder-point",
+      "periodic-review",
+      "term-006",
+      "double-bin",
+      "term-020",
+      "make-to-order"
+    ],
+    "push-vs-pull": [
+      "make-to-stock",
+      "term-048",
+      "line-production",
+      "job-shop-production",
+      "term-006",
+      "term-019"
+    ],
+    "qa-network": [
+      "quality-assurance-system",
+      "term-096",
+      "feedforward",
+      "term-052",
+      "five-whys",
+      "term-074"
+    ],
+    "qc-circle": [
+      "hiyari-hatto",
+      "term-255",
+      "hoshin-kanri",
+      "daily-management",
+      "term-045",
+      "quality-assurance-system"
+    ],
+    "qc-story": [
+      "five-whys",
+      "market-in-vs-product-out",
+      "hoshin-kanri",
+      "qc-circle",
+      "fool-proof",
+      "front-loading"
+    ],
+    "quality-assurance-system": [
+      "qa-network",
+      "term-096",
+      "term-001",
+      "term-255",
+      "cost-of-quality",
+      "term-004"
+    ],
+    "realized-quality": [
+      "conformance-quality",
+      "term-001",
+      "term-045",
+      "target-quality",
+      "term-054",
+      "one-dimensional-quality"
+    ],
+    "reorder-point": [
+      "periodic-review",
+      "term-206",
+      "double-bin",
+      "procurement-strategy",
+      "term-027",
+      "make-to-stock"
+    ],
+    "safety-risk-assessment": [
+      "ohs-management",
+      "hiyari-hatto",
+      "frequency-severity-rate",
+      "five-whys",
+      "human-error-swiss-cheese",
+      "term-015"
+    ],
+    "safety-stock": [
+      "term-024",
+      "term-048",
+      "term-026",
+      "kanban",
+      "term-020",
+      "term-016"
+    ],
+    "sampling-methods": [
+      "population-vs-sample",
+      "term-027",
+      "term-017",
+      "qa-network",
+      "periodic-review",
+      "term-054"
+    ],
+    "scale-of-measurement": [
+      "coefficient-of-variation",
+      "histogram",
+      "mean-median-mode",
+      "variance-std-dev",
+      "xyz-analysis",
+      "term-001"
+    ],
+    "service-characteristics": [
+      "must-be-quality",
+      "term-001",
+      "quality-assurance-system",
+      "realized-quality",
+      "term-255",
+      "term-045"
+    ],
+    "seven-tools-product-planning": [
+      "term-052",
+      "persona-design",
+      "term-004",
+      "one-dimensional-quality",
+      "attractive-quality",
+      "term-005"
+    ],
+    "seven-wastes": [
+      "term-048",
+      "term-091",
+      "term-007",
+      "term-006",
+      "jidoka",
+      "cell-production"
+    ],
+    "subcontracting": [
+      "make-to-order",
+      "procurement-strategy",
+      "term-018",
+      "term-006",
+      "cost-of-quality",
+      "term-094"
+    ],
+    "target-quality": [
+      "term-003",
+      "term-002",
+      "term-005",
+      "realized-quality",
+      "term-004",
+      "conformance-quality"
+    ],
+    "term-001": [
+      "term-002",
+      "term-005",
+      "term-003",
+      "realized-quality",
+      "term-004",
+      "term-045"
+    ],
+    "term-002": [
+      "term-003",
+      "term-005",
+      "term-004",
+      "term-001",
+      "target-quality",
+      "quality-assurance-system"
+    ],
+    "term-003": [
+      "term-005",
+      "term-002",
+      "term-004",
+      "term-001",
+      "target-quality",
+      "conformance-quality"
+    ],
+    "term-004": [
+      "term-003",
+      "term-002",
+      "term-005",
+      "term-001",
+      "quality-assurance-system",
+      "cost-of-quality"
+    ],
+    "term-005": [
+      "term-003",
+      "term-002",
+      "term-004",
+      "term-001",
+      "target-quality",
+      "conformance-quality"
+    ],
+    "term-006": [
+      "term-095",
+      "term-048",
+      "term-007",
+      "term-020",
+      "cell-production",
+      "term-091"
+    ],
+    "term-007": [
+      "term-091",
+      "term-006",
+      "term-100",
+      "term-094",
+      "term-021",
+      "seven-wastes"
+    ],
+    "term-008": [
+      "term-052",
+      "pareto-chart",
+      "quality-assurance-system",
+      "histogram",
+      "term-001",
+      "term-094"
+    ],
+    "term-009": [
+      "term-011",
+      "term-012",
+      "term-010",
+      "term-013",
+      "term-001",
+      "term-074"
+    ],
+    "term-010": [
+      "term-011",
+      "term-013",
+      "term-012",
+      "term-009",
+      "term-019",
+      "term-047"
+    ],
+    "term-011": [
+      "term-010",
+      "term-047",
+      "term-013",
+      "term-012",
+      "term-009",
+      "term-075"
+    ],
+    "term-012": [
+      "term-011",
+      "term-010",
+      "term-009",
+      "term-013",
+      "term-074",
+      "term-047"
+    ],
+    "term-013": [
+      "term-010",
+      "term-011",
+      "term-047",
+      "safety-risk-assessment",
+      "term-001",
+      "term-074"
+    ],
+    "term-014": [
+      "term-011",
+      "term-001",
+      "term-013",
+      "term-052",
+      "term-087",
+      "term-088"
+    ],
+    "term-015": [
+      "term-044",
+      "five-whys",
+      "term-096",
+      "term-074",
+      "feedforward",
+      "fool-proof"
+    ],
+    "term-016": [
+      "term-051",
+      "term-048",
+      "term-023",
+      "job-shop-production",
+      "line-production",
+      "term-006"
+    ],
+    "term-017": [
+      "term-055",
+      "descriptive-vs-inferential",
+      "realized-quality",
+      "population-vs-sample",
+      "five-whys",
+      "sampling-methods"
+    ],
+    "term-018": [
+      "term-019",
+      "term-071",
+      "term-074",
+      "term-095",
+      "term-069",
+      "term-024"
+    ],
+    "term-019": [
+      "term-018",
+      "term-006",
+      "term-048",
+      "term-100",
+      "term-024",
+      "make-to-stock"
+    ],
+    "term-020": [
+      "term-024",
+      "term-035",
+      "term-088",
+      "term-048",
+      "term-095",
+      "term-006"
+    ],
+    "term-021": [
+      "term-095",
+      "term-035",
+      "term-023",
+      "term-088",
+      "term-093",
+      "term-092"
+    ],
+    "term-022": [
+      "term-102",
+      "term-021",
+      "term-023",
+      "term-020",
+      "make-to-stock",
+      "term-035"
+    ],
+    "term-023": [
+      "term-021",
+      "term-035",
+      "term-094",
+      "term-095",
+      "term-016",
+      "term-051"
+    ],
+    "term-024": [
+      "safety-stock",
+      "term-020",
+      "term-026",
+      "term-048",
+      "term-027",
+      "term-019"
+    ],
+    "term-025": [
+      "term-026",
+      "term-021",
+      "term-024",
+      "inventory-days",
+      "term-095",
+      "term-028"
+    ],
+    "term-026": [
+      "term-025",
+      "term-024",
+      "safety-stock",
+      "term-021",
+      "term-095",
+      "term-028"
+    ],
+    "term-027": [
+      "xyz-analysis",
+      "periodic-review",
+      "term-024",
+      "term-020",
+      "reorder-point",
+      "pareto-chart"
+    ],
+    "term-028": [
+      "term-030",
+      "term-095",
+      "term-021",
+      "term-046",
+      "term-024",
+      "term-026"
+    ],
+    "term-029": [
+      "term-101",
+      "term-060",
+      "term-021",
+      "term-095",
+      "term-020",
+      "term-024"
+    ],
+    "term-030": [
+      "term-061",
+      "term-035",
+      "term-031",
+      "term-028",
+      "term-092",
+      "term-058"
+    ],
+    "term-031": [
+      "term-035",
+      "term-032",
+      "term-092",
+      "term-033",
+      "term-023",
+      "term-056"
+    ],
+    "term-032": [
+      "term-035",
+      "term-092",
+      "term-033",
+      "term-031",
+      "term-083",
+      "term-036"
+    ],
+    "term-033": [
+      "term-035",
+      "term-092",
+      "term-032",
+      "term-031",
+      "term-036",
+      "term-034"
+    ],
+    "term-034": [
+      "term-035",
+      "term-092",
+      "term-033",
+      "term-032",
+      "term-020",
+      "term-036"
+    ],
+    "term-035": [
+      "term-092",
+      "term-032",
+      "term-021",
+      "term-020",
+      "term-034",
+      "term-033"
+    ],
+    "term-036": [
+      "term-035",
+      "term-033",
+      "term-092",
+      "term-031",
+      "term-032",
+      "term-020"
+    ],
+    "term-037": [
+      "term-042",
+      "term-040",
+      "term-044",
+      "term-038",
+      "term-046",
+      "iso-9001"
+    ],
+    "term-038": [
+      "term-037",
+      "term-058",
+      "term-042",
+      "term-061",
+      "term-043",
+      "term-090"
+    ],
+    "term-039": [
+      "term-040",
+      "term-096",
+      "term-037",
+      "term-255",
+      "term-097",
+      "term-038"
+    ],
+    "term-040": [
+      "term-037",
+      "term-039",
+      "term-096",
+      "term-044",
+      "term-059",
+      "term-090"
+    ],
+    "term-041": [
+      "term-065",
+      "term-044",
+      "term-064",
+      "term-037",
+      "cost-of-quality",
+      "term-038"
+    ],
+    "term-042": [
+      "term-037",
+      "term-095",
+      "term-038",
+      "term-056",
+      "term-043",
+      "term-021"
+    ],
+    "term-043": [
+      "term-088",
+      "term-021",
+      "term-083",
+      "term-037",
+      "term-093",
+      "term-042"
+    ],
+    "term-044": [
+      "term-015",
+      "term-037",
+      "term-041",
+      "five-whys",
+      "term-040",
+      "cost-of-quality"
+    ],
+    "term-045": [
+      "term-052",
+      "term-096",
+      "term-001",
+      "term-255",
+      "term-037",
+      "realized-quality"
+    ],
+    "term-046": [
+      "term-037",
+      "term-021",
+      "term-042",
+      "term-095",
+      "term-069",
+      "term-038"
+    ],
+    "term-047": [
+      "term-011",
+      "term-013",
+      "term-064",
+      "term-018",
+      "term-094",
+      "feedforward"
+    ],
+    "term-048": [
+      "term-020",
+      "term-006",
+      "term-016",
+      "term-024",
+      "safety-stock",
+      "term-023"
+    ],
+    "term-049": [
+      "term-048",
+      "term-050",
+      "term-006",
+      "term-021",
+      "term-095",
+      "term-022"
+    ],
+    "term-050": [
+      "term-051",
+      "term-049",
+      "line-production",
+      "term-048",
+      "job-shop-production",
+      "cell-production"
+    ],
+    "term-051": [
+      "term-016",
+      "term-023",
+      "term-050",
+      "term-048",
+      "job-shop-production",
+      "term-094"
+    ],
+    "term-052": [
+      "term-045",
+      "term-053",
+      "five-whys",
+      "fishbone-diagram",
+      "term-008",
+      "term-001"
+    ],
+    "term-053": [
+      "term-052",
+      "term-021",
+      "term-037",
+      "term-042",
+      "term-059",
+      "term-090"
+    ],
+    "term-054": [
+      "conformance-quality",
+      "realized-quality",
+      "term-001",
+      "term-073",
+      "term-004",
+      "cost-of-quality"
+    ],
+    "term-055": [
+      "term-076",
+      "term-017",
+      "term-052",
+      "term-037",
+      "term-073",
+      "term-004"
+    ],
+    "term-056": [
+      "term-062",
+      "term-031",
+      "term-042",
+      "term-096",
+      "term-020",
+      "term-045"
+    ],
+    "term-057": [
+      "term-021",
+      "term-095",
+      "term-042",
+      "term-023",
+      "term-063",
+      "term-060"
+    ],
+    "term-058": [
+      "term-038",
+      "term-037",
+      "term-042",
+      "term-030",
+      "term-021",
+      "term-023"
+    ],
+    "term-059": [
+      "term-090",
+      "term-056",
+      "term-038",
+      "term-040",
+      "term-039",
+      "term-076"
+    ],
+    "term-060": [
+      "term-029",
+      "term-035",
+      "term-023",
+      "term-056",
+      "term-061",
+      "term-021"
+    ],
+    "term-061": [
+      "term-030",
+      "term-038",
+      "term-060",
+      "term-035",
+      "term-031",
+      "term-056"
+    ],
+    "term-062": [
+      "term-056",
+      "term-035",
+      "term-042",
+      "term-060",
+      "term-059",
+      "term-037"
+    ],
+    "term-063": [
+      "term-042",
+      "term-057",
+      "term-023",
+      "term-056",
+      "term-021",
+      "term-037"
+    ],
+    "term-064": [
+      "term-065",
+      "term-041",
+      "term-020",
+      "term-047",
+      "term-095",
+      "cost-of-quality"
+    ],
+    "term-065": [
+      "term-064",
+      "term-041",
+      "term-066",
+      "term-021",
+      "term-042",
+      "term-037"
+    ],
+    "term-066": [
+      "term-065",
+      "term-021",
+      "term-035",
+      "term-084",
+      "term-064",
+      "term-078"
+    ],
+    "term-067": [
+      "term-097",
+      "term-038",
+      "term-083",
+      "term-039",
+      "term-037",
+      "term-065"
+    ],
+    "term-068": [
+      "term-056",
+      "term-067",
+      "term-063",
+      "term-021",
+      "term-084",
+      "term-083"
+    ],
+    "term-069": [
+      "term-070",
+      "term-018",
+      "term-071",
+      "term-072",
+      "term-046",
+      "term-095"
+    ],
+    "term-070": [
+      "term-069",
+      "term-072",
+      "concurrent-engineering",
+      "term-042",
+      "term-095",
+      "term-037"
+    ],
+    "term-071": [
+      "term-018",
+      "term-072",
+      "term-069",
+      "term-095",
+      "term-037",
+      "term-021"
+    ],
+    "term-072": [
+      "term-073",
+      "term-071",
+      "term-069",
+      "term-074",
+      "term-037",
+      "term-076"
+    ],
+    "term-073": [
+      "term-074",
+      "term-001",
+      "term-004",
+      "term-045",
+      "term-096",
+      "term-072"
+    ],
+    "term-074": [
+      "term-073",
+      "term-075",
+      "five-whys",
+      "term-015",
+      "fail-safe",
+      "fool-proof"
+    ],
+    "term-075": [
+      "term-074",
+      "five-whys",
+      "term-011",
+      "fool-proof",
+      "fail-safe",
+      "term-015"
+    ],
+    "term-076": [
+      "term-055",
+      "term-037",
+      "term-001",
+      "realized-quality",
+      "term-003",
+      "term-043"
+    ],
+    "term-077": [
+      "value-formula",
+      "term-078",
+      "term-021",
+      "term-095",
+      "term-084",
+      "term-080"
+    ],
+    "term-078": [
+      "term-095",
+      "term-077",
+      "term-021",
+      "term-018",
+      "term-023",
+      "term-094"
+    ],
+    "term-079": [
+      "term-080",
+      "term-077",
+      "term-082",
+      "term-056",
+      "term-021",
+      "term-078"
+    ],
+    "term-080": [
+      "term-081",
+      "term-079",
+      "term-084",
+      "term-083",
+      "term-085",
+      "term-082"
+    ],
+    "term-081": [
+      "term-080",
+      "term-085",
+      "term-083",
+      "term-084",
+      "term-035",
+      "term-032"
+    ],
+    "term-082": [
+      "term-080",
+      "term-083",
+      "term-021",
+      "term-078",
+      "term-047",
+      "term-079"
+    ],
+    "term-083": [
+      "term-085",
+      "term-032",
+      "term-035",
+      "term-081",
+      "term-021",
+      "term-043"
+    ],
+    "term-084": [
+      "term-085",
+      "term-081",
+      "term-083",
+      "term-021",
+      "term-088",
+      "term-095"
+    ],
+    "term-085": [
+      "term-083",
+      "term-081",
+      "term-084",
+      "term-080",
+      "term-021",
+      "term-035"
+    ],
+    "term-086": [
+      "term-093",
+      "term-088",
+      "term-087",
+      "term-020",
+      "term-089",
+      "fail-safe"
+    ],
+    "term-087": [
+      "term-089",
+      "term-093",
+      "term-088",
+      "term-086",
+      "term-043",
+      "term-021"
+    ],
+    "term-088": [
+      "term-093",
+      "term-035",
+      "term-021",
+      "term-020",
+      "term-086",
+      "term-092"
+    ],
+    "term-089": [
+      "term-087",
+      "term-093",
+      "term-088",
+      "term-043",
+      "term-021",
+      "term-086"
+    ],
+    "term-090": [
+      "term-059",
+      "term-038",
+      "term-040",
+      "term-056",
+      "term-076",
+      "term-039"
+    ],
+    "term-091": [
+      "term-007",
+      "term-006",
+      "term-100",
+      "seven-wastes",
+      "term-021",
+      "cell-production"
+    ],
+    "term-092": [
+      "term-035",
+      "term-032",
+      "term-034",
+      "term-033",
+      "term-088",
+      "term-021"
+    ],
+    "term-093": [
+      "term-088",
+      "term-086",
+      "term-021",
+      "term-089",
+      "term-020",
+      "term-035"
+    ],
+    "term-094": [
+      "term-023",
+      "term-048",
+      "term-020",
+      "term-021",
+      "term-095",
+      "term-006"
+    ],
+    "term-095": [
+      "term-021",
+      "term-006",
+      "term-020",
+      "term-023",
+      "term-035",
+      "term-042"
+    ],
+    "term-096": [
+      "term-039",
+      "quality-assurance-system",
+      "term-015",
+      "term-045",
+      "term-255",
+      "cost-of-quality"
+    ],
+    "term-097": [
+      "term-067",
+      "term-039",
+      "term-096",
+      "quality-assurance-system",
+      "term-001",
+      "fool-proof"
+    ],
+    "term-098": [
+      "term-001",
+      "term-006",
+      "cell-production",
+      "modular-design",
+      "integral-architecture",
+      "term-019"
+    ],
+    "term-099": [
+      "term-019",
+      "term-100",
+      "term-006",
+      "term-007",
+      "term-091",
+      "term-095"
+    ],
+    "term-100": [
+      "term-006",
+      "term-019",
+      "term-095",
+      "term-007",
+      "term-091",
+      "term-020"
+    ],
+    "term-101": [
+      "term-029",
+      "term-020",
+      "term-048",
+      "term-019",
+      "term-024",
+      "term-006"
+    ],
+    "term-102": [
+      "term-021",
+      "term-088",
+      "term-093",
+      "term-022",
+      "term-095",
+      "term-020"
+    ],
+    "term-206": [
+      "periodic-review",
+      "reorder-point",
+      "term-027",
+      "term-024",
+      "double-bin",
+      "term-019"
+    ],
+    "term-255": [
+      "term-096",
+      "term-045",
+      "quality-assurance-system",
+      "iso-9001",
+      "term-037",
+      "qc-circle"
+    ],
+    "value-formula": [
+      "customer-value",
+      "term-077",
+      "cost-of-quality",
+      "ve-function-analysis",
+      "attractive-quality",
+      "kano-model"
+    ],
+    "variance-std-dev": [
+      "population-vs-sample",
+      "mean-median-mode",
+      "descriptive-vs-inferential",
+      "histogram",
+      "xyz-analysis",
+      "coefficient-of-variation"
+    ],
+    "ve-function-analysis": [
+      "value-formula",
+      "term-018",
+      "cost-of-quality",
+      "term-077",
+      "customer-value",
+      "term-004"
+    ],
+    "voc": [
+      "service-characteristics",
+      "market-in-vs-product-out",
+      "term-004",
+      "customer-value",
+      "term-073",
+      "cost-of-quality"
+    ],
+    "work-environment-management": [
+      "ohs-management",
+      "safety-risk-assessment",
+      "term-013",
+      "industrial-safety-health-act",
+      "term-001",
+      "realized-quality"
+    ],
+    "xyz-analysis": [
+      "term-027",
+      "coefficient-of-variation",
+      "variance-std-dev",
+      "term-206",
+      "periodic-review",
+      "mean-median-mode"
+    ]
+  }
+}

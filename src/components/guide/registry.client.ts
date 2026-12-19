@@ -34,8 +34,6 @@ const AnswerWorksheetGuide = dynamic(() => import('./AnswerWorksheetGuide'), { s
 import AnswerFrameGuide from './AnswerFrameGuide';
 import ProblemMatrix from './ProblemMatrix';
 import {
-  AnswerBlock,
-  AnswerSections,
   ReviewSteps,
 } from './EditorialLearning';
 
@@ -92,8 +90,6 @@ export const GUIDE_COMPONENTS = {
   AnswerFrameGuide,
   ProblemMatrix,
   ReviewSteps,
-  AnswerBlock,
-  AnswerSections,
   // ファイルパスをコメントで明記し、人的ミスを予防
 
   // /src/components/guide/Quiz.tsx（named export: Quiz）

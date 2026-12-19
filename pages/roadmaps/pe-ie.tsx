@@ -28,12 +28,16 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         <p>通算学習期間の目安：約1年半〜2年</p>
         <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">▶ 公式の試験案内・最新日程はこちら（日本技術士会）</a>
       </section>
+      <p className={styles.strategy}>
+        <Link href="/guides/engineer/study-strategy">一次から二次筆記合格までの勉強法と知識整理の型</Link>
+        <span>令和8年度の筆記合格まで、いつ何に取り組んだかを紹介します。</span>
+      </p>
       <RoadmapSteps steps={steps} />
       <section className={styles.reviews} aria-labelledby="answer-reviews">
         <AtlasCorners kind="plate" />
         <header>
           <h2 id="answer-reviews">復元論文・過去問レビュー</h2>
-          <p>条件・制約を読み、キーワードのつながりを図で整理します。自分で骨子を書いてから、本番復元答案と見比べてください。</p>
+          <p>令和8年度の筆記合格時に復元した4本です。設問を分解し、自分の骨子と本番の答案を見比べてから、筆者の自己レビューを読んでみてください。</p>
         </header>
         {reviews.map(group => <div className={styles.reviewGroup} key={group.label}>
           <h3>{group.label}</h3>

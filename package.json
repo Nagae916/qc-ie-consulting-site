@@ -9,7 +9,7 @@
     "check:frontmatter": "node scripts/check-frontmatter.js",
     "check:mdx-safety": "node scripts/guard-mdx.js",
     "fix:mdx-safety": "node scripts/guard-mdx.js --fix",
-    "validate:data": "node scripts/validate-data.ts && node scripts/prepare-updates.mjs",
+    "validate:data": "node scripts/validate-data.ts && node scripts/prepare-updates.mjs && node scripts/build-search-index.mjs",
     "prebuild:next": "npm run validate:data",
     "pretypecheck": "npm run validate:data",
     "predev": "npm run validate:data && npm run test:frontmatter && npm run check:source-format && npm run check:frontmatter && npm run check:mdx-safety",

@@ -120,8 +120,8 @@ if (mode === 'ci') {
   const pageCount = pageMatches.length ? Number(pageMatches.at(-1)[1]) : NaN;
   const quests=require('../src/data/.catalog/journeys.json');
   const diaryPages = require('../src/data/.catalog/updates.json').notes.length;
-  // /roadmaps is now a redirect, not a generated HTML page.
-  const expectedPages=274+diaryPages+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
+  // Includes the PE study strategy guide; /roadmaps remains a redirect.
+  const expectedPages=275+diaryPages+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
   if (pageCount !== expectedPages) {
     console.error(`Expected ${expectedPages} generated static pages, received ${String(pageCount)}.`);
     process.exit(1);
