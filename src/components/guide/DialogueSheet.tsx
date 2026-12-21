@@ -16,7 +16,9 @@ export default function DialogueSheet({title, exam, children}: {
   title: string; exam: string; children: ReactNode;
 }) {
   return <main id="main-content" className={s.sheet}>
-    <nav><Link href="/guides">ガイド</Link> ／ <Link href={`/guides/${exam}`}>{exam === "qc" ? "QC検定" : "統計検定"}</Link></nav>
+    <nav><Link href="/guides">ガイド</Link> ／ {exam === "engineer"
+      ? <Link href="/guides/production">生産管理</Link>
+      : <Link href={`/guides/${exam}`}>{exam === "qc" ? "QC検定" : "統計検定"}</Link>}</nav>
     <h1>{title}</h1>
     {children}
   </main>;

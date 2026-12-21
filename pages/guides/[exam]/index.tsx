@@ -276,6 +276,11 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         {exam === "engineer" ? <EngineerEntryNavigation primaryItems={engineerPrimaryItems} supportItems={engineerSupportItems} /> : null}
 
+        {exam !== "engineer" && <p className="my-5 font-semibold text-[#1C3B2B] underline underline-offset-4">
+          {exam === "stat"
+            ? <Link href="/guides/stat/statistical-analysis-map">統計解析マップ｜平均を出したあと、何と比べますか？</Link>
+            : <Link href="/guides/qc/control-limits-vs-spec-limits">QC検定1級・手法｜管理限界と規格限界</Link>}
+        </p>}
         {exam === "stat" ? <><MethodSelector /><StatLearningPath /></> : null}
 
         <section className="mt-6">
