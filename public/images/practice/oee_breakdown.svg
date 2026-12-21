@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="負荷時間・稼働時間・良品時間の3要素分解バー" style="background:transparent">
+  <title>負荷時間・稼働時間・良品時間の3要素分解バー</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <text x="106" y="49" font-size="23" font-weight="600" fill="#1C3B2B">負荷時間</text>
+    <rect x="194" y="21" width="488" height="40" fill="#6C5640" opacity="0.13"/>
+    <rect x="194" y="21" width="488" height="40" fill="#1C3B2B" opacity="1"/>
+    <text x="438" y="49" font-size="22" font-weight="600" fill="#E2C15A">8時間</text>
+    <text x="106" y="118" font-size="23" font-weight="600" fill="#1C3B2B">時間稼働率</text>
+    <rect x="194" y="90" width="488" height="40" fill="#6C5640" opacity="0.13"/>
+    <rect x="194" y="90" width="427" height="40" fill="#1C3B2B" opacity="1"/>
+    <text x="407.5" y="118" font-size="22" font-weight="600" fill="#E2C15A">7時間</text>
+    <text x="106" y="187" font-size="23" font-weight="600" fill="#1C3B2B">性能稼働率</text>
+    <rect x="194" y="159" width="488" height="40" fill="#6C5640" opacity="0.13"/>
+    <rect x="194" y="159" width="338.88888888888886" height="40" fill="#1C3B2B" opacity="1"/>
+    <text x="363.44444444444446" y="187" font-size="22" font-weight="600" fill="#E2C15A">400個 × 50秒</text>
+    <text x="106" y="256" font-size="23" font-weight="600" fill="#1C3B2B">良品率</text>
+    <rect x="194" y="228" width="488" height="40" fill="#6C5640" opacity="0.13"/>
+    <rect x="194" y="228" width="321.94444444444446" height="40" fill="#E2C15A" opacity="1"/>
+    <text x="354.97222222222223" y="256" font-size="22" font-weight="600" fill="#1C3B2B">380個 × 50秒</text>
+    <text x="360" y="325" font-size="28" font-weight="600" fill="#1C3B2B">OEE　約 66.0%</text>
+  </g>
+</svg>

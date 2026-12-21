@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="将来キャッシュフローが現在価値へ割り引かれて集まる概念図" style="background:transparent">
+  <title>将来キャッシュフローが現在価値へ割り引かれて集まる概念図</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <text x="360" y="38" font-size="24" font-weight="600" fill="#1C3B2B">将来キャッシュフロー</text>
+    <path d="M53 195L676 195" stroke="#6C5640" stroke-width="3" fill="none" />
+    <path d="M666 188l10 7 -10 7" stroke="#6C5640" stroke-width="3" fill="none" />
+    <path d="M280 181V80m-9 11 9-11 9 11" stroke="#4A6252" stroke-width="6" fill="none" />
+    <text x="317" y="102" font-size="22" font-weight="600" fill="#1C3B2B">CF1</text>
+    <text x="280" y="225" font-size="24" font-weight="600" fill="#1C3B2B">1期</text>
+    <path d="M272 84Q222 102 118 170" stroke="#1C3B2B" stroke-width="2" fill="none" />
+    <path d="M451 181V80m-9 11 9-11 9 11" stroke="#4A6252" stroke-width="6" fill="none" />
+    <text x="488" y="102" font-size="22" font-weight="600" fill="#1C3B2B">CF2</text>
+    <text x="451" y="225" font-size="24" font-weight="600" fill="#1C3B2B">2期</text>
+    <path d="M443 84Q393 172 118 170" stroke="#1C3B2B" stroke-width="2" fill="none" />
+    <path d="M622 181V80m-9 11 9-11 9 11" stroke="#4A6252" stroke-width="6" fill="none" />
+    <text x="659" y="102" font-size="22" font-weight="600" fill="#1C3B2B">CF3</text>
+    <text x="622" y="225" font-size="24" font-weight="600" fill="#1C3B2B">3期</text>
+    <path d="M614 84Q564 242 118 170" stroke="#1C3B2B" stroke-width="2" fill="none" />
+    <circle cx="99" cy="170" r="17" fill="#E2C15A"/>
+    <path d="M137 154l-17 16 24 6" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <text x="96" y="226" font-size="24" font-weight="600" fill="#1C3B2B">現在価値</text>
+    <text x="360" y="293" font-size="24" font-weight="600" fill="#1C3B2B">割引係数　1 / (1 + r)ⁿ</text>
+  </g>
+</svg>

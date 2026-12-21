@@ -1,0 +1,67 @@
+---
+title: "ラインバランシングと編成効率｜工程数変更のトレードオフ"
+description: "ラインバランシングと編成効率：工程数変更のトレードオフ"
+exam: engineer
+slug: line-balancing-efficiency
+section: 生産管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","生産管理の演習","P1-05"]
+relatedKeywords: ["ライン生産","セル生産","生産能力"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+全要素作業の合計時間が54分の生産ラインを、案A（3工程：18分・20分・16分）から、案B（4工程：10分・13分・15分・16分）へ組み替えた。それぞれのサイクルタイム（CT）と編成効率を求めよ。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 各工程の作業時間が与えられたら、まず **最大工程時間 ＝ サイクルタイム（CT）** を確定させる。
+- 編成効率は **「総作業時間 ÷（工程数 × CT）」** で計算する。工程を増やしてCTが短くなっても、空き時間が増えれば編成効率は下がる点に注意する。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **案A（3工程）**
+   $CT = \max(18, 20, 16) = \mathbf{20\text{ 分}}$
+   <span data-equation>$\text{編成効率} = \frac{54}{3 \times 20} \times 100 = \frac{54}{60} \times 100 = \mathbf{90.0\%}$</span>
+2. **案B（4工程）**
+   $CT = \max(10, 13, 15, 16) = \mathbf{16\text{ 分}}$
+   <span data-equation>$\text{編成効率} = \frac{54}{4 \times 16} \times 100 = \frac{54}{64} \times 100 = \mathbf{84.375\%}$</span>
+
+<div data-voice="kyu">
+
+![キュー](/images/mascots/v4/kyu_worry.png)
+
+<div>
+
+<strong>「ボトルネックが20分から16分に縮んで速くなったのに、なんで編成効率は90％から84.4％に下がったんだキュ？</strong>」
+
+</div>
+</div>
+<div data-voice="ai">
+
+![アイ](/images/mascots/v4/ai_idea.png)
+
+<div>
+
+<strong>「人数を3人から4人に増やしたことで、手待ちの空き時間が合計6分から10分へ増えたからだピヨ！</strong><br />スピード（CT短縮）と労働効率（編成効率）はトレードオフになりやすいから、需要ペース（タクトタイム）に合わせて選ぶピヨ。」
+
+</div>
+</div>
+
+<figure>
+
+![案A（3工程）と案B（4工程）のCT・空き時間比較棒グラフ](/images/practice/line_balancing_bars.svg)
+
+<figcaption>案A（3工程）と案B（4工程）のCT・空き時間比較棒グラフ</figcaption>
+</figure>
+
+</details>
+
+</div>

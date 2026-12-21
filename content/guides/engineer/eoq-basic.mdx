@@ -1,0 +1,45 @@
+---
+title: "EOQ（経済的発注量）｜発注費と在庫維持費のバランス"
+description: "EOQ（経済的発注量）：発注費と在庫維持費のバランス"
+exam: engineer
+slug: eoq-basic
+section: 生産管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","生産管理の演習","P1-16"]
+relatedKeywords: ["経済的発注量（EOQ）","安全在庫","発注点"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+ある部品の年間需要量 $d = 1,350$ 単位、1回あたりの発注固定費 $k = 20,000$ 円、1単位あたりの年間在庫維持費 $h = 15,000$ 円である。需要は一定で欠品なし、補充は瞬時に行われるとするとき、年間総費用を最小にする経済的発注量（EOQ）は何単位か。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 発注量を増やすと「発注回数（発注費）」は減るが「平均在庫（維持費）」が増える。この2つの合計 $C(q) = \frac{kd}{q} + \frac{hq}{2}$ を最小にするのが **EOQの公式** $q^* = \sqrt{\frac{2kd}{h}}$。
+- **検算のコツ**：最適発注量 $q^*$ の点では、必ず **「年間発注費 ＝ 年間在庫維持費」** がピッタリ一致する。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **EOQの公式へ代入する**
+   <span data-equation>$q^* = \sqrt{\frac{2 \times 20,000 \times 1,350}{15,000}} = \sqrt{\frac{54,000,000}{15,000}} = \sqrt{3,600} = \mathbf{60\text{ 単位}}$</span>
+2. **検算（発注費と維持費が一致するか確認）**
+   - 年間発注費 $= 20,000 \times \frac{1,350}{60} = 450,000$ 円
+   - 年間維持費 $= 15,000 \times \frac{60}{2} = 450,000$ 円（一致・総費用90万円）
+
+<figure>
+
+![発注費・在庫維持費の交点（最適発注量60単位）曲線図](/images/practice/eoq_cost_curves.svg)
+
+<figcaption>発注費・在庫維持費の交点（最適発注量60単位）曲線図</figcaption>
+</figure>
+
+</details>
+
+</div>

@@ -1,0 +1,66 @@
+---
+title: "リトルの法則｜平均待ち人数と到着率から平均待ち時間を求める"
+description: "リトルの法則：平均待ち人数と到着率から平均待ち時間を求める"
+exam: engineer
+slug: littles-law-basic
+section: OR・待ち行列の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","OR・待ち行列の演習","P1-01"]
+relatedKeywords: ["待ち行列理論","定常状態","在庫日数・リードタイム"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+安定した受付窓口で、平均待ち人数が10人、平均到着率が毎分0.4人である。平均待ち時間を顧客Bの全待ち時間の推定値とみなし、すでに5分待っている顧客Bの「残りの待ち時間」を推定せよ。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 問題文に **「平衡状態（安定した系）」「平均待ち人数」「到着率」** があり、**処理時間（サービス率）や確率分布が書かれていない** ときは、分布の仮定が不要な **リトルの法則**（$L_q = \lambda W_q$）を使う。
+- 「すでに5分経過」とあるため、まず全体の平均待ち時間 $W_q$ を求め、そこから経過済みの5分を差し引く。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. リトルの法則 $L_q = \lambda W_q$ を $W_q$ について解く。
+   <span data-equation>$W_q = \frac{L_q}{\lambda} = \frac{10}{0.4} = 25\text{ 分}$</span>
+   （単位確認：$\text{人} \div (\text{人/分}) = \text{分}$）
+2. すでに経過した5分を差し引く。
+   <span data-equation>$25 - 5 = \mathbf{20\text{ 分}}$</span>
+
+<div data-voice="kyu">
+
+![キュー](/images/mascots/v4/kyu_worry.png)
+
+<div>
+
+<strong>「平衡状態ってことは、最初の5分で待っていた10人が全員いなくなったってことじゃないのかキュ？</strong>」
+
+</div>
+</div>
+<div data-voice="ai">
+
+![アイ](/images/mascots/v4/ai_idea.png)
+
+<div>
+
+<strong>「平衡状態は『全員いなくなる』ことじゃなくて、長い目で見て『入ってくるペースと出ていくペースが釣り合っている状態』ピヨ。</strong><br />処理人数が分からなくても、待ち人数と到着率だけで解けるのがリトルの法則の強みピヨ！」
+
+</div>
+</div>
+
+<figure>
+
+![到着率・待ち人数・残り待ち時間の関係図](/images/practice/littles_law_flow.svg)
+
+<figcaption>到着率・待ち人数・残り待ち時間の関係図</figcaption>
+</figure>
+
+</details>
+
+</div>

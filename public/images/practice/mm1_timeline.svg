@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="待ち時間Wq・処理時間・系内滞在時間Wの時間軸図" style="background:transparent">
+  <title>待ち時間Wq・処理時間・系内滞在時間Wの時間軸図</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <text x="360" y="44" font-size="28" font-weight="600" fill="#1C3B2B">平均系内滞在時間　W = 100秒</text>
+    <path d="M64 95V75H656V95" stroke="#6C5640" stroke-width="3" fill="none" />
+    <rect x="64" y="115" width="296" height="58" fill="#4A6252" opacity="0.18"/>
+    <rect x="360" y="115" width="296" height="58" fill="#E2C15A" opacity="0.6"/>
+    <text x="210" y="153" font-size="24" font-weight="600" fill="#1C3B2B">待ち時間 50秒</text>
+    <text x="508" y="153" font-size="24" font-weight="600" fill="#1C3B2B">処理時間 50秒</text>
+    <circle cx="64" cy="185" r="7" fill="#1C3B2B"/>
+    <text x="86" y="226" font-size="24" font-weight="600" fill="#1C3B2B">列に並ぶ</text>
+    <circle cx="360" cy="185" r="7" fill="#1C3B2B"/>
+    <text x="360" y="226" font-size="24" font-weight="600" fill="#1C3B2B">検査開始</text>
+    <circle cx="656" cy="185" r="7" fill="#1C3B2B"/>
+    <text x="634" y="226" font-size="24" font-weight="600" fill="#1C3B2B">退出</text>
+  </g>
+</svg>

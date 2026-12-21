@@ -1,0 +1,60 @@
+---
+title: "標準時間と余裕率の計算｜正味時間基準と標準時間基準の区別"
+description: "標準時間と余裕率の計算：正味時間基準と標準時間基準の区別"
+exam: engineer
+slug: standard-time-allowance
+section: 生産管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","生産管理の演習","P1-07"]
+relatedKeywords: ["標準作業書","生産能力"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+ある組立作業の正味時間（$NT$）が100秒である。余裕率を「正味時間基準で20％」とした場合と、「標準時間基準で20％」とした場合の標準時間（$ST$）をそれぞれ求めよ。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 余裕率の計算は **「何に対する20％か」** で式が変わる。
+  - **正味時間基準**（外掛け）：$ST = NT \times (1 + a)$
+  - **標準時間基準**（内掛け）：$ST = NT \div (1 - a)$
+- なお、設備故障などの **異常停止時間は余裕に含めない**（作業・職場・人的余裕のみ）。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **正味時間基準（$a = 0.20$）**
+   <span data-equation>$ST = 100 \times (1 + 0.20) = \mathbf{120\text{ 秒}}$</span>
+2. **標準時間基準（$a = 0.20$）**
+   <span data-equation>$ST = \frac{100}{1 - 0.20} = \frac{100}{0.80} = \mathbf{125\text{ 秒}}$</span>
+
+<div data-voice="kyu">
+
+![キュー](/images/mascots/v4/kyu_worry.png)
+
+<div>
+
+<strong>「同じ20％なのに、なんで標準時間基準のほうが5秒も長くなるんだキュ？</strong>」
+
+</div>
+</div>
+<div data-voice="ai">
+
+![アイ](/images/mascots/v4/ai_idea.png)
+
+<div>
+
+<strong>「完成後の標準時間（125秒）のちょうど20％＝25秒を余裕にするから、残りの80％が正味時間（100秒）になる計算ピヨ！</strong><br />『割る $(1 - a)$』を使うのが内掛けのコツピヨ。」
+
+</div>
+</div>
+
+</details>
+
+</div>
