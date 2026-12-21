@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">4水準×4反復の散布点：水準間の差（SA）と水準内のばらつき（Se）</title>
+  <desc id="desc">横棒は水準平均、金色の縦幅は水準内の散らばり。個々の反復は模式表示。</desc>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <text x="340" y="33" font-weight="bold">接着強度（MPa）</text>
+    <path d="M54 51V330H642" fill="none" stroke="#4A6252" stroke-width="2"/>
+    <path d="M54 178H642" stroke="#6C5640" stroke-width="3" stroke-dasharray="8 7"/>
+    <text x="155" y="154" fill="#6C5640">総平均 11.25</text>
+    <g transform="translate(130 250)">
+      <path d="M0 -38V38" stroke="#E2C15A" stroke-width="16"/>
+      <path d="M-39 0H39" stroke="#1C3B2B" stroke-width="5"/>
+      <circle cy="-36" r="6"/><circle cy="-15" r="6"/><circle cy="15" r="6"/><circle cy="36" r="6"/>
+      <text x="0" y="69" font-weight="bold">10.5</text>
+    </g>
+    <g transform="translate(270 202)">
+      <path d="M0 -38V38" stroke="#E2C15A" stroke-width="16"/>
+      <path d="M-39 0H39" stroke="#1C3B2B" stroke-width="5"/>
+      <circle cy="-36" r="6"/><circle cy="-15" r="6"/><circle cy="15" r="6"/><circle cy="36" r="6"/>
+      <text x="0" y="69" font-weight="bold">11.0</text>
+    </g>
+    <g transform="translate(410 154)">
+      <path d="M0 -38V38" stroke="#E2C15A" stroke-width="16"/>
+      <path d="M-39 0H39" stroke="#1C3B2B" stroke-width="5"/>
+      <circle cy="-36" r="6"/><circle cy="-15" r="6"/><circle cy="15" r="6"/><circle cy="36" r="6"/>
+      <text x="0" y="-51" font-weight="bold">11.5</text>
+    </g>
+    <g transform="translate(550 106)">
+      <path d="M0 -38V38" stroke="#E2C15A" stroke-width="16"/>
+      <path d="M-39 0H39" stroke="#1C3B2B" stroke-width="5"/>
+      <circle cy="-36" r="6"/><circle cy="-15" r="6"/><circle cy="15" r="6"/><circle cy="36" r="6"/>
+      <text x="0" y="-51" font-weight="bold">12.0</text>
+    </g>
+    <g font-weight="bold"><text x="130" y="354">A1</text><text x="270" y="354">A2</text><text x="410" y="354">A3</text><text x="550" y="354">A4</text></g>
+    <text x="340" y="389" fill="#6C5640" font-size="22">硬化温度 4 水準　／　各 4 反復（模式図）</text>
+  </g>
+</svg>

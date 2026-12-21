@@ -191,6 +191,7 @@ export const getStaticProps: GetStaticProps<{
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
+  doeSteps?: { href: string; label: string }[];
   caseLinks?: { href: string; title: string }[];
   reviewSeries?: { href: string; label: string; result: string | null }[];
 }> = async ({ params }) => {
@@ -260,13 +261,32 @@ export const getStaticProps: GetStaticProps<{
   ];
   const sources = [...dialogues, "/guides/stat/variance-covariance-correlation", "/guides/qc/reliability",
     "/guides/qc/stat-methods", "/guides/engineer/control-chart", "/guides/engineer/process-capability"];
-  const targets = pathname === spc ? dialogues : sources.includes(pathname) ? [spc] : [];
+  const targets = pathname === spc ? [...dialogues] : sources.includes(pathname) ? [spc] : [];
+  const doe = [
+    { href: "/guides/qc/one-way-anova-and-experimental-error", label: "D01｜一元配置" },
+    { href: "/guides/qc/two-way-anova-interaction-pooling-random-model", label: "D02｜二元配置" },
+    { href: "/guides/qc/effective-replications", label: "D03｜有効反復数" },
+    { href: "/guides/qc/randomized-block-and-split-plot-design", label: "D04｜乱塊法・分割法" },
+    { href: "/guides/qc/orthogonal-array-l8-confounding-and-ne", label: "D05｜直交配列表" },
+  ];
+  const doeSteps = doe.some(step => step.href === pathname) ? doe : undefined;
+  const fDistribution = "/guides/stat/f-distribution-reciprocal-lower-tail";
+  if (doeSteps) {
+    // D03 already links to S01 and R03 in its original text.
+    if (pathname !== "/guides/qc/effective-replications") targets.push(...dialogues);
+    targets.push(fDistribution);
+  } else if (pathname === fDistribution || dialogues.includes(pathname) || pathname === "/guides/qc/stat-methods") {
+    for (const { href } of doe) {
+      if (dialogues.includes(pathname) && href === "/guides/qc/effective-replications") continue;
+      targets.push(href);
+    }
+  }
   const caseLinks = targets.flatMap(href => {
     const target = allGuides.find(g => stablePath(g).url === href && isPublishedGuideStatus(g.status));
     return target ? [{ href, title: target.title }] : [];
   });
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -280,6 +300,7 @@ export default function GuidePage({
   relatedKnowledge,
   guideNotes,
   caseLinks,
+  doeSteps,
   reviewSeries,
   termIndex,
   pageTerms,
@@ -363,7 +384,15 @@ export default function GuidePage({
   if (guide.layout === "dialogue-sheet") {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-      <DialogueSheet title={guide.title} exam={exam}><MDX components={components} />{caseNav}</DialogueSheet>
+      <DialogueSheet title={guide.title} exam={exam}>
+        <MDX components={components} />
+        {doeSteps && <nav aria-label="実験計画法の学習順">
+          {doeSteps.map(step => step.href === url
+            ? <strong key={step.href} aria-current="page">{step.label}</strong>
+            : <Link key={step.href} href={step.href}>{step.label}</Link>)}
+        </nav>}
+        {caseNav}
+      </DialogueSheet>
     </>;
   }
 
