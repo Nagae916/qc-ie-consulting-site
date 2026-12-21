@@ -1,3 +1,4 @@
+import hub from "@/components/guide/GuideDirectory.module.css";
 import practical from "@/components/guide/PracticalGuide.module.css";
 import Link from "next/link";
 import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
@@ -30,13 +31,8 @@ const THEME: Record<
   { border: string; accent: string; title: string; pillBg: string; pillBorder: string; btn: string; btnHover: string }
 > = {
   qc: {
-    border: "border-amber-200",
-    accent: "bg-amber-300/70",
-    title: "text-amber-800",
-    pillBg: "bg-amber-50 text-amber-800",
-    pillBorder: "border-amber-200",
-    btn: "bg-amber-500",
-    btnHover: "hover:bg-amber-600",
+    border: "", accent: "hidden", title: "text-[#1c3b2b]",
+    pillBg: "", pillBorder: "", btn: "", btnHover: "",
   },
   stat: {
     border: "border-sky-200",
@@ -259,12 +255,12 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
         <SiteMeta title={`${EXAM_LABEL[exam]}ガイド一覧`} description={EXAM_DESCRIPTION[exam]} path={`/guides/${exam}`} />
       )}
 
-      <main className={`mx-auto max-w-6xl px-4 py-10 ${exam === "stat" ? practical.paper : ""}`}>
+      <main className={`mx-auto max-w-6xl px-4 py-10 ${exam === "stat" ? practical.paper : exam === "qc" ? hub.paper : ""}`}>
         <div className="text-sm text-gray-500">
           <Link href="/" className="underline">トップ</Link> / <Link href="/guides" className="underline">ガイド</Link> / {EXAM_LABEL[exam]}
         </div>
 
-        <section className={`mt-4 rounded-2xl border bg-white p-6 ${t.border}`}>
+        <section className={exam === "qc" ? hub.lead : `mt-4 rounded-2xl border bg-white p-6 ${t.border}`}>
           <div className={`h-1 w-24 rounded-full ${t.accent}`} />
           <h1 className={`mt-4 text-2xl font-extrabold md:text-3xl ${t.title}`}>{EXAM_LABEL[exam]}ガイド一覧</h1>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-700">
@@ -300,9 +296,9 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleThemeGuides.map(({ id, href, tags, updatedYmd, title, description, section }) => (
-            <article key={id} className={`rounded-2xl border bg-white shadow-sm ${t.border}`}>
+            <article key={id} className={exam === "qc" ? hub.item : `rounded-2xl border bg-white shadow-sm ${t.border}`}>
               <div className={`h-1 w-full rounded-t-2xl ${t.accent}`} />
-              <div className="p-5">
+              <div className={exam === "qc" ? undefined : "p-5"}>
                 <h2 className="text-lg font-bold leading-snug">
                   <Link href={href} className={`${t.title} hover:underline`}>{title}</Link>
                 </h2>
@@ -311,12 +307,12 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
                   <div className="mt-2 flex flex-wrap gap-2">
 
                     {section && (
-                      <span className={`inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
+                      <span className={exam === "qc" ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
                         {section}
                       </span>
                     )}
                     {tags.map((tag) => (
-                      <span key={tag} className={`inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
+                      <span key={tag} className={exam === "qc" ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
                         {tag}
                       </span>
                     ))}
@@ -329,7 +325,7 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
                   <span className="text-xs text-gray-500" suppressHydrationWarning>
                     {updatedYmd ? `更新: ${updatedYmd}` : ""}
                   </span>
-                  <Link href={href} className={`inline-block rounded-full ${t.btn} ${t.btnHover} px-3 py-1.5 text-sm font-semibold text-white`}>
+                  <Link href={href} className={exam === "qc" ? hub.open : `inline-block rounded-full ${t.btn} ${t.btnHover} px-3 py-1.5 text-sm font-semibold text-white`}>
                     開く
                   </Link>
                 </div>
@@ -352,8 +348,8 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         {(learningRoutes.length > 0 || tools.length > 0) && (
           <section className="mt-10 grid gap-6 lg:grid-cols-2">
-            <AuxiliaryLinks title="学習方針" description="学ぶ順番や全体像を確認するページです。" items={learningRoutes} themeLink={t.title} />
-            <AuxiliaryLinks title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
+            <AuxiliaryLinks paper={exam === "qc"} title="学習方針" description="学ぶ順番や全体像を確認するページです。" items={learningRoutes} themeLink={t.title} />
+            <AuxiliaryLinks paper={exam === "qc"} title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
           </section>
         )}
         <div className="mt-12"><RoadmapAxis axis={roadmap} /></div>
@@ -432,10 +428,10 @@ function EngineerEntryNavigation({ primaryItems, supportItems }: { primaryItems:
   );
 }
 
-function AuxiliaryLinks({ title, description, items, themeLink }: { title: string; description: string; items: Card[]; themeLink: string }) {
+function AuxiliaryLinks({ title, description, items, themeLink, paper }: { paper: boolean; title: string; description: string; items: Card[]; themeLink: string }) {
   if (items.length === 0) {
     return (
-      <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+      <section className={paper ? hub.secondary : "rounded-2xl border border-slate-200 bg-slate-50 p-5"}>
         <h2 className="font-bold text-slate-900">{title}</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
         <p className="mt-4 text-sm text-slate-500">該当ページはまだありません。</p>
@@ -444,12 +440,12 @@ function AuxiliaryLinks({ title, description, items, themeLink }: { title: strin
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5">
+    <section className={paper ? hub.secondary : "rounded-2xl border border-slate-200 bg-white p-5"}>
       <h2 className="font-bold text-slate-900">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
       <div className="mt-4 grid gap-3">
         {items.map((item) => (
-          <Link key={item.href} href={item.href} className="rounded-xl border border-slate-200 p-4 hover:border-slate-400">
+          <Link key={item.href} href={item.href} className={paper ? undefined : "rounded-xl border border-slate-200 p-4 hover:border-slate-400"}>
             <span className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-500">{classificationLabels[item.classification]}</span>
 

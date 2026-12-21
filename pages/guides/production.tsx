@@ -1,3 +1,4 @@
+import hub from "@/components/guide/GuideDirectory.module.css";
 import Link from "next/link";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
@@ -167,40 +168,40 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
         path="/guides/production"
       />
 
-      <main className="min-h-screen bg-[#f7f8f5] text-slate-900">
-        <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-12">
-            <div className="text-sm text-slate-500">
+      <main className={hub.paper}>
+        <section className={hub.lead}>
+          <div>
+            <div className={hub.meta}>
               <Link href="/" className="underline">トップ</Link> / <Link href="/guides" className="underline">ガイド</Link> / 生産管理
             </div>
-            <p className="mt-6 text-sm font-semibold tracking-[0.18em] text-teal-700">PRODUCTION MANAGEMENT</p>
-            <h1 className="mt-3 text-4xl font-black md:text-5xl">生産管理を学ぶ</h1>
-            <p className="mt-4 max-w-3xl leading-8 text-slate-600">
+            <p className="mt-6 text-sm font-semibold text-[#6c5640]">PRODUCTION MANAGEMENT</p>
+            <h1 className="mt-3 font-bold">生産管理を学ぶ</h1>
+            <p className="mt-4 max-w-3xl leading-8 text-[#4a6252]">
               生産管理は、需要・生産能力・在庫・工程・人員・設備・物流をつなぎ、QCDを実現する経営工学の中核領域です。
               このページでは、工程を管理する技術だけでなく、経営資源を使って価値を安定的に生み出す仕組みとして整理します。
             </p>
           </div>
         </section>
 
-        <div className="mx-auto max-w-6xl px-4 py-10">
-          <section className="rounded-2xl border border-teal-100 bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-bold">このページの役割</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+        <div>
+          <section className={hub.section}>
+            <h2 className={hub.title}>このページの役割</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-[#4a6252]">
               このページは、生産管理の学習入口です。今後、生産計画、工程管理、在庫管理、IE、設備効率、SCM、物流管理などのコンテンツを追加していきます。
               現時点では、既存の経営工学・技術士キーワードページも活用しながら、学習領域の全体像を示します。
             </p>
           </section>
 
-          <section className="mt-8">
+          <section className={hub.section}>
             <SectionHeader title="生産管理で学ぶ主な領域" description="生産管理を、計画・工程・在庫・作業・設備・SCM・物流の切り口で整理します。" />
-            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-5 grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
               {learningAreas.map((area) => (
-                <section key={area.title} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <h3 className="text-lg font-bold text-slate-900">{area.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{area.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                <section key={area.title} className={hub.item}>
+                  <h3 className="text-lg font-bold text-[#1c3b2b]">{area.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#4a6252]">{area.description}</p>
+                  <div className={hub.links}>
                     {area.keywords.map((keyword) => (
-                      <Link key={keyword.href} href={keyword.href} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 hover:border-teal-500">
+                      <Link key={keyword.href} href={keyword.href}>
                         {keyword.label}
                       </Link>
                     ))}
@@ -210,27 +211,27 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
             </div>
           </section>
 
-          <section className="mt-8">
+          <section className={hub.section}>
             <SectionHeader title="生産管理の学習フロー" description="最初は全体像をつかみ、計画・工程・在庫・改善・物流へ順に広げます。" />
-            <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
               {learningSteps.map((step, index) => (
-                <div key={step} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <span className="text-xs font-bold text-teal-700">STEP {index + 1}</span>
-                  <p className="mt-2 font-bold text-slate-900">{step}</p>
+                <div key={step} className={hub.item}>
+                  <span className="text-xs font-bold text-[#6c5640]">STEP {index + 1}</span>
+                  <p className="mt-2 font-bold text-[#1c3b2b]">{step}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="mt-8">
+          <section className={hub.section}>
             <SectionHeader title="既存ページから学び始める" description="生産管理の個別ページは今後拡充します。まずは関連する経営工学キーワードから学習できます。" />
-            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <div className="mt-5 grid gap-x-8 lg:grid-cols-2">
               {linkGroups.map((group) => (
-                <section key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <h3 className="font-bold text-slate-900">{group.title}</h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                <section key={group.title} className={hub.item}>
+                  <h3 className="font-bold text-[#1c3b2b]">{group.title}</h3>
+                  <div className={hub.links}>
                     {group.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-teal-500">
+                      <Link key={link.href} href={link.href}>
                         {link.label}
                       </Link>
                     ))}
@@ -240,9 +241,9 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
             </div>
           </section>
 
-          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-2xl font-bold">技術士・QC・統計との関係</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <section className={hub.section}>
+            <h2 className={hub.title}>技術士・QC・統計との関係</h2>
+            <div className="mt-4 grid gap-x-8 md:grid-cols-2">
               <RelationCard title="QC・品質管理" description="生産管理の中で品質を安定させるために使います。QMS、管理図、工程能力、実験計画法は工程改善と品質保証に接続します。" />
               <RelationCard title="統計・データ分析" description="需要予測、工程能力、品質管理、改善効果検証に使います。データで現状を読み、施策の効果を確認する土台です。" />
               <RelationCard title="技術士 経営工学部門" description="生産管理の知識を、課題抽出・解決策・リスク・倫理・社会の持続可能性へ展開します。" />
@@ -250,29 +251,29 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
             </div>
           </section>
 
-          <section className="mt-8">
+          <section className={hub.section}>
             <SectionHeader title="今後拡充予定" description="生産管理の学習領域として、今後も専用コンテンツを増やしていきます。" />
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className={hub.links}>
               {futureTopics.map((topic) => (
-                <span key={topic} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700">
+                <span key={topic}>
                   {topic}
                 </span>
               ))}
             </div>
           </section>
 
-          <section className="mt-10 rounded-2xl border border-teal-100 bg-teal-50 p-6">
-            <h2 className="text-2xl font-bold text-teal-950">次に読むページ</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <section className={hub.section}>
+            <h2 className={hub.title}>次に読むページ</h2>
+            <div className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {nextLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="rounded-xl border border-white bg-white px-4 py-3 text-sm font-bold text-teal-900 hover:border-teal-400">
+                <Link key={link.href} href={link.href} className={hub.item}>
                   {link.label}
                 </Link>
               ))}
             </div>
           </section>
         </div>
-        <div className="px-4 py-10 bg-[var(--tm-paper)]"><RoadmapAxis axis={roadmap} /></div>
+        <div className={hub.section}><RoadmapAxis axis={roadmap} /></div>
       </main>
     </>
   );
@@ -281,17 +282,17 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
 function SectionHeader({ title, description }: { title: string; description: string }) {
   return (
     <div>
-      <h2 className="text-2xl font-bold">{title}</h2>
-      <p className="mt-2 text-sm leading-7 text-slate-600">{description}</p>
+      <h2 className={hub.title}>{title}</h2>
+      <p className="mt-2 text-sm leading-7 text-[#4a6252]">{description}</p>
     </div>
   );
 }
 
 function RelationCard({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-      <h3 className="font-bold text-slate-900">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+    <div className={hub.item}>
+      <h3 className="font-bold text-[#1c3b2b]">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-[#4a6252]">{description}</p>
     </div>
   );
 }

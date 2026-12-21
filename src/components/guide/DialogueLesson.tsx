@@ -1,3 +1,4 @@
+import { QuestionJump } from "./Practice";
 import type { ComponentProps } from "react";
 import DialogueQuestion from "./DialogueQuestion";
 
@@ -20,12 +21,12 @@ export default function DialogueLesson({ id, modules }: { id: string; modules: L
   if (!lesson) throw new Error(`Unknown dialogue: ${id}`);
   return <>
     <p>{lesson.fieldTag} ／ {lesson.linkedExams.join("・")}</p>
-    <nav aria-label="各問へ">{lesson.questions.map((item, i) =>
-      <a key={item.title} href={`#q${i + 1}`} title={item.title}>問{i + 1}</a>)}</nav>
+    <QuestionJump count={lesson.questions.length} />
     {lesson.questions.map((item, i) => {
       const n = i + 1;
       const choices = item.choices.map(c => ({ ...c, reply: restoreMath(c.reply) }));
-      return <DialogueQuestion key={item.title} n={n} id={`q${n}`} item={{...item, choices}}
+      return <DialogueQuestion next={n < lesson.questions.length ? `#q${n + 1}` : undefined}
+        key={item.title} n={n} id={`q${n}`} item={{...item, choices}}
         figure={lesson.diagrams.find(d => d.usedInQuestions.includes(n))} revealFigure />;
     })}
   </>;

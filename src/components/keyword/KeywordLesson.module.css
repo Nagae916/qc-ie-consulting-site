@@ -58,7 +58,7 @@
 }
 .lesson figcaption { text-align: center; font-weight: 700; margin-bottom: .85rem; }
 .lesson figure > p { margin-top: .7rem; }
-.lesson :global(.katex) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.lesson :global(.lesson-formula) { min-width: 0; }
 .track { display: flex; overflow: hidden; background: #f2e8cf; }
 .track { height: 1.7rem; border: 1px solid #6c5640; margin-bottom: 1rem; }
 .track span { background: #6c5640; }
