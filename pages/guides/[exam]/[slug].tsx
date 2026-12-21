@@ -191,6 +191,7 @@ export const getStaticProps: GetStaticProps<{
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
+  caseLinks?: { href: string; title: string }[];
   reviewSeries?: { href: string; label: string; result: string | null }[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
@@ -251,8 +252,21 @@ export const getStaticProps: GetStaticProps<{
     group.articles.filter(article => article.href.startsWith("/guides/engineer/2026-"))
       .map(article => ({ href: article.href, label: group.label, result: article.result }))
   ) : undefined;
+  // The statistics dialogues and these cases can be released independently.
+  const spc = "/guides/qc/control-limits-vs-spec-limits";
+  const dialogues = [
+    "/guides/stat/sum-of-squares-df-chi-square-variance",
+    "/guides/stat/slr-sum-of-squares-and-f-t-test",
+  ];
+  const sources = [...dialogues, "/guides/stat/variance-covariance-correlation", "/guides/qc/reliability",
+    "/guides/qc/stat-methods", "/guides/engineer/control-chart", "/guides/engineer/process-capability"];
+  const targets = pathname === spc ? dialogues : sources.includes(pathname) ? [spc] : [];
+  const caseLinks = targets.flatMap(href => {
+    const target = allGuides.find(g => stablePath(g).url === href && isPublishedGuideStatus(g.status));
+    return target ? [{ href, title: target.title }] : [];
+  });
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -265,6 +279,7 @@ export default function GuidePage({
   updatedYmd,
   relatedKnowledge,
   guideNotes,
+  caseLinks,
   reviewSeries,
   termIndex,
   pageTerms,
@@ -340,10 +355,15 @@ export default function GuidePage({
     },
   ];
 
+  const caseNav = caseLinks && <nav aria-label="関連事例・対話教材" className="mx-auto my-6 max-w-3xl">
+    {caseLinks.map(({ href, title }) => <Link key={href} href={href}
+      className="block font-semibold text-[#1c3b2b] underline underline-offset-4">{title}</Link>)}
+  </nav>;
+
   if (guide.layout === "dialogue-sheet") {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-      <DialogueSheet title={guide.title} exam={exam}><MDX components={components} /></DialogueSheet>
+      <DialogueSheet title={guide.title} exam={exam}><MDX components={components} />{caseNav}</DialogueSheet>
     </>;
   }
 
@@ -378,6 +398,7 @@ export default function GuidePage({
         {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors || lessonPage.lesson.format === "compact") &&
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
         {practiceLink}
+        {caseNav}
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}
       </KeywordLesson>
@@ -450,6 +471,7 @@ export default function GuidePage({
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
       {term && <GlossaryStudy key={term.termId} term={term} />}
       {practiceLink}
+      {caseNav}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}
 

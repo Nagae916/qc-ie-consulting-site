@@ -20,6 +20,7 @@ const learningAreas = [
     keywords: [
       { label: "リードタイム短縮", href: "/guides/engineer/lead-time-reduction" },
       { label: "TOC理論", href: "/guides/engineer/toc" },
+      { label: "変更点管理と交絡回避", href: "/guides/engineer/change-point-and-confounding-control" },
       { label: "平準化", href: "/guides/engineer/heijunka" },
     ],
   },
