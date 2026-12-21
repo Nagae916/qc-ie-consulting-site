@@ -13,7 +13,7 @@ export default function ReliabilityDialogue() {
     <DialogueBubble speaker="ai"><strong>そのとおりピヨ！</strong><br />だから『100時間後に生き残っていた368個』だけを新しい全体（100%）として分母に置くピヨ。じゃあ最後に、もし100時間後に動いていたのが368個じゃなくて<strong>500個</strong>、200時間後に残っていたのが<strong>200個</strong>だったら、分母と分子はいくつになるピヨ？</DialogueBubble>
     <details>
       <summary>条件付き確率と故障率</summary>
-      <p>一般には「100時間を超えた前提で200時間も超える確率」として <LessonFormula value={"P(T>200 \\mid T>100) = R(200) \\div R(100)"} /> と書きます。分母の <LessonFormula value={"R(100)"} /> が新しい100%です。この例は整数の仮想記録のため、次の画面では丸める前のモデル値から計算します。</p>
+      <p>一般には「100時間を超えた前提で200時間も超える確率」として <LessonFormula value={"P(T>200 \\mid T>100) = R(200) \\div R(100)"} /> と書きます。分母の <LessonFormula value={"R(100)"} /> が新しい100%です。</p>
       <p>2母数ワイブル分布で <LessonFormula value={"m=1"} /> なら指数分布となり、瞬間的な故障率 <LessonFormula value={"h(t)"} /> は一定（次の100時間動く確率も一定）です。<LessonFormula value={"m>1"} /> なら時間とともに故障率 <LessonFormula value={"h(t)"} /> が増えるため、次の100時間動く確率は下がります（<LessonFormula value={"0<m<1"} /> は逆）。</p>
     </details>
     <details>
