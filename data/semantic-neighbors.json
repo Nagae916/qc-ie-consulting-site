@@ -1,15 +1,15 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "e1d144cd21cfd30c74d80d5220b8ec15cb02d6393899be2c5339f1d918a85173",
+  "digest": "b2ee6bea13769adc989db4f679825e6cf5bf4d4b856427676fb926d9a2515925",
   "neighbors": {
     "andon": [
+      "gantt-chart",
       "qa-network",
       "kanban",
       "quality-assurance-system",
       "term-048",
-      "jidoka",
-      "term-008"
+      "jidoka"
     ],
     "assemble-to-order": [
       "make-to-order",
@@ -44,12 +44,12 @@
       "population-vs-sample"
     ],
     "cell-production": [
+      "production-capacity",
       "line-production",
       "term-006",
       "make-to-order",
       "assemble-to-order",
-      "term-048",
-      "modular-design"
+      "term-048"
     ],
     "coefficient-of-variation": [
       "xyz-analysis",
@@ -61,27 +61,35 @@
     ],
     "concurrent-engineering": [
       "front-loading",
+      "first-pass-yield",
       "feedforward",
       "term-073",
       "modular-design",
-      "assemble-to-order",
-      "term-016"
+      "assemble-to-order"
     ],
     "conformance-quality": [
       "realized-quality",
       "term-054",
+      "fraction-nonconforming",
       "term-001",
       "term-004",
-      "target-quality",
-      "term-005"
+      "target-quality"
+    ],
+    "correlation-analysis": [
+      "relations-diagram",
+      "term-017",
+      "xyz-analysis",
+      "descriptive-vs-inferential",
+      "mean-median-mode",
+      "term-052"
     ],
     "cost-of-quality": [
+      "fraction-nonconforming",
       "term-096",
       "quality-assurance-system",
       "term-004",
       "term-255",
-      "five-whys",
-      "term-015"
+      "five-whys"
     ],
     "cross-functional-management": [
       "term-255",
@@ -151,9 +159,9 @@
       "term-003",
       "inherently-safe-design",
       "term-005",
+      "production-capacity",
       "term-002",
-      "term-072",
-      "cell-production"
+      "term-072"
     ],
     "fail-safe": [
       "fool-proof",
@@ -165,27 +173,35 @@
     ],
     "feedforward": [
       "front-loading",
+      "first-pass-yield",
+      "four-m",
       "qa-network",
       "term-015",
-      "five-whys",
-      "term-074",
-      "term-056"
+      "five-whys"
+    ],
+    "first-pass-yield": [
+      "term-048",
+      "term-016",
+      "front-loading",
+      "feedforward",
+      "term-094",
+      "term-023"
     ],
     "fishbone-diagram": [
       "term-052",
+      "relations-diagram",
       "five-whys",
       "pareto-chart",
       "qc-story",
-      "term-053",
-      "histogram"
+      "term-053"
     ],
     "five-whys": [
       "term-015",
       "fool-proof",
+      "relations-diagram",
       "term-052",
       "term-044",
-      "term-074",
-      "term-075"
+      "term-074"
     ],
     "fool-proof": [
       "fail-safe",
@@ -194,6 +210,22 @@
       "inherently-safe-design",
       "term-096",
       "hiyari-hatto"
+    ],
+    "four-m": [
+      "term-052",
+      "realized-quality",
+      "term-096",
+      "qa-network",
+      "feedforward",
+      "five-whys"
+    ],
+    "fraction-nonconforming": [
+      "cost-of-quality",
+      "conformance-quality",
+      "term-001",
+      "term-052",
+      "term-045",
+      "realized-quality"
     ],
     "frequency-severity-rate": [
       "safety-risk-assessment",
@@ -206,10 +238,18 @@
     "front-loading": [
       "concurrent-engineering",
       "feedforward",
+      "first-pass-yield",
       "term-006",
       "qa-network",
-      "term-048",
-      "term-016"
+      "term-048"
+    ],
+    "gantt-chart": [
+      "term-006",
+      "term-020",
+      "term-094",
+      "term-019",
+      "term-008",
+      "relations-diagram"
     ],
     "global-sourcing": [
       "term-020",
@@ -281,7 +321,7 @@
       "realized-quality",
       "term-016",
       "dead-stock",
-      "term-048"
+      "four-m"
     ],
     "integral-architecture": [
       "modular-design",
@@ -309,11 +349,11 @@
     ],
     "jidoka": [
       "cell-production",
+      "production-capacity",
       "line-production",
       "term-048",
       "seven-wastes",
-      "term-016",
-      "kanban"
+      "term-016"
     ],
     "job-shop-production": [
       "line-production",
@@ -427,6 +467,14 @@
       "inherently-safe-design",
       "human-error-swiss-cheese"
     ],
+    "on-time-delivery-rate": [
+      "term-064",
+      "term-020",
+      "first-pass-yield",
+      "quality-assurance-system",
+      "term-026",
+      "term-001"
+    ],
     "one-dimensional-quality": [
       "kano-model",
       "must-be-quality",
@@ -437,19 +485,19 @@
     ],
     "ooda-loop": [
       "qc-story",
+      "first-pass-yield",
       "market-in-vs-product-out",
       "hoshin-kanri",
       "feedforward",
-      "fool-proof",
-      "pdca-vs-sdca"
+      "relations-diagram"
     ],
     "pareto-chart": [
       "term-027",
+      "relations-diagram",
       "term-052",
       "term-008",
       "histogram",
-      "qa-network",
-      "term-054"
+      "gantt-chart"
     ],
     "pdca-vs-sdca": [
       "daily-management",
@@ -507,6 +555,14 @@
       "term-020",
       "make-to-order"
     ],
+    "production-capacity": [
+      "term-006",
+      "cell-production",
+      "term-007",
+      "term-091",
+      "term-048",
+      "term-094"
+    ],
     "push-vs-pull": [
       "make-to-stock",
       "term-048",
@@ -518,10 +574,10 @@
     "qa-network": [
       "quality-assurance-system",
       "term-096",
+      "four-m",
       "feedforward",
       "term-052",
-      "five-whys",
-      "term-074"
+      "relations-diagram"
     ],
     "qc-circle": [
       "hiyari-hatto",
@@ -535,9 +591,9 @@
       "five-whys",
       "market-in-vs-product-out",
       "hoshin-kanri",
+      "relations-diagram",
       "qc-circle",
-      "fool-proof",
-      "front-loading"
+      "first-pass-yield"
     ],
     "quality-assurance-system": [
       "qa-network",
@@ -550,10 +606,18 @@
     "realized-quality": [
       "conformance-quality",
       "term-001",
+      "four-m",
       "term-045",
       "target-quality",
-      "term-054",
-      "one-dimensional-quality"
+      "term-054"
+    ],
+    "relations-diagram": [
+      "five-whys",
+      "term-052",
+      "qa-network",
+      "pareto-chart",
+      "gantt-chart",
+      "fishbone-diagram"
     ],
     "reorder-point": [
       "periodic-review",
@@ -616,8 +680,24 @@
       "term-091",
       "term-007",
       "term-006",
-      "jidoka",
-      "cell-production"
+      "first-pass-yield",
+      "jidoka"
+    ],
+    "standard-specification": [
+      "term-001",
+      "make-to-order",
+      "term-045",
+      "must-be-quality",
+      "term-004",
+      "modular-design"
+    ],
+    "standard-work-sheet": [
+      "term-045",
+      "first-pass-yield",
+      "gantt-chart",
+      "term-052",
+      "term-016",
+      "four-m"
     ],
     "subcontracting": [
       "make-to-order",
@@ -626,6 +706,14 @@
       "term-006",
       "cost-of-quality",
       "term-094"
+    ],
+    "substitute-characteristic": [
+      "term-001",
+      "realized-quality",
+      "term-045",
+      "fraction-nonconforming",
+      "conformance-quality",
+      "cost-of-quality"
     ],
     "target-quality": [
       "term-003",
@@ -676,28 +764,28 @@
       "conformance-quality"
     ],
     "term-006": [
+      "production-capacity",
       "term-095",
       "term-048",
       "term-007",
       "term-020",
-      "cell-production",
-      "term-091"
+      "cell-production"
     ],
     "term-007": [
       "term-091",
       "term-006",
+      "production-capacity",
       "term-100",
       "term-094",
-      "term-021",
-      "seven-wastes"
+      "term-021"
     ],
     "term-008": [
       "term-052",
+      "four-m",
+      "gantt-chart",
+      "relations-diagram",
       "pareto-chart",
-      "quality-assurance-system",
-      "histogram",
-      "term-001",
-      "term-094"
+      "quality-assurance-system"
     ],
     "term-009": [
       "term-011",
@@ -735,9 +823,9 @@
       "term-010",
       "term-011",
       "term-047",
+      "production-capacity",
       "safety-risk-assessment",
-      "term-001",
-      "term-074"
+      "term-001"
     ],
     "term-014": [
       "term-011",
@@ -753,31 +841,31 @@
       "term-096",
       "term-074",
       "feedforward",
-      "fool-proof"
+      "four-m"
     ],
     "term-016": [
       "term-051",
       "term-048",
       "term-023",
+      "first-pass-yield",
       "job-shop-production",
-      "line-production",
-      "term-006"
+      "line-production"
     ],
     "term-017": [
       "term-055",
       "descriptive-vs-inferential",
+      "fraction-nonconforming",
       "realized-quality",
       "population-vs-sample",
-      "five-whys",
-      "sampling-methods"
+      "relations-diagram"
     ],
     "term-018": [
       "term-019",
       "term-071",
       "term-074",
+      "four-m",
       "term-095",
-      "term-069",
-      "term-024"
+      "term-069"
     ],
     "term-019": [
       "term-018",
@@ -989,11 +1077,11 @@
     ],
     "term-045": [
       "term-052",
+      "standard-work-sheet",
       "term-096",
       "term-001",
       "term-255",
-      "term-037",
-      "realized-quality"
+      "term-037"
     ],
     "term-046": [
       "term-037",
@@ -1006,18 +1094,18 @@
     "term-047": [
       "term-011",
       "term-013",
+      "first-pass-yield",
       "term-064",
       "term-018",
-      "term-094",
-      "feedforward"
+      "term-094"
     ],
     "term-048": [
       "term-020",
       "term-006",
       "term-016",
       "term-024",
-      "safety-stock",
-      "term-023"
+      "first-pass-yield",
+      "safety-stock"
     ],
     "term-049": [
       "term-048",
@@ -1039,33 +1127,33 @@
       "term-016",
       "term-023",
       "term-050",
+      "first-pass-yield",
       "term-048",
-      "job-shop-production",
-      "term-094"
+      "job-shop-production"
     ],
     "term-052": [
       "term-045",
       "term-053",
+      "four-m",
       "five-whys",
-      "fishbone-diagram",
-      "term-008",
-      "term-001"
+      "relations-diagram",
+      "fishbone-diagram"
     ],
     "term-053": [
       "term-052",
+      "relations-diagram",
       "term-021",
       "term-037",
       "term-042",
-      "term-059",
-      "term-090"
+      "term-059"
     ],
     "term-054": [
       "conformance-quality",
       "realized-quality",
       "term-001",
-      "term-073",
-      "term-004",
-      "cost-of-quality"
+      "production-capacity",
+      "first-pass-yield",
+      "term-073"
     ],
     "term-055": [
       "term-076",
@@ -1143,9 +1231,9 @@
       "term-065",
       "term-041",
       "term-020",
-      "term-047",
-      "term-095",
-      "cost-of-quality"
+      "four-m",
+      "on-time-delivery-rate",
+      "term-047"
     ],
     "term-065": [
       "term-064",
@@ -1231,9 +1319,9 @@
       "term-074",
       "five-whys",
       "term-011",
+      "relations-diagram",
       "fool-proof",
-      "fail-safe",
-      "term-015"
+      "fail-safe"
     ],
     "term-076": [
       "term-055",
@@ -1358,10 +1446,10 @@
     "term-091": [
       "term-007",
       "term-006",
+      "production-capacity",
       "term-100",
       "seven-wastes",
-      "term-021",
-      "cell-production"
+      "term-021"
     ],
     "term-092": [
       "term-035",
@@ -1383,9 +1471,9 @@
       "term-023",
       "term-048",
       "term-020",
+      "first-pass-yield",
       "term-021",
-      "term-095",
-      "term-006"
+      "term-095"
     ],
     "term-095": [
       "term-021",
@@ -1425,15 +1513,15 @@
       "term-006",
       "term-007",
       "term-091",
-      "term-095"
+      "production-capacity"
     ],
     "term-100": [
       "term-006",
       "term-019",
       "term-095",
       "term-007",
-      "term-091",
-      "term-020"
+      "production-capacity",
+      "term-091"
     ],
     "term-101": [
       "term-029",
@@ -1485,11 +1573,11 @@
     ],
     "ve-function-analysis": [
       "value-formula",
+      "relations-diagram",
       "term-018",
       "cost-of-quality",
       "term-077",
-      "customer-value",
-      "term-004"
+      "customer-value"
     ],
     "voc": [
       "service-characteristics",
