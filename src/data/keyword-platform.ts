@@ -61,7 +61,7 @@ export type KeywordPlatform = {
   );
   dialogueLead?: string;
   dialogue: [Exchange, Exchange];
-  quizzes: [TermQuiz] | [TermQuiz, TermQuiz];
+  quizzes: [TermQuiz] | [TermQuiz, TermQuiz] | [TermQuiz, TermQuiz, TermQuiz];
   practice?: string[];
   practiceAnchors?: (string | null)[];
   related: { prerequisites: string[]; extensions: string[] };

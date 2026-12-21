@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">連関図法</title>
+  <desc id="desc">教育不足が作業ミスと手順のばらつきに波及し、手直しを通じて納期遅れにつながる例。</desc>
+  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#4A6252"/></marker></defs>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M158 146Q194 82 266 80" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M186 200H275" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M158 254Q194 318 266 320" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M447 80Q533 81 562 135" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M447 320Q533 319 562 265" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M360 121V154" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M360 278V247" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M435 200H526" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <circle cx="110" cy="200" r="77" fill="#E2C15A" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="110" y="209" font-size="29" fill="#1C3B2B">教育不足</text>
+    <text x="110" y="330" font-size="24" fill="#6C5640">原因候補</text>
+    <circle cx="610" cy="200" r="77" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="610" y="209" font-size="29" fill="#F2E8CF">納期遅れ</text>
+    <text x="610" y="330" font-size="24" fill="#6C5640">結果</text>
+    <rect x="273" y="43" width="174" height="74" rx="4" fill="#F2E8CF" stroke="#4A6252" stroke-width="3"/>
+    <text x="360" y="90" font-size="28" fill="#1C3B2B">作業ミス</text>
+    <rect x="273" y="163" width="174" height="74" rx="4" fill="#F2E8CF" stroke="#4A6252" stroke-width="3"/>
+    <text x="360" y="210" font-size="28" fill="#1C3B2B">手直し</text>
+    <rect x="273" y="283" width="174" height="74" rx="4" fill="#F2E8CF" stroke="#4A6252" stroke-width="3"/>
+    <text x="360" y="330" font-size="28" fill="#1C3B2B">手順の差</text>
+  </g>
+</svg>

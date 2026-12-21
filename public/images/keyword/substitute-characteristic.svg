@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">代用特性</title>
+  <desc id="desc">果実のおいしさを糖度で代用し、両者の関係を検証する。</desc>
+  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#4A6252"/></marker></defs>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="160" cy="177" r="112" fill="#F2E8CF" stroke="#4A6252" stroke-width="3"/>
+    <circle cx="560" cy="177" r="112" fill="#F2E8CF" stroke="#4A6252" stroke-width="3"/>
+    <text x="160" y="43" font-size="32" fill="#1C3B2B">真の特性</text>
+    <text x="560" y="43" font-size="32" fill="#1C3B2B">代用特性</text>
+    <path d="M160 129 C88 91 77 189 133 231 Q145 239 160 232 Q179 239 194 225 C242 178 224 95 160 129Z" stroke="#1C3B2B" stroke-width="5" fill="#E2C15A"/>
+    <path d="M160 135 Q162 103 144 92 M162 119 Q165 86 206 95 Q194 124 162 119" stroke="#1C3B2B" stroke-width="5" fill="#4A6252"/>
+    <path d="M128 146 Q114 154 117 173" stroke="#F2E8CF" stroke-width="8" fill="none"/>
+    <path d="M480 188 A80 80 0 0 1 640 188" stroke="#4A6252" stroke-width="16" fill="none"/>
+    <path d="M560 108 A80 80 0 0 1 627 144" stroke="#E2C15A" stroke-width="16" fill="none"/>
+    <path d="M560 188 607 136" stroke="#1C3B2B" stroke-width="8" fill="none"/>
+    <circle cx="560" cy="188" r="12" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="560" y="241" font-size="32" fill="#1C3B2B">12 °Bx</text>
+    <path d="M290 140 H430" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M430 225 H290" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <text x="360" y="191" font-size="27" fill="#6C5640">検証</text>
+    <text x="160" y="346" font-size="35" fill="#1C3B2B">おいしさ</text>
+    <text x="560" y="346" font-size="35" fill="#1C3B2B">糖度</text>
+  </g>
+</svg>

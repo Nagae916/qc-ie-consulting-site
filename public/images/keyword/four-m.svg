@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">4M</title>
+  <desc id="desc">人、設備、材料、方法の四つの大骨が品質のばらつきにつながる特性要因図。</desc>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 200H554" stroke="#1C3B2B" stroke-width="9" fill="none"/>
+    <path d="M134 84L214 200" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <circle cx="134" cy="84" r="44" fill="#E2C15A" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="134" y="94" font-size="29" fill="#1C3B2B">人</text>
+    <text x="244" y="93" font-size="24" fill="#6C5640">Man</text>
+    <circle cx="214" cy="200" r="8" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M367 84L447 200" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <circle cx="367" cy="84" r="44" fill="#E2C15A" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="367" y="94" font-size="29" fill="#1C3B2B">設備</text>
+    <text x="477" y="93" font-size="24" fill="#6C5640">Machine</text>
+    <circle cx="447" cy="200" r="8" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M134 316L214 200" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <circle cx="134" cy="316" r="44" fill="#E2C15A" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="134" y="326" font-size="29" fill="#1C3B2B">材料</text>
+    <text x="244" y="325" font-size="24" fill="#6C5640">Material</text>
+    <circle cx="214" cy="200" r="8" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M367 316L447 200" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <circle cx="367" cy="316" r="44" fill="#E2C15A" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="367" y="326" font-size="29" fill="#1C3B2B">方法</text>
+    <text x="477" y="325" font-size="24" fill="#6C5640">Method</text>
+    <circle cx="447" cy="200" r="8" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <circle cx="585" cy="200" r="87" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="585" y="190" font-size="28" fill="#F2E8CF">品質の</text>
+    <text x="585" y="230" font-size="30" fill="#E2C15A">ばらつき</text>
+  </g>
+</svg>

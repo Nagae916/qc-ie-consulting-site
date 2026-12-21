@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">標準仕様</title>
+  <desc id="desc">標準の基本設計と、追加部品だけを変更した特注仕様との比較。</desc>
+  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#4A6252"/></marker></defs>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <text x="163" y="57" font-size="35" fill="#1C3B2B">標準仕様</text>
+    <text x="557" y="57" font-size="35" fill="#1C3B2B">特注仕様</text>
+    <rect x="40" y="163" width="246" height="119" rx="4" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <rect x="60" y="184" width="106" height="74" rx="4" fill="#F2E8CF" stroke="none" stroke-width="3"/>
+    <circle cx="224" cy="221" r="29" fill="#4A6252" stroke="#F2E8CF" stroke-width="3"/>
+    <path d="M224 221l16 -14" stroke="#E2C15A" stroke-width="6" fill="none"/>
+    <path d="M83 207h57M83 232h36" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <rect x="82" y="282" width="162" height="15" rx="4" fill="#6C5640" stroke="none" stroke-width="3"/>
+    <text x="163" y="357" font-size="26" fill="#1C3B2B">共通の基本設計</text>
+    <rect x="434" y="163" width="246" height="119" rx="4" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <rect x="454" y="184" width="106" height="74" rx="4" fill="#F2E8CF" stroke="none" stroke-width="3"/>
+    <circle cx="618" cy="221" r="29" fill="#4A6252" stroke="#F2E8CF" stroke-width="3"/>
+    <path d="M618 221l16 -14" stroke="#E2C15A" stroke-width="6" fill="none"/>
+    <path d="M477 207h57M477 232h36" stroke="#4A6252" stroke-width="7" fill="none"/>
+    <rect x="476" y="282" width="162" height="15" rx="4" fill="#6C5640" stroke="none" stroke-width="3"/>
+    <text x="557" y="357" font-size="26" fill="#1C3B2B">共通の基本設計</text>
+    <rect x="475" y="96" width="164" height="67" rx="4" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="557" y="140" font-size="27" fill="#1C3B2B">追加部品</text>
+    <path d="M305 223H415" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <text x="360" y="197" font-size="28" fill="#6C5640">差分</text>
+  </g>
+</svg>

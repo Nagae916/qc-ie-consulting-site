@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">納期遵守率</title>
+  <desc id="desc">4件のうち期日までの納入が3件、遅れが1件。件数ベースの納期遵守率は75％。</desc>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <text x="395" y="42" font-size="27" fill="#6C5640">約束の納期</text>
+    <rect x="379" y="58" width="32" height="234" rx="4" fill="#E2C15A" stroke="none" stroke-width="3"/>
+    <path d="M395 65V290" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="9 9"/>
+    <text x="86" y="97" font-size="26" fill="#1C3B2B">案件A</text>
+    <path d="M156 88H646" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M156 88H300" stroke="#1C3B2B" stroke-width="10" fill="none"/>
+    <circle cx="300" cy="88" r="16" fill="#1C3B2B" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M292 88l6 6 11 -13" stroke="#F2E8CF" stroke-width="4" fill="none"/>
+    <text x="86" y="153" font-size="26" fill="#1C3B2B">案件B</text>
+    <path d="M156 144H646" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M156 144H395" stroke="#1C3B2B" stroke-width="10" fill="none"/>
+    <circle cx="395" cy="144" r="16" fill="#1C3B2B" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M387 144l6 6 11 -13" stroke="#F2E8CF" stroke-width="4" fill="none"/>
+    <text x="86" y="209" font-size="26" fill="#1C3B2B">案件C</text>
+    <path d="M156 200H646" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M156 200H355" stroke="#1C3B2B" stroke-width="10" fill="none"/>
+    <circle cx="355" cy="200" r="16" fill="#1C3B2B" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M347 200l6 6 11 -13" stroke="#F2E8CF" stroke-width="4" fill="none"/>
+    <text x="86" y="265" font-size="26" fill="#1C3B2B">案件D</text>
+    <path d="M156 256H646" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M156 256H575" stroke="#6C5640" stroke-width="10" fill="none"/>
+    <circle cx="575" cy="256" r="16" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="513" y="246" font-size="24" fill="#6C5640">遅れ</text>
+    <text x="360" y="358" font-size="34" fill="#1C3B2B">期日内 3件 ／ 全4件 ＝ 75％</text>
+  </g>
+</svg>

@@ -97,6 +97,18 @@ try{
   save({...attached,href:attached.href+'#term'});run(/no hash/);
   save({...platformOnly,quiz:{}});run(/invalid quiz/);
   save({...platformOnly,platform:undefined});run(/invalid quiz/);
+  const compact={...basic,format:'compact',practice:['A：==a==','B：==b==','C：==c=='],
+    atlas:['A','B','C','D'].map(label=>({label,nodes:[{label}]}))};
+  for(const lesson of [basic,compact]){
+    const minimum=lesson.format==='compact'?1:2;
+    for(let count=minimum-1;count<=4;count++){
+      const quizzes=Array.from({length:count},(_,i)=>({...quiz,question:'Question '+i}));
+      save({...platformOnly,platform:{...lesson,quizzes}});
+      run(count<minimum||count>3 ? /quizzes: expected/ : undefined);
+    }
+    save({...platformOnly,platform:{...lesson,quizzes:[...lesson.quizzes,quiz]}});
+    run(/quizzes.question: duplicate/);
+  }
   const invalidPlatform=[
     [p=>{p.chapterId='missing';},/chapterId/],
     [p=>{p.skillTree={routes:[{sources:[sample.id],relation:'example',targets:['missing']}]};},/unknown node/],

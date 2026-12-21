@@ -23,7 +23,9 @@ console.log(enabled ? "semantic neighbors enabled: " + cache.model : "lexical fa
 const index = prepareSearch(terms);
 for (const term of terms) assert.equal(searchTerms(index, term.title)[0]?.id, term.id);
 for (const [query, expected] of [
-  ["Ｏ.Ｅ.Ｅ", "term-047"], ["Ｆｍｅａ", "term-074"], ["４Ｍ", "fishbone-diagram"],
+  ["Ｏ.Ｅ.Ｅ", "term-047"], ["Ｆｍｅａ", "term-074"], ["４Ｍ", "four-m"],
+  ["特性要因図", "fishbone-diagram"],
+  ["半受注生産", "assemble-to-order"], ["はんじゅちゅうせいさん", "assemble-to-order"],
   ["あんどん", "andon"], ["ｱﾝﾄﾞﾝ", "andon"], ["Mean Time To Repair", "term-010"],
   ["ラインが止まる", "term-047"], ["お客さんの声を図にする", "voc"],
   ["不良が客先に出る確率", "qa-network"], ["当たり前品質", "must-be-quality"],
