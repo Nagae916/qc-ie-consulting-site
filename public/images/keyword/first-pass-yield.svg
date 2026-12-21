@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">直行率</title>
+  <desc id="desc">100個投入して90個が一発合格、9個が手直し後に合格、1個を廃棄。直行率90％、最終歩留まり99％。</desc>
+  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#4A6252"/></marker></defs>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <text x="360" y="52" font-size="36" fill="#1C3B2B">直行率 90％</text>
+    <circle cx="109" cy="155" r="76" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="109" y="144" font-size="28" fill="#F2E8CF">投入</text>
+    <text x="109" y="186" font-size="34" fill="#E2C15A">100個</text>
+    <path d="M194 155H526" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <text x="360" y="134" font-size="29" fill="#1C3B2B">一発合格 90個</text>
+    <circle cx="611" cy="155" r="76" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="611" y="144" font-size="26" fill="#F2E8CF">最終合格</text>
+    <text x="611" y="186" font-size="34" fill="#E2C15A">99個</text>
+    <path d="M224 155V256H308" stroke="#6C5640" stroke-width="5" fill="none"/>
+    <path d="M409 256H496V166" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <circle cx="224" cy="155" r="9" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <rect x="280" y="226" width="168" height="60" rx="4" fill="#E2C15A" stroke="#6C5640" stroke-width="3"/>
+    <text x="364" y="266" font-size="27" fill="#1C3B2B">手直し 9個</text>
+    <path d="M224 256V322" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+    <text x="224" y="367" font-size="28" fill="#6C5640">廃棄 1個</text>
+    <text x="507" y="367" font-size="28" fill="#1C3B2B">最終歩留まり 99％</text>
+  </g>
+</svg>

@@ -277,10 +277,10 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     }
   }
   texts(p.dialogue.map(pair=>pair.cueQuestion),exchanges,exchanges,at+".dialogue.cueQuestion");
-  const quizCount = compact ? 1 : 2;
-  list(p.quizzes,quizCount,quizCount,at+".quizzes");
+  const minQuizzes = compact ? 1 : 2;
+  list(p.quizzes,minQuizzes,3,at+".quizzes");
   p.quizzes.forEach((q,i)=>platformQuiz(q,at+".quizzes["+i+"]"));
-  texts(p.quizzes.map(q=>q.question),quizCount,quizCount,at+".quizzes.question");
+  texts(p.quizzes.map(q=>q.question),minQuizzes,3,at+".quizzes.question");
 
   shape(p.related,"prerequisites extensions",at+".related");
   for(const k of ["prerequisites","extensions"] as const) texts(p.related[k],0,4,at+".related."+k);

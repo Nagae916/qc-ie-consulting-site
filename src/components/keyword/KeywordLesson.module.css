@@ -25,6 +25,8 @@
 @media (max-width: 600px) {
   .lesson { --speaker: 2.625rem; }
   .lesson .dialogue dt { font-size: .75rem; }
+  /* A standalone concept diagram does not need to line up with dialogue sketches. */
+  .lesson:not([data-format]):not(:has(.sketch)) figure:has(.conceptArt) { width: 100%; }
 }
 .memoExplanation { margin: 1.1rem auto; max-width: 48rem; }
 .lesson figure { margin-block: 1.1rem; }

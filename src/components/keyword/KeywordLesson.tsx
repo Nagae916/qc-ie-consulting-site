@@ -133,14 +133,14 @@ function ExchangePoints({items}:{items:string[]}) {
 }
 
 function Speech({ text }: { text: string }) {
-  return <>{text.split(/((?:ピヨ|キュ)[。！？!?])/u).map((part, i) => i % 2
+  return <>{text.split(/((?:ピヨ|キュ)[。！？!?]」?)/u).map((part, i) => i % 2
     ? <span className={styles.ending} key={i}>{part}</span>
     : <LessonText key={i} text={part} />)}</>;
 }
 
 function DialogueText({ text, link }: { text: string; link?: LessonLink | undefined }) {
   // Explicit manuscript breaks take priority over punctuation inside quoted speech.
-  const lead = text.includes("\n") ? text.split("\n", 1)[0]! : text.match(/^[^。！？]*[。！？]/u)?.[0] ?? text;
+  const lead = text.includes("\n") ? text.split("\n", 1)[0]! : text.match(/^[^。！？]*[。！？]」?/u)?.[0] ?? text;
   const rest = text.slice(lead.length);
   function inline(part: string) {
     const at = link ? part.indexOf(link.label) : -1;

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">ガントチャート</title>
+  <desc id="desc">加工・組立・検査の予定と実績を横棒で比較。基準日から左へ折れる線が組立の遅れを示す。</desc>
+  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#4A6252"/></marker></defs>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="54" y="32" width="51" height="20" rx="4" fill="#E2C15A" stroke="#6C5640" stroke-width="3"/>
+    <text x="152" y="52" font-size="26" fill="#1C3B2B">予定</text>
+    <rect x="212" y="32" width="51" height="20" rx="4" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="311" y="52" font-size="26" fill="#1C3B2B">実績</text>
+    <text x="477" y="52" font-size="26" fill="#6C5640">基準日</text>
+    <path d="M154 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M236 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M318 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M400 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M482 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M564 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <path d="M646 82v249" stroke="#4A6252" stroke-width="1" fill="none"/>
+    <text x="83" y="139" font-size="27" fill="#1C3B2B">加工</text>
+    <rect x="154" y="104" width="164" height="20" rx="4" fill="#E2C15A" stroke="#6C5640" stroke-width="3"/>
+    <rect x="154" y="132" width="164" height="20" rx="4" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="83" y="222" font-size="27" fill="#1C3B2B">組立</text>
+    <rect x="236" y="187" width="246" height="20" rx="4" fill="#E2C15A" stroke="#6C5640" stroke-width="3"/>
+    <rect x="236" y="215" width="82" height="20" rx="4" fill="#1C3B2B" stroke="none" stroke-width="3"/>
+    <text x="83" y="305" font-size="27" fill="#1C3B2B">検査</text>
+    <rect x="482" y="270" width="164" height="20" rx="4" fill="#E2C15A" stroke="#6C5640" stroke-width="3"/>
+    <path d="M482 70V339" stroke="#6C5640" stroke-width="3" fill="none" stroke-dasharray="9 9"/>
+    <path d="M482 77V155 L318 223 482 267 V329" stroke="#6C5640" stroke-width="6" fill="none"/>
+    <circle cx="318" cy="223" r="9" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="523" y="214" font-size="25" fill="#6C5640">遅れ</text>
+    <text x="400" y="374" font-size="26" fill="#1C3B2B">時間（日）</text>
+    <path d="M511 364H667" stroke="#4A6252" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">不適合品率</title>
+  <desc id="desc">検査した10個のうち1個にキズが3箇所。不適合品率は10％、不適合数は3件。</desc>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+    <text x="184" y="59" font-size="32" fill="#1C3B2B">検査数 10個</text>
+    <text x="536" y="59" font-size="32" fill="#1C3B2B">キズ 3箇所</text>
+    <path d="M307 142 495 101 M307 198 495 244" stroke="#6C5640" stroke-width="2" fill="none" stroke-dasharray="6 9"/>
+    <circle cx="60" cy="140" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="122" cy="140" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="184" cy="140" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="246" cy="140" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="308" cy="140" r="25" fill="#E2C15A" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="60" cy="217" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="122" cy="217" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="184" cy="217" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="246" cy="217" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="308" cy="217" r="25" fill="#F2E8CF" stroke="#4A6252" stroke-width="4"/>
+    <circle cx="550" cy="175" r="105" fill="#E2C15A" stroke="#1C3B2B" stroke-width="5"/>
+    <path d="M506 156l18 -23 -5 27 18 -19" stroke="#6C5640" stroke-width="6" fill="none"/>
+    <path d="M552 213l18 -23 -5 27 18 -19" stroke="#6C5640" stroke-width="6" fill="none"/>
+    <path d="M573 138l18 -23 -5 27 18 -19" stroke="#6C5640" stroke-width="6" fill="none"/>
+    <path d="M296 142l10 -10 -4 15 13 -9" stroke="#6C5640" stroke-width="4" fill="none"/>
+    <text x="360" y="328" font-size="30" fill="#1C3B2B">不適合品は 1個</text>
+    <text x="360" y="376" font-size="32" fill="#6C5640">不適合品率　1 / 10 ＝ 10％</text>
+  </g>
+</svg>
