@@ -59,6 +59,7 @@ const asDefault = async <T extends Record<string, any>>(
  * - dynamic import は SSR 無効（{ ssr:false }）
  */
 export const GUIDE_COMPONENTS = {
+  StatisticsDialogue: dynamic(() => import('./StatisticsDialogue')),
   CovarianceDialogue: dynamic(() => import('./CovarianceDialogue')),
   DialogueBubble: dynamic(() => import('./DialogueSheet').then(m => m.DialogueBubble)),
   LessonFormula: dynamic(() => import('../keyword/LessonFormula')),
