@@ -106,6 +106,7 @@ export const GUIDE_COMPONENTS = {
   AvailabilitySimulator: dynamic(() => asDefault(import('./AvailabilitySimulator')), { ssr: false }),
 
   // Keep the controls in the initial HTML without bundling Chart.js into MDX.
+  DistributionDialogue: dynamic(() => import('./DistributionDialogue')),
   IndustrialStatistics: dynamic(() => import('./IndustrialStatistics')),
   OCSimulator: dynamic(() => import('./OCSimulator')),
 
