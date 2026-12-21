@@ -49,6 +49,25 @@ async function verify(){
     const sitemap=await fetch(base+'/sitemap.xml');
     assert.equal(sitemap.status,200);
     const locations=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+    const practice='/guides/stat/grade2-original-practice';
+    const worksheet=findMain(await document(practice));
+    assert.ok(worksheet,'statistics practice content');
+    assert.ok(locations.includes(canonical+practice),'statistics practice in sitemap');
+    assert.ok(elements(await document('/roadmaps/statistics'),'a').some(a=>a.href===practice));
+    const practiceLinks=elements(worksheet,'a').map(a=>a.href);
+    for(const href of ['/roadmaps/statistics','/#exam-quest']) assert.ok(practiceLinks.includes(href),href);
+    const questions=Array.from({length:13},(_,i)=>'q'+(i+1));
+    assert.deepEqual(elements(worksheet,'article').map(a=>a.id),questions);
+    for(const id of ['chapter-1','chapter-2','chapter-3',...questions]){
+      assert.ok(hasId(worksheet,id) && practiceLinks.includes('#'+id),practice+'#'+id);
+    }
+    assert.equal(elements(worksheet,'details').filter(d=>!('open' in d)).length,13);
+    assert.equal(elements(worksheet,'table').length,2);
+    assert.equal(elements(worksheet,'math').length,215,'practice formulas');
+    for(const [href,q] of [['/guides/stat/mean-median-mode',1],['/guides/stat/variance-standard-deviation',3],['/guides/engineer/coefficient-of-variation',4]]){
+      assert.ok(targets.has(href) && practiceLinks.includes(href),href);
+      assert.ok(elements(await document(href),'a').some(a=>a.href===practice+'#q'+q),href+' practice link');
+    }
     const roadmaps=['/roadmaps/pe-ie','/roadmaps/qc','/roadmaps/statistics','/roadmaps/production'];
     assert.deepEqual(locations.filter(url=>url.startsWith(canonical+'/roadmaps')).sort(),roadmaps.map(r=>canonical+r).sort());
     const hubs=['/',...roadmaps,'/guides/engineer','/guides/production','/guides/qc','/guides/qc/learning-map','/guides/stat',index];
@@ -142,6 +161,13 @@ async function verify(){
     }
     console.log(`HTTP/canonical OK: ${summaries.length} catalog entries, ${targets.size} destinations, ${cache.size} pages; home ${homeBytes} bytes`);
   }finally{server.closeAllConnections();await new Promise(ok=>server.close(ok));await app.close();}
+}
+function findMain(node){
+  if(node.tagName==='main')return node;
+  for(const child of node.childNodes??[]){
+    const main=findMain(child);
+    if(main)return main;
+  }
 }
 function hasId(n,id){return n.attrs?.some(a=>a.name==='id'&&a.value===id)||n.childNodes?.some(c=>hasId(c,id));}
 verify().catch(e=>{console.error(e);process.exitCode=1});

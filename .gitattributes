@@ -7,3 +7,4 @@ scripts/*.js text eol=lf
 scripts/*.cjs text eol=lf
 .github/workflows/*.yml text eol=lf
 package.json text eol=lf
+public/search-index.json text eol=lf

@@ -7,6 +7,9 @@ import cp from "child_process";
 /** ── MDX/Math & HTML処理 ─────────────────────────────────────────────── */
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import type { Root } from "mdast";
+import type {} from "mdast-util-mdx-jsx";
+import { visit } from "unist-util-visit";
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -184,6 +187,23 @@ export const Guide = defineDocumentType(() => ({
  *   HAST で消さず、後段の `useMDXComponent(body.code)` + `components={GUIDE_COMPONENTS}` で
  *   確実に実体化させるため。
  */
+// Avoid serializing hundreds of expanded KaTeX trees into Next page data.
+function compactLessonMath() {
+  return (tree: Root) => {
+    for (const block of tree.children) {
+      if (block.type !== "mdxJsxFlowElement" ||
+          !block.attributes.some(attr => attr.type === "mdxJsxAttribute" && attr.name === "data-lesson-formulas")) continue;
+      visit(block, "inlineMath", (node, index, parent) => {
+        if (!parent || index === undefined) return;
+        parent.children[index] = {
+          type: "mdxJsxTextElement", name: "LessonFormula", children: [],
+          attributes: [{ type: "mdxJsxAttribute", name: "value", value: node.value }],
+        };
+      });
+    }
+  };
+}
+
 export default makeSource({
   contentDirPath: "content",
   documentTypes: [Guide],
@@ -191,7 +211,7 @@ export default makeSource({
   onMissingOrIncompatibleData: "fail",
   mdx: {
     // MDX -> "コード"（React）として出力。ページ側で useMDXComponent(body.code) を使う前提
-    remarkPlugins: [remarkGfm, remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, compactLessonMath],
     rehypePlugins: [
       rehypeKatex,
       rehypeSlug,

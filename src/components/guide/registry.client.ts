@@ -59,6 +59,7 @@ const asDefault = async <T extends Record<string, any>>(
  * - dynamic import は SSR 無効（{ ssr:false }）
  */
 export const GUIDE_COMPONENTS = {
+  LessonFormula: dynamic(() => import('../keyword/LessonFormula')),
   TermLink,
   ReliabilityTimeline,
   MachineInterval,

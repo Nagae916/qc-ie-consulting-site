@@ -7,6 +7,7 @@ type Step = {
   id:string; badge:string; title:string; scope:string; duration:string;
   tasks:readonly {heading:string | string[]; detail:string}[];
   terms:readonly {href:string|null; label:string}[]; links:readonly Reference[];
+  practice?: Reference;
 };
 
 function CertificateTitle({title}:{title:string}) {
@@ -40,6 +41,10 @@ export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step
             </li>)}</ul>
             <h3>関連する学習ステップ</h3>
             <ul className={styles.links}>{s.links.map(l=><li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+            {s.practice && <>
+              <h3>練習問題</h3>
+              <ul className={styles.links}><li><Link href={s.practice.href}>{s.practice.label}</Link></li></ul>
+            </>}
           </div>
         </section>)}
       </div>
