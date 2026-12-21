@@ -9,6 +9,13 @@
 .sheet h1, .sheet h2 { font-family: var(--torinome-serif); font-weight: 700; line-height: 1.55; }
 .sheet h1 { font-size: 1.8rem; margin: 1.5rem 0; }
 .sheet h2 { font-size: 1.3rem; border-bottom: 2px solid #e2c15a; padding-bottom: .45rem; margin: 2.6rem 0 1rem; }
+.sheet section > h3 {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #6c56404d;
+  color: #1c3b2b;
+  font: bold 1.15rem/1.6 var(--torinome-serif);
+}
 .sheet section, .sheet { scroll-margin-top: 7rem; }
 .sheet nav { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
 .sheet a { color: #4a6252; text-decoration: underline; text-underline-offset: .25em; }

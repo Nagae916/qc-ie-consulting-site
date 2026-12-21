@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" role="img" aria-labelledby="title desc">
+  <title id="title">100時間後の残存368個を新しい分母にする</title>
+  <desc id="desc">新品1,000個のうち632個は100時間までに故障。残る368個のうち135個が200時間後も動いている。</desc>
+  <g fill="#6C5640" fill-opacity=".16">
+    <path d="M64 104H132C202 104 220 68 294 68H436V226H294C220 226 202 262 132 262H64Z"/>
+    <path d="M436 262C502 262 518 156 584 156H656V214H584C518 214 502 320 436 320Z"/>
+  </g>
+  <path fill="#1C3B2B" d="M64 262H436V354H64Z"/>
+  <path fill="#E2C15A" d="M436 320C502 320 518 328 584 328H656V362H584C518 362 502 354 436 354Z"/>
+  <path fill="#1C3B2B" d="M64 104H78V354H64ZM294 262H436V354H294ZM584 328H656V362H584Z"/>
+  <path d="M620 304V326" stroke="#E2C15A" stroke-width="3"/>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <g fill="#4A6252" font-weight="bold">
+      <text x="115" y="38">試験開始</text>
+      <text x="365" y="38">100時間後</text>
+      <text x="605" y="38">200時間後</text>
+    </g>
+    <text x="115" y="88" font-size="32" font-weight="bold">1,000個</text>
+    <g fill="#6C5640">
+      <text x="365" y="135" font-weight="bold">故障632個</text>
+      <text x="365" y="172" font-size="22">対象外</text>
+      <text x="610" y="195" font-size="22">故障233個</text>
+    </g>
+    <text x="365" y="301" font-size="32" font-weight="bold" fill="#F2E8CF">368個</text>
+    <text x="365" y="336" font-size="22" font-weight="bold" fill="#E2C15A">新しい100%</text>
+    <text x="620" y="260">残存</text>
+    <text x="620" y="295" font-size="32" font-weight="bold">135個</text>
+  </g>
+</svg>

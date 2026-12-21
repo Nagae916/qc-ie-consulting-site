@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="title desc">
+  <title id="title">時間と瞬間故障率の関係</title>
+  <desc id="desc">形状パラメータが1未満なら減少、1なら一定、1を超えると増加する。</desc>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#6C5640" stroke-width="3" d="M76 48V348H664M68 58L76 48L84 58M654 340L664 348L654 356"/>
+    <path stroke="#1C3B2B" stroke-width="6" d="M76 348L484 78"/>
+    <path stroke="#4A6252" stroke-width="6" stroke-dasharray="15 10" d="M76 258H484"/>
+    <path stroke="#6C5640" stroke-width="6" d="M82.8 63.4L83.6 79.1L84.4 92.4L85.5 107.5L86.9 123.0L89.6 146.8L92.3 164.3L95.0 177.9L97.8 188.9L103.2 205.7L108.6 218.1L114.1 227.7L122.2 238.9L130.4 247.4L144.0 258.0L157.6 265.8L171.2 271.9L184.8 276.8L198.4 280.9L212.0 284.4L239.2 289.9L266.4 294.2L293.6 297.7L320.8 300.6L348.0 303.0L375.2 305.1L402.4 306.9L429.6 308.5L456.8 310.0L484.0 311.3"/>
+  </g>
+  <g font-family="sans-serif" font-size="24" font-weight="bold" fill="#1C3B2B">
+    <text x="26" y="31">瞬間故障率 h(t)</text>
+    <text x="655" y="389" text-anchor="end">時間 t</text>
+    <text x="507" y="72">m &gt; 1</text>
+    <text x="507" y="105">摩耗故障型</text>
+    <text x="507" y="225" fill="#4A6252">m = 1</text>
+    <text x="507" y="258" fill="#4A6252">偶発故障型</text>
+    <text x="507" y="299" fill="#6C5640">0 &lt; m &lt; 1</text>
+    <text x="507" y="331" fill="#6C5640">初期故障型</text>
+  </g>
+</svg>
