@@ -1,0 +1,42 @@
+.paper {
+  max-width: 68rem;
+  padding: 2rem 1.25rem 4rem;
+  margin-inline: auto;
+  color: #1c3b2b;
+  font-family: var(--torinome-sans);
+  background: linear-gradient(#faf9f5b3, #f7f7ef80);
+  overflow-wrap: anywhere;
+}
+.paper :is(h1,h2,h3) { color: #1c3b2b; font-family: var(--torinome-serif); line-height: 1.5; }
+.paper h1 { font-size: 2.25rem; margin: .5rem 0 1rem; }
+.paper p, .paper article span { color: #4a6252; }
+.paper a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.lead { padding-block: 1rem 2rem; border-bottom: 1px solid #6c564038; }
+.section { margin-top: 2rem; }
+.title, .paper section > div:first-child > div > h2 {
+  border-left: 3px solid #e2c15a;
+  padding-left: .8rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.item {
+  min-width: 0;
+  padding-block: 1.15rem;
+  border-top: 1px solid #6c564038;
+}
+.paper .item p { color: #4a6252; line-height: 1.8; }
+.paper a.item { display: flex; flex-direction: column; }
+.paper a.item > span { margin-top: auto; padding-top: .85rem; }
+.paper a.item:hover { text-decoration: none; border-color: #1c3b2b; }
+.paper a.item:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
+.links { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; margin-top: 1rem; }
+.links a, .open { color: #1c3b2b; font-size: .9rem; font-weight: bold; border-bottom: 1px solid #6c564066; }
+.links span, .paper .meta { color: #6c5640; font-size: .83rem; }
+.tag + .tag::before { content: "·"; margin-right: .5rem; }
+.secondary { padding-block: 1.25rem; border-top: 1px solid #6c564038; }
+.secondary a { padding: .5rem 0; }
+@media (max-width: 640px) {
+  .paper { padding: 1.25rem 1rem 3rem; }
+  .paper h1 { font-size: 1.65rem; }
+  .title { font-size: 1.2rem; }
+}

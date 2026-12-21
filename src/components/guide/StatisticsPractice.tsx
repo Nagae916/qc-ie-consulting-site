@@ -1,3 +1,4 @@
+import { QuestionJump } from "./Practice";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { RoadmapDialogue } from "@/components/roadmaps/RoadmapGuide";
@@ -35,14 +36,11 @@ export default function StatisticsPractice({ title, crumbs, children }: {
         {chapters.map(({ name, first, last }, i) => (
           <div key={name}>
             <a href={`#chapter-${i + 1}`}>第{i + 1}章：{name}</a>
-            <span>
-              {Array.from({ length: last - first + 1 }, (_, n) => (
-                <a key={n} href={`#q${first + n}`}>Q{first + n}</a>
-              ))}
-            </span>
+            <span>Q{first}〜Q{last}</span>
           </div>
         ))}
       </nav>
+      <QuestionJump count={13} />
       {children}
       <nav className={styles.back} aria-label="学習に戻る">
         <Link href="/roadmaps/statistics">← 統計検定 学習ロードマップへ戻る</Link>

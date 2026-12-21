@@ -1,3 +1,4 @@
+import { QuestionJump } from "./Practice";
 import lesson from "@/data/dialogue-l02.json";
 import DialogueQuestion from "./DialogueQuestion";
 import { DialogueBubble } from "./DialogueSheet";
@@ -24,11 +25,11 @@ export default function ReliabilityDialogue() {
   return <section className={s.sheet} id="l02">
     <h2>{lesson.id}｜{lesson.title}</h2>
     <p>{lesson.examTag} ／ {lesson.fieldTag}</p>
-    <nav aria-label="L02の各問へ">{lesson.questions.map((item, i) =>
-      <a key={item.title} href={`#l02-q${i + 1}`} title={item.title}>問{i + 1}</a>)}</nav>
+    <QuestionJump count={lesson.questions.length} prefix="l02-q" />
     {lesson.questions.map((item, i) => {
       const n = i + 1;
-      return <DialogueQuestion key={item.title} id={`l02-q${n}`} n={n} item={item} heading="h3"
+      return <DialogueQuestion next={n < lesson.questions.length ? `#l02-q${n + 1}` : undefined}
+        key={item.title} id={`l02-q${n}`} n={n} item={item} heading="h3"
         figure={lesson.diagrams.find(d => d.usedInQuestions.includes(n))} revealFigure>
         {item.dialogue3Turns && <FollowUp dialogue={item.dialogue3Turns} />}
       </DialogueQuestion>;
