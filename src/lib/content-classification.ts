@@ -44,6 +44,7 @@ const toolSlugs = new Set([
   "problem-matrix",
   "ds-certification-practice",
   "statistics-exam-level2-practice",
+  "grade2-original-practice",
 ]);
 
 const referenceSlugs = new Set([

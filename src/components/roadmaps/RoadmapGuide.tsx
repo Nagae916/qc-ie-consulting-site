@@ -16,6 +16,12 @@ export function RoadmapIntro({title, kyu, ai}: {title:string; kyu:readonly [stri
       <Link href="/">トップ</Link> / <Link href="/#exam-quest">資格マップ</Link> / {title}
     </nav>
     <h1>{title}</h1>
+    <RoadmapDialogue kyu={kyu} ai={ai} />
+  </>;
+}
+
+export function RoadmapDialogue({kyu, ai}: {kyu:readonly [string,string]; ai:readonly [string,string]}) {
+  return (
     <aside className={styles.dialogue} aria-label="キューとアイの案内">
       {([["kyu", kyu], ["ai", ai]] as const).map(([speaker, [lead, detail]]) =>
         <div key={speaker} className={styles.turn}>
@@ -24,5 +30,5 @@ export function RoadmapIntro({title, kyu, ai}: {title:string; kyu:readonly [stri
         </div>
       )}
     </aside>
-  </>;
+  );
 }

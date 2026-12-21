@@ -41,6 +41,13 @@ const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermI
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
 const RelatedNotes = dynamic(() => import("@/components/guide/RelatedNotes"));
+const StatisticsPractice = dynamic(() => import("@/components/guide/StatisticsPractice"));
+
+const practiceQuestions: Record<string, number> = {
+  "/guides/stat/mean-median-mode": 1,
+  "/guides/stat/variance-standard-deviation": 3,
+  "/guides/engineer/coefficient-of-variation": 4,
+};
 type LessonPage = NonNullable<Awaited<ReturnType<typeof pageLessons>>[number]["lessonPage"]>;
 
 type ExamKey = "qc" | "stat" | "engineer";
@@ -285,7 +292,10 @@ export default function GuidePage({
     "/guides/stat/mmrm": "mmrm反復測定混合モデル",
   };
   const qualityStandards = url === "/guides/qc/how-to-set-quality-standards";
-  const crumbs = qualityStandards ? [
+  const isStatisticsPractice = guide.layout === "statistics-practice";
+  const crumbs: [string, string][] | null = isStatisticsPractice ? [
+    ["トップ", "/"], ["資格マップ", "/#exam-quest"], ["統計検定の学習ロードマップ", "/roadmaps/statistics"], [guide.title, url]
+  ] : qualityStandards ? [
     ["ホーム", "/"], ["ガイド", "/guides"], ["品質管理", "/guides/qc"], [guide.title, url]
   ] : reviewSeries ? [
     ["ホーム", "/"], ["資格マップ", "/#exam-quest"], ["技術士（経営工学部門）の学習ロードマップ", "/roadmaps/pe-ie"], [guide.title, url]
@@ -333,6 +343,20 @@ export default function GuidePage({
     </main>;
   }
 
+  if (isStatisticsPractice && crumbs) {
+    return <>
+      <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+      <StatisticsPractice title={guide.title} crumbs={crumbs}><MDX components={components} /></StatisticsPractice>
+    </>;
+  }
+
+  const question = practiceQuestions[url];
+  const practiceLink = question && <nav aria-label="関連演習" className="mx-auto my-6 max-w-3xl">
+    <Link className="font-semibold text-[#1c3b2b] underline underline-offset-4" href={`/guides/stat/grade2-original-practice#q${question}`}>
+      統計検定2級 オリジナル練習問題（Q{question}）
+    </Link>
+  </nav>;
+
   if (lessonPage && pageTerm) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
@@ -342,6 +366,7 @@ export default function GuidePage({
         </aside>}
         {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors || lessonPage.lesson.format === "compact") &&
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
+        {practiceLink}
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}
       </KeywordLesson>
@@ -412,6 +437,7 @@ export default function GuidePage({
       </article>
 
       {term && <GlossaryStudy key={term.termId} term={term} />}
+      {practiceLink}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}
 

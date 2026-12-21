@@ -117,6 +117,10 @@ export const certificateRoadmaps = {
       },
       {
         "title": "2級：推測統計・検定・回帰分析",
+        "practice": {
+          "href": "/guides/stat/grade2-original-practice",
+          "label": "統計検定2級 オリジナル練習問題（全13問）｜途中計算・判断軸つき"
+        },
         "duration": "2〜3ヶ月",
         "tasks": [
           {

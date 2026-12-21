@@ -72,7 +72,8 @@ export function buildCertificateRoadmap(slug: CertificateSlug) {
         if (!term) throw new Error("Missing roadmap keyword: "+id);
         return {label:displayTerm(term.title),href:term.href};
       }), ...(level?.terms.filter(t => !step.termIds.includes(t.termId)) ?? [])],
-      links:paths
+      links:paths,
+      ...("practice" in step ? { practice: step.practice } : {})
     };
   })};
 }
