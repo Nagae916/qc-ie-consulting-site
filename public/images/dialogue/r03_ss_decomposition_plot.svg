@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title">
+  <title id="title">単回帰の平方和分解：総変動 St(=Syy) ＝ 回帰 Sr ＋ 残差 Se</title>
+  <g font-family="sans-serif" font-size="24" text-anchor="middle" fill="#1C3B2B">
+    <text x="360" y="36" font-weight="bold">総変動 10 ＝ 回帰 6.4 ＋ 残差 3.6</text>
+    <path d="M72 60V350H667" fill="none" stroke="#6C5640" stroke-width="2"/>
+    <path d="M72 202H665" stroke="#6C5640" stroke-width="3" stroke-dasharray="9 6"/>
+    <text x="595" y="187" fill="#6C5640">平均 7</text>
+    <path d="M125 106L585 298" stroke="#1C3B2B" stroke-width="4"/>
+    <text x="455" y="92">ŷ ＝ 9.4 − 0.8x</text>
+    <path d="M470 202v48" stroke="#4A6252" stroke-width="5"/>
+    <path d="M461 238l9 12 9-12" fill="#4A6252"/>
+    <path d="M470 250v72" stroke="#E2C15A" stroke-width="7"/>
+    <path d="M458 304l12 18 12-18" fill="#E2C15A"/>
+    <text x="559" y="234">回帰 −0.8</text><text x="371" y="305">残差 −1.2</text>
+    <circle cx="125" cy="82" r="8"/><text x="125" y="384">1</text><text x="45" y="90">9</text>
+    <circle cx="240" cy="202" r="8"/><text x="240" y="384">2</text><text x="45" y="210">7</text>
+    <circle cx="355" cy="142" r="8"/><text x="355" y="384">3</text><text x="45" y="150">8</text>
+    <circle cx="470" cy="322" r="8"/><text x="470" y="384">4</text><text x="45" y="330">5</text>
+    <circle cx="585" cy="262" r="8"/><text x="585" y="384">5</text><text x="45" y="270">6</text>
+    <text x="664" y="384">x</text><text x="45" y="47">y</text>
+  </g>
+</svg>
