@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">信頼区間（p̂）・スコア検定（p₀）・必要標本数（0.5）での分母の使い分け</title>
+  <desc id="desc">信頼区間には標本比率、スコア検定には帰無仮説の比率、事前情報がない必要標本数の設計には0.5を使う。</desc>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <text x="340" y="42" font-size="27" font-weight="bold">標準誤差の p を選ぶ</text>
+    <path d="M229 76V367M451 76V367" stroke="#6C5640" stroke-width="2" opacity=".48"/>
+    <g transform="translate(118 0)">
+      <text y="111" font-weight="bold">信頼区間</text>
+      <text y="162" fill="#6C5640">標本比率</text>
+      <text y="209" font-weight="bold" font-size="28">p̂ ＝ 0.20</text>
+      <path d="M-77 224H77" stroke="#E2C15A" stroke-width="6"/>
+      <text y="266" font-size="23">SE ＝ 0.02</text>
+      <text y="324" font-weight="bold">0.1608 〜</text><text y="360" font-weight="bold">0.2392</text>
+    </g>
+    <g transform="translate(340 0)">
+      <text y="111" font-weight="bold">スコア検定</text>
+      <text y="162" fill="#6C5640">帰無仮説</text>
+      <text y="209" font-weight="bold" font-size="28">p₀ ＝ 0.15</text>
+      <path d="M-77 224H77" stroke="#E2C15A" stroke-width="6"/>
+      <text y="266" font-size="23">H₀</text>
+      <text y="324" font-weight="bold">z ≒ 2.801</text>
+    </g>
+    <g transform="translate(562 0)">
+      <text y="111" font-weight="bold">必要標本数</text>
+      <text y="162" fill="#6C5640">最大分散</text>
+      <text y="209" font-weight="bold" font-size="28">p ＝ 0.5</text>
+      <path d="M-77 224H77" stroke="#E2C15A" stroke-width="6"/>
+      <text y="266" font-size="23">許容誤差 ±5pt</text>
+      <text y="324" font-weight="bold">n ≧ 385</text>
+    </g>
+  </g>
+</svg>

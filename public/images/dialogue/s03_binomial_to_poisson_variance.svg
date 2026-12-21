@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">区間数 n を増やすと分散 np(1−p) が平均 λ＝3 へ収束する様子</title>
+  <desc id="desc">区間数が10、100、1,000と増えると、分散は2.1、2.91、2.991と平均3に近づく。</desc>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <text x="340" y="38" font-weight="bold">分散 np(1−p)　／　p ＝ 3 ÷ n</text>
+    <path d="M57 74V321H643" stroke="#4A6252" stroke-width="2" fill="none"/>
+    <path d="M57 100H643" stroke="#6C5640" stroke-dasharray="9 7" stroke-width="3"/>
+    <text x="158" y="85" fill="#6C5640">平均 λ ＝ 3</text>
+    <path d="M121 280L340 118L559 101.8" stroke="#1C3B2B" stroke-width="5" fill="none"/>
+    <circle cx="121" cy="280" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="121" y="235" font-size="30" font-weight="bold">2.1</text>
+    <text x="121" y="365">n ＝ 10</text>
+    <circle cx="340" cy="118" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="340" y="168" font-size="30" font-weight="bold">2.91</text>
+    <text x="340" y="365">n ＝ 100</text>
+    <circle cx="559" cy="101.8" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <text x="559" y="151.8" font-size="30" font-weight="bold">2.991</text>
+    <text x="559" y="365">n ＝ 1,000</text>
+  </g>
+</svg>
