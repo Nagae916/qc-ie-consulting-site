@@ -121,7 +121,7 @@ if (mode === 'ci') {
   const quests=require('../src/data/.catalog/journeys.json');
   const diaryPages = require('../src/data/.catalog/updates.json').notes.length;
   // Includes the PE study guide and statistics practice; /roadmaps remains a redirect.
-  const expectedPages=276+diaryPages+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
+  const expectedPages=require('./guide-baseline.cjs').staticBase+diaryPages+require('../src/data/.catalog/standalone.json').length+quests.length+new Set(quests.map(q=>q.domain)).size;
   if (pageCount !== expectedPages) {
     console.error(`Expected ${expectedPages} generated static pages, received ${String(pageCount)}.`);
     process.exit(1);

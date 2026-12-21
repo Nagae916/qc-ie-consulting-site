@@ -37,6 +37,8 @@ import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
 const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
 const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz").then(m=>m.EmbeddedKeywordQuiz));
+const DialogueSheet = dynamic(() => import("@/components/guide/DialogueSheet"));
+const ReliabilityDialogue = dynamic(() => import("@/components/guide/ReliabilityDialogue"));
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
@@ -269,8 +271,10 @@ export default function GuidePage({
   lessonPage,
   termJourneys,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
-  const theme = THEME[exam];
   const { url } = stablePath(guide);
+  const theme = url === "/guides/qc/reliability"
+    ? { ...THEME[exam], title: "text-[#1c3b2b]", accent: "bg-[#e2c15a]" }
+    : THEME[exam];
   const guideMeta = guide as { slug?: unknown; description?: unknown; version?: unknown; status?: unknown; layout?: unknown };
   const lessonLayout = ["/guides/qc/mttr", "/guides/qc/mtbf", "/guides/qc/mttf", "/guides/qc/availability", "/guides/engineer/control-chart", "/guides/engineer/qfd", "/guides/engineer/bom"].includes(url);
   useTermReturnFocus(url);
@@ -335,6 +339,13 @@ export default function GuidePage({
       ],
     },
   ];
+
+  if (guide.layout === "dialogue-sheet") {
+    return <>
+      <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+      <DialogueSheet title={guide.title} exam={exam}><MDX components={components} /></DialogueSheet>
+    </>;
+  }
 
   if (termIndex) {
     return <main id="main-content">
@@ -436,6 +447,7 @@ export default function GuidePage({
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
       </article>
 
+      {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
       {term && <GlossaryStudy key={term.termId} term={term} />}
       {practiceLink}
       <KnowledgeRelations items={relatedKnowledge} />

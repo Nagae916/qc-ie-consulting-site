@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="共分散が異なる3パターン比較" style="background:transparent">
+  <title>共分散が異なる3パターン比較</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <path d="M36 54v162h182" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="123" y="34" font-size="22" font-weight="600" fill="#1C3B2B">Y₁ = (1,2,3)</text>
+    <path d="M36 135L216 135" stroke="#6C5640" stroke-width="1" fill="none" stroke-dasharray="7 5"/>
+    <circle cx="74" cy="183" r="10" fill="#E2C15A"/>
+    <circle cx="74" cy="183" r="6" fill="#1C3B2B"/>
+    <text x="74" y="241" font-size="18" font-weight="600" fill="#1C3B2B">1</text>
+    <circle cx="130" cy="150" r="10" fill="#E2C15A"/>
+    <circle cx="130" cy="150" r="6" fill="#1C3B2B"/>
+    <text x="130" y="241" font-size="18" font-weight="600" fill="#1C3B2B">2</text>
+    <circle cx="186" cy="117" r="10" fill="#E2C15A"/>
+    <circle cx="186" cy="117" r="6" fill="#1C3B2B"/>
+    <text x="186" y="241" font-size="18" font-weight="600" fill="#1C3B2B">3</text>
+    <text x="126" y="282" font-size="26" font-weight="600" fill="#1C3B2B">Cov = +1</text>
+    <text x="126" y="316" font-size="22" font-weight="600" fill="#6C5640">Var = 1</text>
+    <path d="M270 54v162h182" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="357" y="34" font-size="22" font-weight="600" fill="#1C3B2B">Y₂ = (3,2,1)</text>
+    <path d="M270 135L450 135" stroke="#6C5640" stroke-width="1" fill="none" stroke-dasharray="7 5"/>
+    <circle cx="308" cy="117" r="10" fill="#E2C15A"/>
+    <circle cx="308" cy="117" r="6" fill="#1C3B2B"/>
+    <text x="308" y="241" font-size="18" font-weight="600" fill="#1C3B2B">1</text>
+    <circle cx="364" cy="150" r="10" fill="#E2C15A"/>
+    <circle cx="364" cy="150" r="6" fill="#1C3B2B"/>
+    <text x="364" y="241" font-size="18" font-weight="600" fill="#1C3B2B">2</text>
+    <circle cx="420" cy="183" r="10" fill="#E2C15A"/>
+    <circle cx="420" cy="183" r="6" fill="#1C3B2B"/>
+    <text x="420" y="241" font-size="18" font-weight="600" fill="#1C3B2B">3</text>
+    <text x="360" y="282" font-size="26" font-weight="600" fill="#1C3B2B">Cov = −1</text>
+    <text x="360" y="316" font-size="22" font-weight="600" fill="#6C5640">Var = 1</text>
+    <path d="M504 54v162h182" stroke="#6C5640" stroke-width="2" fill="none" />
+    <text x="591" y="34" font-size="22" font-weight="600" fill="#1C3B2B">Y₃ = (2,4,2)</text>
+    <path d="M504 135L684 135" stroke="#6C5640" stroke-width="1" fill="none" stroke-dasharray="7 5"/>
+    <circle cx="542" cy="150" r="10" fill="#E2C15A"/>
+    <circle cx="542" cy="150" r="6" fill="#1C3B2B"/>
+    <text x="542" y="241" font-size="18" font-weight="600" fill="#1C3B2B">1</text>
+    <circle cx="598" cy="84" r="10" fill="#E2C15A"/>
+    <circle cx="598" cy="84" r="6" fill="#1C3B2B"/>
+    <text x="598" y="241" font-size="18" font-weight="600" fill="#1C3B2B">2</text>
+    <circle cx="654" cy="150" r="10" fill="#E2C15A"/>
+    <circle cx="654" cy="150" r="6" fill="#1C3B2B"/>
+    <text x="654" y="241" font-size="18" font-weight="600" fill="#1C3B2B">3</text>
+    <text x="594" y="282" font-size="26" font-weight="600" fill="#1C3B2B">Cov = 0</text>
+    <text x="594" y="316" font-size="22" font-weight="600" fill="#6C5640">Var = 4/3</text>
+  </g>
+</svg>

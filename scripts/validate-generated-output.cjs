@@ -4,8 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const EXPECTED_DOCUMENTS = 244;
-const EXPECTED_PUBLISHED = 243;
+const { documents: EXPECTED_DOCUMENTS, published: EXPECTED_PUBLISHED, routes } = require('./guide-baseline.cjs');
 const EXPECTED_EXAM_QUESTIONS = 130;
 const REVIEW_URLS = [
   '/guides/engineer/2026-required-i-2-answer-review',
@@ -29,6 +28,9 @@ async function main() {
   if (questions.length !== EXPECTED_EXAM_QUESTIONS) failures.push(`examQuestions=${questions.length}`);
 
   const publishedUrls = new Set(published.map((guide) => guide.url));
+  for (const url of routes) {
+    if (!publishedUrls.has(url)) failures.push(`missing guide=${url}`);
+  }
   for (const url of REVIEW_URLS) {
     if (!publishedUrls.has(url)) failures.push(`missing review=${url}`);
   }
