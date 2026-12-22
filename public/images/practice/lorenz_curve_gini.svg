@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" style="background: transparent">
-  <title id="title">完全平等線とローレンツ曲線（[1,2,3,4]）の弓形面積＝ジニ係数 0.25</title>
+  <title id="title">完全平等線とローレンツ曲線（[1,2,3,4]）の弓形面積（0.125）の2倍＝ジニ係数 0.25</title>
   <desc id="desc">地域を売上の小さい順に並べ、累積売上割合10%、30%、60%、100%を結ぶ。金色の部分は完全平等線との間の面積。</desc>
   <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
     <text x="116" y="25">累積売上割合</text>
