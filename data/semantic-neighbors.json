@@ -1,7 +1,7 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "050044356c57fb3dc5d357b3d586273858989d9f1a30cd235c04bc62abc1486f",
+  "digest": "944cf3e3bf7e68bd85016a4306811db964937a85cf6e82836d9109464cc218b3",
   "neighbors": {
     "andon": [
       "gantt-chart",
@@ -884,12 +884,12 @@
       "mean-median-mode"
     ],
     "subcontract-act": [
-      "make-to-stock",
-      "qa-network",
-      "feedforward",
-      "service-characteristics",
-      "must-be-quality",
-      "term-097"
+      "term-016",
+      "term-051",
+      "term-035",
+      "term-031",
+      "industrial-safety-health-act",
+      "term-048"
     ],
     "subcontracting": [
       "make-to-order",
