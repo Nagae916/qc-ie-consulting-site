@@ -39,7 +39,6 @@
 .page details[data-solution] li { color: #6c5640; }
 .page strong { color: #1c3b2b; }
 .page [data-equation] { display: block; max-width: 100%; overflow-x: auto; padding: .75rem 0; }
-.page math { overflow-x: auto; max-width: 100%; }
 .page [data-voice] { margin: 1rem 0; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: .6rem; color: #1c3b2b; }
 .page [data-voice] img { width: 40px; image-rendering: pixelated; }
 .page [data-voice] > div { padding: .7rem 1rem; border-radius: 2px 8px 8px; background: #f2e8cf; }

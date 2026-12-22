@@ -59,6 +59,14 @@ const asDefault = async <T extends Record<string, any>>(
  * - dynamic import は SSR 無効（{ ssr:false }）
  */
 export const GUIDE_COMPONENTS = {
+  ExperimentDialogue: dynamic(() => import('./ExperimentDialogue')),
+  StatisticsDialogue: dynamic(() => import('./StatisticsDialogue')),
+  CovarianceDialogue: dynamic(() => import('./CovarianceDialogue')),
+  DialogueBubble: dynamic(() => import('./DialogueSheet').then(m => m.DialogueBubble)),
+  PracticeProblem: dynamic(() => import('./Practice').then(m => m.PracticeProblem)),
+  PracticeHint: dynamic(() => import('./Practice').then(m => m.PracticeHint)),
+  PracticeAnswer: dynamic(() => import('./Practice').then(m => m.PracticeAnswer)),
+  BoardRow: dynamic(() => import('./Practice').then(m => m.BoardRow)),
   LessonFormula: dynamic(() => import('../keyword/LessonFormula')),
   TermLink,
   ReliabilityTimeline,
@@ -103,6 +111,8 @@ export const GUIDE_COMPONENTS = {
   AvailabilitySimulator: dynamic(() => asDefault(import('./AvailabilitySimulator')), { ssr: false }),
 
   // Keep the controls in the initial HTML without bundling Chart.js into MDX.
+  DistributionDialogue: dynamic(() => import('./DistributionDialogue')),
+  IndustrialStatistics: dynamic(() => import('./IndustrialStatistics')),
   OCSimulator: dynamic(() => import('./OCSimulator')),
 
   // /src/components/guide/ChiSquareGuide.tsx（default）

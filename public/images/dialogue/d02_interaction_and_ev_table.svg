@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">交互作用の折れ線（平行 vs 交差）と母数・変量模型の期待平均平方 E(V)</title>
+  <desc id="desc">平行線と交差線を比較。主効果Aの検定分母は母数模型でVe、両因子が変量のときは交互作用の平均平方。</desc>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <text x="178" y="38" font-weight="bold">交互作用なし</text>
+    <text x="502" y="38" font-weight="bold">交互作用あり</text>
+    <path d="M55 66V218H308M379 66V218H632" stroke="#6C5640" stroke-width="2" fill="none"/>
+    <path d="M80 144L180 111L280 78M80 195L180 162L280 129" stroke="#4A6252" stroke-width="5" fill="none"/>
+    <path d="M404 190L504 135L604 80" stroke="#1C3B2B" stroke-width="5"/>
+    <path d="M404 80L504 135L604 190" stroke="#E2C15A" stroke-width="7" stroke-dasharray="14 5"/>
+    <text x="80" y="248">A1</text><text x="180" y="248">A2</text><text x="280" y="248">A3</text><text x="404" y="248">A1</text><text x="504" y="248">A2</text><text x="604" y="248">A3</text>
+    <path d="M35 270H645" stroke="#6C5640" opacity=".5"/>
+    <text x="340" y="303" fill="#6C5640">期待平均平方 E(V) と検定分母</text>
+    <text x="170" y="341">母数模型</text><text x="510" y="341">変量模型</text>
+    <g font-size="29" font-weight="bold"><text x="170" y="382">VA ÷ Ve</text><text x="510" y="382">VA ÷ V(A×B)</text></g>
+  </g>
+</svg>

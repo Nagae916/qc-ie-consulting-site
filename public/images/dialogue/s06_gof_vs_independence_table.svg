@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">適合度検定（外部指定の割合）と独立性検定（行計×列計÷総数）の比較</title>
+  <desc id="desc">適合度は3区分の観測と期待を比較。独立性はラインごとの不適合と適合を期待度数15と85に対して比較。</desc>
+  <g font-family="sans-serif" font-size="25" text-anchor="middle" fill="#1C3B2B">
+    <text x="340" y="47" font-size="31" font-weight="bold">χ² ＝ Σ (O − E)² / E</text>
+    <path d="M342 80V375" stroke="#6C5640" stroke-width="2" opacity=".42"/>
+    <text x="172" y="111" font-weight="bold">適合度検定</text>
+    <text x="512" y="111" font-weight="bold">独立性検定</text>
+    <g fill="#6C5640" font-size="23"><text x="172" y="152">外部指定の割合</text><text x="512" y="152">行計 × 列計 ÷ 総数</text></g>
+    <path d="M21 213H319M368 213H658" stroke="#E2C15A" stroke-width="4"/>
+    <g transform="translate(70 0)"><text y="202">区分</text><text y="248">観測</text><text y="286">期待</text></g>
+    <g transform="translate(150 0)"><text y="202">1</text><text y="248">33</text><text y="286">30</text></g>
+    <g transform="translate(219 0)"><text y="202">2</text><text y="248">18</text><text y="286">20</text></g>
+    <g transform="translate(288 0)"><text y="202">3</text><text y="248">9</text><text y="286">10</text></g>
+    <g transform="translate(396 0)"><text y="202"></text><text y="248">A</text><text y="286">B</text></g>
+    <g transform="translate(494 0)"><text y="202">不適合</text><text y="248">10</text><text y="286">20</text></g>
+    <g transform="translate(605 0)"><text y="202">適合</text><text y="248">90</text><text y="286">80</text></g>
+    <text x="512" y="326" font-size="23" fill="#6C5640">期待：各行 15 ／ 85</text>
+    <text x="172" y="370" font-weight="bold">自由度 2</text><text x="512" y="370" font-weight="bold">自由度 1</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+.brief {
+  color: #1c3b2b;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.brief h2 { font: bold 1.3rem/1.55 var(--torinome-serif); }
+.brief ol { list-style: decimal-leading-zero; padding-inline-start: 2.5rem; }
+.brief li { padding: .65rem 0 .65rem .5rem; border-bottom: 1px solid rgba(108, 86, 64, .22); }
+.brief li::marker { color: #6c5640; font-weight: bold; }
+.brief dl > div {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-block: 1.25rem;
+}
+.brief dl > div + div { flex-direction: row-reverse; }
+.brief dt { flex: 0 0 3.75rem; text-align: center; font-size: .875rem; color: #4a6252; }
+.brief dt img { margin: 0 auto; }
+.brief dd { flex: 1; margin: 0; padding-inline: 1rem; border-inline-start: 1px solid #6c5640; }
+.brief div + div dd { border-right: 1px solid #6c5640; border-left: none; }
+.takeaway { border-block: 1px solid rgba(108, 86, 64, .22); padding-block: 1rem; }
+.takeaway strong { display: block; width: fit-content; border-bottom: 2px solid #e2c15a; margin-bottom: .5rem; }
+@media (max-width: 480px) {
+  .brief dl > div { align-items: start; gap: .5rem; }
+  .brief dd { padding-inline: .7rem; }
+}

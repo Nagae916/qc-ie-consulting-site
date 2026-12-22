@@ -13,7 +13,24 @@
 .qa-q{ font-weight:700; margin-bottom:var(--qa-gap); }
 .qa-a{ margin-top:var(--qa-gap); }
 
-.katex-display{ overflow-x:auto; padding:.25rem 0; }
+/* Keep inline subscripts visible; only display equations should scroll. */
+.katex { overflow: visible; max-height: none; }
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25rem 0;
+}
+.lesson-formula {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow: visible;
+  font-size: .94em;
+}
+.lesson-formula .katex-html { white-space: normal; }
+.katex-display > .katex { min-width: max-content; }
+.katex .katex-html .base { overflow-wrap: normal; word-break: normal; }
 .guide-hero {
   margin: 1.5rem 0 2rem;
   padding: 1.25rem;
@@ -226,5 +243,5 @@
 }
 
 .guide-callout strong {
-  color: #92400e;
+  color: #6C5640;
 }

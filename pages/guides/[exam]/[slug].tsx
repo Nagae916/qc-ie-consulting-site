@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { LearningArticleHeader } from "@/components/guide/EditorialLearning";
 import editorial from "@/components/guide/EditorialLearning.module.css";
 import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
+import type { KeywordBrief } from "@/data/keyword-platform";
 import termStyle from "@/components/guide/TermGuide.module.css";
 import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
@@ -38,8 +39,13 @@ const JourneyMiniBar=dynamic(()=>import("@/components/keyword/JourneyMap").then(
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
 const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
+import { buildTermReview, type TermReviewData } from "@/lib/term-review";
+const TermReview = dynamic(() => import("@/components/keyword/TermReview"));
 const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz").then(m=>m.EmbeddedKeywordQuiz));
+const DialogueSheet = dynamic(() => import("@/components/guide/DialogueSheet"));
+const ReliabilityDialogue = dynamic(() => import("@/components/guide/ReliabilityDialogue"));
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
+const BriefContent = dynamic(() => import("@/components/keyword/BriefContent"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
 const RelatedNotes = dynamic(() => import("@/components/guide/RelatedNotes"));
@@ -184,6 +190,7 @@ export const getStaticProps: GetStaticProps<{
   exam: ExamKey;
   mdxCode: string | null;
   html: string | null;
+  brief?: KeywordBrief;
   publishedYmd: string;
   updatedYmd: string;
   termIndex?: TermIndexItem[];
@@ -191,9 +198,12 @@ export const getStaticProps: GetStaticProps<{
   exercise?: Exercise;
   exercises?: {href: string; title: string}[];
   lessonPage?: LessonPage;
+  review?: TermReviewData;
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
+  doeSteps?: { href: string; label: string }[];
+  caseLinks?: { href: string; title: string }[];
   reviewSeries?: { href: string; label: string; result: string | null }[];
 }> = async ({ params }) => {
   const examParam = toExamKey(params?.exam);
@@ -220,7 +230,7 @@ export const getStaticProps: GetStaticProps<{
     const summary=keywordsSummary.find(item=>item.href===pathname);
     const body=primary?.body;
     if(!summary || (!body && !primary?.lessonPage)) throw new Error("Missing standalone guide: "+pathname);
-    return {props:{...lessonProps,...practiceProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:body ? await mdToHtml(body) : null,pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+    return {props:{...lessonProps, ...practiceProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
   // Complete lessons replace their MDX, including any embedded exercises.
@@ -255,8 +265,41 @@ export const getStaticProps: GetStaticProps<{
     group.articles.filter(article => article.href.startsWith("/guides/engineer/2026-"))
       .map(article => ({ href: article.href, label: group.label, result: article.result }))
   ) : undefined;
+  // The statistics dialogues and these cases can be released independently.
+  const spc = "/guides/qc/control-limits-vs-spec-limits";
+  const dialogues = [
+    "/guides/stat/sum-of-squares-df-chi-square-variance",
+    "/guides/stat/slr-sum-of-squares-and-f-t-test",
+  ];
+  const sources = [...dialogues, "/guides/stat/variance-covariance-correlation", "/guides/qc/reliability",
+    "/guides/qc/stat-methods", "/guides/engineer/control-chart", "/guides/engineer/process-capability"];
+  const targets = pathname === spc ? [...dialogues] : sources.includes(pathname) ? [spc] : [];
+  const doe = [
+    { href: "/guides/qc/one-way-anova-and-experimental-error", label: "D01｜一元配置" },
+    { href: "/guides/qc/two-way-anova-interaction-pooling-random-model", label: "D02｜二元配置" },
+    { href: "/guides/qc/effective-replications", label: "D03｜有効反復数" },
+    { href: "/guides/qc/randomized-block-and-split-plot-design", label: "D04｜乱塊法・分割法" },
+    { href: "/guides/qc/orthogonal-array-l8-confounding-and-ne", label: "D05｜直交配列表" },
+  ];
+  const doeSteps = doe.some(step => step.href === pathname) ? doe : undefined;
+  const fDistribution = "/guides/stat/f-distribution-reciprocal-lower-tail";
+  if (doeSteps) {
+    // D03 already links to S01 and R03 in its original text.
+    if (pathname !== "/guides/qc/effective-replications") targets.push(...dialogues);
+    targets.push(fDistribution);
+  } else if (pathname === fDistribution || dialogues.includes(pathname) || pathname === "/guides/qc/stat-methods") {
+    for (const { href } of doe) {
+      if (dialogues.includes(pathname) && href === "/guides/qc/effective-replications") continue;
+      targets.push(href);
+    }
+  }
+  const caseLinks = targets.flatMap(href => {
+    const target = allGuides.find(g => stablePath(g).url === href && isPublishedGuideStatus(g.status));
+    return target ? [{ href, title: target.title }] : [];
+  });
+  const review = buildTermReview(pathname, primary?.term);
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps,...practiceProps, ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...practiceProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -265,20 +308,26 @@ export default function GuidePage({
   exam,
   mdxCode,
   html,
+  brief,
   publishedYmd,
   updatedYmd,
   relatedKnowledge,
   guideNotes,
+  caseLinks,
+  doeSteps,
   reviewSeries,
   termIndex,
   pageTerms,
   exercise,
   exercises,
   lessonPage,
+  review,
   termJourneys,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
-  const theme = THEME[exam];
   const { url } = stablePath(guide);
+  const theme = url === "/guides/qc/reliability"
+    ? { ...THEME[exam], title: "text-[#1c3b2b]", accent: "bg-[#e2c15a]" }
+    : THEME[exam];
   const guideMeta = guide as { slug?: unknown; description?: unknown; version?: unknown; status?: unknown; layout?: unknown };
   const lessonLayout = ["/guides/qc/mttr", "/guides/qc/mtbf", "/guides/qc/mttf", "/guides/qc/availability", "/guides/engineer/control-chart", "/guides/engineer/qfd", "/guides/engineer/bom"].includes(url);
   useTermReturnFocus(url);
@@ -348,6 +397,26 @@ export default function GuidePage({
     },
   ];
 
+  const caseNav = caseLinks && <nav aria-label="関連事例・対話教材" className="mx-auto my-6 max-w-3xl">
+    {caseLinks.map(({ href, title }) => <Link key={href} href={href}
+      className="block font-semibold text-[#1c3b2b] underline underline-offset-4">{title}</Link>)}
+  </nav>;
+
+  if (guide.layout === "dialogue-sheet") {
+    return <>
+      <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+      <DialogueSheet title={guide.title} exam={exam}>
+        <MDX components={components} />
+        {doeSteps && <nav aria-label="実験計画法の学習順">
+          {doeSteps.map(step => step.href === url
+            ? <strong key={step.href} aria-current="page">{step.label}</strong>
+            : <Link key={step.href} href={step.href}>{step.label}</Link>)}
+        </nav>}
+        {caseNav}
+      </DialogueSheet>
+    </>;
+  }
+
   if (termIndex) {
     return <main id="main-content">
       <SiteMeta title="キーワード検索" path={url} description="経営工学の用語を名称・略称や7つの領域から検索できます。" />
@@ -383,7 +452,7 @@ export default function GuidePage({
   if (lessonPage && pageTerm) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-      <KeywordLesson key={pageTerm.termId} {...lessonPage} term={pageTerm}>
+      <KeywordLesson review={review} key={pageTerm.termId} {...lessonPage} term={pageTerm}>
         {(mdxCode || html) && <aside aria-label="補足資料と出典" className="prose max-w-none">
           {mdxCode && !lessonPage.inlineSupplement ? <details><summary>補足資料と出典</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
         </aside>}
@@ -391,6 +460,7 @@ export default function GuidePage({
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
         {practiceLink}
         {basicLinks}
+        {caseNav}
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}
       </KeywordLesson>
@@ -430,9 +500,9 @@ export default function GuidePage({
   }
 
   return (
-    <main className={`mx-auto max-w-3xl px-4 py-8 ${qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
+    <main className={`mx-auto max-w-3xl px-4 py-8 ${brief ? `${practical.paper} ${termStyle.briefPage}` : qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
       <SiteMeta
-        title={guide.title}
+        title={url === "/guides/engineer/psi" ? "PSI管理スタディガイド｜技術士試験の要点" : guide.title}
         description={description}
         path={url}
         type="article"
@@ -442,7 +512,7 @@ export default function GuidePage({
       {crumbs ? <nav aria-label="パンくず" className="mb-4 flex flex-wrap gap-x-2 text-sm leading-6">{crumbs.map(([name,href],i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true">›</span>}{i===crumbs.length-1?<span aria-current="page">{name}</span>:<a href={href} className="text-teal-800 underline">{name}</a>}</React.Fragment>)}</nav> : <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />}
 
       {termJourneys?.[term?.href??url] && <JourneyMiniBar journey={termJourneys[term?.href??url]!} currentHref={term?.href??url}/>}
-      {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
+      {!brief && !lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
       <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : articleAnchors[url]} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 
       {term && <KeywordMetaBar term={term} />}
@@ -457,16 +527,34 @@ export default function GuidePage({
       </div>
 
       <article className={`prose prose-neutral mt-6 max-w-none ${(lessonLayout || term?.theme==="reliability") ? termStyle.lesson : ""} ${guideMeta.layout==="glossary" ? termStyle.glossary : ""}`}>
-        {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
+        {url === "/guides/engineer/group-technology" && <>
+          <p><strong>グループテクノロジー（GT）は、似た部品を部品ファミリーにまとめ、工程や治工具を共用して多品種少量生産の段取り替えを減らす手法です。</strong></p>
+          <dl>
+            <dt>分類コード</dt>
+            <dd>Opitz法などで形状や寸法、材質などを符号化し、設計を流用できる部品を探します。</dd>
+            <dt>加工経路分析</dt>
+            <dd>各部品がどの設備をどの順序で通るかを調べ、加工の共通性から部品ファミリーを作ります。</dd>
+            <dt>セル生産</dt>
+            <dd>部品群に必要な設備を近くに配置し、移動や待ちを減らします。GTは分類の考え方で、セル生産はその応用の一つです。</dd>
+          </dl>
+          <p><Link href="/guides/production">生産管理ガイドで工程設計の全体像を見る</Link></p>
+        </>}
+        {brief ? <BriefContent brief={brief} summary={description} />
+          : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
       </article>
 
-      {term && <GlossaryStudy key={term.termId} term={term} />}
+      {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
+      {term && !review && <GlossaryStudy key={term.termId} term={term} />}
       {practiceLink}
       {basicLinks}
+      {caseNav}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}
 
-      {!term && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
+      {review && <TermReview key={url} path={url} review={review}>
+        {term && <GlossaryStudy term={term} showQuiz={false} />}
+      </TermReview>}
+      {!term && !review && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
     </main>
   );
 }

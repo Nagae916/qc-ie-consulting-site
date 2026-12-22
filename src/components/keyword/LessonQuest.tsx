@@ -37,8 +37,9 @@ export function DefinitionLink({ children }: { children: ReactNode }) {
   }}>{children}</a>;
 }
 
-export function QuestQuestion({ quiz, number, hint, openDefinition }: {
+export function QuestQuestion({ quiz, number, hint, openDefinition, onAnswer }: {
   quiz: KeywordPlatform["quizzes"][number]; number: number; hint?: ReactNode; openDefinition?: boolean;
+  onAnswer?: (correct: boolean) => void;
 }) {
   const name = useId();
   const [selected, select] = useState<number | null>(null);
@@ -51,6 +52,7 @@ export function QuestQuestion({ quiz, number, hint, openDefinition }: {
         <label key={choice}>
           <input type="radio" name={name} checked={selected === index} onChange={() => {
             select(index);
+            onAnswer?.(index === quiz.answerIndex);
             if (openDefinition && index !== quiz.answerIndex) {
               document.getElementById("definition-formula")?.setAttribute("open", "");
             }

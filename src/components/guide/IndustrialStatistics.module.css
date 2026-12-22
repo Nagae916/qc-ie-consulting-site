@@ -1,0 +1,56 @@
+.paper {
+  color: #1c3b2b;
+  line-height: 1.85;
+}
+.paper p { margin: 1rem 0; }
+.paper .meta { color: #4a6252; font-size: .9rem; }
+.paper dt { font-weight: 700; color: #6c5640; }
+.paper dd { margin: 0 0 .8rem; }
+.hooks { display: grid; gap: 1.2rem; margin: 2rem 0; }
+.paper .hooks a {
+  padding: .3rem 1rem;
+  border-left: 3px solid #e2c15a;
+  color: #4a6252;
+  text-decoration: none;
+}
+.hooks strong {
+  display: block;
+  font: 700 1.15rem/1.6 var(--torinome-serif);
+  color: #1c3b2b;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  margin-bottom: .5rem;
+}
+.scroll { max-width: 100%; overflow: auto; }
+.scroll table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.scroll td, .scroll th {
+  padding: .5rem;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid #6c56404d;
+}
+.scroll thead { background: #f2e8cf; }
+.controls { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+.controls input, .controls button {
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  padding: .3rem .65rem;
+  background: transparent;
+  border: 1px solid #4a6252;
+  border-radius: 4px;
+}
+.controls input { width: 5rem; }
+.controls button:hover { background: #f2e8cf; }
+.controls button[aria-pressed="true"] { background: #1c3b2b; color: #f2e8cf; }
+.paper svg { width: 100%; max-width: 34rem; margin: 1rem auto; display: block; font-size: 18px; fill: #1c3b2b; }
+.line, .dash, .grid { fill: none; stroke-width: 3; stroke: #1c3b2b; }
+.dash { stroke: #6c5640; stroke-dasharray: 7 4; }
+.grid { stroke: #4a6252; stroke-width: 1; opacity: .45; }
+.paper output { display: block; text-align: center; font-variant-numeric: tabular-nums; }
+.paper output strong { box-shadow: inset 0 -.28em #e2c15a80; }
+.tier { padding-block: 1.1rem; border-top: 1px solid #6c56404d; }
+@media (max-width: 480px) {
+  .paper svg { font-size: 20px; }
+  .scroll td, .scroll th { padding: .4rem; }
+}

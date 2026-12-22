@@ -13,6 +13,8 @@ const aliases: Record<string, string> = {
   "工程能力指数": "term-054",
   "発注点": "reorder-point",
   "不偏分散": "variance-std-dev",
+  "正規分布": "normal-distribution",
+  "ラインバランシング": "line-balancing",
   "OEE（設備総合効率）": "term-047",
   "TOC（制約理論）": "term-094",
   "線形計画法（LP）": "term-099",
@@ -22,7 +24,6 @@ const exercises: Record<string, string> = {
   "リトルの法則": "littles-law-basic",
   "ALARPの原理": "alarp-principle",
   "標準時間と余裕率": "standard-time-allowance",
-  "ラインバランシング": "line-balancing-efficiency",
   "経済性工学": "engineering-economy-sunk-cost",
 };
 

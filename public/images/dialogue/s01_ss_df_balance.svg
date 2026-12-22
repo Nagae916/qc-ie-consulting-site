@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title">
+  <title id="title">偏差の合計が0になる制約と自由度 n−1（データ 2, 4, 6 の例）</title>
+  <g font-family="sans-serif" font-size="24" text-anchor="middle" fill="#1C3B2B">
+    <text x="360" y="45" font-weight="bold">偏差の合計　−2 ＋ 0 ＋ 2 ＝ 0</text>
+    <path d="M54 202H668" stroke="#6C5640" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="88" y="188" fill="#6C5640">平均4</text>
+    <path d="M163 202V311" stroke="#4A6252" stroke-width="60"/>
+    <circle cx="360" cy="202" r="10"/>
+    <path d="M557 202V93" stroke="#1C3B2B" stroke-width="60"/>
+    <path d="M527 96h60" stroke="#E2C15A" stroke-width="8"/>
+    <g font-size="28" font-weight="bold">
+      <text x="163" y="181">−2</text><text x="360" y="176">0</text><text x="557" y="80">＋2</text>
+    </g>
+    <text x="163" y="349">2</text><text x="360" y="349">4</text><text x="557" y="349">6</text>
+    <path d="M95 359v8h330v-8M489 359v8h136v-8" fill="none" stroke="#6C5640" stroke-width="2"/>
+    <text x="260" y="402">自由度 2</text><text x="557" y="402">自動確定</text>
+  </g>
+</svg>
