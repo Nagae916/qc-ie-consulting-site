@@ -70,3 +70,8 @@ Protected Defaultsを変更できるのは、現在のユーザー指示が対�
 ## 7. 変更報告
 
 完了時は、変更したもの、変更しなかったもの、Protected Defaultsへの影響、検証結果、残課題を報告する。
+
+## GA4 の運用
+
+- Vercel Production で `NEXT_PUBLIC_VERCEL_ENV=production` と公開用の測定ID `NEXT_PUBLIC_GA_ID=G-…` が揃ったビルドだけが対象。ローカル・Preview では本番用の組合せを設定しない。停止時は測定IDを外して再ビルドする。
+- ページビューは Google タグの標準計測に任せ、ルーターから重複送信しない。イベントには個人情報、自由入力、学習記録そのものを渡さない。

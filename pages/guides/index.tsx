@@ -1,4 +1,6 @@
 import hub from "@/components/guide/GuideDirectory.module.css";
+import { DomainIcon } from "@/components/site/DomainIcon";
+import type { DomainId } from "@/data/keywords-summary";
 import Link from "next/link";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 
@@ -8,6 +10,7 @@ import { isGuideContent } from "@/lib/content-classification";
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
 type Pillar = {
+  domain: DomainId;
   title: string;
   description: string;
   href: string;
@@ -36,21 +39,25 @@ const pillars: Pillar[] = [
   {
     title: "QC・品質管理",
     description: "品質保証、品質改善、QMS、QC検定、管理図、工程能力、実験計画法などを学びます。",
+    domain: "design-qa",
     href: "/guides/qc",
   },
   {
     title: "統計・データ分析",
     description: "記述統計、確率分布、推定、検定、回帰分析、分散分析などを、品質管理や生産管理を支える数理基盤として学びます。",
+    domain: "data",
     href: "/guides/stat",
   },
   {
     title: "技術士 経営工学部門",
     description: "過去問傾向、設問形式、答案骨子、白書・キーワード、模範答案例、答案型別練習をつなげて、技術士第二次試験に向けた答案力を高めます。",
+    domain: "management",
     href: "/guides/engineer",
   },
   {
     title: "生産管理",
     description: "生産計画、工程管理、在庫管理、IE、設備効率、SCM、物流管理を、経営工学の中核領域として学びます。",
+    domain: "production",
     href: "/guides/production",
   },
 ];
@@ -154,12 +161,12 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
 
         <section className={hub.section}>
           <SectionTitle title="目的に合う学習領域を選ぶ" description="最初は1つの入口を選び、関連分野は必要に応じてつなげます。" />
-          <div className="mt-6 grid gap-x-8 md:grid-cols-2">
+          <div className={hub.pillars}>
             {pillars.map((pillar) => (
-              <Link key={pillar.href} href={pillar.href} className={hub.item}>
-                <h3 className="text-xl font-bold">{pillar.title}</h3>
+              <Link key={pillar.href} href={pillar.href} className={hub.pillar}>
+                <h3><DomainIcon domain={pillar.domain} size={38} />{pillar.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#4a6252]">{pillar.description}</p>
-                <span className="mt-3 inline-block text-sm font-semibold text-[#6c5640]">この領域へ進む</span>
+                <span className={hub.cta}>この領域へ進む <span aria-hidden="true">→</span></span>
               </Link>
             ))}
           </div>
@@ -168,11 +175,12 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
         <section className={hub.section}>
           <div>
             <SectionTitle title="目的から選ぶ" description="やりたいことが決まっている場合は、目的に近い入口から始めます。" />
-            <div className="mt-6 grid gap-x-8 md:grid-cols-2 lg:grid-cols-5">
+            <div className={hub.paths}>
               {purposeLinks.map((item) => (
-                <Link key={item.title} href={item.href} className={hub.item}>
-                  <h3 className="font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-[#4a6252]">{item.description}</p>
+                <Link key={item.title} href={item.href} className={hub.path}>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <span aria-hidden="true">→</span>
                 </Link>
               ))}
             </div>
@@ -181,7 +189,7 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
 
         <section className={hub.section}>
           <SectionTitle title="学習領域はつながっています" description="入口は分けますが、実務や試験では互いに接続して使います。" />
-          <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+          <div className="mt-4 max-w-3xl">
             <p className="text-sm leading-7 text-[#4a6252]">
               QC・統計・生産管理は、いずれも経営工学を支える重要領域です。技術士 経営工学部門では、これらの知識を過去問・キーワード・答案骨子へ接続して学習します。
               最初の階層では学習領域を混ぜすぎず、目的に近い入口から順に進めます。
@@ -193,11 +201,11 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
           <section className={hub.section}>
             <div>
               <SectionTitle title="最近追加されたコンテンツ" description="最近追加されたガイドを少しだけ表示します。体系的に探す場合は、上の学習領域から進んでください。" />
-              <div className="mt-6 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-x-8 md:grid-cols-2">
                 {recentGuides.map((guide) => (
                   <Link key={guide.href} href={guide.href} className={hub.item}>
                     <div className="text-xs font-semibold text-[#6c5640]">{guide.category}</div>
-                    <h3 className="mt-2 font-bold">{guide.title}</h3>
+                    <h3 className={hub.recentTitle}>{guide.title} <span aria-hidden="true">→</span></h3>
                     {guide.description ? <p className="mt-2 text-sm leading-7 text-[#4a6252]">{guide.description}</p> : null}
                   </Link>
                 ))}

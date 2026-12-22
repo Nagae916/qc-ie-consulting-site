@@ -38,3 +38,11 @@
   .sheet h1 { font-size: 1.45rem; }
   .sheet h2 { font-size: 1.15rem; }
 }
+
+.approximately {
+  display: inline-block;
+  width: 1em;
+  vertical-align: -.14em;
+  line-height: 1;
+}
+.approximately svg { display: block; width: 100%; height: 1em; }

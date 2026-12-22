@@ -47,7 +47,10 @@ export function SiteMeta({
   noIndex = false,
   jsonLd,
 }: SiteMetaProps) {
-  const pageTitle = title ? `${title} | ${siteIdentity.name}` : `${siteIdentity.name} | ${siteIdentity.subtitle}`;
+  const baseTitle = title?.trim().replace(
+    /(?:\s*[|｜–—-]\s*(?:N-IE(?: QC)? Lab|トリノメ 経営工学図解ラボ|TORINOME))+$/iu, "",
+  );
+  const pageTitle = baseTitle ? `${baseTitle} | ${siteIdentity.name}` : `${siteIdentity.name} | ${siteIdentity.subtitle}`;
   const canonical = toAbsoluteUrl(path);
 
   return (

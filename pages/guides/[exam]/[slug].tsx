@@ -469,7 +469,7 @@ export default function GuidePage({
   return (
     <main className={`mx-auto max-w-3xl px-4 py-8 ${qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
       <SiteMeta
-        title={guide.title}
+        title={url === "/guides/engineer/psi" ? "PSI管理スタディガイド｜技術士試験の要点" : guide.title}
         description={description}
         path={url}
         type="article"

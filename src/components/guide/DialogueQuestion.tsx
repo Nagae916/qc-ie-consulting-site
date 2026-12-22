@@ -24,7 +24,19 @@ type Props = {
 };
 
 function inline(text: string) {
-  return text.split("$").map((part, i) => i % 2 ? <LessonFormula key={i} value={part} /> : part);
+  // Keep U+2252 in selectable text, but draw it independently of OS font coverage.
+  return text.split(/(\$[^$]*\$|≒)/u).map((part, i) => {
+    if (part.startsWith("$")) return <LessonFormula key={i} value={part.slice(1, -1)} />;
+    if (part !== "≒") return part;
+    return <span key={i} className={s.approximately}>
+      <span className="sr-only">≒</span>
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M1 6h14M1 10h14" stroke="currentColor" strokeWidth="1.3" />
+        <circle cx="4" cy="2.75" r="1.15" />
+        <circle cx="12" cy="13.25" r="1.15" />
+      </svg>
+    </span>;
+  });
 }
 
 function Speech({text}: {text: string}) {
