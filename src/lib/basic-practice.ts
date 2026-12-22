@@ -12,6 +12,8 @@ const aliases: Record<string, string> = {
   "セル生産": "cell-production",
   "工程能力指数": "term-054",
   "発注点": "reorder-point",
+  "フェイルセーフ": "fail-safe",
+  "MTBF": "term-011",
   "不偏分散": "variance-std-dev",
   "正規分布": "normal-distribution",
   "ラインバランシング": "line-balancing",

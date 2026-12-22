@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" style="background: transparent">
+  <title id="title">売上線と総費用線の交点（BEP 1,500万円）と安全余裕率 25%</title>
+  <desc id="desc">固定費600万円に変動費を加えた総費用線と売上線は1,500万円で交差。現在売上高との差500万円は売上高の25%。</desc>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <path d="M102 55V355H402" fill="none" stroke="#6C5640" stroke-width="3"/>
+    <path d="M102 55H402V355M102 130H327V355" stroke="#6C5640" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+    <path d="M327 130L402 55V85Z" fill="#E2C15A"/>
+    <path d="M102 265H402" stroke="#6C5640" stroke-dasharray="9 5" stroke-width="3"/>
+    <path d="M102 265L402 85" stroke="#4A6252" stroke-width="5"/>
+    <path d="M102 355L402 55" stroke="#1C3B2B" stroke-width="5"/>
+    <circle cx="327" cy="130" r="10" fill="#E2C15A" stroke="#1C3B2B" stroke-width="3"/>
+    <path d="M327 305H402M327 293V317M402 293V317" stroke="#E2C15A" stroke-width="6"/>
+    <g fill="#6C5640" font-size="22">
+      <text x="58" y="63">2,000</text><text x="58" y="138">1,500</text><text x="58" y="273">600</text>
+      <text x="84" y="382">0</text><text x="320" y="383">1,500</text><text x="410" y="383">2,000</text>
+    </g>
+    <text x="106" y="32">金額（万円）</text><text x="595" y="383">売上高（万円）</text>
+    <g text-anchor="start" font-size="23"><text x="420" y="59">売上線</text><text x="420" y="97" fill="#4A6252">総費用線</text></g>
+    <text x="226" y="297" fill="#6C5640">固定費</text>
+    <path d="M339 130L461 168M406 305H461" stroke="#6C5640" stroke-width="2"/>
+    <text x="578" y="157">損益分岐点</text><text x="578" y="197" font-weight="bold" font-size="31">1,500万円</text>
+    <text x="578" y="275">安全余裕率</text>
+    <path d="M524 324H632" stroke="#E2C15A" stroke-width="12"/>
+    <text x="578" y="323" font-weight="bold" font-size="39">25%</text>
+  </g>
+</svg>

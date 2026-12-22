@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" style="background: transparent">
+  <title id="title">完全平等線とローレンツ曲線（[1,2,3,4]）の弓形面積＝ジニ係数 0.25</title>
+  <desc id="desc">地域を売上の小さい順に並べ、累積売上割合10%、30%、60%、100%を結ぶ。金色の部分は完全平等線との間の面積。</desc>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <text x="116" y="25">累積売上割合</text>
+    <path d="M94 44V324H374" fill="none" stroke="#6C5640" stroke-width="3"/>
+    <path d="M94 44H374V324M94 184H234V324" fill="none" stroke="#4A6252" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 6"/>
+    <path d="M94 324L374 44 304 156 234 240 164 296Z" fill="#E2C15A" fill-opacity=".72"/>
+    <path d="M94 324L374 44" stroke="#6C5640" stroke-width="3" stroke-dasharray="10 6"/>
+    <path d="M94 324L164 296 234 240 304 156 374 44" fill="none" stroke="#1C3B2B" stroke-width="5"/>
+    <circle cx="94" cy="324" r="6"/><circle cx="164" cy="296" r="6"/><circle cx="234" cy="240" r="6"/><circle cx="304" cy="156" r="6"/><circle cx="374" cy="44" r="6"/>
+    <g fill="#6C5640" font-size="21">
+      <text x="60" y="52">100%</text><text x="60" y="192">50%</text><text x="76" y="348">0</text>
+      <text x="164" y="354">25%</text><text x="234" y="354">50%</text><text x="304" y="354">75%</text><text x="374" y="354">100%</text>
+    </g>
+    <text x="234" y="391">累積地域割合</text>
+    <path d="M432 94H490" stroke="#6C5640" stroke-width="3" stroke-dasharray="10 6"/>
+    <path d="M432 150H490" stroke="#1C3B2B" stroke-width="5"/><circle cx="461" cy="150" r="6"/>
+    <g text-anchor="start"><text x="505" y="102">完全平等線</text><text x="505" y="158">ローレンツ曲線</text></g>
+    <text x="555" y="235" fill="#4A6252">ジニ係数</text>
+    <path d="M458 295H652" stroke="#E2C15A" stroke-width="13"/>
+    <text x="555" y="293" font-size="39" font-weight="bold">G = 0.25</text>
+  </g>
+</svg>
