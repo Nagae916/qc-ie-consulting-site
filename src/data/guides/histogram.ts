@@ -76,7 +76,7 @@ export default {
           },
           {
             "label": "正規分布（標準正規分布・3σ）",
-            "termId": "normal-distribution-3sigma"
+            "termId": "normal-distribution"
           },
           {
             "label": "層別",

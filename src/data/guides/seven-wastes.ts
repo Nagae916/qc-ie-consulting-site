@@ -61,7 +61,7 @@ export default {
         "nodes": [
           {
             "label": "ECRSの原則",
-            "termId": "ecrs-principles"
+            "termId": "ecrs"
           },
           {
             "label": "5S（整理・整頓・清掃・清潔・躾）",

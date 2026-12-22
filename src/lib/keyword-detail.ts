@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { keywordsSummary, indexRows } from "@/data/keywords-summary";
 import { displayTerm, type RelationKind, type TermDetail, type TermQuiz } from "@/data/term-hierarchy";
-import type { KeywordPlatform } from "@/data/keyword-platform";
+import type { KeywordBrief, KeywordPlatform } from "@/data/keyword-platform";
 
 import domainChapters from "@/data/domain-chapters.json";
 import { resolveFutureTerm } from "./keyword-reference";
@@ -15,7 +15,7 @@ import { NOTE_PROFILE_URL } from "@/data/social";
 type Lesson = {
   relatedNotes?: RelatedNote[];
   related: {id:string;role:RelationKind;reason:string}[];
-  quiz?:TermQuiz; externalLinks?:{note?:string;sns?:string}; body?:string; platform?:KeywordPlatform;
+  quiz?:TermQuiz; externalLinks?:{note?:string;sns?:string}; body?:string | KeywordBrief; platform?:KeywordPlatform;
 };
 const byId = new Map(keywordsSummary.map(term=>[term.id,term]));
 // Older atlas rows store a display label instead of an ID. Only an exact catalog
@@ -43,7 +43,7 @@ export async function pageLessons(pathname:string) {
       return {role,reason,href:target.href,label:displayTerm(target.title)};
     });
     const quiz=lesson.quiz ?? lesson.platform?.quizzes[0];
-    const certs = certificationIds(row.href,lesson.platform?.certifications);
+    const certs = certificationIds(row.href, typeof lesson.body === "object" ? lesson.body.certifications : lesson.platform?.certifications);
     const term:TermDetail = {...row,related,certifications:certs.map(resolveCertification),
       ...(lesson.relatedNotes?.length ? { relatedNotes: resolveRelatedNotes(lesson.relatedNotes, NOTE_PROFILE_URL, row.href) } : {}),
       ...(quiz?{quiz}:{}),...(lesson.externalLinks?{externalLinks:lesson.externalLinks}:{})};

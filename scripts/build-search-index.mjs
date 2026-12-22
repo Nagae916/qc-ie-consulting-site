@@ -29,9 +29,12 @@ const ids = new Set(terms.map(t => t.id));
 function documentFor({id, title, href, summary, platform: p, body, related}) {
   const file = "content" + href.split("#")[0] + ".mdx";
   const mdx = fs.existsSync(file) ? read(file).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "") : "";
+  const prose = typeof body === "object"
+    ? [...body.practicalPoints, body.dialogue.kyu, body.dialogue.ai, body.birdEyeTakeaway].join("\n")
+    : body;
   const text = p ? [p.formalDefinition, p.plainSummary, ...p.dialogue.flatMap(d =>
     [d.perspective, d.cueQuestion, d.aiAnswer, ...(d.points ?? [])]), ...(p.practice ?? [])].join("\n")
-    : body || mdx.replace(/<[^>]+>/g, " ").replace(/\]\([^)]+\)/g, "]");
+    : prose || mdx.replace(/<[^>]+>/g, " ").replace(/\]\([^)]+\)/g, "]");
   if (!text.trim()) throw Error("No lesson text: " + id);
   const links = new Set(related.map(r => r.id));
   if (p) {
@@ -45,7 +48,7 @@ function documentFor({id, title, href, summary, platform: p, body, related}) {
     for (const row of p.comparison ?? []) links.add(byHref.get(row[4]));
     for (const d of p.dialogue) links.add(byHref.get(d.answerLink?.href));
   }
-  for (const [url] of (body || mdx).matchAll(/\/guides\/[\w-]+\/[\w-]+(?:#[\w\p{L}-]+)?/gu)) {
+  for (const [url] of (prose || mdx).matchAll(/\/guides\/[\w-]+\/[\w-]+(?:#[\w\p{L}-]+)?/gu)) {
     links.add(byHref.get(url));
   }
   return {id, title, href, text: [title, summary, text].join("\n").replace(/\r\n/g, "\n"),

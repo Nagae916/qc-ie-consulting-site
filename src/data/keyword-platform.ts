@@ -1,6 +1,14 @@
 import type { TermQuiz } from "./term-hierarchy";
 export type CertId = keyof typeof import("./certifications.json");
 
+// A standalone glossary entry with a single exchange, without a full lesson.
+export type KeywordBrief = {
+  practicalPoints: [string, string, string];
+  dialogue: { kyu: string; ai: string };
+  birdEyeTakeaway: string;
+  certifications: { certId: CertId }[];
+};
+
 // A future catalog term may be referenced before it has a canonical URL.
 export type FutureTerm = {termId:string; label:string};
 export type TreeRef = string | FutureTerm;

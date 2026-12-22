@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { LearningArticleHeader } from "@/components/guide/EditorialLearning";
 import editorial from "@/components/guide/EditorialLearning.module.css";
 import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
+import type { KeywordBrief } from "@/data/keyword-platform";
 import termStyle from "@/components/guide/TermGuide.module.css";
 import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
@@ -42,6 +43,7 @@ const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz")
 const DialogueSheet = dynamic(() => import("@/components/guide/DialogueSheet"));
 const ReliabilityDialogue = dynamic(() => import("@/components/guide/ReliabilityDialogue"));
 const WorkshopTermIndex = dynamic(() => import("@/components/guide/WorkshopTermIndex"));
+const BriefContent = dynamic(() => import("@/components/keyword/BriefContent"));
 const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
 const RelatedNotes = dynamic(() => import("@/components/guide/RelatedNotes"));
@@ -185,6 +187,7 @@ export const getStaticProps: GetStaticProps<{
   exam: ExamKey;
   mdxCode: string | null;
   html: string | null;
+  brief?: KeywordBrief;
   publishedYmd: string;
   updatedYmd: string;
   termIndex?: TermIndexItem[];
@@ -221,7 +224,7 @@ export const getStaticProps: GetStaticProps<{
     const summary=keywordsSummary.find(item=>item.href===pathname);
     const body=primary?.body;
     if(!summary || (!body && !primary?.lessonPage)) throw new Error("Missing standalone guide: "+pathname);
-    return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:body ? await mdToHtml(body) : null,pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+    return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
   // Complete lessons replace their MDX, including any embedded exercises.
@@ -299,6 +302,7 @@ export default function GuidePage({
   exam,
   mdxCode,
   html,
+  brief,
   publishedYmd,
   updatedYmd,
   relatedKnowledge,
@@ -472,7 +476,7 @@ export default function GuidePage({
   }
 
   return (
-    <main className={`mx-auto max-w-3xl px-4 py-8 ${qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
+    <main className={`mx-auto max-w-3xl px-4 py-8 ${brief ? `${practical.paper} ${termStyle.briefPage}` : qualityStandards || articleAnchors[url] ? practical.paper : ""} ${lessonLayout ? termStyle.maintenance : ""}`}>
       <SiteMeta
         title={url === "/guides/engineer/psi" ? "PSI管理スタディガイド｜技術士試験の要点" : guide.title}
         description={description}
@@ -484,7 +488,7 @@ export default function GuidePage({
       {crumbs ? <nav aria-label="パンくず" className="mb-4 flex flex-wrap gap-x-2 text-sm leading-6">{crumbs.map(([name,href],i)=><React.Fragment key={i}>{i>0&&<span aria-hidden="true">›</span>}{i===crumbs.length-1?<span aria-current="page">{name}</span>:<a href={href} className="text-teal-800 underline">{name}</a>}</React.Fragment>)}</nav> : <Breadcrumb exam={exam} title={guide.title} themeLink={theme.link} />}
 
       {termJourneys?.[term?.href??url] && <JourneyMiniBar journey={termJourneys[term?.href??url]!} currentHref={term?.href??url}/>}
-      {!lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
+      {!brief && !lessonLayout && <div className={`mb-3 h-1 w-full rounded-t-2xl ${theme.accent}`} />}
       <h1 id={url === "/guides/engineer/control-chart" ? "管理図" : articleAnchors[url]} className={`text-2xl font-extrabold md:text-3xl ${theme.title}`}>{term?.domainId && <span className="mr-2"><DomainIcon domain={term.domainId} size={28}/></span>}{lessonLayout && /(?:時間|間隔)（.*）$/u.test(guide.title) ? <>{guide.title.replace(/(時間|間隔)（.*$/u, "")}<wbr/><span>{guide.title.match(/(時間|間隔)（.*$/u)?.[0]}</span></> : lessonLayout && pageTerm ? displayTerm(pageTerm.label) : guide.title}</h1>
 
       {term && <KeywordMetaBar term={term} />}
@@ -511,7 +515,8 @@ export default function GuidePage({
           </dl>
           <p><Link href="/guides/production">生産管理ガイドで工程設計の全体像を見る</Link></p>
         </>}
-        {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
+        {brief ? <BriefContent brief={brief} summary={description} />
+          : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
       </article>
 
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}

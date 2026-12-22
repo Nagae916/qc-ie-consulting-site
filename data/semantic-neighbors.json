@@ -1,7 +1,7 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "b2ee6bea13769adc989db4f679825e6cf5bf4d4b856427676fb926d9a2515925",
+  "digest": "050044356c57fb3dc5d357b3d586273858989d9f1a30cd235c04bc62abc1486f",
   "neighbors": {
     "andon": [
       "gantt-chart",
@@ -35,6 +35,14 @@
       "service-characteristics",
       "term-097"
     ],
+    "bathtub-curve": [
+      "failure-rate",
+      "term-011",
+      "term-013",
+      "fishbone-diagram",
+      "term-012",
+      "term-008"
+    ],
     "boxplot-five-number": [
       "histogram",
       "mean-median-mode",
@@ -42,6 +50,14 @@
       "descriptive-vs-inferential",
       "pareto-chart",
       "population-vs-sample"
+    ],
+    "carbon-footprint": [
+      "term-081",
+      "scope-1-2-3",
+      "term-085",
+      "term-082",
+      "term-080",
+      "term-083"
     ],
     "cell-production": [
       "production-capacity",
@@ -76,12 +92,12 @@
       "target-quality"
     ],
     "correlation-analysis": [
+      "scatter-diagram",
       "relations-diagram",
       "term-017",
       "xyz-analysis",
       "descriptive-vs-inferential",
-      "mean-median-mode",
-      "term-052"
+      "mean-median-mode"
     ],
     "cost-of-quality": [
       "fraction-nonconforming",
@@ -91,6 +107,14 @@
       "term-255",
       "five-whys"
     ],
+    "cost-variance-analysis": [
+      "standard-vs-actual-cost",
+      "term-078",
+      "first-pass-yield",
+      "fraction-nonconforming",
+      "term-018",
+      "xyz-analysis"
+    ],
     "cross-functional-management": [
       "term-255",
       "hoshin-kanri",
@@ -98,6 +122,14 @@
       "daily-management",
       "term-096",
       "double-bin"
+    ],
+    "customer-journey-map": [
+      "term-056",
+      "quality-assurance-system",
+      "term-042",
+      "gantt-chart",
+      "customer-value",
+      "service-characteristics"
     ],
     "customer-satisfaction": [
       "customer-value",
@@ -147,6 +179,22 @@
       "histogram",
       "term-052"
     ],
+    "design-fmea": [
+      "term-074",
+      "process-fmea",
+      "term-072",
+      "fail-safe",
+      "term-073",
+      "term-018"
+    ],
+    "design-thinking": [
+      "persona-design",
+      "qc-story",
+      "market-in-vs-product-out",
+      "term-004",
+      "attractive-quality",
+      "voc"
+    ],
     "double-bin": [
       "periodic-review",
       "reorder-point",
@@ -154,6 +202,14 @@
       "term-048",
       "term-024",
       "term-006"
+    ],
+    "ecrs": [
+      "term-019",
+      "relations-diagram",
+      "term-094",
+      "gantt-chart",
+      "concurrent-engineering",
+      "term-024"
     ],
     "ergonomics": [
       "term-003",
@@ -170,6 +226,14 @@
       "term-075",
       "ohs-management",
       "feedforward"
+    ],
+    "failure-rate": [
+      "term-011",
+      "term-012",
+      "term-009",
+      "term-013",
+      "frequency-severity-rate",
+      "term-010"
     ],
     "feedforward": [
       "front-loading",
@@ -194,6 +258,14 @@
       "pareto-chart",
       "qc-story",
       "term-053"
+    ],
+    "five-s": [
+      "daily-management",
+      "ohs-management",
+      "pdca-vs-sdca",
+      "term-045",
+      "qc-circle",
+      "service-characteristics"
     ],
     "five-whys": [
       "term-015",
@@ -231,9 +303,9 @@
       "safety-risk-assessment",
       "heinrichs-law",
       "ohs-management",
+      "failure-rate",
       "term-011",
-      "human-error-swiss-cheese",
-      "histogram"
+      "rpn"
     ],
     "front-loading": [
       "concurrent-engineering",
@@ -258,6 +330,14 @@
       "reorder-point",
       "procurement-strategy",
       "term-093"
+    ],
+    "handling-activity-index": [
+      "cycle-counting",
+      "term-033",
+      "term-092",
+      "material-handling",
+      "term-031",
+      "periodic-review"
     ],
     "heinrichs-law": [
       "human-error-swiss-cheese",
@@ -339,6 +419,14 @@
       "periodic-review",
       "dead-stock"
     ],
+    "iso-14001": [
+      "iso-9001",
+      "daily-management",
+      "ohs-management",
+      "term-081",
+      "term-085",
+      "management-review"
+    ],
     "iso-9001": [
       "term-037",
       "management-review",
@@ -395,6 +483,14 @@
       "poka-yoke",
       "feedforward"
     ],
+    "line-balancing": [
+      "line-production",
+      "term-016",
+      "term-094",
+      "production-capacity",
+      "gantt-chart",
+      "first-pass-yield"
+    ],
     "line-production": [
       "job-shop-production",
       "cell-production",
@@ -435,6 +531,14 @@
       "feedforward",
       "front-loading"
     ],
+    "material-handling": [
+      "term-019",
+      "term-035",
+      "term-092",
+      "handling-activity-index",
+      "term-031",
+      "term-032"
+    ],
     "mean-median-mode": [
       "histogram",
       "variance-std-dev",
@@ -458,6 +562,22 @@
       "service-characteristics",
       "quality-assurance-system",
       "term-001"
+    ],
+    "mvp": [
+      "market-in-vs-product-out",
+      "value-formula",
+      "must-be-quality",
+      "attractive-quality",
+      "realized-quality",
+      "customer-value"
+    ],
+    "normal-distribution": [
+      "variance-std-dev",
+      "histogram",
+      "mean-median-mode",
+      "descriptive-vs-inferential",
+      "coefficient-of-variation",
+      "fraction-nonconforming"
     ],
     "ohs-management": [
       "hiyari-hatto",
@@ -519,9 +639,9 @@
       "seven-tools-product-planning",
       "market-in-vs-product-out",
       "voc",
+      "design-thinking",
       "term-004",
-      "term-073",
-      "target-quality"
+      "term-073"
     ],
     "poc": [
       "fool-proof",
@@ -546,6 +666,14 @@
       "term-017",
       "realized-quality",
       "mean-median-mode"
+    ],
+    "process-fmea": [
+      "term-074",
+      "design-fmea",
+      "fool-proof",
+      "feedforward",
+      "term-015",
+      "five-whys"
     ],
     "procurement-strategy": [
       "reorder-point",
@@ -611,6 +739,14 @@
       "target-quality",
       "term-054"
     ],
+    "redundancy-design": [
+      "double-bin",
+      "integral-architecture",
+      "modular-design",
+      "concurrent-engineering",
+      "term-020",
+      "term-093"
+    ],
     "relations-diagram": [
       "five-whys",
       "term-052",
@@ -626,6 +762,14 @@
       "procurement-strategy",
       "term-027",
       "make-to-stock"
+    ],
+    "rpn": [
+      "term-074",
+      "term-011",
+      "term-075",
+      "frequency-severity-rate",
+      "safety-risk-assessment",
+      "fail-safe"
     ],
     "safety-risk-assessment": [
       "ohs-management",
@@ -645,11 +789,11 @@
     ],
     "sampling-methods": [
       "population-vs-sample",
+      "stratification",
       "term-027",
       "term-017",
       "qa-network",
-      "periodic-review",
-      "term-054"
+      "periodic-review"
     ],
     "scale-of-measurement": [
       "coefficient-of-variation",
@@ -658,6 +802,22 @@
       "variance-std-dev",
       "xyz-analysis",
       "term-001"
+    ],
+    "scatter-diagram": [
+      "correlation-analysis",
+      "descriptive-vs-inferential",
+      "coefficient-of-variation",
+      "histogram",
+      "scale-of-measurement",
+      "relations-diagram"
+    ],
+    "scope-1-2-3": [
+      "carbon-footprint",
+      "term-085",
+      "term-083",
+      "term-081",
+      "term-094",
+      "term-031"
     ],
     "service-characteristics": [
       "must-be-quality",
@@ -683,6 +843,14 @@
       "first-pass-yield",
       "jidoka"
     ],
+    "simpsons-paradox": [
+      "correlation-analysis",
+      "mean-median-mode",
+      "descriptive-vs-inferential",
+      "population-vs-sample",
+      "pareto-chart",
+      "term-017"
+    ],
     "standard-specification": [
       "term-001",
       "make-to-order",
@@ -691,6 +859,14 @@
       "term-004",
       "modular-design"
     ],
+    "standard-vs-actual-cost": [
+      "term-078",
+      "cost-variance-analysis",
+      "must-be-quality",
+      "fraction-nonconforming",
+      "cost-of-quality",
+      "realized-quality"
+    ],
     "standard-work-sheet": [
       "term-045",
       "first-pass-yield",
@@ -698,6 +874,22 @@
       "term-052",
       "term-016",
       "four-m"
+    ],
+    "stratification": [
+      "sampling-methods",
+      "histogram",
+      "pareto-chart",
+      "four-m",
+      "term-052",
+      "mean-median-mode"
+    ],
+    "subcontract-act": [
+      "make-to-stock",
+      "qa-network",
+      "feedforward",
+      "service-characteristics",
+      "must-be-quality",
+      "term-097"
     ],
     "subcontracting": [
       "make-to-order",
@@ -714,6 +906,14 @@
       "fraction-nonconforming",
       "conformance-quality",
       "cost-of-quality"
+    ],
+    "takt-time": [
+      "term-048",
+      "term-011",
+      "term-100",
+      "gantt-chart",
+      "inventory-days",
+      "term-094"
     ],
     "target-quality": [
       "term-003",
@@ -791,9 +991,9 @@
       "term-011",
       "term-012",
       "term-010",
+      "failure-rate",
       "term-013",
-      "term-001",
-      "term-074"
+      "term-001"
     ],
     "term-010": [
       "term-011",
@@ -808,16 +1008,16 @@
       "term-047",
       "term-013",
       "term-012",
-      "term-009",
-      "term-075"
+      "failure-rate",
+      "term-009"
     ],
     "term-012": [
       "term-011",
       "term-010",
       "term-009",
+      "failure-rate",
       "term-013",
-      "term-074",
-      "term-047"
+      "term-074"
     ],
     "term-013": [
       "term-010",
@@ -1308,12 +1508,12 @@
       "term-072"
     ],
     "term-074": [
+      "design-fmea",
+      "process-fmea",
       "term-073",
       "term-075",
       "five-whys",
-      "term-015",
-      "fail-safe",
-      "fool-proof"
+      "term-015"
     ],
     "term-075": [
       "term-074",
@@ -1368,8 +1568,8 @@
       "term-085",
       "term-083",
       "term-084",
-      "term-035",
-      "term-032"
+      "carbon-footprint",
+      "term-035"
     ],
     "term-082": [
       "term-080",
@@ -1567,9 +1767,9 @@
       "population-vs-sample",
       "mean-median-mode",
       "descriptive-vs-inferential",
+      "normal-distribution",
       "histogram",
-      "xyz-analysis",
-      "coefficient-of-variation"
+      "xyz-analysis"
     ],
     "ve-function-analysis": [
       "value-formula",
