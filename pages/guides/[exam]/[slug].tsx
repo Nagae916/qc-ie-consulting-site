@@ -11,6 +11,8 @@ import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryInde
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
 import { buildTermIndex, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
 import { pageLessons } from "@/lib/keyword-detail";
+import { basicPracticeLinks } from "@/lib/basic-practice";
+import type { Exercise } from "@/components/guide/BasicPractice";
 import { resolveRelatedNotes, type RelatedNote } from "@/lib/related-notes";
 import { NOTE_PROFILE_URL } from "@/data/social";
 import { DomainIcon } from "@/components/site/DomainIcon";
@@ -48,6 +50,7 @@ const GlossaryStudy = dynamic(() => import("@/components/guide/GlossaryStudy"));
 const KeywordLesson = dynamic(() => import("@/components/keyword/KeywordLesson"));
 const RelatedNotes = dynamic(() => import("@/components/guide/RelatedNotes"));
 const StatisticsPractice = dynamic(() => import("@/components/guide/StatisticsPractice"));
+const BasicPractice = dynamic(() => import("@/components/guide/BasicPractice"));
 
 const practiceQuestions: Record<string, number> = {
   "/guides/stat/mean-median-mode": 1,
@@ -192,6 +195,8 @@ export const getStaticProps: GetStaticProps<{
   updatedYmd: string;
   termIndex?: TermIndexItem[];
   pageTerms?: TermDetail[];
+  exercise?: Exercise;
+  exercises?: {href: string; title: string}[];
   lessonPage?: LessonPage;
   review?: TermReviewData;
   termJourneys?:Record<string,JourneyMini>;
@@ -216,6 +221,7 @@ export const getStaticProps: GetStaticProps<{
   if(!guide && !standalonePaths.includes(pathname)) return {notFound:true};
   const lessons=await pageLessons(pathname);
   const pageTerms=lessons.map(item=>item.term);
+  const practiceProps = basicPracticeLinks(pathname);
   const primary=lessons.find(item=>item.term.href===pathname);
   const guideJourney=lessons.length===0?miniFor(pathname):undefined;
     const lessonProps=primary?.lessonPage ? {lessonPage:primary.lessonPage} : lessons.some(l=>l.journey) && !["/guides/engineer/keywords","/guides/engineer/keyword-priority-100"].includes(pathname)
@@ -224,7 +230,7 @@ export const getStaticProps: GetStaticProps<{
     const summary=keywordsSummary.find(item=>item.href===pathname);
     const body=primary?.body;
     if(!summary || (!body && !primary?.lessonPage)) throw new Error("Missing standalone guide: "+pathname);
-    return {props:{...lessonProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+    return {props:{...lessonProps, ...practiceProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
   // Complete lessons replace their MDX, including any embedded exercises.
@@ -293,7 +299,7 @@ export const getStaticProps: GetStaticProps<{
   });
   const review = buildTermReview(pathname, primary?.term);
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...practiceProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -312,6 +318,8 @@ export default function GuidePage({
   reviewSeries,
   termIndex,
   pageTerms,
+  exercise,
+  exercises,
   lessonPage,
   review,
   termJourneys,
@@ -342,7 +350,11 @@ export default function GuidePage({
   };
   const qualityStandards = url === "/guides/qc/how-to-set-quality-standards";
   const isStatisticsPractice = guide.layout === "statistics-practice";
-  const crumbs: [string, string][] | null = isStatisticsPractice ? [
+  const crumbs: [string, string][] | null = exercise ? [
+    ["資格ロードマップ", "/roadmaps/pe-ie"],
+    ...(exercise.terms.length ? [[exercise.field, "/guides/engineer/basic-practice#" + exercise.field] as [string, string]] : []),
+    [guide.title, url]
+  ] : isStatisticsPractice ? [
     ["トップ", "/"], ["資格マップ", "/#exam-quest"], ["統計検定の学習ロードマップ", "/roadmaps/statistics"], [guide.title, url]
   ] : qualityStandards ? [
     ["ホーム", "/"], ["ガイド", "/guides"], ["品質管理", "/guides/qc"], [guide.title, url]
@@ -412,6 +424,13 @@ export default function GuidePage({
     </main>;
   }
 
+  if (exercise) {
+    return <>
+      <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
+      <BasicPractice title={guide.title} exercise={exercise}><MDX components={components} /></BasicPractice>
+    </>;
+  }
+
   if (isStatisticsPractice && crumbs) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
@@ -419,6 +438,10 @@ export default function GuidePage({
     </>;
   }
 
+  const basicLinks = exercises && <nav aria-label="この用語を使う基礎演習" className="mx-auto my-8 max-w-3xl border-t border-[#6c5640] pt-4">
+    <h2 className="font-bold text-[#1c3b2b]">この用語を使う基礎演習</h2>
+    {exercises.map(e => <Link key={e.href} href={e.href} className="mt-2 block text-[#4a6252] underline">{e.title}</Link>)}
+  </nav>;
   const question = practiceQuestions[url];
   const practiceLink = question && <nav aria-label="関連演習" className="mx-auto my-6 max-w-3xl">
     <Link className="font-semibold text-[#1c3b2b] underline underline-offset-4" href={`/guides/stat/grade2-original-practice#q${question}`}>
@@ -436,6 +459,7 @@ export default function GuidePage({
         {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors || lessonPage.lesson.format === "compact") &&
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
         {practiceLink}
+        {basicLinks}
         {caseNav}
         <KnowledgeRelations items={relatedKnowledge} />
         {noteSection}
@@ -522,6 +546,7 @@ export default function GuidePage({
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
       {term && !review && <GlossaryStudy key={term.termId} term={term} />}
       {practiceLink}
+      {basicLinks}
       {caseNav}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}

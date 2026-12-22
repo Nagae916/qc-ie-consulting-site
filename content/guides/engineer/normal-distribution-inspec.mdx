@@ -1,0 +1,112 @@
+---
+title: "正規分布と規格内率の比較｜中心の近さだけで決めず Z 値で比べる"
+description: "正規分布と規格内率の比較：中心の近さだけで決めず Z 値で比べる"
+exam: engineer
+slug: normal-distribution-inspec
+section: 統計・品質管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","統計・品質管理の演習","P1-10"]
+relatedKeywords: ["データの標準化","工程能力指数"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+規格範囲が $9.75 \sim 10.25\text{ cm}$ の製品について、以下の5つの製造条件（いずれも正規分布）のうち、規格内に収まる期待割合が**最も高い**ものはどれか。
+
+<ol data-options>
+<li data-answer="true">
+<span>①</span>
+<div>
+
+条件A：平均 $9.80\text{ cm}$、標準偏差 $0.05\text{ cm}$
+
+<span data-badge>○ 正解</span>
+</div>
+</li>
+<li>
+<span>②</span>
+<div>
+
+条件B：平均 $9.90\text{ cm}$、標準偏差 $0.15\text{ cm}$
+
+</div>
+</li>
+<li>
+<span>③</span>
+<div>
+
+条件C：平均 $10.00\text{ cm}$、標準偏差 $0.25\text{ cm}$
+
+</div>
+</li>
+<li>
+<span>④</span>
+<div>
+
+条件D：平均 $10.10\text{ cm}$、標準偏差 $0.35\text{ cm}$
+
+</div>
+</li>
+<li>
+<span>⑤</span>
+<div>
+
+条件E：平均 $10.25\text{ cm}$、標準偏差 $0.50\text{ cm}$
+
+</div>
+</li>
+</ol>
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 「平均が規格の中心（$10.00$）に近い条件を選ぶ」という直感だけでは不十分で、**ばらつき（標準偏差）の大きさもあわせて考える** 必要がある。
+- すべての条件について、下限規格（$9.75$）と上限規格（$10.25$）が平均から標準偏差の何個分離れているか（$z_L, z_U$）を計算して比較する。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+各条件で $z_L = \frac{9.75 - \mu}{\sigma}$、$z_U = \frac{10.25 - \mu}{\sigma}$ を計算する（5条件すべて $z_L = -1.0$ で共通）。
+- ① 条件A（**正解**）：$z_L = -1.0, z_U = +9.0$ → 規格内率 **約 $84.1\%$**
+- ② 条件B：$z_L = -1.0, z_U \approx +2.33$ → 規格内率 **約 $83.2\%$**
+- ③ 条件C：$z_L = -1.0, z_U = +1.0$ → 規格内率 **約 $68.3\%$**
+- ④ 条件D：$z_L = -1.0, z_U \approx +0.43$ → 規格内率 **約 $50.7\%$**
+- ⑤ 条件E：$z_L = -1.0, z_U = 0.0$ → 規格内率 **約 $34.1\%$**
+- **正答：①**
+
+<div data-voice="kyu">
+
+![キュー](/images/mascots/v4/kyu_worry.png)
+
+<div>
+
+<strong>「条件Aは平均が規格の端に寄っているのに、ど真ん中の条件Cより合格率が高いんだキュ！</strong>」
+
+</div>
+</div>
+<div data-voice="ai">
+
+![アイ](/images/mascots/v4/ai_idea.png)
+
+<div>
+
+<strong>「下限まではどの条件も同じ $-1\sigma$ だけど、条件Aは標準偏差が小さいおかげで上限側に $+9\sigma$ も余裕があるからだピヨ！</strong><br />規格内率は『平均の位置』と『標準偏差』をセットにして $Z$ 値で比べるのが確実ピヨ。」
+
+</div>
+</div>
+
+<figure>
+
+![条件Aと条件Cの正規分布と規格範囲(9.75〜10.25cm)比較図](/images/practice/normal_inspec_compare.svg)
+
+<figcaption>条件Aと条件Cの正規分布と規格範囲(9.75〜10.25cm)比較図</figcaption>
+</figure>
+
+</details>
+
+</div>

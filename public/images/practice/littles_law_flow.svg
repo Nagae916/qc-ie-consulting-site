@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="到着率・待ち人数・残り待ち時間の関係図" style="background:transparent">
+  <title>到着率・待ち人数・残り待ち時間の関係図</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <text x="360" y="36" font-size="24" font-weight="600" fill="#1C3B2B">到着　λ = 0.4 人 / 分</text>
+    <path d="M28 135L101 135" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M91 128l10 7 -10 7" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <circle cx="128" cy="123" r="10" fill="#6C5640"/>
+    <path d="M116 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="164" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M152 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="200" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M188 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="236" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M224 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="272" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M260 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="308" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M296 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="344" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M332 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="380" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M368 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="416" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M404 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <circle cx="452" cy="123" r="10" fill="#1C3B2B"/>
+    <path d="M440 160v-8a12 12 0 0 1 24 0v8" stroke="#4A6252" stroke-width="2" fill="#4A6252" />
+    <path d="M110 99v-9h360v9M110 178v9h360v-9" stroke="#6C5640" stroke-width="3" fill="none" />
+    <path d="M480 135L534 135" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M524 128l10 7 -10 7" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <rect x="545" y="96" width="75" height="76" fill="#E2C15A" opacity="0.5"/>
+    <text x="582" y="143" font-size="24" font-weight="600" fill="#1C3B2B">窓口</text>
+    <path d="M630 135L700 135" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M690 128l10 7 -10 7" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <text x="662" y="98" font-size="21" font-weight="600" fill="#1C3B2B">退出</text>
+    <text x="290" y="78" font-size="22" font-weight="600" fill="#1C3B2B">Lq = 10人</text>
+    <text x="360" y="238" font-size="28" font-weight="600" fill="#1C3B2B">Wq = Lq / λ = 25分</text>
+    <rect x="50" y="260" width="124" height="13" fill="#E2C15A" opacity="1"/>
+    <rect x="174" y="260" width="496" height="13" fill="#1C3B2B" opacity="1"/>
+    <text x="112" y="310" font-size="21" font-weight="600" fill="#6C5640">経過 5分</text>
+    <text x="422" y="310" font-size="24" font-weight="600" fill="#1C3B2B">残り 20分</text>
+  </g>
+</svg>

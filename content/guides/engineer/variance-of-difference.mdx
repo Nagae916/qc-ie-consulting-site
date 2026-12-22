@@ -1,0 +1,63 @@
+---
+title: "独立な確率変数の「差」の分散｜引き算でもばらつきは足し算になる"
+description: "独立な確率変数の「差」の分散：引き算でもばらつきは足し算になる"
+exam: engineer
+slug: variance-of-difference
+section: 統計・品質管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","統計・品質管理の演習","P1-08"]
+relatedKeywords: ["データの標準化","共分散","正規分布"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+ある部品に引張力 $X$（平均 $300\text{ N}$、標準偏差 $30\text{ N}$）と、逆向きの圧縮力 $Y$（平均 $200\text{ N}$、標準偏差 $40\text{ N}$）が互いに独立に作用している。$X, Y$ がともに正規分布に従うとき、正味の力 $D = X - Y$ が $200\text{ N}$ を超える確率を求めよ（標準正規分布の上側確率：$Z > 2.0$ は約 $2.28\%$）。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 問題文に **「互いに独立な2つの正規分布の和・差」** とあるときは、平均はそのまま加減算し、**分散（標準偏差の2乗）は和でも差でも必ず足し算** して合成する。
+- 合成した平均と標準偏差を使って **標準化（$Z$ スコア）** し、正規分布表から確率を読み取る。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **正味の力 $D = X - Y$ の平均を求める**
+   <span data-equation>$E[D] = 300 - 200 = 100\text{ N}$</span>
+2. **分散を足し合わせて標準偏差 $\sigma_D$ を求める**
+   <span data-equation>$V[D] = V[X] + V[Y] = 30^2 + 40^2 = 900 + 1600 = 2500$</span>
+   <span data-equation>$\sigma_D = \sqrt{2500} = 50\text{ N}$</span>
+
+   <div data-voice="kyu">
+
+   ![キュー](/images/mascots/v4/kyu_worry.png)
+
+   <div>
+
+   <strong>「正味の力は『引き算（$X - Y$）』なのに、なんで分散は『足し算』するんだキュ？</strong><br />それに標準偏差 $30$ と $40$ をそのまま足して $70\text{ N}$ じゃダメなのかキュ？」
+
+   </div>
+   </div>
+   <div data-voice="ai">
+
+   ![アイ](/images/mascots/v4/ai_idea.png)
+
+   <div>
+
+   <strong>「引き算でも、引張力が最大・圧縮力が最小に振れれば差はグッと広がるから、不確かさ（ばらつき）は打ち消し合わずに**積み上がる**ピヨ！</strong><br />あと標準偏差はそのまま足せないから、必ず**2乗（分散）で足してから最後にルート**を戻すのが鉄則ピヨ。」
+
+   </div>
+   </div>
+
+3. **標準化して確率を求める**
+   <span data-equation>$Z = \frac{200 - 100}{50} = 2.0$</span>
+   $Z > 2.0$ の上側確率より、求める確率は **約 $2.28\%$**。
+
+</details>
+
+</div>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ALARPの3領域（逆三角形）図解" style="background:transparent">
+  <title>ALARPの3領域（逆三角形）図解</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <path d="M34 25H406L220 314Z" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M34 25H406L351 110H89Z" stroke="#1C3B2B" stroke-width="1" fill="#1C3B2B" />
+    <path d="M89 110H351L281 219H159Z" stroke="#E2C15A" stroke-width="1" fill="#E2C15A" />
+    <path d="M159 219H281L220 314Z" stroke="#4A6252" stroke-width="1" fill="#4A6252" />
+    <path d="M220 68L420 68" stroke="#6C5640" stroke-width="2" fill="none" />
+    <circle cx="220" cy="68" r="7" fill="#E2C15A"/>
+    <text x="554" y="76" font-size="23" font-weight="600" fill="#1C3B2B">許容できない領域</text>
+    <path d="M220 165L420 165" stroke="#6C5640" stroke-width="2" fill="none" />
+    <circle cx="220" cy="165" r="7" fill="#1C3B2B"/>
+    <text x="554" y="173" font-size="23" font-weight="600" fill="#1C3B2B">ALARP領域</text>
+    <path d="M220 253L420 253" stroke="#6C5640" stroke-width="2" fill="none" />
+    <circle cx="220" cy="253" r="7" fill="#E2C15A"/>
+    <text x="554" y="261" font-size="23" font-weight="600" fill="#1C3B2B">広く受け入れられる領域</text>
+  </g>
+</svg>

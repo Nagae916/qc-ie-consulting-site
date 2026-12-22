@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ISO/IEC Guide 51 リスク低減の3ステップ図" style="background:transparent">
+  <title>ISO/IEC Guide 51 リスク低減の3ステップ図</title>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <circle cx="124" cy="133" r="75" fill="#E2C15A"/>
+    <circle cx="124" cy="133" r="70" fill="#E2C15A"/>
+    <text x="124" y="43" font-size="22" font-weight="600" fill="#6C5640">STEP 1</text>
+    <text x="124" y="268" font-size="24" font-weight="600" fill="#1C3B2B">本質的安全設計</text>
+    <path d="M206 133L277 133" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M267 126l10 7 -10 7" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <circle cx="360" cy="133" r="75" fill="#4A6252"/>
+    <circle cx="360" cy="133" r="70" fill="#1C3B2B"/>
+    <text x="360" y="43" font-size="22" font-weight="600" fill="#6C5640">STEP 2</text>
+    <text x="360" y="268" font-size="24" font-weight="600" fill="#1C3B2B">保護装置</text>
+    <path d="M442 133L513 133" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <path d="M503 126l10 7 -10 7" stroke="#1C3B2B" stroke-width="3" fill="none" />
+    <circle cx="596" cy="133" r="75" fill="#4A6252"/>
+    <circle cx="596" cy="133" r="70" fill="#1C3B2B"/>
+    <text x="596" y="43" font-size="22" font-weight="600" fill="#6C5640">STEP 3</text>
+    <text x="596" y="268" font-size="24" font-weight="600" fill="#1C3B2B">使用上の情報</text>
+    <path d="M124 86l40 15v32q-5 26-40 47-35-21-40-47v-32z M102 130l17 17 27-36" stroke="#1C3B2B" stroke-width="6" fill="none" />
+    <path d="M321 169V98h78v71z M336 99v70m16 0V99m16 0v70m16 0V99" stroke="#E2C15A" stroke-width="5" fill="none" />
+    <path d="M556 169l40-74 40 74zM596 118v25" stroke="#E2C15A" stroke-width="5" fill="none" />
+    <circle cx="596" cy="155" r="4" fill="#E2C15A"/>
+  </g>
+</svg>

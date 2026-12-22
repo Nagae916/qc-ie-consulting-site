@@ -1,0 +1,63 @@
+---
+title: "2群合算の分散と偏差値｜標準偏差はそのまま平均できない"
+description: "2群合算の分散と偏差値：標準偏差はそのまま平均できない"
+exam: engineer
+slug: pooled-variance-tscore
+section: 統計・品質管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","統計・品質管理の演習","P1-09"]
+relatedKeywords: ["データの標準化","不偏分散"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+ある試験で、グループA（1万人：平均50点、標準偏差10点）とグループB（1万人：平均50点、標準偏差30点）の全員を合わせた2万人の中で、75点をとった人の偏差値を求めよ。
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 複数のグループを1つに合算するとき、標準偏差をそのまま平均するだけでは正確なばらつきが出ない。
+- まず各グループの **分散（2乗）** を出し、人数で重み付けして合算分散を求めてから、最後にルートをとって全体の標準偏差を出す。
+- 偏差値は **「$50 + 10 \times \frac{\text{得点} - \text{平均}}{\text{標準偏差}}$」** に代入する。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **全体の平均を求める**
+   A・Bともに1万人で平均50点のため、全体平均も $\mu = 50$ 点。
+2. **全体の分散と標準偏差を求める**
+   Aの分散は $10^2 = 100$、Bの分散は $30^2 = 900$。人数と平均が等しいため、全体の分散は2つの分散の平均になる。
+   <span data-equation>$\sigma^2 = \frac{100 + 900}{2} = 500 \implies \sigma = \sqrt{500} \approx 22.36$</span>
+
+   <div data-voice="kyu">
+
+   ![キュー](/images/mascots/v4/kyu_worry.png)
+
+   <div>
+
+   <strong>「人数も平均も同じなら、標準偏差10と30の真ん中で『20』になりそうな気がするキュ！</strong>」
+
+   </div>
+   </div>
+   <div data-voice="ai">
+
+   ![アイ](/images/mascots/v4/ai_idea.png)
+
+   <div>
+
+   <strong>「分散は『ズレの2乗の合計 ÷ 総人数』だからそのまま合算できるけど、ルートがかかった標準偏差はそのまま平均できないピヨ！</strong><br />もし20で計算すると偏差値が62.5になってズレてしまうピヨ。」
+
+   </div>
+   </div>
+
+3. **75点の偏差値を計算する**
+   <span data-equation>$\text{偏差値} = 50 + 10 \times \frac{75 - 50}{22.36} \approx 50 + 11.18 = \mathbf{61.2}$</span>
+
+</details>
+
+</div>

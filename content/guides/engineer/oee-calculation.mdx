@@ -1,0 +1,91 @@
+---
+title: "OEE（設備総合効率）｜3つの指標の掛け算と一発検算"
+description: "OEE（設備総合効率）：3つの指標の掛け算と一発検算"
+exam: engineer
+slug: oee-calculation
+section: 生産管理の演習
+layout: basic-practice
+tags: ["技術士一次・経営工学","生産管理の演習","P1-14"]
+relatedKeywords: ["OEE（設備総合効率）","ラインバランシング","TOC（制約理論）"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+ある加工設備の1日の負荷時間は8時間であり、そのうち故障・段取りによる停止時間が1時間であった。この設備の基準サイクルタイムは50秒/個であり、当日の総生産数は400個、そのうち良品は380個であった。この設備のOEE（設備総合効率）として最も近い値はどれか。
+
+<ol data-options>
+<li>
+<span>①</span>
+<div>
+
+55%
+
+</div>
+</li>
+<li data-answer="true">
+<span>②</span>
+<div>
+
+66%
+
+<span data-badge>○ 正解</span>
+</div>
+</li>
+<li>
+<span>③</span>
+<div>
+
+75%
+
+</div>
+</li>
+<li>
+<span>④</span>
+<div>
+
+80%
+
+</div>
+</li>
+<li>
+<span>⑤</span>
+<div>
+
+88%
+
+</div>
+</li>
+</ol>
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- OEEは **「時間稼働率 × 性能稼働率 × 良品率」** の3つの掛け算で求める。
+- 単一製品で定義が揃っている場合は、**「良品数 × 基準サイクルタイム ÷ 負荷時間」** で一発検算できるため、途中計算のミスを防ぐためにも両方で確認すると確実。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **時間を秒に揃えて3つの指標を計算する**（負荷時間 $8\text{h} = 28,800\text{秒}$、稼働時間 $7\text{h} = 25,200\text{秒}$）
+   - 時間稼働率 $= \frac{7}{8} = 87.5\%$
+   - 性能稼働率 $= \frac{50 \times 400}{25,200} \approx 79.37\%$
+   - 良品率 $= \frac{380}{400} = 95.0\%$
+2. **掛け合わせてOEEを求める（一発検算もあわせて確認）**
+   <span data-equation>$\text{OEE} = 0.875 \times 0.7937 \times 0.95 = \frac{380 \times 50}{28,800} = \frac{19,000}{28,800} \approx \mathbf{65.97\%}$</span>
+- **正答：②（66%）**
+
+<figure>
+
+![負荷時間・稼働時間・良品時間の3要素分解バー](/images/practice/oee_breakdown.svg)
+
+<figcaption>負荷時間・稼働時間・良品時間の3要素分解バー</figcaption>
+</figure>
+
+</details>
+
+</div>
