@@ -147,7 +147,7 @@ export default function GuidesIndexPage({ recentGuides }: InferGetStaticPropsTyp
         path="/guides"
       />
 
-      <main className={hub.paper}>
+      <main className={`${hub.paper} ${hub.directory}`}>
         <section className={hub.lead}>
           <div>
             <p className="text-sm font-semibold text-[#6c5640]">GUIDES</p>

@@ -88,7 +88,7 @@ export default function PSISimulator({
     };
   }, [iStart, iTarget, sales, production]);
 
-  const card = 'rounded-2xl border border-gray-200 bg-white p-4 shadow-sm';
+  const card = 'bg-transparent py-4';
   const label = 'font-semibold mb-1';
   const sub = 'text-sm text-gray-500';
 
@@ -120,9 +120,9 @@ export default function PSISimulator({
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl bg-sky-50 p-4 text-center">
+          <div className="mt-6 border-t py-4 text-center">
             <p className={sub}>算出された来月の生産計画 (P)</p>
-            <p className="text-4xl font-extrabold text-sky-600">{production}</p>
+            <p className="text-4xl font-extrabold text-[#1C3B2B]">{production}</p>
             <p className="mt-1 font-mono text-xs text-gray-500">
               生産量 = {sales} + {iTarget} - {iStart}
             </p>
