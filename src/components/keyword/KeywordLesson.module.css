@@ -134,3 +134,14 @@
   width: 1.4rem; height: 1.4rem; border: 1px solid currentColor; border-radius: 50%;
   text-align: center; color: #6c5640; font: 600 1rem/1.2 var(--torinome-sans);
 }
+
+.reliability { max-width: 42rem; margin: 1.5rem auto; line-height: 1.85; }
+.reliability p { margin: .75rem 0; }
+.reliability a { color: #1c3b2b; text-decoration: underline; text-underline-offset: .25em; }
+
+.lesson[data-term="term-012"] figure > [role="img"],
+.lesson[data-term="term-011"] [data-motion-story],
+.lesson[data-term="term-011"] [data-motion-story] > dl {
+  background: transparent;
+  border: 0;
+}

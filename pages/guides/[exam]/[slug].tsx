@@ -36,6 +36,8 @@ const JourneyMiniBar=dynamic(()=>import("@/components/keyword/JourneyMap").then(
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
 const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
+import { buildTermReview, type TermReviewData } from "@/lib/term-review";
+const TermReview = dynamic(() => import("@/components/keyword/TermReview"));
 const EmbeddedKeywordQuiz = dynamic(() => import("@/components/guide/GuideQuiz").then(m=>m.EmbeddedKeywordQuiz));
 const DialogueSheet = dynamic(() => import("@/components/guide/DialogueSheet"));
 const ReliabilityDialogue = dynamic(() => import("@/components/guide/ReliabilityDialogue"));
@@ -188,6 +190,7 @@ export const getStaticProps: GetStaticProps<{
   termIndex?: TermIndexItem[];
   pageTerms?: TermDetail[];
   lessonPage?: LessonPage;
+  review?: TermReviewData;
   termJourneys?:Record<string,JourneyMini>;
   relatedKnowledge: KnowledgeRelation[];
   guideNotes?: RelatedNote[];
@@ -285,8 +288,9 @@ export const getStaticProps: GetStaticProps<{
     const target = allGuides.find(g => stablePath(g).url === href && isPublishedGuideStatus(g.status));
     return target ? [{ href, title: target.title }] : [];
   });
+  const review = buildTermReview(pathname, primary?.term);
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -305,6 +309,7 @@ export default function GuidePage({
   termIndex,
   pageTerms,
   lessonPage,
+  review,
   termJourneys,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { url } = stablePath(guide);
@@ -420,7 +425,7 @@ export default function GuidePage({
   if (lessonPage && pageTerm) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-      <KeywordLesson key={pageTerm.termId} {...lessonPage} term={pageTerm}>
+      <KeywordLesson review={review} key={pageTerm.termId} {...lessonPage} term={pageTerm}>
         {(mdxCode || html) && <aside aria-label="補足資料と出典" className="prose max-w-none">
           {mdxCode && !lessonPage.inlineSupplement ? <details><summary>補足資料と出典</summary><MDX components={{...components,h1:"h2"}} /></details> : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{__html:html ?? ""}} />}
         </aside>}
@@ -494,17 +499,32 @@ export default function GuidePage({
       </div>
 
       <article className={`prose prose-neutral mt-6 max-w-none ${(lessonLayout || term?.theme==="reliability") ? termStyle.lesson : ""} ${guideMeta.layout==="glossary" ? termStyle.glossary : ""}`}>
+        {url === "/guides/engineer/group-technology" && <>
+          <p><strong>グループテクノロジー（GT）は、似た部品を部品ファミリーにまとめ、工程や治工具を共用して多品種少量生産の段取り替えを減らす手法です。</strong></p>
+          <dl>
+            <dt>分類コード</dt>
+            <dd>Opitz法などで形状や寸法、材質などを符号化し、設計を流用できる部品を探します。</dd>
+            <dt>加工経路分析</dt>
+            <dd>各部品がどの設備をどの順序で通るかを調べ、加工の共通性から部品ファミリーを作ります。</dd>
+            <dt>セル生産</dt>
+            <dd>部品群に必要な設備を近くに配置し、移動や待ちを減らします。GTは分類の考え方で、セル生産はその応用の一つです。</dd>
+          </dl>
+          <p><Link href="/guides/production">生産管理ガイドで工程設計の全体像を見る</Link></p>
+        </>}
         {mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
       </article>
 
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
-      {term && <GlossaryStudy key={term.termId} term={term} />}
+      {term && !review && <GlossaryStudy key={term.termId} term={term} />}
       {practiceLink}
       {caseNav}
       <KnowledgeRelations items={relatedKnowledge} />
       {noteSection}
 
-      {!term && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
+      {review && <TermReview key={url} path={url} review={review}>
+        {term && <GlossaryStudy term={term} showQuiz={false} />}
+      </TermReview>}
+      {!term && !review && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
     </main>
   );
 }

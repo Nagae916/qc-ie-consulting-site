@@ -5,12 +5,12 @@ import GuideQuiz from "./GuideQuiz";
 import { hasProgress, toggleProgress, useGlossaryProgress } from "./glossary-progress";
 import styles from "./Glossary.module.css";
 
-export default function GlossaryStudy({term,recordOnly=false}:{term:TermDetail;recordOnly?:boolean}) {
+export default function GlossaryStudy({term,recordOnly=false,showQuiz=true}:{term:TermDetail;recordOnly?:boolean;showQuiz?:boolean}) {
   const {progress,ready}=useGlossaryProgress();
   const {quiz,related,externalLinks}=term;
   const external=[["noteの詳細解説",externalLinks?.note],["SNSの要点図解",externalLinks?.sns]] as const;
   return <div className={styles.study}>
-    {!recordOnly && quiz && <GuideQuiz keyword questions={[{
+    {showQuiz && !recordOnly && quiz && <GuideQuiz keyword questions={[{
       level:"basic",question:quiz.question,choices:quiz.choices,answer:quiz.answerIndex,explanation:quiz.explanation,
     }]}/>}
     <section aria-label={displayTerm(term.label)+"の学習記録"}>

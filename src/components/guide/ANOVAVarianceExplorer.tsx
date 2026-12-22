@@ -90,7 +90,7 @@ export default function ANOVAVarianceExplorer() {
   const span = Math.max(max - min, 1);
 
   return (
-    <section className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+    <section className="bg-transparent py-4">
       <div className="flex flex-wrap gap-2">
         {scenarios.map((item) => (
           <button
@@ -99,8 +99,8 @@ export default function ANOVAVarianceExplorer() {
             onClick={() => setSelectedId(item.id)}
             className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${
               item.id === scenario.id
-                ? 'border-sky-600 bg-sky-600 text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300'
+                ? 'border-[#1C3B2B] bg-[#1C3B2B] text-white'
+                : 'border-[#6C5640] bg-transparent text-[#1C3B2B] hover:underline'
             }`}
           >
             {item.label}
@@ -109,9 +109,9 @@ export default function ANOVAVarianceExplorer() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <h3 className="text-base font-bold text-slate-900">データ点と各群の平均</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600">{scenario.summary}</p>
+        <div className="py-4">
+          <h3 className="text-base font-bold text-[#1C3B2B]">データ点と各群の平均</h3>
+          <p className="mt-1 text-sm leading-6 text-[#1C3B2B]">{scenario.summary}</p>
 
           <div className="mt-4 space-y-4">
             {scenario.groups.map((group) => {
@@ -119,22 +119,22 @@ export default function ANOVAVarianceExplorer() {
               const meanPosition = ((groupMean - min) / span) * 100;
 
               return (
-                <div key={group.label} className="rounded-lg bg-white p-3">
-                  <div className="flex items-center justify-between text-sm font-bold text-slate-800">
+                <div key={group.label} className="py-3">
+                  <div className="flex items-center justify-between text-sm font-bold text-[#1C3B2B]">
                     <span>群 {group.label}</span>
                     <span>平均 {round(groupMean)}</span>
                   </div>
-                  <div className="relative mt-3 h-10 rounded-full bg-slate-100">
+                  <div className="relative mt-3 h-10 rounded-full bg-[#6C5640]/10">
                     {group.values.map((value, index) => (
                       <span
                         key={`${group.label}-${value}-${index}`}
-                        className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full ring-2 ring-white"
+                        className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full"
                         style={{ left: `${((value - min) / span) * 100}%`, backgroundColor: groupColors[group.label] }}
                         title={`${value}`}
                       />
                     ))}
                     <span
-                      className="absolute top-0 h-10 w-0.5 bg-slate-900"
+                      className="absolute top-0 h-10 w-0.5 bg-[#1C3B2B]"
                       style={{ left: `${meanPosition}%` }}
                       title={`平均 ${round(groupMean)}`}
                     />
@@ -145,9 +145,9 @@ export default function ANOVAVarianceExplorer() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-sky-100 bg-sky-50 p-4">
-          <h3 className="text-base font-bold text-sky-950">このデータでANOVAが見ていること</h3>
-          <dl className="mt-4 space-y-3 text-sm leading-6 text-sky-950">
+        <div className="py-4">
+          <h3 className="text-base font-bold text-[#1C3B2B]">このデータでANOVAが見ていること</h3>
+          <dl className="mt-4 space-y-3 text-sm leading-6 text-[#1C3B2B]">
             <div>
               <dt className="font-bold">群間差の見え方</dt>
               <dd>{scenario.between}</dd>
@@ -161,13 +161,13 @@ export default function ANOVAVarianceExplorer() {
               <dd>{scenario.fMessage}</dd>
             </div>
           </dl>
-          <div className="mt-4 rounded-lg bg-white p-3 text-center text-sm font-bold text-slate-900">
+          <div className="mt-4 py-3 text-center text-sm font-bold text-[#1C3B2B]">
             群間の違い ÷ 群内のばらつき
           </div>
         </div>
       </div>
 
-      <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+      <div className="mt-5 border-t py-4 text-sm leading-7 text-[#1C3B2B]">
         <p className="font-bold">学習ポイント</p>
         <p className="mt-1">{scenario.point}</p>
       </div>

@@ -1,3 +1,5 @@
+import type { TermReviewData } from "@/lib/term-review";
+import TermReview from "./TermReview";
 import practical from "@/components/guide/PracticalGuide.module.css";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -53,6 +55,7 @@ const isB04Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind i
 
 type LessonLink = { href: string; label: string };
 type Props = {
+  review?: TermReviewData | undefined;
   journey?: JourneyMini;
   lesson: KeywordPlatform;
   term: TermDetail;
@@ -175,7 +178,7 @@ const perspectiveAnchors: Record<string, [string, string]> = {
   "term-006": ["process-control", "labor-capacity"],
 };
 
-export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes, children }: Props) {
+export default function KeywordLesson({ lesson, review, term, unit, journey, sketchSizes, children }: Props) {
   const eoq = lesson.inventory?.kind === "eoq";
   const domain = term.domainId;
   const station = domain && stations[domain];
@@ -225,7 +228,7 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         </div>
       </header>
       <div role="note" aria-label="要点と図解" id="図で理解する">
-        <p className={quest.lead} id={numbered ? "1-このキーワードの位置付け" : studyGuide ? "何を理解するキーワードか" : undefined}><LessonText text={lesson.plainSummary}/></p>
+        <p className={quest.lead} id={numbered ? "1-このキーワードの位置付け" : studyGuide ? "何を理解するキーワードか" : undefined}><LessonText text={review?.summary ? `${lesson.term}は、${review.summary}` : lesson.plainSummary}/></p>
         {eoq ? <EoqFormula lesson={lesson} /> : <DefinitionFormula lesson={lesson} numbered={numbered} bcp={bcp}>
           {lesson.diagram.kind === "illustration" && lesson.diagram.formula &&
             <p className={styles.formula}><strong>{lesson.diagram.lead}</strong>{lesson.diagram.formula}</p>}
@@ -235,6 +238,12 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
         </DefinitionFormula>}
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
       </div>
+      {term.termId === "term-012" && <div className={styles.reliability}>
+        <p>全数が故障した場合のMTTFは、故障までの時間の合計を個数で割ります。電球の例では（720 ＋ 840 ＋ 900）÷ 3 ＝ 820時間です。</p>
+        <Link href="/tools/availability-simulator">修復できる設備の稼働率をシミュレーターで確認する →</Link>
+        <p>故障率が一定の指数分布を仮定した場合、1 FIT は10億時間当たり1件の故障に相当し、MTTF（時間）＝10<sup>9</sup> ÷ FIT値です。平均であって、個々の製品の保証寿命ではありません。</p>
+        <p>交換品の寿命を表すMTTFと異なり、平均復旧時間（平均修復時間・MTTR）は故障後に設備を再び使えるようにするまでの時間の平均です。</p>
+      </div>}
       {lesson.workbench && <Chapter title={simulationHeading} headingId="batch-simulator" {...(repair || motion ? {id:"計算と結果の読み方"} : {})}>
         {lesson.workbench === "inventory-optimization" ? <InventoryOptimizationExperiment conclusion={lesson.diagram.lead} />
           : lesson.workbench === "smed" ? <SmedExperiment conclusion={lesson.diagram.lead} />
@@ -249,6 +258,11 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
           : isB03Workbench(lesson.workbench)
             ? <B03Experiment key={lesson.workbench} kind={lesson.workbench} />
             : <BatchExperiment key={lesson.workbench} kind={lesson.workbench} />}
+        {lesson.workbench === "mtbf" && <div className={styles.reliability}>
+          <Link href="/tools/availability-simulator">MTBFとMTTRを変えて稼働率を試す →</Link>
+          <p>平均復旧時間（平均修復時間・MTTR）を使うと、故障と修復だけを考えた固有稼働率は MTBF ÷（MTBF ＋ MTTR）です。</p>
+          <p>計画時間を基準にした設備稼働率は、実稼働時間を計画稼働時間で割ります。段取りや材料待ちも停止に含める場合、故障がなくてもこの値は下がります。</p>
+        </div>}
         {!motion && <RelatedWords lesson={lesson} current={term.href} />}
       </Chapter>}
       {lesson.inventory && <Chapter title={simulationHeading} headingId="inventory-simulator" {...(eoq ? {id:"計算と結果の読み方"} : {})}>
@@ -308,28 +322,33 @@ export default function KeywordLesson({ lesson, term, unit, journey, sketchSizes
           })}
         </ol>
       </Chapter>}
-      <Chapter title="QUEST CLEAR チャレンジ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
-        <div className={quest.quiz}>
-          {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} openDefinition={compact} hint={eoq ? <EoqHint /> : undefined} />)}
-        </div>
-      </Chapter>
-      {(qfd || studyGuide) && <span id="関連づけて覚える" />}
-      {numbered && !bcp && <span id="10-関連キーワード" />}
-      <KeywordConnections term={term} lesson={lesson} journey={journey} />
-      {term.termId === "term-064" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
-        <a href="https://www.cdc.gov/tb-programs/php/evaluation/logic-model.html" target="_blank" rel="noopener noreferrer">CDC: Logic Models</a>
-      </nav>}
-      {term.termId === "term-020" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
-        <a href="https://sheffi.mit.edu/sites/sheffi.mit.edu/files/2021-12/Building%20a%20Resilient%20Supply%20Chain_2007.pdf" target="_blank" rel="noopener noreferrer">
-          MIT Center for Transportation and Logistics: Building a Resilient Supply Chain
-        </a>
-      </nav>}
-      {term.termId === "term-017" && <nav id="関連リンク" aria-label="関連リンク" className={quest.returns}>
-        <Link href="/guides/stat/anova">ANOVA（分散分析）</Link>
-        <Link href="/guides/stat/ancova">ANCOVA（共分散分析）</Link>
-        <Link href="/guides/stat/mmrm">MMRM（反復測定混合モデル）</Link>
-      </nav>}
-      {children}
+      {review ? <TermReview review={review} path={term.href} questions={lesson.quizzes}>
+        <KeywordConnections term={term} lesson={lesson} journey={journey} />
+        {children}
+      </TermReview> : <>
+        <Chapter title="QUEST CLEAR チャレンジ" {...(availability ? {id:"availability-practice"} : {})} headingId={simulator ? "chapter-04" : "chapter-03"}>
+          <div className={quest.quiz}>
+            {lesson.quizzes.map((quiz, i) => <QuestQuestion key={quiz.question} quiz={quiz} number={i + 1} openDefinition={compact} hint={eoq ? <EoqHint /> : undefined} />)}
+          </div>
+        </Chapter>
+        {(qfd || studyGuide) && <span id="関連づけて覚える" />}
+        {numbered && !bcp && <span id="10-関連キーワード" />}
+        <KeywordConnections term={term} lesson={lesson} journey={journey} />
+        {term.termId === "term-064" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
+          <a href="https://www.cdc.gov/tb-programs/php/evaluation/logic-model.html" target="_blank" rel="noopener noreferrer">CDC: Logic Models</a>
+        </nav>}
+        {term.termId === "term-020" && <nav id="11-参考資料" aria-label="参考資料" className={quest.returns}>
+          <a href="https://sheffi.mit.edu/sites/sheffi.mit.edu/files/2021-12/Building%20a%20Resilient%20Supply%20Chain_2007.pdf" target="_blank" rel="noopener noreferrer">
+            MIT Center for Transportation and Logistics: Building a Resilient Supply Chain
+          </a>
+        </nav>}
+        {term.termId === "term-017" && <nav id="関連リンク" aria-label="関連リンク" className={quest.returns}>
+          <Link href="/guides/stat/anova">ANOVA（分散分析）</Link>
+          <Link href="/guides/stat/ancova">ANCOVA（共分散分析）</Link>
+          <Link href="/guides/stat/mmrm">MMRM（反復測定混合モデル）</Link>
+        </nav>}
+        {children}
+      </>}
     </main>
   );
 }

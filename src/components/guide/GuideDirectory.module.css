@@ -101,3 +101,18 @@
   .path { grid-template-columns: minmax(17rem, 35%) 1fr auto; }
   .path span { grid-area: auto; }
 }
+
+.directory, .directory :is(section, .pillar, .path, .item) {
+  background: transparent;
+  border-color: rgba(108, 86, 64, .22);
+}
+.directory .lead { padding-inline: 0; margin-top: 0; border-width: 0 0 1px; }
+.directory .title, .directory section > div:first-child > div > h2 { border-left: 0; padding-left: 0; }
+.directory .cta { border-color: rgba(108, 86, 64, .22); }
+.directory .pillar { border-radius: 0; }
+.directory :is(h1, h2) { border-bottom: 1px solid rgba(108, 86, 64, .22); }
+.directory a:is(.pillar, .path, .item):is(:hover, :focus-visible) {
+  background: transparent;
+  border-color: var(--tm-sepia);
+}
+.directory a:is(:hover, :focus-visible) span[aria-hidden] { transform: translateX(3px); color: var(--tm-ink); }
