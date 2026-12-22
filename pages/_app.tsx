@@ -1,5 +1,7 @@
 // pages/_app.tsx
 import type { AppProps } from "next/app";
+import Script from "next/script";
+import { gaId } from "@/lib/ga";
 import type { NextPage } from "next";
 import type { ReactElement, ReactNode } from "react";
 
@@ -30,6 +32,17 @@ export default function MyApp({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <ErrorBoundary>
       <SiteSocialCard />
+      {gaId && (
+        <>
+          <Script id="ga4-config" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${gaId}');
+          `}</Script>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+        </>
+      )}
       <SiteHeader />
       <div className={atlas["atlas-page-frame"]}>
         <AtlasCorners kind="page" />
