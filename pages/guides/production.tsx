@@ -193,6 +193,20 @@ export default function ProductionGuidePage({roadmap}: InferGetStaticPropsType<t
           </section>
 
           <section className={hub.section}>
+            <h2 className={hub.title}>生産管理の対話教材</h2>
+            <div className="grid gap-x-8 md:grid-cols-2">
+              <Link className={hub.item} href="/guides/engineer/equipment-downtime-five-machines">
+                <span className={hub.meta}>PM01 ／ 全4問</span>
+                <h3 className="font-bold">5設備の停止時間分析｜稼働時間・故障件数・復旧時間の切り分けと集中度評価</h3>
+              </Link>
+              <Link className={hub.item} href="/guides/engineer/twist-count-single-yarn-strength">
+                <span className={hub.meta}>PM02 ／ 全4問</span>
+                <h3 className="font-bold">撚数×単糸強力｜紡績条件の最適化と飽和・低下カーブの読み方</h3>
+              </Link>
+            </div>
+          </section>
+
+          <section className={hub.section}>
             <SectionHeader title="生産管理で学ぶ主な領域" description="生産管理を、計画・工程・在庫・作業・設備・SCM・物流の切り口で整理します。" />
             <div className="mt-5 grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
               {learningAreas.map((area) => (

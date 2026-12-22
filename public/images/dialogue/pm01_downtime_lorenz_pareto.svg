@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" role="img" aria-labelledby="title" style="background: transparent">
+  <title id="title">5設備停止時間のローレンツ曲線（弓形面積 0.21 の2倍＝ジニ係数 0.42）と上位2台75%集中</title>
+  <g font-family="sans-serif" font-size="21" fill="#1C3B2B">
+    <text x="18" y="31" font-weight="bold">累積停止時間割合</text>
+    <text x="702" y="31" text-anchor="end" fill="#6C5640">教材用仮想例</text>
+    <path d="M66 60V390H396" fill="none" stroke="#1C3B2B" stroke-width="2"/>
+    <g font-size="18" fill="#4A6252">
+      <text x="66" y="416" text-anchor="middle">0.00</text>
+      <text x="43" y="394" text-anchor="end">0.00</text>
+      <text x="132" y="416" text-anchor="middle">0.20</text>
+      <text x="55" y="330" text-anchor="end">0.20</text>
+      <text x="198" y="416" text-anchor="middle">0.40</text>
+      <text x="55" y="264" text-anchor="end">0.40</text>
+      <text x="264" y="416" text-anchor="middle">0.60</text>
+      <text x="55" y="198" text-anchor="end">0.60</text>
+      <text x="330" y="416" text-anchor="middle">0.80</text>
+      <text x="55" y="132" text-anchor="end">0.80</text>
+      <text x="396" y="416" text-anchor="middle">1.00</text>
+      <text x="55" y="66" text-anchor="end">1.00</text>
+    </g>
+    <text x="231" y="452" text-anchor="middle">累積設備割合</text>
+    <path d="M66 60H396V390M66 126H396M66 192H396M66 258H396M66 324H396M132 60V390M198 60V390M264 60V390M330 60V390" stroke="#4A6252" stroke-dasharray="4 6" opacity=".35" fill="none"/>
+    <path d="M66 390L132 373.5 198 340.5 264 307.5 330 225 396 60Z" fill="#E2C15A" opacity=".45"/>
+    <path d="M66 390L396 60M447 79H503" fill="none" stroke="#6C5640" stroke-dasharray="9 6" stroke-width="3"/>
+    <path d="M66 390L132 373.5 198 340.5 264 307.5 330 225 396 60M447 121H503" fill="none" stroke="#1C3B2B" stroke-width="5"/>
+    <g fill="#1C3B2B">
+      <circle cx="66" cy="390" r="6"/>
+      <circle cx="132" cy="373.5" r="6"/>
+      <circle cx="198" cy="340.5" r="6"/>
+      <circle cx="264" cy="307.5" r="6"/>
+      <circle cx="330" cy="225" r="6"/>
+      <circle cx="396" cy="60" r="6"/>
+    </g>
+    <text x="518" y="87" fill="#6C5640">完全平等線</text>
+    <text x="518" y="129">ローレンツ曲線</text>
+    <text x="250" y="254" font-size="31" font-weight="bold">A</text>
+    <path d="M412 60H422V307.5H412" stroke="#6C5640" stroke-width="2" fill="none"/>
+    <g text-anchor="middle">
+      <text x="566" y="191" fill="#6C5640">上位2台（M4＋M5）</text>
+      <text x="566" y="256" font-size="42" font-weight="bold">75%</text>
+      <text x="566" y="323">弓形面積 A = 0.21</text>
+      <text x="566" y="368">ジニ係数</text>
+      <path d="M455 411H677" stroke="#E2C15A" stroke-width="12"/>
+      <text x="566" y="411" font-size="29" font-weight="bold">G = 2A = 0.42</text>
+    </g>
+  </g>
+</svg>

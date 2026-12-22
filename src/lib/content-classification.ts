@@ -62,6 +62,8 @@ const toolSlugs = new Set([
   "reliability-series-parallel-basic",
   "break-even-point-and-safety-margin",
   "bayes-theorem-inspection-ppv",
+  "equipment-downtime-five-machines",
+  "twist-count-single-yarn-strength",
   "practice-equipment-loss-reduction",
   "practice-productivity-improvement",
   "practice-defect-reduction",

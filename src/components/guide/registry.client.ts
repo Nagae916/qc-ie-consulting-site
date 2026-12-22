@@ -112,6 +112,7 @@ export const GUIDE_COMPONENTS = {
 
   // Keep the controls in the initial HTML without bundling Chart.js into MDX.
   DistributionDialogue: dynamic(() => import('./DistributionDialogue')),
+  ProductionDialogue: dynamic(() => import('./ProductionDialogue')),
   IndustrialStatistics: dynamic(() => import('./IndustrialStatistics')),
   OCSimulator: dynamic(() => import('./OCSimulator')),
 
