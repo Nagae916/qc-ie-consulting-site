@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" style="background: transparent">
+  <title id="title">2,000個モデルで見るベイズの定理（NG合計117個のうち本当の不良は18個）</title>
+  <desc id="desc">2,000個から不良20個と良品1,980個に分岐し、NGと判定された18個と99個を合流。117個のうち18個が本当の不良。</desc>
+  <g fill="#1C3B2B" font-family="sans-serif" font-size="24" text-anchor="middle" stroke-linejoin="round">
+    <g stroke="#4A6252" stroke-width="3" fill="none">
+      <path d="M133 173H151V81H185M151 173V265H185M300 81H390M300 265H390"/>
+      <path d="M176 73L185 81 176 89M176 257L185 265 176 273M381 73L390 81 381 89M381 257L390 265 381 273"/>
+      <path d="M480 81Q520 81 531 173Q520 265 480 265M531 173H558L548 164M558 173L548 182"/>
+    </g>
+    <circle cx="151" cy="173" r="6"/><circle cx="531" cy="173" r="6"/>
+    <g font-size="23" fill="#6C5640">
+      <text x="75" y="159">製品</text><text x="241" y="66">不良 1%</text><text x="241" y="250">良品 99%</text>
+      <text x="345" y="66">90%</text><text x="345" y="250">5%</text>
+      <text x="436" y="66">NG</text><text x="436" y="250">誤報NG</text><text x="633" y="159">NG合計</text>
+    </g>
+    <path d="M397 106H475" stroke="#E2C15A" stroke-width="15"/>
+    <g font-weight="bold" font-size="28">
+      <text x="75" y="200">2,000個</text><text x="241" y="107">20個</text><text x="241" y="291">1,980個</text>
+      <text x="436" y="107">18個</text><text x="436" y="291">99個</text><text x="633" y="200">117個</text>
+    </g>
+    <path d="M101 357H619" stroke="#4A6252" stroke-width="17"/>
+    <path d="M101 357H180.69" stroke="#E2C15A" stroke-width="17"/>
+    <text x="360" y="411" font-weight="bold" font-size="30">陽性的中率　18 / 117 ≈ 15.4%</text>
+  </g>
+</svg>

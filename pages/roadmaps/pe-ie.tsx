@@ -33,7 +33,7 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         <span>令和8年度の筆記合格まで、いつ何に取り組んだかを紹介します。</span>
       </p>
       <p className={styles.strategy}>
-        <Link href="/guides/engineer/basic-practice">技術士一次・経営工学｜基礎演習（全21テーマ）</Link>
+        <Link href="/guides/engineer/basic-practice">技術士一次・経営工学｜基礎演習（全27テーマ）</Link>
       </p>
       <RoadmapSteps steps={steps} />
       <section className={styles.reviews} aria-labelledby="answer-reviews">

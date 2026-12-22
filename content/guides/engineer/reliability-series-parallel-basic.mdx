@@ -1,0 +1,76 @@
+---
+title: "直列・並列システムの信頼度｜冗長設計で故障確率がどう減るか"
+description: "直列・並列システムの信頼度：冗長設計で故障確率がどう減るか"
+exam: engineer
+slug: reliability-series-parallel-basic
+section: 統計・品質管理の演習
+layout: basic-practice
+tags: ["技術士一次・基礎科目","統計・品質管理の演習","P3-04"]
+relatedKeywords: ["直列システムの信頼度","冗長設計（並列システム）","フェイルセーフ","MTBF"]
+status: published
+---
+
+<div data-lesson-formulas>
+
+## 例題
+
+互いに独立に動作する2つの装置A（信頼度 $R_A = 0.9$）と装置B（信頼度 $R_B = 0.8$）がある。この2台を「直列システム」としてつないだ場合と、「並列（冗長）システム」としてつないだ場合のシステム全体の信頼度をそれぞれ求めよ。
+
+### 言葉のイメージ翻訳
+
+- **直列システム** ＝ **「どちらか1台でも止まると全体が止まる」** つなぎ方（両方とも無事である必要がある）
+- **並列システム（冗長設計）** ＝ **「2台とも同時に壊れない限り動き続ける」** バックアップ付きのつなぎ方
+
+<details>
+<summary><span>STEP 1</span> 解き方の方針（ヒント）を見る</summary>
+
+- 直列は「両方とも動く確率」なのでそのまま掛け算：$R_s = R_A \times R_B$。
+- 並列は直接足し算するのではなく、**「両方とも同時に壊れる確率（不信頼度の積）」を 1 から引く**：$R_p = 1 - (1 - R_A)(1 - R_B)$。
+
+</details>
+
+<details data-solution>
+<summary><span>STEP 2</span> 解答・解説を見る</summary>
+
+1. **直列システムの信頼度 $R_s$**
+   <span data-equation>$R_s = 0.9 \times 0.8 = \mathbf{0.72}$</span>
+   （単体の低いほう $0.8$ よりもさらに下がる）
+2. **並列システムの信頼度 $R_p$**
+   - 装置Aが壊れる確率：$1 - 0.9 = 0.1$
+   - 装置Bが壊れる確率：$1 - 0.8 = 0.2$
+   - 2台とも同時に壊れる確率：$0.1 \times 0.2 = 0.02$
+   <span data-equation>$R_p = 1 - 0.02 = \mathbf{0.98}$</span>
+   （単体の高いほう $0.9$ よりも大きく向上する）
+
+<div data-voice="kyu">
+
+![キュー](/images/mascots/v4/kyu_worry.png)
+
+<div>
+
+<strong>「並列システムって、なんで 0.9 + 0.8 みたいに足しちゃダメなんだキュ？</strong>」
+
+</div>
+</div>
+
+<div data-voice="ai">
+
+![アイ](/images/mascots/v4/ai_idea.png)
+
+<div>
+
+<strong>「確率は1.0（100%）を超えないピヨ！</strong><br />並列では『全体が止まる唯一のパターン＝両方同時に壊れる確率（0.1×0.2＝0.02）』を求めて 1 から引く、という裏側の計算を使うと絶対に間違えないピヨ。」
+
+</div>
+</div>
+
+<figure>
+
+![直列（0.72）と並列（0.98）の信頼性ブロック図](/images/practice/reliability_series_parallel.svg)
+
+<figcaption>直列（0.72）と並列（0.98）の信頼性ブロック図</figcaption>
+</figure>
+
+</details>
+
+</div>
