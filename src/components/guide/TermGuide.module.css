@@ -29,3 +29,22 @@
 .glossary :global(.factory-exercise h3) {margin:0}
 .glossary :global(.factory-blackboard h3) {display:flex;gap:.5rem;align-items:center;margin:0;color:#fbf8ef}
 .glossary :global(.factory-blackboard h3 svg) {width:1.45rem;height:1.65rem;flex:none}
+
+.briefPage :global(.guide-quiz),
+.briefPage :global(.guide-quiz__item) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.briefPage :global(.guide-quiz__meta) { color: #4a6252; }
+.briefPage :global(.guide-quiz__meta) span { background: #e2c15a; color: #1c3b2b; }
+.briefPage :global(.guide-quiz__choices) button {
+  background: transparent;
+  border: 1px solid rgba(108, 86, 64, .4);
+  color: #1c3b2b;
+}
+.briefPage :global(.guide-quiz__choices) button:hover { border-color: #1c3b2b; }
+.briefPage :global(.guide-quiz .is-correct) { background: #1c3b2b; border-color: #1c3b2b; color: #f2e8cf; }
+.briefPage :global(.guide-quiz .is-correct) p,
+.briefPage :global(.guide-quiz .is-correct) strong { color: inherit; }
+.briefPage :global(.guide-quiz .is-wrong) { background: #f2e8cf; border-color: #6c5640; color: #6c5640; }

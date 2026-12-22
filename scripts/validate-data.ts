@@ -3,12 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import type { RelatedNote } from "../src/lib/related-notes";
-import type {KeywordPlatform} from "../src/data/keyword-platform";
+import type {KeywordBrief, KeywordPlatform} from "../src/data/keyword-platform";
 import type {KeywordJourney} from "../src/data/keyword-journey";
 import type {KeywordSummary} from "../src/data/keywords-summary";
 import type {TermRow, TermQuiz, RelationKind} from "../src/data/term-hierarchy";
 
-type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omit<TermRow,"termId"|"label"|"category"|"href"|"domainId">; body?:string;featuredOnMap?:boolean;
+type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omit<TermRow,"termId"|"label"|"category"|"href"|"domainId">; body?:string | KeywordBrief;featuredOnMap?:boolean;
   relatedNotes?:RelatedNote[];
   related:{id:string;role:RelationKind;reason:string}[];quiz?:TermQuiz;platform?:KeywordPlatform;externalLinks?:{note?:string;sns?:string}};
 const dir="src/data/guides", out="src/data/.catalog";
@@ -308,7 +308,20 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
   assert.ok(/^\/guides\/(qc|engineer|stat)\/[a-z0-9-]+(?:#[^\s?#/]+)?$/u.test(r.href),file+": invalid destination");
   assert.ok(allowed(r.index.themeTags,["qms","methods","planning","logistics","economics","digital","risk","sustainability"],1,3)&&allowed(r.index.processTags,["plan","design","ship","service"],1,4),file+": invalid tags");
   assert.ok(["core100","extended"].includes(r.index.tier)&&["入門","基礎","応用"].includes(r.index.level)&&Array.isArray(r.index.aliases)&&r.index.aliases.every(checkText),file+": invalid index metadata");
-  if(r.body!==undefined) assert.ok(r.href==="/guides/engineer/"+r.id&&checkText(r.body),file+": independent guide needs matching slug and body");
+  if (r.body !== undefined) {
+    assert.ok(r.href === "/guides/engineer/" + r.id || r.href === "/guides/qc/" + r.id, file + ": independent guide needs matching slug");
+    if (typeof r.body === "string") assert.ok(checkText(r.body), file + ": missing body");
+    else {
+      const b = r.body;
+      assert.ok(!r.platform && r.quiz, file + ": brief requires its own quiz");
+      shape(b, "practicalPoints dialogue birdEyeTakeaway certifications", file);
+      texts(b.practicalPoints, 3, 3, file + ".practicalPoints");
+      shape(b.dialogue, "kyu ai", file + ".dialogue");
+      texts([b.dialogue.kyu, b.dialogue.ai, b.birdEyeTakeaway], 3, 3, file);
+      for (const ref of b.certifications) assert.ok(Object.hasOwn(certifications, ref.certId), file + ": unknown certification");
+      platformQuiz(r.quiz, file + ".quiz");
+    }
+  }
   if(r.platform!==undefined) assert.ok(!r.href.includes("#"),file+": platform needs an independent page (no hash)");
   if(r.quiz!==undefined || (r.platform===undefined && (r.index.tier==="core100" || legacy[r.title]===r.id))){
     const q=r.quiz;assert.ok(q&&checkText(q.question)&&checkText(q.explanation)&&q.choices?.length===3&&q.choices.every(checkText)&&new Set(q.choices).size===3&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<=2,file+": invalid quiz");
@@ -400,7 +413,7 @@ const journeys:KeywordJourney[]=plans.map(plan=>{
 });
 for(const id of Object.values(legacy))assert.ok(assigned.has(id),"missing journey assignment "+id);
 save("journeys",journeys);
-save("term-certifications",Object.fromEntries(records.map(r=>[r.id,certificationIds(r.href,r.platform?.certifications)])));
+save("term-certifications",Object.fromEntries(records.map(r=>[r.id,certificationIds(r.href, typeof r.body === "object" ? r.body.certifications : r.platform?.certifications)])));
 save("map-links",Object.fromEntries(records.filter(r=>r.featuredOnMap).map(r=>[r.id,{title:r.title,href:r.href}])));
 save("summaries",summaries);save("index-rows",rows);
 save("standalone",records.filter(r=>r.body!==undefined || (
