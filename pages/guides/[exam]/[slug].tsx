@@ -12,6 +12,7 @@ import { termLocationFragment, useTermReturnFocus } from "@/components/guide/use
 import { buildTermIndex, keywordsSummary, standalonePaths } from "@/data/keywords-summary";
 import { pageLessons } from "@/lib/keyword-detail";
 import { basicPracticeLinks } from "@/lib/basic-practice";
+import { productionDialogues } from "@/lib/production-dialogue";
 import type { Exercise } from "@/components/guide/BasicPractice";
 import { resolveRelatedNotes, type RelatedNote } from "@/lib/related-notes";
 import { NOTE_PROFILE_URL } from "@/data/social";
@@ -293,6 +294,9 @@ export const getStaticProps: GetStaticProps<{
       targets.push(href);
     }
   }
+  for (const { href, reviews } of Object.values(productionDialogues)) {
+    if (reviews.includes(pathname)) targets.push(href);
+  }
   const caseLinks = targets.flatMap(href => {
     const target = allGuides.find(g => stablePath(g).url === href && isPublishedGuideStatus(g.status));
     return target ? [{ href, title: target.title }] : [];
@@ -427,7 +431,10 @@ export default function GuidePage({
   if (exercise) {
     return <>
       <SiteMeta title={guide.title} description={description} path={url} type="article" jsonLd={jsonLd} />
-      <BasicPractice title={guide.title} exercise={exercise}><MDX components={components} /></BasicPractice>
+      <BasicPractice title={guide.title} exercise={exercise}>
+        <MDX components={components} />
+        {caseNav}
+      </BasicPractice>
     </>;
   }
 

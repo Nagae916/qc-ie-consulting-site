@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" role="img" aria-labelledby="title" style="background: transparent">
+  <title id="title">5設備（M1〜M5）の月間停止時間分解とMTBF×MTTRのタイプ分類（教材用仮想例）</title>
+  <g font-family="sans-serif" font-size="21" fill="#1C3B2B">
+    <g font-weight="bold" font-size="24">
+      <text x="16" y="36">月間停止時間（h）</text>
+      <text x="369" y="36">MTTR（h）</text>
+    </g>
+    <text x="704" y="36" text-anchor="end" fill="#6C5640">教材用仮想例</text>
+    <path d="M325 18V467" stroke="#6C5640" opacity=".35"/>
+    <g fill="#4A6252">
+      <text x="13" y="102">M1</text>
+      <rect x="62" y="82" width="18.5" height="25"/>
+      <text x="91.5" y="102">10</text>
+      <text x="13" y="158">M2</text>
+      <rect x="62" y="138" width="37" height="25"/>
+      <text x="110" y="158">20</text>
+      <text x="13" y="214">M3</text>
+      <rect x="62" y="194" width="37" height="25"/>
+      <text x="110" y="214">20</text>
+      <text x="13" y="270">M4</text>
+      <rect x="62" y="250" width="92.5" height="25"/>
+      <text x="165.5" y="270">50</text>
+      <text x="13" y="326">M5</text>
+      <rect x="62" y="306" width="185" height="25" fill="#1C3B2B" stroke="#E2C15A" stroke-width="5"/>
+      <text x="258" y="326">100</text>
+    </g>
+    <path d="M62 68V349" stroke="#1C3B2B" stroke-width="2"/>
+    <path d="M59 406H262" stroke="#E2C15A" stroke-width="11"/>
+    <text x="160" y="407" text-anchor="middle" font-weight="bold" font-size="26">M5：全体の50%</text>
+    <text x="160" y="448" text-anchor="middle" fill="#6C5640">100 h / 200 h</text>
+    <path d="M387 80V338H687" fill="none" stroke="#1C3B2B" stroke-width="2"/>
+    <path d="M387 113H687M387 225.5H687M462 113V338M537 113V338M612 113V338M687 113V338" stroke="#4A6252" stroke-dasharray="4 6" opacity=".45"/>
+    <g fill="#4A6252" text-anchor="end" font-size="18">
+      <text x="379" y="119">50</text><text x="379" y="232">25</text><text x="379" y="344">0</text>
+      <text x="547" y="363">100</text><text x="699" y="363">200</text>
+    </g>
+    <text x="705" y="395" text-anchor="end">MTBF（h）</text>
+    <g fill="#6C5640" font-weight="bold">
+      <text x="418" y="81">ドカ停・長期復旧型</text>
+      <text x="484" y="142">M5</text>
+      <text x="355" y="398">M2</text>
+      <text x="355" y="443">頻発・チョコ停型</text>
+    </g>
+    <path d="M462 90V113L477 129M414 329V383H397M441 320L481 310" fill="none" stroke="#6C5640" stroke-width="2"/>
+    <text x="640" y="272">M1</text><text x="488" y="315">M3</text><text x="423" y="262">M4</text>
+    <circle cx="672" cy="293" r="7"/><circle cx="441" cy="320" r="7"/><circle cx="443.25" cy="281.75" r="7"/>
+    <g fill="#E2C15A" stroke="#1C3B2B" stroke-width="3">
+      <circle cx="414" cy="329" r="9"/><circle cx="462" cy="113" r="9"/>
+    </g>
+  </g>
+</svg>
