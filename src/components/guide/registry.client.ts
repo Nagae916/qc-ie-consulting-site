@@ -61,6 +61,7 @@ const asDefault = async <T extends Record<string, any>>(
 export const GUIDE_COMPONENTS = {
   ExperimentDialogue: dynamic(() => import('./ExperimentDialogue')),
   StatisticsDialogue: dynamic(() => import('./StatisticsDialogue')),
+  StandardErrorDialogue: dynamic(() => import('./StandardErrorDialogue')),
   CovarianceDialogue: dynamic(() => import('./CovarianceDialogue')),
   DialogueBubble: dynamic(() => import('./DialogueSheet').then(m => m.DialogueBubble)),
   PracticeProblem: dynamic(() => import('./Practice').then(m => m.PracticeProblem)),
