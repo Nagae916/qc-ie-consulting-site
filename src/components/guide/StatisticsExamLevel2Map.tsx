@@ -107,6 +107,7 @@ const TOPICS: Level2Topic[] = [
     questionPatterns: ['標準誤差の判断', '標本統計量のばらつき', '近似条件の確認'],
     commonMistakes: ['母集団分布と標本分布を混同する', '標準偏差と標準誤差を混同する', '標本サイズの影響を見落とす'],
     relatedGuides: [
+      { label: 'A02｜標準偏差（SD）と標準誤差（SE）の違い', href: '/guides/stat/standard-deviation-vs-standard-error' },
       { label: '中心極限定理', href: '/guides/stat/central-limit-theorem' },
       { label: '母集団と標本', href: '/guides/stat/population-sample' },
     ],
@@ -172,6 +173,7 @@ const TOPICS: Level2Topic[] = [
     questionPatterns: ['回帰出力読解', '係数解釈', '決定係数判断'],
     commonMistakes: ['係数の単位を無視する', '決定係数を因果の強さと解釈する', '多重共線性を見落とす'],
     relatedGuides: [
+      { label: 'R02｜単回帰の傾きの標準誤差 SE(β̂₁)', href: '/guides/stat/slr-slope-standard-error' },
       { label: '単回帰分析', href: '/guides/stat/simple-linear-regression' },
       { label: '重回帰分析', href: '/guides/stat/multiple-regression' },
     ],
@@ -192,7 +194,7 @@ const TOPICS: Level2Topic[] = [
 ];
 
 const priorityStyles: Record<Priority, string> = {
-  S: 'border-orange-200 bg-orange-50 text-orange-700',
+  S: 'border-[#E2C15A] bg-[#E2C15A]/20 text-[#1C3B2B]',
   A: 'border-sky-200 bg-sky-50 text-sky-700',
   B: 'border-slate-200 bg-slate-50 text-slate-700',
 };
@@ -201,7 +203,7 @@ const categoryStyles: Record<TopicCategory, string> = {
   記述統計: 'bg-blue-50 text-blue-700 ring-blue-100',
   確率: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
   '推定・検定': 'bg-violet-50 text-violet-700 ring-violet-100',
-  モデリング: 'bg-amber-50 text-amber-700 ring-amber-100',
+  モデリング: 'bg-[#E2C15A]/10 text-[#6C5640] ring-[#E2C15A]',
   時系列: 'bg-slate-50 text-slate-700 ring-slate-100',
 };
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" role="img" aria-labelledby="title" style="background: transparent">
+  <title id="title">標本サイズ n の増加に対する SD（ほぼ一定 10 g）と SE ＝ 10/√n（4倍で半減）の推移</title>
+  <g font-family="sans-serif" font-size="21" fill="#1C3B2B">
+    <text x="86" y="34">バラつき（g）</text>
+    <text x="658" y="34" text-anchor="end" fill="#4A6252">教材用仮想例</text>
+    <g fill="none" stroke="#6C5640" stroke-width="2">
+      <path d="M76 55V355H670"/>
+      <path stroke-dasharray="9 6" stroke-width="4" d="M76 105H670"/>
+      <path stroke-dasharray="4 6" d="M76 305H220V355M670 330V355"/>
+    </g>
+    <g text-anchor="end">
+      <text x="62" y="362">0</text>
+      <text x="62" y="312">2</text>
+      <text x="62" y="262">4</text>
+      <text x="62" y="212">6</text>
+      <text x="62" y="162">8</text>
+      <text x="62" y="112">10</text>
+      <text x="62" y="62">12</text>
+    </g>
+    <path stroke="#1C3B2B" stroke-width="5" fill="none" stroke-linejoin="round"
+      d="M76 105 L82 178.22 L88 210.66 L94 230 L100 243.2 L106 252.94 L112 260.51 L118 266.61 L124 271.67 L130 275.94 L136 279.62 L142 282.83 L148 285.66 L154 288.18 L160 290.45 L166 292.5 L172 294.37 L178 296.07 L184 297.65 L190 299.1 L196 300.45 L202 301.7 L208 302.87 L214 303.97 L220 305 L226 305.97 L232 306.89 L238 307.75 L244 308.58 L250 309.36 L256 310.1 L262 310.81 L268 311.48 L274 312.13 L280 312.74 L286 313.33 L292 313.9 L298 314.44 L304 314.97 L310 315.47 L316 315.96 L322 316.42 L328 316.88 L334 317.31 L340 317.73 L346 318.14 L352 318.53 L358 318.92 L364 319.29 L370 319.64 L376 319.99 L382 320.33 L388 320.66 L394 320.98 L400 321.29 L406 321.59 L412 321.89 L418 322.17 L424 322.45 L430 322.73 L436 322.99 L442 323.25 L448 323.5 L454 323.75 L460 323.99 L466 324.23 L472 324.46 L478 324.68 L484 324.9 L490 325.12 L496 325.33 L502 325.54 L508 325.74 L514 325.94 L520 326.13 L526 326.32 L532 326.51 L538 326.69 L544 326.87 L550 327.05 L556 327.22 L562 327.39 L568 327.56 L574 327.72 L580 327.88 L586 328.04 L592 328.2 L598 328.35 L604 328.5 L610 328.65 L616 328.79 L622 328.94 L628 329.08 L634 329.21 L640 329.35 L646 329.48 L652 329.62 L658 329.75 L664 329.87 L670 330"/>
+    <text x="660" y="88" text-anchor="end" fill="#6C5640">SD ＝ 10 g</text>
+    <text x="165" y="168" font-weight="bold">SE ＝ 10 / √n</text>
+    <path d="M154 175L112 248" stroke="#4A6252" stroke-width="2"/>
+    <text x="445" y="221" text-anchor="middle" font-weight="bold">nを4倍にするとSEは半分（1/2）</text>
+    <path d="M220 241H660" stroke="#6C5640" stroke-width="2"/>
+    <path d="M649 233L670 241 649 249Z" fill="#6C5640"/>
+    <text x="220" y="286" text-anchor="middle">2.0 g</text>
+    <text x="670" y="308" text-anchor="end">1.0 g</text>
+    <g fill="#E2C15A" stroke="#1C3B2B" stroke-width="2">
+      <circle cx="220" cy="305" r="8"/>
+      <circle cx="670" cy="330" r="8"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="76" y="390">1</text>
+      <text x="220" y="390">25</text>
+      <text x="370" y="390">50</text>
+      <text x="520" y="390">75</text>
+      <text x="670" y="390">100</text>
+      <text x="373" y="430">標本サイズ n</text>
+    </g>
+  </g>
+</svg>
