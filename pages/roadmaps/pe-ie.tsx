@@ -29,8 +29,10 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
         <a href="https://www.engineer.or.jp/sub02/" target="_blank" rel="noopener noreferrer">▶ 公式の試験案内・最新日程はこちら（日本技術士会）</a>
       </section>
       <p className={styles.strategy}>
+        <Link href="/guides/engineer/study-strategy#pe-competencies">STEP 0　技術士に求められる8つの力（コンピテンシー）</Link>
         <Link href="/guides/engineer/study-strategy">一次から二次筆記合格までの勉強法と知識整理の型</Link>
         <span>令和8年度の筆記合格まで、いつ何に取り組んだかを紹介します。</span>
+        <span><Link href="/guides/engineer/study-strategy#official-references">修習ガイドブック第3.1版・公式一次資料</Link></span>
       </p>
       <p className={styles.strategy}>
         <Link href="/guides/engineer/basic-practice">技術士一次・経営工学｜基礎演習（全27テーマ）</Link>
@@ -51,6 +53,10 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
             </li>
           )}</ul> : <small>順次追加予定</small>}
         </div>)}
+        <nav className={styles.reviewNav} aria-label="口頭試問対策">
+          <a href="#interview">STEP 4　口頭試験対策へ →</a>
+          <Link href="/guides/engineer/study-strategy#oral-preparation">口頭試験の4区分を確認する →</Link>
+        </nav>
       </section>
       <Link href="/#exam-quest" className={styles.return}>← 資格マップへ戻る</Link>
     </main>
