@@ -7,7 +7,8 @@ const { parse } = require('parse5');
 const standalonePaths = require('../src/data/.catalog/standalone.json');
 const journeyPaths = require('../src/data/.catalog/journeys.json');
 const journeyCount = journeyPaths.length + new Set(journeyPaths.map(q=>q.domain)).size;
-const EXPECTED_PRERENDER_ROUTES = 261 + require('./guide-baseline.cjs').routes.length + standalonePaths.length + journeyCount;
+// /services now uses getStaticProps to publish the current glossary count.
+const EXPECTED_PRERENDER_ROUTES = 262 + require('./guide-baseline.cjs').routes.length + standalonePaths.length + journeyCount;
 const PAGE_DATA_LIMIT = 128000;
 const REVIEW_SLUGS = [
   '2026-required-i-2-answer-review',
@@ -56,6 +57,10 @@ function main() {
 
   if (routes.includes('/roadmaps')) failures.push('retired qualification hub should redirect');
   if (!routes.includes('/glossary')) failures.push('missing glossary');
+  if (!routes.includes('/services') ||
+      readJson('.next/server/pages/services.json').pageProps.termCount !== readJson('src/data/.catalog/summaries.json').length) {
+    failures.push('missing services page or stale glossary count');
+  }
   if (!routes.includes('/notes')) failures.push('missing field notes');
   const home = readJson('src/data/.catalog/home-updates.json');
   const archive = readJson('.next/server/pages/notes.json').pageProps;

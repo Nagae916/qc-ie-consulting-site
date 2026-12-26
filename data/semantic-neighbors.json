@@ -1,8 +1,24 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "944cf3e3bf7e68bd85016a4306811db964937a85cf6e82836d9109464cc218b3",
+  "digest": "b8ecae6b8f9f0dca62b33305e15da8093b21f821f4caa142ac02b89bc56ed936",
   "neighbors": {
+    "abc-costing": [
+      "term-027",
+      "target-costing",
+      "term-018",
+      "periodic-review",
+      "term-206",
+      "cycle-counting"
+    ],
+    "accelerated-life-testing": [
+      "term-011",
+      "term-012",
+      "realized-quality",
+      "term-013",
+      "failure-rate",
+      "term-055"
+    ],
     "andon": [
       "gantt-chart",
       "qa-network",
@@ -36,12 +52,44 @@
       "term-097"
     ],
     "bathtub-curve": [
+      "exponential-distribution",
       "failure-rate",
+      "weibull-distribution",
       "term-011",
       "term-013",
-      "fishbone-diagram",
-      "term-012",
-      "term-008"
+      "fishbone-diagram"
+    ],
+    "bayes-theorem": [
+      "type1-type2-error",
+      "binomial-distribution",
+      "term-017",
+      "population-vs-sample",
+      "fraction-nonconforming",
+      "descriptive-vs-inferential"
+    ],
+    "binomial-distribution": [
+      "poisson-distribution",
+      "bayes-theorem",
+      "weibull-distribution",
+      "term-017",
+      "sampling-methods",
+      "descriptive-vs-inferential"
+    ],
+    "biodiversity-tnfd": [
+      "term-085",
+      "term-075",
+      "carbon-footprint",
+      "feedforward",
+      "sdgs",
+      "term-083"
+    ],
+    "bottleneck": [
+      "term-094",
+      "term-006",
+      "term-048",
+      "production-capacity",
+      "term-016",
+      "first-pass-yield"
     ],
     "boxplot-five-number": [
       "histogram",
@@ -51,13 +99,21 @@
       "pareto-chart",
       "population-vs-sample"
     ],
+    "break-even-point": [
+      "marginal-profit",
+      "term-101",
+      "coefficient-of-variation",
+      "variable-vs-fixed-cost",
+      "loss-function",
+      "term-075"
+    ],
     "carbon-footprint": [
       "term-081",
       "scope-1-2-3",
+      "eco-design",
       "term-085",
       "term-082",
-      "term-080",
-      "term-083"
+      "term-080"
     ],
     "cell-production": [
       "production-capacity",
@@ -67,13 +123,37 @@
       "assemble-to-order",
       "term-048"
     ],
+    "central-limit-theorem": [
+      "mean-median-mode",
+      "normal-distribution",
+      "point-vs-interval-estimation",
+      "variance-std-dev",
+      "scale-of-measurement",
+      "descriptive-vs-inferential"
+    ],
+    "chasm-theory": [
+      "market-in-vs-product-out",
+      "kano-model",
+      "attractive-quality",
+      "service-characteristics",
+      "one-dimensional-quality",
+      "must-be-quality"
+    ],
     "coefficient-of-variation": [
       "xyz-analysis",
       "scale-of-measurement",
       "variance-std-dev",
       "term-017",
       "descriptive-vs-inferential",
-      "population-vs-sample"
+      "variable-vs-fixed-cost"
+    ],
+    "cold-chain": [
+      "term-020",
+      "term-035",
+      "term-036",
+      "term-031",
+      "term-048",
+      "term-092"
     ],
     "concurrent-engineering": [
       "front-loading",
@@ -90,6 +170,14 @@
       "term-001",
       "term-004",
       "target-quality"
+    ],
+    "conjoint-analysis": [
+      "seven-tools-product-planning",
+      "term-004",
+      "ve-function-analysis",
+      "customer-value",
+      "term-005",
+      "term-003"
     ],
     "correlation-analysis": [
       "scatter-diagram",
@@ -110,10 +198,18 @@
     "cost-variance-analysis": [
       "standard-vs-actual-cost",
       "term-078",
-      "first-pass-yield",
-      "fraction-nonconforming",
-      "term-018",
-      "xyz-analysis"
+      "job-vs-process-costing",
+      "direct-vs-indirect-cost",
+      "variable-vs-fixed-cost",
+      "first-pass-yield"
+    ],
+    "cross-docking": [
+      "term-031",
+      "joint-delivery",
+      "double-bin",
+      "term-035",
+      "term-020",
+      "gantt-chart"
     ],
     "cross-functional-management": [
       "term-255",
@@ -122,6 +218,14 @@
       "daily-management",
       "term-096",
       "double-bin"
+    ],
+    "custom-spec-control": [
+      "term-046",
+      "term-018",
+      "term-001",
+      "tolerance-design",
+      "term-101",
+      "term-016"
     ],
     "customer-journey-map": [
       "term-056",
@@ -163,6 +267,22 @@
       "realized-quality",
       "term-045"
     ],
+    "dbr": [
+      "term-094",
+      "term-048",
+      "gantt-chart",
+      "double-bin",
+      "kanban",
+      "bottleneck"
+    ],
+    "dc-vs-tc": [
+      "double-bin",
+      "push-vs-pull",
+      "term-027",
+      "term-048",
+      "term-056",
+      "term-020"
+    ],
     "dead-stock": [
       "term-024",
       "periodic-review",
@@ -170,6 +290,14 @@
       "cycle-counting",
       "make-to-stock",
       "double-bin"
+    ],
+    "demand-forecasting": [
+      "term-095",
+      "term-021",
+      "term-024",
+      "make-to-stock",
+      "moving-average-smoothing",
+      "term-020"
     ],
     "descriptive-vs-inferential": [
       "population-vs-sample",
@@ -195,6 +323,22 @@
       "attractive-quality",
       "voc"
     ],
+    "direct-costing": [
+      "job-vs-process-costing",
+      "periodic-review",
+      "direct-vs-indirect-cost",
+      "procurement-strategy",
+      "reorder-point",
+      "double-bin"
+    ],
+    "direct-vs-indirect-cost": [
+      "variable-vs-fixed-cost",
+      "direct-costing",
+      "cost-variance-analysis",
+      "job-vs-process-costing",
+      "subcontracting",
+      "procurement-strategy"
+    ],
     "double-bin": [
       "periodic-review",
       "reorder-point",
@@ -202,6 +346,14 @@
       "term-048",
       "term-024",
       "term-006"
+    ],
+    "eco-design": [
+      "term-081",
+      "carbon-footprint",
+      "fail-safe",
+      "design-fmea",
+      "term-004",
+      "term-080"
     ],
     "ecrs": [
       "term-019",
@@ -211,6 +363,22 @@
       "concurrent-engineering",
       "term-024"
     ],
+    "energy-conservation-act": [
+      "term-082",
+      "iso-14001",
+      "iso-9001",
+      "eco-design",
+      "carbon-footprint",
+      "term-018"
+    ],
+    "environmental-stress-screening": [
+      "term-015",
+      "qa-network",
+      "first-pass-yield",
+      "sampling-methods",
+      "front-loading",
+      "feedforward"
+    ],
     "ergonomics": [
       "term-003",
       "inherently-safe-design",
@@ -219,21 +387,37 @@
       "term-002",
       "term-072"
     ],
+    "exponential-distribution": [
+      "failure-rate",
+      "weibull-distribution",
+      "term-012",
+      "bathtub-curve",
+      "poisson-distribution",
+      "term-011"
+    ],
     "fail-safe": [
       "fool-proof",
       "inherently-safe-design",
       "term-074",
       "term-075",
-      "ohs-management",
-      "feedforward"
+      "fault-tolerant",
+      "ohs-management"
     ],
     "failure-rate": [
       "term-011",
+      "exponential-distribution",
       "term-012",
       "term-009",
       "term-013",
-      "frequency-severity-rate",
-      "term-010"
+      "weibull-distribution"
+    ],
+    "fault-tolerant": [
+      "fail-safe",
+      "redundancy-design",
+      "term-011",
+      "fool-proof",
+      "term-075",
+      "term-074"
     ],
     "feedforward": [
       "front-loading",
@@ -283,6 +467,14 @@
       "term-096",
       "hiyari-hatto"
     ],
+    "forecast-error": [
+      "fraction-nonconforming",
+      "coefficient-of-variation",
+      "xyz-analysis",
+      "term-017",
+      "four-m",
+      "variance-std-dev"
+    ],
     "four-m": [
       "term-052",
       "realized-quality",
@@ -290,6 +482,14 @@
       "qa-network",
       "feedforward",
       "five-whys"
+    ],
+    "four-p-four-c": [
+      "stp-analysis",
+      "product-lifecycle",
+      "four-m",
+      "poc",
+      "realized-quality",
+      "market-in-vs-product-out"
     ],
     "fraction-nonconforming": [
       "cost-of-quality",
@@ -332,12 +532,12 @@
       "term-093"
     ],
     "handling-activity-index": [
+      "load-factor",
       "cycle-counting",
       "term-033",
       "term-092",
-      "material-handling",
-      "term-031",
-      "periodic-review"
+      "palletization",
+      "material-handling"
     ],
     "heinrichs-law": [
       "human-error-swiss-cheese",
@@ -411,6 +611,14 @@
       "cell-production",
       "make-to-order"
     ],
+    "intellectual-property": [
+      "trade-secret",
+      "term-004",
+      "market-in-vs-product-out",
+      "realized-quality",
+      "qa-network",
+      "term-001"
+    ],
     "inventory-days": [
       "cycle-counting",
       "term-025",
@@ -419,13 +627,21 @@
       "periodic-review",
       "dead-stock"
     ],
+    "irr": [
+      "term-079",
+      "term-080",
+      "marginal-profit",
+      "load-factor",
+      "cost-of-quality",
+      "break-even-point"
+    ],
     "iso-14001": [
       "iso-9001",
       "daily-management",
       "ohs-management",
       "term-081",
-      "term-085",
-      "management-review"
+      "social-quality",
+      "term-085"
     ],
     "iso-9001": [
       "term-037",
@@ -450,6 +666,30 @@
       "term-048",
       "push-vs-pull",
       "cell-production"
+    ],
+    "job-vs-process-costing": [
+      "procurement-strategy",
+      "term-006",
+      "job-shop-production",
+      "make-to-order",
+      "direct-costing",
+      "cost-variance-analysis"
+    ],
+    "joint-delivery": [
+      "term-033",
+      "palletization",
+      "term-035",
+      "term-092",
+      "term-036",
+      "term-031"
+    ],
+    "kaizen-costing": [
+      "term-078",
+      "target-costing",
+      "standard-vs-actual-cost",
+      "term-045",
+      "daily-management",
+      "realized-quality"
     ],
     "kanban": [
       "term-048",
@@ -483,13 +723,21 @@
       "poka-yoke",
       "feedforward"
     ],
+    "last-mile": [
+      "joint-delivery",
+      "term-206",
+      "term-031",
+      "term-092",
+      "periodic-review",
+      "first-pass-yield"
+    ],
     "line-balancing": [
       "line-production",
       "term-016",
+      "bottleneck",
       "term-094",
       "production-capacity",
-      "gantt-chart",
-      "first-pass-yield"
+      "gantt-chart"
     ],
     "line-production": [
       "job-shop-production",
@@ -498,6 +746,30 @@
       "term-048",
       "term-006",
       "push-vs-pull"
+    ],
+    "load-factor": [
+      "handling-activity-index",
+      "safety-stock",
+      "term-092",
+      "kanban",
+      "milk-run",
+      "first-pass-yield"
+    ],
+    "location-management": [
+      "double-bin",
+      "dead-stock",
+      "picking-methods",
+      "reorder-point",
+      "cycle-counting",
+      "push-vs-pull"
+    ],
+    "loss-function": [
+      "conformance-quality",
+      "cost-of-quality",
+      "fraction-nonconforming",
+      "sn-ratio",
+      "marginal-profit",
+      "quality-assurance-system"
     ],
     "make-to-order": [
       "assemble-to-order",
@@ -523,6 +795,14 @@
       "quality-assurance-system",
       "feedforward"
     ],
+    "marginal-profit": [
+      "break-even-point",
+      "loss-function",
+      "cost-of-quality",
+      "term-206",
+      "term-075",
+      "safety-stock"
+    ],
     "market-in-vs-product-out": [
       "qc-story",
       "service-characteristics",
@@ -535,9 +815,9 @@
       "term-019",
       "term-035",
       "term-092",
+      "palletization",
       "handling-activity-index",
-      "term-031",
-      "term-032"
+      "term-031"
     ],
     "mean-median-mode": [
       "histogram",
@@ -547,6 +827,22 @@
       "descriptive-vs-inferential",
       "population-vs-sample"
     ],
+    "method-study": [
+      "work-measurement",
+      "pts-method",
+      "first-pass-yield",
+      "standard-work-sheet",
+      "motion-economy",
+      "term-016"
+    ],
+    "milk-run": [
+      "kanban",
+      "term-048",
+      "line-production",
+      "term-019",
+      "job-shop-production",
+      "load-factor"
+    ],
     "modular-design": [
       "integral-architecture",
       "cell-production",
@@ -554,6 +850,22 @@
       "concurrent-engineering",
       "term-098",
       "make-to-order"
+    ],
+    "motion-economy": [
+      "cell-production",
+      "standard-work-sheet",
+      "jidoka",
+      "method-study",
+      "production-capacity",
+      "ergonomics"
+    ],
+    "moving-average-smoothing": [
+      "demand-forecasting",
+      "feedforward",
+      "descriptive-vs-inferential",
+      "exponential-distribution",
+      "pts-method",
+      "gantt-chart"
     ],
     "must-be-quality": [
       "one-dimensional-quality",
@@ -575,9 +887,9 @@
       "variance-std-dev",
       "histogram",
       "mean-median-mode",
+      "central-limit-theorem",
       "descriptive-vs-inferential",
-      "coefficient-of-variation",
-      "fraction-nonconforming"
+      "weibull-distribution"
     ],
     "ohs-management": [
       "hiyari-hatto",
@@ -611,6 +923,30 @@
       "feedforward",
       "relations-diagram"
     ],
+    "order-management": [
+      "make-to-stock",
+      "term-048",
+      "term-006",
+      "make-to-order",
+      "term-019",
+      "on-time-delivery-rate"
+    ],
+    "p-value-significance": [
+      "term-017",
+      "type1-type2-error",
+      "realized-quality",
+      "term-054",
+      "fraction-nonconforming",
+      "conformance-quality"
+    ],
+    "palletization": [
+      "joint-delivery",
+      "term-033",
+      "material-handling",
+      "handling-activity-index",
+      "picking-methods",
+      "term-092"
+    ],
     "pareto-chart": [
       "term-027",
       "relations-diagram",
@@ -643,6 +979,14 @@
       "term-004",
       "term-073"
     ],
+    "picking-methods": [
+      "double-bin",
+      "location-management",
+      "job-shop-production",
+      "push-vs-pull",
+      "sampling-methods",
+      "periodic-review"
+    ],
     "poc": [
       "fool-proof",
       "term-054",
@@ -650,6 +994,22 @@
       "hoshin-kanri",
       "term-013",
       "poka-yoke"
+    ],
+    "point-vs-interval-estimation": [
+      "population-vs-sample",
+      "variance-std-dev",
+      "central-limit-theorem",
+      "descriptive-vs-inferential",
+      "term-017",
+      "type1-type2-error"
+    ],
+    "poisson-distribution": [
+      "binomial-distribution",
+      "exponential-distribution",
+      "weibull-distribution",
+      "failure-rate",
+      "mean-median-mode",
+      "p-value-significance"
     ],
     "poka-yoke": [
       "fool-proof",
@@ -665,7 +1025,31 @@
       "descriptive-vs-inferential",
       "term-017",
       "realized-quality",
-      "mean-median-mode"
+      "type1-type2-error"
+    ],
+    "price-elasticity": [
+      "customer-value",
+      "coefficient-of-variation",
+      "marginal-profit",
+      "safety-stock",
+      "service-characteristics",
+      "value-formula"
+    ],
+    "pricing-strategy": [
+      "value-formula",
+      "target-costing",
+      "market-in-vs-product-out",
+      "term-077",
+      "customer-value",
+      "stp-analysis"
+    ],
+    "process-chart-symbols": [
+      "gantt-chart",
+      "term-007",
+      "term-042",
+      "term-091",
+      "term-045",
+      "term-052"
     ],
     "process-fmea": [
       "term-074",
@@ -683,6 +1067,30 @@
       "term-020",
       "make-to-order"
     ],
+    "product-liability-act": [
+      "fool-proof",
+      "inherently-safe-design",
+      "term-074",
+      "quality-assurance-system",
+      "product-safety",
+      "fail-safe"
+    ],
+    "product-lifecycle": [
+      "term-069",
+      "four-p-four-c",
+      "term-020",
+      "term-095",
+      "term-101",
+      "term-018"
+    ],
+    "product-safety": [
+      "rohs-reach",
+      "product-liability-act",
+      "ohs-management",
+      "industrial-safety-health-act",
+      "fool-proof",
+      "inherently-safe-design"
+    ],
     "production-capacity": [
       "term-006",
       "cell-production",
@@ -690,6 +1098,14 @@
       "term-091",
       "term-048",
       "term-094"
+    ],
+    "pts-method": [
+      "work-measurement",
+      "standard-time",
+      "method-study",
+      "standard-work-sheet",
+      "term-011",
+      "term-010"
     ],
     "push-vs-pull": [
       "make-to-stock",
@@ -742,10 +1158,10 @@
     "redundancy-design": [
       "double-bin",
       "integral-architecture",
+      "series-reliability",
+      "fault-tolerant",
       "modular-design",
-      "concurrent-engineering",
-      "term-020",
-      "term-093"
+      "concurrent-engineering"
     ],
     "relations-diagram": [
       "five-whys",
@@ -762,6 +1178,22 @@
       "procurement-strategy",
       "term-027",
       "make-to-stock"
+    ],
+    "robust-design": [
+      "term-076",
+      "tolerance-design",
+      "sn-ratio",
+      "integral-architecture",
+      "qa-network",
+      "modular-design"
+    ],
+    "rohs-reach": [
+      "product-safety",
+      "term-085",
+      "term-035",
+      "term-097",
+      "term-001",
+      "term-031"
     ],
     "rpn": [
       "term-074",
@@ -819,6 +1251,22 @@
       "term-094",
       "term-031"
     ],
+    "sdgs": [
+      "term-067",
+      "term-255",
+      "term-083",
+      "hiyari-hatto",
+      "ohs-management",
+      "iso-9001"
+    ],
+    "series-reliability": [
+      "redundancy-design",
+      "qa-network",
+      "quality-assurance-system",
+      "term-009",
+      "failure-rate",
+      "term-094"
+    ],
     "service-characteristics": [
       "must-be-quality",
       "term-001",
@@ -828,12 +1276,12 @@
       "term-045"
     ],
     "seven-tools-product-planning": [
+      "conjoint-analysis",
       "term-052",
       "persona-design",
       "term-004",
       "one-dimensional-quality",
-      "attractive-quality",
-      "term-005"
+      "attractive-quality"
     ],
     "seven-wastes": [
       "term-048",
@@ -851,6 +1299,22 @@
       "pareto-chart",
       "term-017"
     ],
+    "sn-ratio": [
+      "realized-quality",
+      "loss-function",
+      "variance-std-dev",
+      "robust-design",
+      "fraction-nonconforming",
+      "kano-model"
+    ],
+    "social-quality": [
+      "kano-model",
+      "must-be-quality",
+      "attractive-quality",
+      "term-005",
+      "kansei-quality",
+      "one-dimensional-quality"
+    ],
     "standard-specification": [
       "term-001",
       "make-to-order",
@@ -859,13 +1323,21 @@
       "term-004",
       "modular-design"
     ],
+    "standard-time": [
+      "work-measurement",
+      "standard-work-sheet",
+      "pts-method",
+      "work-sampling",
+      "production-capacity",
+      "term-001"
+    ],
     "standard-vs-actual-cost": [
       "term-078",
       "cost-variance-analysis",
+      "kaizen-costing",
+      "target-costing",
       "must-be-quality",
-      "fraction-nonconforming",
-      "cost-of-quality",
-      "realized-quality"
+      "fraction-nonconforming"
     ],
     "standard-work-sheet": [
       "term-045",
@@ -874,6 +1346,14 @@
       "term-052",
       "term-016",
       "four-m"
+    ],
+    "stp-analysis": [
+      "four-p-four-c",
+      "persona-design",
+      "term-027",
+      "market-in-vs-product-out",
+      "pricing-strategy",
+      "term-020"
     ],
     "stratification": [
       "sampling-methods",
@@ -907,6 +1387,22 @@
       "conformance-quality",
       "cost-of-quality"
     ],
+    "sunk-cost": [
+      "cost-of-quality",
+      "concurrent-engineering",
+      "term-206",
+      "relations-diagram",
+      "target-costing",
+      "abc-costing"
+    ],
+    "t-chi2-f-distributions": [
+      "descriptive-vs-inferential",
+      "normal-distribution",
+      "mean-median-mode",
+      "variance-std-dev",
+      "boxplot-five-number",
+      "binomial-distribution"
+    ],
     "takt-time": [
       "term-048",
       "term-011",
@@ -914,6 +1410,14 @@
       "gantt-chart",
       "inventory-days",
       "term-094"
+    ],
+    "target-costing": [
+      "term-018",
+      "cost-of-quality",
+      "kaizen-costing",
+      "term-004",
+      "term-094",
+      "term-078"
     ],
     "target-quality": [
       "term-003",
@@ -1016,8 +1520,8 @@
       "term-010",
       "term-009",
       "failure-rate",
-      "term-013",
-      "term-074"
+      "exponential-distribution",
+      "term-013"
     ],
     "term-013": [
       "term-010",
@@ -1056,8 +1560,8 @@
       "descriptive-vs-inferential",
       "fraction-nonconforming",
       "realized-quality",
-      "population-vs-sample",
-      "relations-diagram"
+      "p-value-significance",
+      "population-vs-sample"
     ],
     "term-018": [
       "term-019",
@@ -1285,11 +1789,11 @@
     ],
     "term-046": [
       "term-037",
+      "custom-spec-control",
       "term-021",
       "term-042",
       "term-095",
-      "term-069",
-      "term-038"
+      "term-069"
     ],
     "term-047": [
       "term-011",
@@ -1671,9 +2175,9 @@
       "term-023",
       "term-048",
       "term-020",
+      "bottleneck",
       "first-pass-yield",
-      "term-021",
-      "term-095"
+      "term-021"
     ],
     "term-095": [
       "term-021",
@@ -1755,6 +2259,54 @@
       "term-037",
       "qc-circle"
     ],
+    "third-party-logistics": [
+      "term-020",
+      "concurrent-engineering",
+      "first-pass-yield",
+      "global-sourcing",
+      "must-be-quality",
+      "joint-delivery"
+    ],
+    "three-r-waste": [
+      "term-084",
+      "term-048",
+      "term-019",
+      "work-environment-management",
+      "term-094",
+      "term-018"
+    ],
+    "tolerance-design": [
+      "integral-architecture",
+      "robust-design",
+      "term-004",
+      "term-054",
+      "modular-design",
+      "conformance-quality"
+    ],
+    "total-inspection": [
+      "quality-assurance-system",
+      "realized-quality",
+      "first-pass-yield",
+      "term-096",
+      "poka-yoke",
+      "fraction-nonconforming"
+    ],
+    "trade-secret": [
+      "intellectual-property",
+      "term-096",
+      "qa-network",
+      "term-039",
+      "quality-assurance-system",
+      "term-097"
+    ],
+    "type1-type2-error": [
+      "term-017",
+      "population-vs-sample",
+      "bayes-theorem",
+      "p-value-significance",
+      "fraction-nonconforming",
+      "sampling-methods"
+    ],
     "value-formula": [
       "customer-value",
       "term-077",
@@ -1762,6 +2314,14 @@
       "ve-function-analysis",
       "attractive-quality",
       "kano-model"
+    ],
+    "variable-vs-fixed-cost": [
+      "direct-vs-indirect-cost",
+      "coefficient-of-variation",
+      "cost-variance-analysis",
+      "break-even-point",
+      "xyz-analysis",
+      "marginal-profit"
     ],
     "variance-std-dev": [
       "population-vs-sample",
@@ -1787,6 +2347,22 @@
       "term-073",
       "cost-of-quality"
     ],
+    "vsm": [
+      "term-023",
+      "term-048",
+      "term-029",
+      "term-020",
+      "gantt-chart",
+      "four-m"
+    ],
+    "weibull-distribution": [
+      "exponential-distribution",
+      "failure-rate",
+      "histogram",
+      "coefficient-of-variation",
+      "bathtub-curve",
+      "poisson-distribution"
+    ],
     "work-environment-management": [
       "ohs-management",
       "safety-risk-assessment",
@@ -1794,6 +2370,22 @@
       "industrial-safety-health-act",
       "term-001",
       "realized-quality"
+    ],
+    "work-measurement": [
+      "standard-time",
+      "work-sampling",
+      "pts-method",
+      "method-study",
+      "gantt-chart",
+      "standard-work-sheet"
+    ],
+    "work-sampling": [
+      "work-measurement",
+      "cycle-counting",
+      "population-vs-sample",
+      "gantt-chart",
+      "term-047",
+      "term-011"
     ],
     "xyz-analysis": [
       "term-027",

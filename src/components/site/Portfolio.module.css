@@ -110,6 +110,34 @@
 .button { width: fit-content; justify-content: center; padding-inline: 1.35rem; gap: 1.25rem; }
 .button::after { color: var(--tm-gold); }
 .button:is(:hover,:focus-visible)::after { color: inherit; }
+.audience {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 2.5rem;
+}
+.audience a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem 1rem;
+  padding: 1.1rem 1.25rem;
+  border-block: var(--rule);
+  border-left: 3px solid #e2c15a;
+}
+.audience strong { font: 700 1.25rem/1.6 var(--torinome-serif); }
+.audience span { grid-column: 1; color: #4a6252; font-size: .94rem; }
+.audience a::after {
+  content: "↓";
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  color: #6c5640;
+  font-size: 1.35rem;
+}
+.audience a:is(:hover, :focus-visible) { background: #e2c15a26; border-left-color: #1c3b2b; }
+@media (max-width: 767px) {
+  .audience { grid-template-columns: 1fr; gap: .75rem; margin-block: 1.5rem; }
+  .audience a { padding: .75rem; }
+}
 .service, .contact { grid-template-columns: 1.3fr 1fr; }
 .service { align-items: center; padding-block: 1.35rem; border-top: var(--rule); }
 .service:first-of-type { margin-top: 1rem; }

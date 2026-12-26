@@ -88,7 +88,7 @@ export default {
         "nodes": [
           {
             "label": "点推定と区間推定（信頼区間）",
-            "termId": "point-and-interval-estimation"
+            "termId": "point-vs-interval-estimation"
           }
         ]
       }

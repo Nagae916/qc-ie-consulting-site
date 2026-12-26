@@ -74,7 +74,7 @@ export default {
         "nodes": [
           {
             "label": "動作経済の原則",
-            "termId": "principles-of-motion-economy"
+            "termId": "motion-economy"
           }
         ]
       }
