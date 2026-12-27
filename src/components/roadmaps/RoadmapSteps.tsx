@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import styles from "../../../pages/roadmaps/PeRoadmap.module.css";
 
@@ -18,7 +19,11 @@ function CertificateTitle({title}:{title:string}) {
   </span></>;
 }
 
-export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step[]; compactTimeline?:boolean}) {
+export function RoadmapSteps({steps, compactTimeline=false, supplements}:{
+  steps: readonly Step[];
+  compactTimeline?: boolean;
+  supplements?: Readonly<Record<string, ReactNode>>;
+}) {
   return <>
       <nav aria-label="学習ステップ" className={styles.timeline} data-compact={compactTimeline || undefined}><ol>
         {steps.map((s)=><li key={s.id}>
@@ -45,6 +50,7 @@ export function RoadmapSteps({steps, compactTimeline=false}:{steps:readonly Step
               <h3>練習問題</h3>
               <ul className={styles.links}><li><Link href={s.practice.href}>{s.practice.label}</Link></li></ul>
             </>}
+            {supplements?.[s.id]}
           </div>
         </section>)}
       </div>

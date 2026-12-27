@@ -1,4 +1,5 @@
 import { RoadmapSteps } from "@/components/roadmaps/RoadmapSteps";
+import { WrittenFocus, OralFocus } from "@/components/guide/PeExamFocus";
 import { AtlasCorners } from "@/components/site/AtlasCorners";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
@@ -37,7 +38,10 @@ export default function PeRoadmap({steps,reviews}:InferGetStaticPropsType<typeof
       <p className={styles.strategy}>
         <Link href="/guides/engineer/basic-practice">技術士一次・経営工学｜基礎演習（全27テーマ）</Link>
       </p>
-      <RoadmapSteps steps={steps} />
+      <RoadmapSteps steps={steps} supplements={{
+        essay: <WrittenFocus />,
+        interview: <OralFocus />,
+      }} />
       <section className={styles.reviews} aria-labelledby="answer-reviews">
         <AtlasCorners kind="plate" />
         <header>
