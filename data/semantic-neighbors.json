@@ -1,7 +1,7 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "b8ecae6b8f9f0dca62b33305e15da8093b21f821f4caa142ac02b89bc56ed936",
+  "digest": "68e520d0e64827161fcdf15407869365c2b575c174a44ac7e90f9ea105c2d90d",
   "neighbors": {
     "abc-costing": [
       "term-027",
@@ -153,7 +153,7 @@
       "term-036",
       "term-031",
       "term-048",
-      "term-092"
+      "reverse-logistics"
     ],
     "concurrent-engineering": [
       "front-loading",
@@ -725,11 +725,11 @@
     ],
     "last-mile": [
       "joint-delivery",
+      "reverse-logistics",
       "term-206",
       "term-031",
       "term-092",
-      "periodic-review",
-      "first-pass-yield"
+      "periodic-review"
     ],
     "line-balancing": [
       "line-production",
@@ -1178,6 +1178,14 @@
       "procurement-strategy",
       "term-027",
       "make-to-stock"
+    ],
+    "reverse-logistics": [
+      "term-020",
+      "material-handling",
+      "term-035",
+      "term-092",
+      "term-086",
+      "three-r-waste"
     ],
     "robust-design": [
       "term-076",
@@ -2270,10 +2278,10 @@
     "three-r-waste": [
       "term-084",
       "term-048",
+      "reverse-logistics",
       "term-019",
       "work-environment-management",
-      "term-094",
-      "term-018"
+      "term-094"
     ],
     "tolerance-design": [
       "integral-architecture",
