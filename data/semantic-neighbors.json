@@ -1,7 +1,7 @@
 {
   "model": "cl-nagoya/ruri-v3-30m",
   "revision": "24899e5de370b56d179604a007c0d727bf144504",
-  "digest": "68e520d0e64827161fcdf15407869365c2b575c174a44ac7e90f9ea105c2d90d",
+  "digest": "a0fb0107ab08ec370b0bc31f903b233e97e6913519a538902138089f35138b18",
   "neighbors": {
     "abc-costing": [
       "term-027",
@@ -27,6 +27,14 @@
       "term-048",
       "jidoka"
     ],
+    "aql": [
+      "term-001",
+      "conformance-quality",
+      "term-206",
+      "term-027",
+      "fraction-nonconforming",
+      "histogram"
+    ],
     "assemble-to-order": [
       "make-to-order",
       "make-to-stock",
@@ -34,6 +42,14 @@
       "cell-production",
       "term-019",
       "integral-architecture"
+    ],
+    "atp": [
+      "order-management",
+      "inventory-days",
+      "safety-stock",
+      "term-048",
+      "kanban",
+      "make-to-stock"
     ],
     "attractive-quality": [
       "kano-model",
@@ -55,17 +71,17 @@
       "exponential-distribution",
       "failure-rate",
       "weibull-distribution",
+      "oc-curve",
       "term-011",
-      "term-013",
-      "fishbone-diagram"
+      "term-013"
     ],
     "bayes-theorem": [
       "type1-type2-error",
       "binomial-distribution",
       "term-017",
+      "producer-consumer-risk",
       "population-vs-sample",
-      "fraction-nonconforming",
-      "descriptive-vs-inferential"
+      "fraction-nonconforming"
     ],
     "binomial-distribution": [
       "poisson-distribution",
@@ -115,6 +131,14 @@
       "term-082",
       "term-080"
     ],
+    "ccc": [
+      "inventory-days",
+      "cycle-counting",
+      "first-pass-yield",
+      "term-048",
+      "term-020",
+      "term-064"
+    ],
     "cell-production": [
       "production-capacity",
       "line-production",
@@ -138,6 +162,14 @@
       "service-characteristics",
       "one-dimensional-quality",
       "must-be-quality"
+    ],
+    "churn-rate": [
+      "safety-stock",
+      "first-pass-yield",
+      "term-026",
+      "ltv",
+      "ccc",
+      "term-094"
     ],
     "coefficient-of-variation": [
       "xyz-analysis",
@@ -203,6 +235,14 @@
       "variable-vs-fixed-cost",
       "first-pass-yield"
     ],
+    "cpfr": [
+      "term-101",
+      "term-019",
+      "term-020",
+      "term-029",
+      "make-to-stock",
+      "term-095"
+    ],
     "cross-docking": [
       "term-031",
       "joint-delivery",
@@ -218,6 +258,22 @@
       "daily-management",
       "term-096",
       "double-bin"
+    ],
+    "crp": [
+      "term-019",
+      "mps",
+      "production-capacity",
+      "term-094",
+      "term-007",
+      "term-091"
+    ],
+    "csr-procurement": [
+      "term-085",
+      "term-067",
+      "term-020",
+      "global-sourcing",
+      "social-quality",
+      "must-be-quality"
     ],
     "custom-spec-control": [
       "term-046",
@@ -363,6 +419,14 @@
       "concurrent-engineering",
       "term-024"
     ],
+    "efficiency-management": [
+      "production-capacity",
+      "term-007",
+      "term-100",
+      "term-091",
+      "first-pass-yield",
+      "term-013"
+    ],
     "energy-conservation-act": [
       "term-082",
       "iso-14001",
@@ -373,11 +437,11 @@
     ],
     "environmental-stress-screening": [
       "term-015",
+      "sampling-inspection",
       "qa-network",
       "first-pass-yield",
       "sampling-methods",
-      "front-loading",
-      "feedforward"
+      "front-loading"
     ],
     "ergonomics": [
       "term-003",
@@ -386,6 +450,14 @@
       "production-capacity",
       "term-002",
       "term-072"
+    ],
+    "evm": [
+      "term-047",
+      "term-018",
+      "term-019",
+      "term-029",
+      "term-206",
+      "term-100"
     ],
     "exponential-distribution": [
       "failure-rate",
@@ -426,6 +498,14 @@
       "qa-network",
       "term-015",
       "five-whys"
+    ],
+    "financial-ratios": [
+      "term-066",
+      "term-080",
+      "irr",
+      "term-047",
+      "cost-of-quality",
+      "ccc"
     ],
     "first-pass-yield": [
       "term-048",
@@ -472,8 +552,8 @@
       "coefficient-of-variation",
       "xyz-analysis",
       "term-017",
-      "four-m",
-      "variance-std-dev"
+      "evm",
+      "four-m"
     ],
     "four-m": [
       "term-052",
@@ -620,20 +700,20 @@
       "term-001"
     ],
     "inventory-days": [
+      "ccc",
       "cycle-counting",
       "term-025",
       "term-048",
       "safety-stock",
-      "periodic-review",
-      "dead-stock"
+      "periodic-review"
     ],
     "irr": [
       "term-079",
+      "financial-ratios",
+      "nps",
       "term-080",
-      "marginal-profit",
-      "load-factor",
-      "cost-of-quality",
-      "break-even-point"
+      "churn-rate",
+      "marginal-profit"
     ],
     "iso-14001": [
       "iso-9001",
@@ -755,6 +835,14 @@
       "milk-run",
       "first-pass-yield"
     ],
+    "loading-leveling": [
+      "gantt-chart",
+      "term-006",
+      "term-094",
+      "term-019",
+      "term-091",
+      "term-007"
+    ],
     "location-management": [
       "double-bin",
       "dead-stock",
@@ -770,6 +858,14 @@
       "sn-ratio",
       "marginal-profit",
       "quality-assurance-system"
+    ],
+    "ltv": [
+      "attractive-quality",
+      "customer-value",
+      "one-dimensional-quality",
+      "market-in-vs-product-out",
+      "churn-rate",
+      "kano-model"
     ],
     "make-to-order": [
       "assemble-to-order",
@@ -819,6 +915,14 @@
       "handling-activity-index",
       "term-031"
     ],
+    "materiality": [
+      "feedforward",
+      "term-056",
+      "term-083",
+      "term-020",
+      "must-be-quality",
+      "sdgs"
+    ],
     "mean-median-mode": [
       "histogram",
       "variance-std-dev",
@@ -867,6 +971,14 @@
       "pts-method",
       "gantt-chart"
     ],
+    "mps": [
+      "term-019",
+      "term-006",
+      "crp",
+      "term-007",
+      "term-100",
+      "term-091"
+    ],
     "must-be-quality": [
       "one-dimensional-quality",
       "attractive-quality",
@@ -890,6 +1002,22 @@
       "central-limit-theorem",
       "descriptive-vs-inferential",
       "weibull-distribution"
+    ],
+    "nps": [
+      "customer-value",
+      "term-079",
+      "irr",
+      "term-011",
+      "customer-satisfaction",
+      "attractive-quality"
+    ],
+    "oc-curve": [
+      "producer-consumer-risk",
+      "conformance-quality",
+      "histogram",
+      "bathtub-curve",
+      "sampling-inspection",
+      "term-206"
     ],
     "ohs-management": [
       "hiyari-hatto",
@@ -924,12 +1052,20 @@
       "relations-diagram"
     ],
     "order-management": [
+      "atp",
       "make-to-stock",
       "term-048",
       "term-006",
       "make-to-order",
-      "term-019",
-      "on-time-delivery-rate"
+      "term-019"
+    ],
+    "orthogonal-array": [
+      "relations-diagram",
+      "term-017",
+      "term-055",
+      "population-vs-sample",
+      "gantt-chart",
+      "qa-network"
     ],
     "p-value-significance": [
       "term-017",
@@ -979,6 +1115,14 @@
       "term-004",
       "term-073"
     ],
+    "pert-cpm": [
+      "gantt-chart",
+      "term-094",
+      "term-011",
+      "term-019",
+      "term-020",
+      "term-023"
+    ],
     "picking-methods": [
       "double-bin",
       "location-management",
@@ -1025,7 +1169,7 @@
       "descriptive-vs-inferential",
       "term-017",
       "realized-quality",
-      "type1-type2-error"
+      "sampling-inspection"
     ],
     "price-elasticity": [
       "customer-value",
@@ -1067,6 +1211,14 @@
       "term-020",
       "make-to-order"
     ],
+    "producer-consumer-risk": [
+      "type1-type2-error",
+      "oc-curve",
+      "bayes-theorem",
+      "fraction-nonconforming",
+      "term-054",
+      "term-017"
+    ],
     "product-liability-act": [
       "fool-proof",
       "inherently-safe-design",
@@ -1098,6 +1250,14 @@
       "term-091",
       "term-048",
       "term-094"
+    ],
+    "professional-engineer-ethics": [
+      "term-097",
+      "industrial-safety-health-act",
+      "term-067",
+      "service-characteristics",
+      "must-be-quality",
+      "ohs-management"
     ],
     "pts-method": [
       "work-measurement",
@@ -1179,6 +1339,14 @@
       "term-027",
       "make-to-stock"
     ],
+    "response-surface": [
+      "term-055",
+      "front-loading",
+      "term-094",
+      "orthogonal-array",
+      "term-019",
+      "crp"
+    ],
     "reverse-logistics": [
       "term-020",
       "material-handling",
@@ -1226,6 +1394,14 @@
       "kanban",
       "term-020",
       "term-016"
+    ],
+    "sampling-inspection": [
+      "total-inspection",
+      "population-vs-sample",
+      "environmental-stress-screening",
+      "sampling-methods",
+      "realized-quality",
+      "reorder-point"
     ],
     "sampling-methods": [
       "population-vs-sample",
@@ -1323,6 +1499,14 @@
       "kansei-quality",
       "one-dimensional-quality"
     ],
+    "stakeholder-engagement": [
+      "attractive-quality",
+      "audit-types",
+      "feedforward",
+      "hoshin-kanri",
+      "voc",
+      "materiality"
+    ],
     "standard-specification": [
       "term-001",
       "make-to-order",
@@ -1412,12 +1596,12 @@
       "binomial-distribution"
     ],
     "takt-time": [
+      "pert-cpm",
       "term-048",
       "term-011",
       "term-100",
       "gantt-chart",
-      "inventory-days",
-      "term-094"
+      "inventory-days"
     ],
     "target-costing": [
       "term-018",
@@ -2292,12 +2476,12 @@
       "conformance-quality"
     ],
     "total-inspection": [
+      "sampling-inspection",
       "quality-assurance-system",
       "realized-quality",
       "first-pass-yield",
       "term-096",
-      "poka-yoke",
-      "fraction-nonconforming"
+      "poka-yoke"
     ],
     "trade-secret": [
       "intellectual-property",
@@ -2308,12 +2492,12 @@
       "term-097"
     ],
     "type1-type2-error": [
+      "producer-consumer-risk",
       "term-017",
       "population-vs-sample",
       "bayes-theorem",
       "p-value-significance",
-      "fraction-nonconforming",
-      "sampling-methods"
+      "fraction-nonconforming"
     ],
     "value-formula": [
       "customer-value",
@@ -2363,6 +2547,14 @@
       "gantt-chart",
       "four-m"
     ],
+    "wbs": [
+      "term-030",
+      "gantt-chart",
+      "term-018",
+      "term-094",
+      "quality-assurance-system",
+      "term-071"
+    ],
     "weibull-distribution": [
       "exponential-distribution",
       "failure-rate",
@@ -2370,6 +2562,14 @@
       "coefficient-of-variation",
       "bathtub-curve",
       "poisson-distribution"
+    ],
+    "whistleblowing": [
+      "ohs-management",
+      "term-096",
+      "term-097",
+      "industrial-safety-health-act",
+      "hiyari-hatto",
+      "service-characteristics"
     ],
     "work-environment-management": [
       "ohs-management",

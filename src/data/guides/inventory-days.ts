@@ -67,7 +67,7 @@ export default {
         "nodes": [
           {
             "label": "キャッシュ・コンバージョン・サイクル（CCC）",
-            "termId": "cash-conversion-cycle"
+            "termId": "ccc"
           },
           {
             "label": "循環棚卸（サイクルカウント）",
