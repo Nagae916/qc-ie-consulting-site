@@ -249,7 +249,17 @@
 .strategy [data-competencies] dl { padding-bottom: 1rem; font-size: .95rem; }
 .strategy [data-competencies] dt { border-left: 3px solid #e2c15a; padding-left: .6rem; font-weight: 700; }
 .strategy [data-competencies] dd { margin: .25rem 0 1rem .8rem; }
-.strategy [id="pe-competencies"] > [data-official-links] { justify-content: center; }
+@media (min-width: 768px) {
+  .strategy [data-competencies] summary { grid-template-columns: 6.375rem 1fr 1.5rem; }
+}
+.strategy [id="pe-competencies"] > [data-official-links] {
+  justify-content: center;
+  align-items: center;
+  color: #6c5640;
+  font-size: .875rem;
+  padding-bottom: 1.5rem;
+  border-bottom: var(--rule);
+}
 
 .strategy [data-resources] { border-top: var(--rule); }
 .strategy [data-resources] details { border-bottom: var(--rule); }
@@ -339,6 +349,7 @@
   .strategy [data-competencies] strong { font-size: 1rem; }
   .strategy [data-competencies] b { display: block; }
   .strategy [data-competencies] dd { margin-left: 0; }
+  .strategy [id="pe-competencies"] > [data-official-links] span { flex-basis: 100%; text-align: center; }
   .strategy [data-resources] summary small { display: block; }
   .strategy [data-official-links] a { padding-inline: .65rem; font-size: .86rem; }
 }
