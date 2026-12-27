@@ -29,6 +29,7 @@ const baseConfig = {
 
   async redirects() {
     return [
+      { source: '/keywords/reverse-logistics', destination: '/guides/engineer/reverse-logistics', statusCode: 301 },
       { source: '/guides/statistics/grade2-original-practice', destination: '/guides/stat/grade2-original-practice', statusCode: 301 },
       { source: '/guides/qc/oee', destination: '/guides/engineer/oee', permanent: true },
       { source: '/learn', destination: '/#exam-quest', statusCode: 301 },

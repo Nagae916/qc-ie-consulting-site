@@ -79,7 +79,7 @@ export default {
         "nodes": [
           {
             "label": "需要予測（定性法・定量法）",
-            "termId": "demand-forecasting-methods"
+            "termId": "demand-forecasting"
           }
         ]
       }

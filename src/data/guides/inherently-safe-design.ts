@@ -74,7 +74,7 @@ export default {
           },
           {
             "label": "製品安全（消費生活用製品安全法・PSC）",
-            "termId": "product-safety-psc"
+            "termId": "product-safety"
           },
           {
             "label": "労働安全衛生マネジメント（ISO 45001）",
