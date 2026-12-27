@@ -1,4 +1,7 @@
 import type React from "react";
+import dynamic from "next/dynamic";
+
+const WrittenFocus = dynamic(() => import("./PeExamFocus").then(m => m.WrittenFocus));
 
 type Status = "published" | "planned";
 
@@ -157,7 +160,7 @@ const backLinks = [
 
 function StatusBadge({ status }: { status: Status }) {
   if (status === "planned") {
-    return <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800">準備中</span>;
+    return <span className="rounded-full border border-[#6C5640]/40 px-2.5 py-1 text-xs font-bold text-[#6C5640]">準備中</span>;
   }
 
   return <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">公開中</span>;
@@ -225,6 +228,8 @@ export default function SecondExamRoadmap() {
           ))}
         </div>
       </section>
+
+      <WrittenFocus guide />
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">推奨学習フロー</h2>

@@ -1,0 +1,132 @@
+.focus {
+  --rule: 1px solid rgb(108 86 64 / 30%);
+  margin-block: 2rem 1rem;
+  scroll-margin-top: 7rem;
+  color: #1c3b2b;
+  font: 1rem/1.8 var(--torinome-sans);
+  overflow-wrap: anywhere;
+}
+
+.focus > :is(h2, h3), .focus .subject :is(h3, h4), .focus h4 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #1c3b2b;
+  font: 750 1.14rem/1.55 var(--torinome-serif);
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.focus > :is(h2, h3) {
+  font-size: 1.28rem;
+  margin-bottom: .75rem;
+}
+
+.focus > p, .subject p, .part p, .core p {
+  margin: .4rem 0 0;
+}
+
+.focus .subject, .part, .core {
+  margin-top: 1.25rem;
+  border-top: var(--rule);
+  padding: 1rem 0 0;
+  background: transparent;
+}
+
+.focus small {
+  color: #6c5640;
+  font: 600 .84rem/1.6 var(--torinome-sans);
+}
+
+.subject > strong, .part > strong {
+  display: block;
+  color: #4a6252;
+  margin-top: .9rem;
+  font-size: .9rem;
+}
+
+.focus .subject > :is(h3, h4), .focus .part h4 {
+  border-inline-start: 3px solid #e2c15a;
+  padding-inline-start: .55rem;
+}
+
+.focus .bullet {
+  padding-inline-start: 1em;
+  text-indent: -1em;
+}
+
+.focus .skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .55rem 1.2rem;
+  padding: 0;
+  margin: .7rem 0;
+  list-style: none;
+}
+
+.focus .skills li {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.focus .skills img {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  image-rendering: pixelated;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 1.6rem;
+}
+
+.part h4 span { white-space: nowrap; }
+
+.focus .core {
+  border: 0;
+  border-left: 4px solid #e2c15a;
+  padding: .9rem 1rem;
+  background: rgb(226 193 90 / 10%);
+}
+
+.focus aside p {
+  --bubble: #faf9f5;
+  margin: 0;
+  box-shadow: none;
+}
+
+.focus aside img { margin: 0; }
+
+.sources {
+  display: grid;
+  justify-items: start;
+  gap: .6rem;
+  border-top: var(--rule);
+  padding-top: 1.25rem;
+  font-size: .94rem;
+}
+
+.focus a {
+  color: #1c3b2b;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.focus a:hover { color: #6c5640; }
+
+@media (max-width: 767px) {
+  .subject small { display: block; }
+  .focus .skills { column-gap: .85rem; }
+  .focus > :is(h2, h3) { font-size: 1.14rem; }
+}
