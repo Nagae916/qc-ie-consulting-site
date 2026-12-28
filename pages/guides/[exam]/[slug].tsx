@@ -48,6 +48,7 @@ const frozenPilotPaths = new Set([
   "/guides/engineer/group-technology",
 ]);
 
+const GuideBackLinks = dynamic(() => import("@/components/guide/GuideBackLinks"));
 const PeStudyLinks = dynamic(() => import("@/components/keyword/PeStudyLinks"));
 const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
 import { buildTermReview, type TermReviewData } from "@/lib/term-review";
@@ -206,6 +207,7 @@ export const getStaticProps: GetStaticProps<{
   updatedYmd: string;
   termIndex?: TermIndexItem[];
   pageTerms?: TermDetail[];
+  showPeLinks?: boolean;
   exercise?: Exercise;
   exercises?: {href: string; title: string}[];
   lessonPage?: LessonPage;
@@ -234,6 +236,8 @@ export const getStaticProps: GetStaticProps<{
   const pageTerms=lessons.map(item=>item.term);
   const practiceProps = basicPracticeLinks(pathname);
   const primary=lessons.find(item=>item.term.href===pathname);
+  const peProps = !frozenPilotPaths.has(pathname) && primary?.term.certifications?.some(c => c.certId === "pe-ie")
+    ? { showPeLinks: true } : {};
   const guideJourney=lessons.length===0?miniFor(pathname):undefined;
     const lessonProps=primary?.lessonPage ? {lessonPage:primary.lessonPage} : lessons.some(l=>l.journey) && !["/guides/engineer/keywords","/guides/engineer/keyword-priority-100"].includes(pathname)
     ? {termJourneys:Object.fromEntries(lessons.flatMap(l=>l.journey?[[l.term.href,l.journey]]:[]))} : guideJourney?{termJourneys:{[pathname]:guideJourney}}:{};
@@ -241,7 +245,7 @@ export const getStaticProps: GetStaticProps<{
     const summary=keywordsSummary.find(item=>item.href===pathname);
     const body=primary?.body;
     if(!summary || (!body && !primary?.lessonPage)) throw new Error("Missing standalone guide: "+pathname);
-    return {props:{...lessonProps, ...practiceProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
+    return {props:{...lessonProps, ...peProps, ...practiceProps,guide:{title:summary.title,exam:examParam,slug:slugParam,description:summary.summary,layout:"glossary",version:"1.0",_raw:{flattenedPath:pathname.slice(1)}},exam:examParam,mdxCode:null,html:typeof body === "string" ? await mdToHtml(body) : null,...(typeof body === "object" ? {brief:body} : {}),pageTerms,publishedYmd:summary.registeredOn??"",updatedYmd:"",relatedKnowledge:[]}};
   }
 
   // Complete lessons replace their MDX, including any embedded exercises.
@@ -313,7 +317,7 @@ export const getStaticProps: GetStaticProps<{
   });
   const review = buildTermReview(pathname, primary?.term);
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
-  return { props: { ...indexProps, ...lessonProps, ...practiceProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+  return { props: { ...indexProps, ...lessonProps, ...peProps, ...practiceProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -332,6 +336,7 @@ export default function GuidePage({
   reviewSeries,
   termIndex,
   pageTerms,
+  showPeLinks,
   exercise,
   exercises,
   lessonPage,
@@ -466,8 +471,6 @@ export default function GuidePage({
     {exercises.map(e => <Link key={e.href} href={e.href} className="mt-2 block text-[#4a6252] underline">{e.title}</Link>)}
   </nav>;
   const question = practiceQuestions[url];
-  const peStudyLinks = pageTerm?.certifications?.some(c => c.certId === "pe-ie")
-    && !frozenPilotPaths.has(url) && <PeStudyLinks source={url} />;
   const practiceLink = question && <nav aria-label="関連演習" className="mx-auto my-6 max-w-3xl">
     <Link className="font-semibold text-[#1c3b2b] underline underline-offset-4" href={`/guides/stat/grade2-original-practice#q${question}`}>
       統計検定2級 オリジナル練習問題（Q{question}）
@@ -475,7 +478,7 @@ export default function GuidePage({
   </nav>;
 
   // Keep the original sibling positions for React-generated quiz IDs on the pilot pages.
-  const studyLinks = peStudyLinks ? <>{peStudyLinks}{practiceLink}</> : practiceLink;
+  const studyLinks = showPeLinks ? <><PeStudyLinks source={url} />{practiceLink}</> : practiceLink;
 
   if (lessonPage && pageTerm) {
     return <>
@@ -582,7 +585,7 @@ export default function GuidePage({
       {review && <TermReview key={url} path={url} review={review}>
         {term && <GlossaryStudy term={term} showQuiz={false} />}
       </TermReview>}
-      {!term && !review && <GuideBackLinks exam={exam} currentUrl={url} theme={theme} />}
+      {!term && !review && <GuideBackLinks exam={exam} examLabel={EXAM_LABEL[exam]} currentUrl={url} theme={theme} />}
     </main>
   );
 }
@@ -624,52 +627,5 @@ function Breadcrumb({ exam, title, themeLink }: { exam: ExamKey; title: string; 
       <span aria-hidden="true"> / </span>
       <span className="text-gray-700">{title}</span>
     </nav>
-  );
-}
-
-function GuideBackLinks({
-  exam,
-  currentUrl,
-  theme,
-}: {
-  exam: ExamKey;
-  currentUrl: string;
-  theme: { border: string; panel: string; link: string };
-}) {
-  const learningMapHref = "/guides/engineer/learning-map";
-  const isLearningMapPage = currentUrl === learningMapHref;
-  const links = [
-    {
-      title: isLearningMapPage ? "経営工学 学習マップを見直す" : "経営工学 学習マップへ戻る",
-      description: "品質管理・統計・技術士演習のつながりを確認する",
-      href: learningMapHref,
-    },
-    {
-      title: `${EXAM_LABEL[exam]}のガイド一覧へ戻る`,
-      description: "同じカテゴリのガイドへ戻る",
-      href: `/guides/${exam}`,
-    },
-    {
-      title: "トップページへ戻る",
-      description: "当ラボの入口へ戻る",
-      href: "/",
-    },
-  ];
-
-  return (
-    <section className={`mt-10 rounded-2xl border ${theme.border} ${theme.panel} p-5`}>
-      <h2 className="text-lg font-bold text-slate-900">次に見るページ</h2>
-      <p className="mt-2 text-sm leading-6 text-slate-600">
-        学習中に迷ったら、学習マップ・カテゴリ一覧・トップページへ戻れます。
-      </p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        {links.map((item) => (
-          <Link key={item.href} href={item.href} className="rounded-lg border border-[var(--guide-rule)] bg-transparent p-4 hover:border-[var(--tm-muted)]">
-            <span className={`text-sm font-bold ${theme.link}`}>{item.title}</span>
-            <span className="mt-2 block text-xs leading-5 text-slate-600">{item.description}</span>
-          </Link>
-        ))}
-      </div>
-    </section>
   );
 }
