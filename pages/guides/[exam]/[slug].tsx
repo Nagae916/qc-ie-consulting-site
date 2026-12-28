@@ -39,6 +39,16 @@ import type {JourneyMini} from "@/data/keyword-journey";
 const JourneyMiniBar=dynamic(()=>import("@/components/keyword/JourneyMap").then(m=>m.JourneyMiniBar));
 import { isPublishedGuideStatus } from "@/lib/frontmatter-normalization";
 
+// PR #32: 2027年1月まで凍結。既存の次ステップ導線と計測を維持する。
+const frozenPilotPaths = new Set([
+  "/guides/engineer/psi-management",
+  "/guides/stat/anova",
+  "/guides/qc/mttf",
+  "/guides/qc/mtbf",
+  "/guides/engineer/group-technology",
+]);
+
+const PeStudyLinks = dynamic(() => import("@/components/keyword/PeStudyLinks"));
 const KeywordMetaBar = dynamic(() => import("@/components/keyword/KeywordMetaBar").then(m=>m.KeywordMetaBar));
 import { buildTermReview, type TermReviewData } from "@/lib/term-review";
 const TermReview = dynamic(() => import("@/components/keyword/TermReview"));
@@ -456,11 +466,16 @@ export default function GuidePage({
     {exercises.map(e => <Link key={e.href} href={e.href} className="mt-2 block text-[#4a6252] underline">{e.title}</Link>)}
   </nav>;
   const question = practiceQuestions[url];
+  const peStudyLinks = pageTerm?.certifications?.some(c => c.certId === "pe-ie")
+    && !frozenPilotPaths.has(url) && <PeStudyLinks source={url} />;
   const practiceLink = question && <nav aria-label="関連演習" className="mx-auto my-6 max-w-3xl">
     <Link className="font-semibold text-[#1c3b2b] underline underline-offset-4" href={`/guides/stat/grade2-original-practice#q${question}`}>
       統計検定2級 オリジナル練習問題（Q{question}）
     </Link>
   </nav>;
+
+  // Keep the original sibling positions for React-generated quiz IDs on the pilot pages.
+  const studyLinks = peStudyLinks ? <>{peStudyLinks}{practiceLink}</> : practiceLink;
 
   if (lessonPage && pageTerm) {
     return <>
@@ -471,7 +486,7 @@ export default function GuidePage({
         </aside>}
         {(!lessonPage.lesson.dialogue[0].perspective || lessonPage.lesson.workbench === "mttr" || lessonPage.lesson.practiceAnchors || lessonPage.lesson.format === "compact") &&
           <GlossaryStudy key={selectedTerm?.termId} term={selectedTerm ?? pageTerm} recordOnly />}
-        {practiceLink}
+        {studyLinks}
         {basicLinks}
         {caseNav}
         <KnowledgeRelations items={relatedKnowledge} />
@@ -558,7 +573,7 @@ export default function GuidePage({
 
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}
       {term && !review && <GlossaryStudy key={term.termId} term={term} />}
-      {practiceLink}
+      {studyLinks}
       {basicLinks}
       {caseNav}
       <KnowledgeRelations items={relatedKnowledge} />
