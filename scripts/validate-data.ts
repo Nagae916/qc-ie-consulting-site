@@ -31,6 +31,8 @@ for(const [domain,steps] of Object.entries(chapters)){
   texts(steps.map(s=>s.id),1,30,"chapter ids");
   texts(steps.map(s=>s.label),1,30,"chapter labels");
 }
+const promotions: Record<string, {parent:string; href:string}> = load("../src/data/term-promotions.json");
+const parentAnchors = new Set(Object.values(promotions).map(entry => entry.parent));
 const legacy:Record<string,string>=JSON.parse(fs.readFileSync("src/data/glossary-term-ids.json","utf8"));
 function checkText(x:unknown){return typeof x==="string" && x.trim().length>0;}
 function shape(value: unknown, fields: string, at: string) {
@@ -112,9 +114,8 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
     const anchors = p.practiceAnchors.filter(anchor => anchor !== null);
     texts(anchors,1,p.practiceAnchors.length,at+".practiceAnchors");
     const page = recordsById.get(id)!.href;
-    const hrefs = new Set([...recordsById.values()].map(term => term.href));
     for (const anchor of anchors) {
-      assert.ok(hrefs.has(page+"#"+anchor), at+".practiceAnchors: unknown fragment "+anchor);
+      assert.ok(parentAnchors.has(page+"#"+anchor), at+".practiceAnchors: unknown fragment "+anchor);
     }
   }
   if (p.practice !== undefined) {
@@ -309,12 +310,14 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
   assert.ok(allowed(r.index.themeTags,["qms","methods","planning","logistics","economics","digital","risk","sustainability"],1,3)&&allowed(r.index.processTags,["plan","design","ship","service"],1,4),file+": invalid tags");
   assert.ok(["core100","extended"].includes(r.index.tier)&&["入門","基礎","応用"].includes(r.index.level)&&Array.isArray(r.index.aliases)&&r.index.aliases.every(checkText),file+": invalid index metadata");
   if (r.body !== undefined) {
-    assert.ok(r.href === "/guides/engineer/" + r.id || r.href === "/guides/qc/" + r.id, file + ": independent guide needs matching slug");
+    const promoted = promotions[r.id];
+    if (promoted) assert.equal(r.href, promoted.href, file + ": promoted keyword URL");
+    else assert.ok(r.href === "/guides/engineer/" + r.id || r.href === "/guides/qc/" + r.id, file + ": independent guide needs matching slug");
     if (typeof r.body === "string") assert.ok(checkText(r.body), file + ": missing body");
     else {
       const b = r.body;
       assert.ok(!r.platform && r.quiz, file + ": brief requires its own quiz");
-      shape(b, "practicalPoints dialogue birdEyeTakeaway certifications", file);
+      shape(b, "practicalPoints dialogue birdEyeTakeaway certifications skillTree", file);
       texts(b.practicalPoints, 3, 3, file + ".practicalPoints");
       shape(b.dialogue, "kyu ai", file + ".dialogue");
       texts([b.dialogue.kyu, b.dialogue.ai, b.birdEyeTakeaway], 3, 3, file);
@@ -332,8 +335,21 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
 });
 for(const key of ["id","href","title"] as const) assert.equal(new Set(records.map(r=>r[key])).size,records.length,"duplicate "+key);
 const byId=new Map(records.map(r=>[r.id,r]));
+assert.equal(parentAnchors.size, Object.keys(promotions).length, "duplicate parent anchor");
+for (const [id, {parent, href}] of Object.entries(promotions)) {
+  const record = byId.get(id);
+  assert.ok(record && record.href === href && legacy[record.title] === id && !href.includes("#"), id);
+  assert.ok(parent.includes("#") && fs.existsSync("content" + parent.split("#")[0] + ".mdx"), parent);
+  assert.ok(typeof record.body === "object" && record.body.skillTree, id + ": missing brief tree");
+}
 for(const [title,id] of Object.entries(legacy)) assert.equal(byId.get(id)?.title,title,"lost legacy ID "+id);
 for(const r of records) {
+  if (typeof r.body === "object" && r.body.skillTree) {
+    const tree = r.body.skillTree;
+    texts(tree.map(node => node.id), 4, 4, r.id + ".skillTree");
+    assert.deepEqual(tree.map(node => node.role), ["prerequisite","companion","companion","next"]);
+    for (const node of tree) assert.ok(node.id !== r.id && byId.has(node.id), r.id + ": invalid skill tree node");
+  }
   if(r.platform!==undefined) validatePlatform(r.platform,r.id,byId);
   assert.ok(Array.isArray(r.related)&&r.related.length>=1&&r.related.length<=4&&new Set(r.related.map(e=>e.id)).size===r.related.length,r.id+": related terms");
   for(const e of r.related) assert.ok(byId.has(e.id)&&r.id!==e.id&&checkText(e.reason)&&["prerequisite","companion","next"].includes(e.role),r.id+": invalid related term "+e.id);

@@ -1,0 +1,54 @@
+{
+  "term-001": {
+    "parent": "/guides/qc/how-to-set-quality-standards#顧客要求",
+    "href": "/guides/engineer/customer-requirements"
+  },
+  "term-002": {
+    "parent": "/guides/engineer/qfd#required-quality",
+    "href": "/guides/engineer/required-quality"
+  },
+  "term-003": {
+    "parent": "/guides/engineer/qfd#design-quality",
+    "href": "/guides/qc/design-quality"
+  },
+  "term-005": {
+    "parent": "/guides/engineer/qfd#qfd-example-title",
+    "href": "/guides/qc/quality-characteristics"
+  },
+  "term-007": {
+    "parent": "/guides/engineer/production-planning#process-control",
+    "href": "/guides/engineer/process-control"
+  },
+  "term-014": {
+    "parent": "/guides/engineer/maintenance-generations#service-inspection",
+    "href": "/guides/engineer/maintenance-inspection"
+  },
+  "term-044": {
+    "parent": "/guides/engineer/capa#capa-review",
+    "href": "/guides/qc/corrective-preventive-action"
+  },
+  "term-088": {
+    "parent": "/guides/engineer/resilience#scm-risk",
+    "href": "/guides/engineer/scm-risk"
+  },
+  "term-089": {
+    "parent": "/guides/engineer/bcp#disruption",
+    "href": "/guides/engineer/cyber-disruption-response"
+  },
+  "term-090": {
+    "parent": "/guides/engineer/data-driven#data-quality",
+    "href": "/guides/engineer/data-quality"
+  },
+  "term-091": {
+    "parent": "/guides/engineer/production-planning#labor-capacity",
+    "href": "/guides/engineer/labor-shortage"
+  },
+  "term-092": {
+    "parent": "/guides/engineer/logistics-2024#transport-capacity",
+    "href": "/guides/engineer/logistics-constraints"
+  },
+  "term-093": {
+    "parent": "/guides/engineer/resilience#supply-resilience",
+    "href": "/guides/engineer/supply-chain-resilience"
+  }
+}

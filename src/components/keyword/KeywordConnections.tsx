@@ -15,7 +15,7 @@ const roles = { prerequisite: "前提", companion: "対比・関連", next: "発
 function connections(term: TermDetail): Tree {
   const current = { href: term.href, label: displayTerm(term.label) };
   const entries = Object.entries(roles).map(([role, label]) => ({
-    label, nodes: term.related.filter(r => r.role === role)
+    label, nodes: (term.skillTree ?? term.related).filter(r => r.role === role)
   }));
   const routes = entries.flatMap(({ label, nodes }) => {
     const stations = nodes.filter(n => n.href !== current.href).map(n => ({ href: n.href ?? null, label: n.label }));
@@ -47,6 +47,7 @@ export function KeywordConnections({ term, lesson, journey }: {
     <h2 id="glossary-related">関連用語（スキルツリー）</h2>
     <SkillTree tree={connections(term)} />
     <nav id={term.termId === "term-013" ? "次に見るページ" : undefined} className={styles.returns} aria-label="用語の探索に戻る">
+      {term.parentAnchor && <a href={term.parentAnchor}>元のガイドで「{term.label}」の説明を読む</a>}
       {domainId && <Link href={domainMapHref(domainId)}>← {domains[domainId]}の地図へ戻る</Link>}
       <Link href="/#process-board">トップの7領域マップへ戻る</Link>
     </nav>

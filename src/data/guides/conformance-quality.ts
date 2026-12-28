@@ -67,7 +67,7 @@ export default {
         "nodes": [
           {
             "label": "設計品質",
-            "href": "/guides/engineer/qfd#design-quality"
+            "termId": "term-003"
           },
           {
             "label": "ねらいの品質",
@@ -80,11 +80,11 @@ export default {
         "nodes": [
           {
             "label": "要求品質",
-            "href": "/guides/engineer/qfd#required-quality"
+            "termId": "term-002"
           },
           {
             "label": "品質特性",
-            "href": "/guides/engineer/qfd#qfd-example-title"
+            "termId": "term-005"
           },
           {
             "label": "できばえの品質",

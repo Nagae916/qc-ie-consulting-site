@@ -54,7 +54,14 @@ const isB03Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind i
 const isB04Workbench = (kind: NonNullable<KeywordPlatform["workbench"]>): kind is B04Workbench => b04Workbenches.has(kind);
 
 type LessonLink = { href: string; label: string };
+function TermGuideLink({ link }: { link: LessonLink | undefined }) {
+  return link ? <p className={practical.crosslink}>
+    <Link href={link.href}>詳しい用語解説・確認クイズはこちら → {link.label}</Link>
+  </p> : null;
+}
+
 type Props = {
+  anchorLinks?: Record<string, LessonLink>;
   review?: TermReviewData | undefined;
   journey?: JourneyMini;
   lesson: KeywordPlatform;
@@ -178,7 +185,7 @@ const perspectiveAnchors: Record<string, [string, string]> = {
   "term-006": ["process-control", "labor-capacity"],
 };
 
-export default function KeywordLesson({ lesson, review, term, unit, journey, sketchSizes, children }: Props) {
+export default function KeywordLesson({ anchorLinks, lesson, review, term, unit, journey, sketchSizes, children }: Props) {
   const eoq = lesson.inventory?.kind === "eoq";
   const domain = term.domainId;
   const station = domain && stations[domain];
@@ -237,6 +244,7 @@ export default function KeywordLesson({ lesson, review, term, unit, journey, ske
           </div>}
         </DefinitionFormula>}
         {!samePlot && <Diagram diagram={lesson.diagram} availability={availability} qfd={qfd} />}
+        {qfd && <TermGuideLink link={anchorLinks?.["qfd-example-title"]} />}
       </div>
       {term.termId === "term-012" && <div className={styles.reliability}>
         <p>全数が故障した場合のMTTFは、故障までの時間の合計を個数で割ります。電球の例では（720 ＋ 840 ＋ 900）÷ 3 ＝ 820時間です。</p>
@@ -304,6 +312,7 @@ export default function KeywordLesson({ lesson, review, term, unit, journey, ske
                   <dd><DialogueText text={pair.aiAnswer} link={pair.answerLink} /></dd>{pair.answerFigure && <Sketch figure={pair.answerFigure} size={sketchSizes[pair.answerFigure.asset]!} />}</div>
               </dl>
               {pair.points && <ExchangePoints items={pair.points} />}
+              {anchorLinks && <TermGuideLink link={anchorLinks[perspectives[i]!]} />}
             </div>;
           })}
         </div>
@@ -312,12 +321,14 @@ export default function KeywordLesson({ lesson, review, term, unit, journey, ske
       {lesson.practice && <Chapter title="実務での使いどころ" headingId="practice" {...(numbered ? {id:"7-応用例企業事例"} : qfd || studyGuide ? {id:"実務試験での使い方"} : {})}>
         <ol className={quest.points} id={numbered ? "8-今後の展望" : qfd ? "どんな場面で使うか" : undefined}>
           {lesson.practice.map((item, i) => {
+            const anchor = lesson.practiceAnchors?.[i];
             const [title, ...body] = item.split("：");
             const [before, focus, after] = body.join("：").split("==");
             return <li key={title} id={bom && i === 0 ? "どんな場面で使うか" : numbered && i === 2 ? "4-技術士答案で使うときの論点" : undefined}>
               {term.termId === "term-020" && i === 1 && <span id="ポストポーンメントで差別化を遅らせる" />}
-              <h3 id={lesson.practiceAnchors?.[i] ?? undefined}><span>0{i + 1}</span>{title}</h3>
+              <h3 id={anchor ?? undefined}><span>0{i + 1}</span>{title}</h3>
               <p id={numbered && i === 2 ? "9-600字答案例" : undefined}>{before}<strong>{focus}</strong>{after}</p>
+              {anchor && <TermGuideLink link={anchorLinks?.[anchor]} />}
             </li>;
           })}
         </ol>

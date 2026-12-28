@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from generate_semantic_neighbors import MODEL, REVISIONS, document_prefix, generate, prepare_chunks
+from generate_semantic_neighbors import MODEL, REVISIONS, document_prefix, generate, prepare_chunks, preserve_pilot
 
 
 class Tokenizer:
@@ -24,6 +24,17 @@ for model, prefix in [(MODEL, "検索文書: "), (e5, "passage: "), ("other", ""
     assert document_prefix(model) == prefix
     chunks, offsets = prepare_chunks([{"text": "abcdef"}], Tokenizer(), len(prefix) + 5, prefix)
     assert chunks == [prefix + "abc", prefix + "def"] and offsets == [0, 2]
+
+
+pilot = {key: [] for key in ("term-001", "term-010", "term-047", "term-013", "term-009")}
+pilot.update({
+    "term-011": ["term-010", "term-047", "term-013", "a", "b", "c"],
+    "term-012": ["term-011", "term-010", "term-009", "a", "b", "c"],
+    "term-098": ["term-006", "cell-production", "a", "b", "c", "d"],
+    "term-006": [], "cell-production": [],
+})
+preserve_pilot(pilot)
+assert pilot["term-098"] == ["term-001", "term-006", "cell-production", "a", "b", "c"]
 
 
 def fixture_scores(docs, model_id):

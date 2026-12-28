@@ -23,7 +23,7 @@ export default function GlossaryStudy({term,recordOnly=false,showQuiz=true}:{ter
     </section>
     {!recordOnly && <KeywordConnections term={term} />}
     {!recordOnly && related.length > 0 && <details><summary>関連用語の解説</summary><ul className={styles.related}>
-      {related.map(r => <li key={r.href}><strong>{r.label}</strong><p>{r.reason}</p></li>)}
+      {related.map(r => <li key={r.href}><strong>{term.skillTree ? <a href={r.href}>{r.label}</a> : r.label}</strong><p>{r.reason}</p></li>)}
     </ul></details>}
     {external.some(([,href])=>href) && <section aria-labelledby="glossary-external">
       <h2 id="glossary-external" className={styles.sectionTitle}>もう少し深く読む</h2>

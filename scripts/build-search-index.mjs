@@ -37,6 +37,9 @@ function documentFor({id, title, href, summary, platform: p, body, related}) {
     : prose || mdx.replace(/<[^>]+>/g, " ").replace(/\]\([^)]+\)/g, "]");
   if (!text.trim()) throw Error("No lesson text: " + id);
   const links = new Set(related.map(r => r.id));
+  if (typeof body === "object") {
+    for (const node of body.skillTree ?? []) links.add(node.id);
+  }
   if (p) {
     for (const target of [...p.related.prerequisites, ...p.related.extensions]) links.add(target);
     for (const {nodes} of p.atlas ?? []) {

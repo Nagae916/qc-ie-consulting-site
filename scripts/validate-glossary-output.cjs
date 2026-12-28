@@ -57,6 +57,19 @@ async function main() {
     if (fragment) assert.ok(contents.includes('id="' + decodeURIComponent(fragment) + '"'), href);
   }
 
+  // Legacy fragments are article bookmarks, never canonical dictionary entries.
+  const promotions = require('../src/data/term-promotions.json');
+  for (const [id, {parent, href}] of Object.entries(promotions)) {
+    const [page, anchor] = parent.split('#');
+    assert.equal(entries.get(id)[2], href, id);
+    checkHref(parent);
+    checkHref(href);
+    const rendered = html.get(page);
+    assert.equal(rendered.split('id="' + anchor + '"').length, 2, parent + ': unique bookmark');
+    assert.ok(rendered.includes('href="' + href + '"'), parent + ': missing standalone link');
+    assert.ok([...html.get(href).matchAll(/href="([^"]+)"/g)].some(m => decodeURI(m[1]) === parent),
+      href + ': missing guide context');
+  }
   const coverage = { classifications:0, themeTags:0, processTags:0, levels:0, maps:0, quizzes:0 };
   for(const q of require('../src/data/.catalog/journeys.json')){
     for(const entry of [...q.steps,...q.steps.flatMap(s=>s.terms??[]),...q.prerequisites,...q.skills])if(entry.href)checkHref(entry.href);
@@ -69,6 +82,7 @@ async function main() {
   for (const id of legacyIds) assert.ok(entries.has(id), id + ' missing from index');
   for (const id of entries.keys()) {
     const href = entries.get(id)[2], pathname = href.split('#')[0];
+    assert.equal(href, pathname, id + ": catalog URL contains a fragment");
     checkHref(href);
     assert.ok(!byHref.has(href), 'Multiple selectable terms at ' + href);
     byHref.set(href, id);
@@ -177,23 +191,9 @@ async function main() {
           assert.equal(rendered.split('id="' + anchor + '"').length, 2, id+': '+anchor);
       }
       if (id === 'term-015') {
-        const review = pathname + '#capa-review';
-        assert.equal(entries.get('term-044')[2], review);
-        assert.equal(rendered.split('id="capa-review"').length, 2, 'CAPA review anchor must be unique');
+        const review = entries.get('term-044')[2];
         assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === review)));
-        assert.ok(rendered.includes('href="' + review + '"'), 'CAPA tree must link to the review');
-      }
-      if (id === 'term-006') {
-        for (const [key, fragment] of [['term-007','process-control'],['term-091','labor-capacity']]) {
-          assert.equal(entries.get(key)[2], pathname+'#'+fragment);
-          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
-        }
-      }
-      if (id === 'term-004') {
-        for (const [key,fragment] of [['002','required-quality'],['003','design-quality'],['005','qfd-example-title']]) {
-          assert.equal(entries.get('term-'+key)[2], pathname+'#'+fragment);
-          assert.equal(rendered.split('id="'+fragment+'"').length, 2, fragment+' must be unique');
-        }
+        assert.ok(rendered.includes('href="' + review + '"'), 'CAPA tree must link to the standalone term');
       }
       if (id === 'term-011' || id === 'term-087') {
         const interval = id === 'term-011';
@@ -202,10 +202,6 @@ async function main() {
         const peer = interval ? '/guides/qc/mttr' : '/guides/engineer/resilience';
         assert.ok(lesson.atlas.some(group => group.nodes.some(node => node.href === peer)));
         assert.ok(fs.readFileSync(pathFor(peer,'.html'),'utf8').includes('href="'+href+'"'));
-        if (!interval) {
-          assert.equal(entries.get('term-089')[2], pathname+'#disruption');
-          assert.equal(rendered.split('id="disruption"').length, 2);
-        }
       }
       if (id === 'term-086') {
         assert.equal(pathname, '/guides/engineer/resilience');
@@ -214,8 +210,6 @@ async function main() {
         assert.equal(lesson.definitionComparisons.length, 3);
         for (const [i, fragment] of ['scm-risk', 'supply-resilience'].entries()) {
           const anchor = 'id="'+fragment+'"';
-          assert.equal(entries.get(i === 0 ? 'term-088' : 'term-093')[2], pathname+'#'+fragment);
-          assert.equal(rendered.split(anchor).length - 1, 1, fragment+' must be unique');
           assert.ok(rendered.replaceAll('<!-- -->','').includes('<h3 '+anchor+'><span>0'+(i+1)+'</span>'), fragment+' practice heading');
         }
       }

@@ -62,7 +62,7 @@ export default {
         "nodes": [
           {
             "label": "データ品質",
-            "href": "/guides/engineer/data-driven#data-quality"
+            "termId": "term-090"
           }
         ]
       },

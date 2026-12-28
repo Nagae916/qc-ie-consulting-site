@@ -13,6 +13,10 @@ try{
   fs.mkdirSync(dir,{recursive:true});fs.cpSync('src/data/guides',path.join(dir,'guides'),{recursive:true});
   for(const name of ['domains.json','certifications.json','domain-chapters.json','glossary-term-ids.json','journey-plan.json'])fs.copyFileSync('src/data/'+name,path.join(dir,name));
   fs.cpSync('public/images/keyword',path.join(root,'public/images/keyword'),{recursive:true});
+  for (const {parent} of Object.values(require('../src/data/term-promotions.json'))) {
+    const article = 'content' + parent.split('#')[0] + '.mdx';
+    fs.cpSync(article, path.join(root, article));
+  }
   const initial=fs.readdirSync(path.join(dir,'guides')).length;
   const readings = require('../src/data/glossary-readings.json');
   const sample={id:'fixture-001',title:'検証用語1',category:'production',domainId:'production',registeredOn:'2026-01-01',summary:'追加例を既存教材に接続する。',href:'/guides/engineer/fixture-001',index:{tier:'extended',level:'基礎',themeTags:['planning'],processTags:['ship'],aliases:[]},body:'工程を記録して比較します。',related:[{id:'term-013',role:'companion',reason:'設備の記録を読み比べます。'}]};

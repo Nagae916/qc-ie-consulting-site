@@ -66,7 +66,7 @@ export default {
         "nodes": [
           {
             "label": "設計品質",
-            "href": "/guides/engineer/qfd#design-quality"
+            "termId": "term-003"
           }
         ]
       },

@@ -4,6 +4,7 @@ import { keywordsSummary, indexRows } from "@/data/keywords-summary";
 import { displayTerm, type RelationKind, type TermDetail, type TermQuiz } from "@/data/term-hierarchy";
 import type { KeywordBrief, KeywordPlatform } from "@/data/keyword-platform";
 
+import promotions from "@/data/term-promotions.json";
 import domainChapters from "@/data/domain-chapters.json";
 import { resolveFutureTerm } from "./keyword-reference";
 import { miniFor } from "./journeys";
@@ -44,7 +45,14 @@ export async function pageLessons(pathname:string) {
     });
     const quiz=lesson.quiz ?? lesson.platform?.quizzes[0];
     const certs = certificationIds(row.href, typeof lesson.body === "object" ? lesson.body.certifications : lesson.platform?.certifications);
+    const tree = typeof lesson.body === "object" ? lesson.body.skillTree : undefined;
+    const context = promotions[row.termId as keyof typeof promotions];
     const term:TermDetail = {...row,related,certifications:certs.map(resolveCertification),
+      ...(context ? {parentAnchor: context.parent} : {}),
+      ...(tree ? {skillTree: tree.map(({id, role}) => {
+        const target = byId.get(id)!;
+        return {role, href:target.href, label:target.title};
+      })} : {}),
       ...(lesson.relatedNotes?.length ? { relatedNotes: resolveRelatedNotes(lesson.relatedNotes, NOTE_PROFILE_URL, row.href) } : {}),
       ...(quiz?{quiz}:{}),...(lesson.externalLinks?{externalLinks:lesson.externalLinks}:{})};
     const linksFor=(ids:string[])=>ids.map(id=>{
@@ -77,6 +85,10 @@ export async function pageLessons(pathname:string) {
         { label: "発展", nodes: linksFor(["term-047"]) },
       ];
     }
+    // Compact lessons replace their MDX, so expose the same links at the live anchors.
+    const anchorLinks = Object.fromEntries(Object.entries(promotions)
+      .filter(([, entry]) => entry.parent.startsWith(pathname + "#"))
+      .map(([id, entry]) => [entry.parent.split("#")[1]!, {href:entry.href, label:byId.get(id)!.title}]));
     const lessonPage=p ? {sketchSizes,lesson:p.atlas ? {...p,atlas:p.atlas.map(group=>({...group,nodes:group.nodes.map(node=>{
         if (node.href) return node;
         const label = node.label.replace(/（(?:準備中|将来接続予定)）$/u, "");
@@ -84,6 +96,7 @@ export async function pageLessons(pathname:string) {
         const href = termId && resolveFutureTerm({ label, termId }, byId).href;
         return href ? { label, href } : { label: label + "（準備中）" };
       })}))} : p,
+      ...(Object.keys(anchorLinks).length ? {anchorLinks} : {}),
       ...(journey ? {journey} : {}),
       ...(p.chapterId && chapters ? {unit:{steps:chapters,current:p.chapterId}} : {}),
       ...(!source?.atlas ? {inlineSupplement:true} : {}),
