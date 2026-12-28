@@ -5,6 +5,7 @@ import { PortfolioHeader, ProfileLinks } from "@/components/site/Portfolio";
 import s from "@/components/site/Portfolio.module.css";
 import { SiteMeta } from "@/components/site/SiteMeta";
 import { siteIdentity, themes } from "@/data/n-ie-lab";
+import { siteEntities } from "@/data/site-entities";
 
 const workingPrinciples = [
   "個別手法を並べるだけでなく、品質・納期・在庫・原価・組織の関係を示す",
@@ -16,7 +17,7 @@ const workingPrinciples = [
 export default function AboutPage() {
   return (
     <>
-      <SiteMeta title="このラボについて" description={siteIdentity.description} path="/about" />
+      <SiteMeta title="このラボについて" description={siteIdentity.description} path="/about" jsonLd={siteEntities} />
       <main id="main-content" className={s.page}>
         <PortfolioHeader label="About" title={siteIdentity.name + "について"} />
         <div className={s.intro}>

@@ -16,6 +16,24 @@ type SiteMetaProps = {
 const toAbsoluteUrl = (value: string) =>
   value.startsWith("http") ? value : `${siteIdentity.siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
 
+// PR #32: 2027年1月まで凍結。観測中の5ページは従来の英字サフィックスを維持。
+const frozenTitlePaths = new Set([
+  "/guides/engineer/psi-management",
+  "/guides/stat/anova",
+  "/guides/qc/mttf",
+  "/guides/qc/mtbf",
+  "/guides/engineer/group-technology",
+]);
+
+function documentTitle(path: string, title: string) {
+  if (path === "/") return "トリノメ（TORINOME）｜経営工学・品質管理の図解ラボ";
+
+  const base = title.trim().replace(
+    /(?:\s*[|｜–—-]\s*(?:N-IE(?: QC)? Lab|トリノメ(?: 経営工学図解ラボ)?|TORINOME))+$/iu, "",
+  );
+  return `${base} | ${frozenTitlePaths.has(path) ? "TORINOME" : "トリノメ"}`;
+}
+
 export function breadcrumbList(items: [name: string, path: string][]) {
   return {
     "@context": "https://schema.org",
@@ -47,10 +65,7 @@ export function SiteMeta({
   noIndex = false,
   jsonLd,
 }: SiteMetaProps) {
-  const baseTitle = title?.trim().replace(
-    /(?:\s*[|｜–—-]\s*(?:N-IE(?: QC)? Lab|トリノメ 経営工学図解ラボ|TORINOME))+$/iu, "",
-  );
-  const pageTitle = baseTitle ? `${baseTitle} | ${siteIdentity.name}` : `${siteIdentity.name} | ${siteIdentity.subtitle}`;
+  const pageTitle = documentTitle(path, title ?? siteIdentity.learningSummary);
   const canonical = toAbsoluteUrl(path);
 
   return (

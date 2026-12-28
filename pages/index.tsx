@@ -6,7 +6,7 @@ import updates from "@/data/.catalog/home-updates.json";
 import styles from "@/components/site/WorkshopMap.module.css";
 
 import { SiteMeta } from "@/components/site/SiteMeta";
-import { siteIdentity } from "@/data/n-ie-lab";
+import { siteEntities } from "@/data/site-entities";
 import { featuredExternalArticles, socialChannels } from "@/data/site";
 
 const homeDescription = "品質・生産・データ・CSRをつなぐ経営工学メディア。用語索引、ものづくりの工程、ケースやツールから学べます。";
@@ -26,14 +26,7 @@ const channels = [
 export default function HomePage() {
   return (
     <>
-      <SiteMeta
-        description={homeDescription}
-        path="/"
-        jsonLd={[
-          { "@context": "https://schema.org", "@type": "WebSite", name: siteIdentity.name, url: siteIdentity.siteUrl, description: homeDescription },
-          { "@context": "https://schema.org", "@type": "Organization", name: siteIdentity.name, url: siteIdentity.siteUrl },
-        ]}
-      />
+      <SiteMeta description={homeDescription} path="/" jsonLd={siteEntities} />
       <main id="main-content" className={styles.home}>
         <HomeFrame>
           <section className={styles.journal} aria-labelledby="home-updates"><div className={styles.shell}>

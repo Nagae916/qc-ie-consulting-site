@@ -2,12 +2,13 @@ import Link from "next/link";
 
 import { siteIdentity } from "@/data/n-ie-lab";
 import { socialChannels } from "@/data/site";
+import { SOCIAL_PROFILES } from "@/data/social";
 import { SiteLogo } from "./SiteLogo";
 import s from "./SiteFooter.module.css";
 
 const footerChannels = [
   ...socialChannels,
-  { name: "TikTok", href: "https://www.tiktok.com/@torinome_ie" },
+  { name: "TikTok", href: SOCIAL_PROFILES.TikTok },
 ];
 
 const sections = [

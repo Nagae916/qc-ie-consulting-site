@@ -4,4 +4,5 @@ export const SOCIAL_PROFILES = {
   note: NOTE_PROFILE_URL,
   Instagram: `https://www.instagram.com/${SNS_ID}/`,
   X: `https://x.com/${SNS_ID}`,
+  TikTok: `https://www.tiktok.com/@${SNS_ID}`,
 } as const;
