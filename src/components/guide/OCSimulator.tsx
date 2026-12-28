@@ -169,10 +169,10 @@ export default function OCSimulator({
 
   const alphaRisk = Math.max(0, 1 - alphaPa);
   const betaRisk = betaPa;
-  const card: React.CSSProperties = { background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, boxShadow: '0 2px 8px rgba(0,0,0,.04)' };
+  const card: React.CSSProperties = { background: 'transparent', border: '1px solid var(--guide-rule)', borderRadius: 8, padding: 16, boxShadow: '0 2px 8px rgba(0,0,0,.04)' };
   const label: React.CSSProperties = { fontWeight: 600, marginBottom: 6 };
-  const input: React.CSSProperties = { width: 72, padding: 6, textAlign: 'center', border: '1px solid #cbd5e1', borderRadius: 8 };
-  const metric: React.CSSProperties = { border: '1px solid #e5e7eb', borderRadius: 8, padding: 12, background: '#f8fafc' };
+  const input: React.CSSProperties = { width: 72, padding: 6, textAlign: 'center', border: '1px solid var(--tm-sepia)', borderRadius: 8 };
+  const metric: React.CSSProperties = { border: '1px solid var(--guide-rule)', borderRadius: 8, padding: 12, background: 'var(--guide-paper)' };
 
   return (
     <div style={card}>
@@ -180,15 +180,15 @@ export default function OCSimulator({
         <div>
           <div style={label}>n（サンプルサイズ）</div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <input type="range" min={minN} max={maxN} value={n} onChange={e => onNChange(Number(e.target.value))} style={{ flex: 1 }} />
-            <input type="number" min={minN} max={maxN} value={n} onChange={e => onNChange(Number(e.target.value))} style={input} />
+            <input className="guide-input" type="range" min={minN} max={maxN} value={n} onChange={e => onNChange(Number(e.target.value))} style={{ flex: 1 }} />
+            <input className="guide-input" type="number" min={minN} max={maxN} value={n} onChange={e => onNChange(Number(e.target.value))} style={input} />
           </div>
         </div>
         <div>
           <div style={label}>c（合格判定個数）</div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <input type="range" min={minC} max={Math.min(maxC, n)} value={c} onChange={e => onCChange(Number(e.target.value))} style={{ flex: 1 }} />
-            <input type="number" min={minC} max={Math.min(maxC, n)} value={c} onChange={e => onCChange(Number(e.target.value))} style={input} />
+            <input className="guide-input" type="range" min={minC} max={Math.min(maxC, n)} value={c} onChange={e => onCChange(Number(e.target.value))} style={{ flex: 1 }} />
+            <input className="guide-input" type="number" min={minC} max={Math.min(maxC, n)} value={c} onChange={e => onCChange(Number(e.target.value))} style={input} />
           </div>
         </div>
       </div>

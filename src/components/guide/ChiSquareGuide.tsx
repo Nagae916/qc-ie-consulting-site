@@ -60,9 +60,9 @@ export default function ChiSquareGuide() {
 
   /** UI 用スタイル（既存トーン維持） */
   const card: CSSProperties = {
-    background: '#fff',
-    border: '1px solid #e5e7eb',
-    borderRadius: 16,
+    background: 'transparent',
+    border: '1px solid var(--guide-rule)',
+    borderRadius: 8,
     padding: 16,
     boxShadow: '0 2px 8px rgba(0,0,0,.04)',
   };
@@ -107,10 +107,10 @@ export default function ChiSquareGuide() {
                       step={1}
                       value={get2D(obs, i, j, 0)}
                       onChange={updateCell(i, j)}
-                      className="w-24 border rounded px-2 py-1"
+                      className="guide-input w-24 border rounded px-2 py-1"
                     />
                     {showExpected && (
-                      <div className="text-xs text-amber-600 mt-1">
+                      <div className="text-xs text-[var(--tm-sepia)] mt-1">
                         期待 {get2D(exp, i, j, 0).toFixed(2)}
                       </div>
                     )}

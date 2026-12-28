@@ -1,14 +1,30 @@
 /* src/styles/guide.css */
 
-:root { --qa-gap: 0.5rem; }
+:root {
+  --qa-gap: 0.5rem;
+  --guide-rule: rgba(108, 86, 64, .32);
+  --guide-paper: #faf9f5;
+}
+
+.guide-input {
+  background-color: var(--guide-paper);
+  border-color: var(--tm-sepia);
+  color: var(--tm-ink);
+  accent-color: var(--tm-ink);
+}
+
+.guide-input:focus-visible,
+.guide-quiz__choices button:focus-visible {
+  outline: 2px solid var(--tm-muted);
+  outline-offset: 2px;
+}
 
 .qa-card{
-  border:1px solid #e5e7eb;
-  border-radius:1rem;
+  border:1px solid var(--guide-rule);
+  border-radius: 8px;
   padding:1rem;
-  box-shadow:0 1px 2px rgba(0,0,0,.04);
   margin:1rem 0;
-  background:#fff;
+  background: transparent;
 }
 .qa-q{ font-weight:700; margin-bottom:var(--qa-gap); }
 .qa-a{ margin-top:var(--qa-gap); }
@@ -34,50 +50,49 @@
 .guide-hero {
   margin: 1.5rem 0 2rem;
   padding: 1.25rem;
-  border: 1px solid #cbd5e1;
-  border-left: 6px solid #0f766e;
+  border: 1px solid var(--guide-rule);
+  border-left: 6px solid var(--tm-muted);
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
 }
 
 .guide-hero h2 {
   margin: 0.25rem 0 0.75rem;
-  color: #0f172a;
+  color: var(--tm-ink);
   font-size: 1.5rem;
   line-height: 1.4;
 }
 
 .guide-hero p {
   margin: 0;
-  color: #475569;
+  color: var(--tm-muted);
   line-height: 1.8;
 }
 
 .guide-kicker {
   margin: 0 !important;
-  color: #0f766e !important;
+  color: var(--tm-muted) !important;
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
 }
 
 .guide-quiz {
   margin: 2.5rem 0 1rem;
   padding: 1.25rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
 }
 
 .guide-quiz__header h2 {
   margin: 0.25rem 0 0.5rem;
-  color: #0f172a;
+  color: var(--tm-ink);
   font-size: 1.5rem;
 }
 
 .guide-quiz__header p {
   margin: 0;
-  color: #64748b;
+  color: var(--tm-muted);
   line-height: 1.7;
 }
 
@@ -89,29 +104,30 @@
 
 .guide-quiz__item {
   padding: 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #f8fafc;
+  background: rgba(250, 249, 245, .55);
 }
 
 .guide-quiz__meta {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #0f766e;
+  color: var(--tm-muted);
   font-size: 0.85rem;
 }
 
 .guide-quiz__meta span {
   border-radius: 999px;
-  background: #ccfbf1;
+  background: var(--tm-gold);
+  color: var(--tm-ink);
   padding: 0.2rem 0.55rem;
   font-weight: 700;
 }
 
 .guide-quiz__item h3 {
   margin: 0.75rem 0;
-  color: #0f172a;
+  color: var(--tm-ink);
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -123,28 +139,28 @@
 
 .guide-quiz__choices button {
   width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--guide-paper);
   padding: 0.75rem 0.9rem;
-  color: #0f172a;
+  color: var(--tm-ink);
   text-align: left;
   font-weight: 600;
   cursor: pointer;
 }
 
 .guide-quiz__choices button:hover {
-  border-color: #0f766e;
+  border-color: var(--tm-muted);
 }
 
 .guide-quiz__choices button.is-correct {
-  border-color: #0f766e;
-  background: #ecfdf5;
+  border-color: var(--tm-muted);
+  background: rgba(74, 98, 82, .12);
 }
 
 .guide-quiz__choices button.is-wrong {
-  border-color: #916D17;
-  background: #FCF9F0;
+  border-color: var(--tm-sepia);
+  background: #f2e8cf;
 }
 
 .guide-quiz__answer {
@@ -159,8 +175,8 @@
 }
 
 .guide-quiz__answer.is-correct {
-  background: #ecfdf5;
-  color: #065f46;
+  background: rgba(74, 98, 82, .12);
+  color: var(--tm-ink);
 }
 
 .guide-quiz__answer.is-wrong {
@@ -177,25 +193,25 @@
 
 .guide-card {
   padding: 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
 }
 
 .guide-card h3 {
   margin: 0 0 0.5rem;
-  color: #0f172a;
+  color: var(--tm-ink);
   font-size: 1.05rem;
 }
 
 .guide-card p {
   margin: 0 0 0.75rem;
-  color: #64748b;
+  color: var(--tm-muted);
   line-height: 1.7;
 }
 
 .guide-card strong {
-  color: #0f766e;
+  color: var(--tm-muted);
 }
 
 .guide-steps {
@@ -210,9 +226,9 @@
   gap: 0.75rem;
   align-items: start;
   padding: 0.9rem 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
 }
 
 .guide-steps span {
@@ -221,24 +237,24 @@
   height: 2rem;
   place-items: center;
   border-radius: 999px;
-  background: #0f766e;
-  color: #ffffff;
+  background: var(--tm-muted);
+  color: var(--guide-paper);
   font-weight: 700;
 }
 
 .guide-steps p {
   margin: 0;
-  color: #334155;
+  color: var(--tm-ink);
   line-height: 1.8;
 }
 
 .guide-callout {
   margin: 1rem 0 2rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #fde68a;
+  border: 1px solid var(--guide-rule);
   border-radius: 8px;
-  background: #fffbeb;
-  color: #334155;
+  background: #f2e8cf;
+  color: var(--tm-ink);
   line-height: 1.8;
 }
 

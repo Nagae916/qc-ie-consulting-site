@@ -77,11 +77,11 @@ const EXAM_LABEL: Record<ExamKey, string> = {
 
 const THEME: Record<ExamKey, { accent: string; link: string; title: string; border: string; panel: string }> = {
   qc: {
-    accent: "bg-amber-300/70",
-    link: "text-amber-700 hover:text-amber-800",
-    title: "text-amber-800",
-    border: "border-amber-200",
-    panel: "bg-amber-50",
+    accent: "bg-[var(--tm-gold)]",
+    link: "text-[var(--tm-muted)] hover:text-[var(--tm-ink)]",
+    title: "text-[var(--tm-ink)]",
+    border: "border-[var(--guide-rule)]",
+    panel: "bg-transparent",
   },
   stat: {
     accent: "bg-sky-300/70",
@@ -329,9 +329,8 @@ export default function GuidePage({
   termJourneys,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { url } = stablePath(guide);
-  const theme = url === "/guides/qc/reliability"
-    ? { ...THEME[exam], title: "text-[#1c3b2b]", accent: "bg-[#e2c15a]" }
-    : THEME[exam];
+  // Preserve the SEO pilot's original theme while the other study guides share the paper palette.
+  const theme = exam === "stat" && !review ? THEME.qc : THEME[exam];
   const guideMeta = guide as { slug?: unknown; description?: unknown; version?: unknown; status?: unknown; layout?: unknown };
   const lessonLayout = ["/guides/qc/mttr", "/guides/qc/mtbf", "/guides/qc/mttf", "/guides/qc/availability", "/guides/engineer/control-chart", "/guides/engineer/qfd", "/guides/engineer/bom"].includes(url);
   useTermReturnFocus(url);
@@ -342,6 +341,13 @@ export default function GuidePage({
   },[url]);
   const pageTerm = pageTerms?.find(t=>t.href===url);
   const selectedTerm = pageTerms?.find(t=>t.href===url+"#"+fragment) ?? pageTerm;
+
+  // Selecting an alias can reflow the breadcrumb and tags after the browser's initial hash scroll.
+  React.useEffect(() => {
+    if (!fragment || !selectedTerm?.href.endsWith("#" + fragment) || lessonPage) return;
+    const target = document.getElementById(fragment);
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [fragment, selectedTerm?.href, lessonPage]);
   const notes = [...new Map([...(selectedTerm?.relatedNotes ?? []), ...(guideNotes ?? [])].map(note => [note.url, note])).values()];
   const noteSection = notes.length ? <RelatedNotes notes={notes} /> : null;
   const term = selectedTerm ?? (pageTerms?.length===1 ? pageTerms[0] : undefined);
@@ -643,7 +649,7 @@ function GuideBackLinks({
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {links.map((item) => (
-          <Link key={item.href} href={item.href} className="rounded-xl border border-white/80 bg-white p-4 hover:shadow-sm">
+          <Link key={item.href} href={item.href} className="rounded-lg border border-[var(--guide-rule)] bg-transparent p-4 hover:border-[var(--tm-muted)]">
             <span className={`text-sm font-bold ${theme.link}`}>{item.title}</span>
             <span className="mt-2 block text-xs leading-5 text-slate-600">{item.description}</span>
           </Link>
