@@ -1,5 +1,6 @@
 import hub from "@/components/guide/GuideDirectory.module.css";
 import practical from "@/components/guide/PracticalGuide.module.css";
+import Image from "next/image";
 import Link from "next/link";
 import { buildExamRoadmap, type RoadmapAxisData } from "@/lib/roadmap-hub";
 import { RoadmapAxis } from "@/components/roadmaps/RoadmapAxis";
@@ -21,7 +22,7 @@ const EXAM_LABEL: Record<ExamKey, string> = {
 const EXAM_DESCRIPTION: Record<ExamKey, string> = {
   qc: "QC検定、品質管理、QMS改善、品質工学を学ぶためのガイド一覧です。",
   stat: "統計検定 データサイエンス発展、統計学習、品質管理、経営工学をつなげて学ぶためのガイド一覧です。",
-  engineer: "技術士第二次試験、経営工学、生産管理、QMS改善を学ぶためのガイド一覧です。",
+  engineer: "技術士（経営工学部門）の学習に役立つキーワード解説・独自演習・出題傾向整理を一覧できる索引ページ。全体ロードマップとあわせて体系的に学べます。",
 };
 
 
@@ -44,13 +45,8 @@ const THEME: Record<
     btnHover: "hover:bg-sky-700",
   },
   engineer: {
-    border: "border-emerald-200",
-    accent: "bg-emerald-300/70",
-    title: "text-emerald-800",
-    pillBg: "bg-emerald-50 text-emerald-800",
-    pillBorder: "border-emerald-200",
-    btn: "bg-emerald-600",
-    btnHover: "hover:bg-emerald-700",
+    border: "", accent: "hidden", title: "text-[#1c3b2b]",
+    pillBg: "", pillBorder: "", btn: "", btnHover: "",
   },
 };
 
@@ -241,6 +237,9 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
     ? themeGuides.filter((guide) => !engineerPrimaryLinks.has(guide.href)).slice(0, 6)
     : themeGuides;
   const t = THEME[exam];
+  const paper = exam !== "stat";
+  const engineerTitle = ["技術士 経営工学", "キーワード・ガイド索引"];
+  const title = exam === "engineer" ? engineerTitle.join(" ") : `${EXAM_LABEL[exam]}ガイド一覧`;
 
   return (
     <>
@@ -252,20 +251,31 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
           jsonLd={breadcrumbList([["トップ", "/"], ["ガイド", "/guides"], ["統計", "/guides/stat"]])}
         />
       ) : (
-        <SiteMeta title={`${EXAM_LABEL[exam]}ガイド一覧`} description={EXAM_DESCRIPTION[exam]} path={`/guides/${exam}`} />
+        <SiteMeta title={title} description={EXAM_DESCRIPTION[exam]} path={`/guides/${exam}`} />
       )}
 
-      <main className={`mx-auto max-w-6xl px-4 py-10 ${exam === "stat" ? practical.paper : exam === "qc" ? hub.paper : ""}`}>
+      <main className={`mx-auto max-w-6xl px-4 py-10 ${exam === "stat" ? practical.paper : exam === "qc" ? hub.paper : hub.engineer}`}>
         <div className="text-sm text-gray-500">
           <Link href="/" className="underline">トップ</Link> / <Link href="/guides" className="underline">ガイド</Link> / {EXAM_LABEL[exam]}
         </div>
 
-        <section className={exam === "qc" ? hub.lead : `mt-4 rounded-2xl border bg-white p-6 ${t.border}`}>
+        <section className={paper ? hub.lead : `mt-4 rounded-2xl border bg-white p-6 ${t.border}`}>
           <div className={`h-1 w-24 rounded-full ${t.accent}`} />
-          <h1 className={`mt-4 text-2xl font-extrabold md:text-3xl ${t.title}`}>{EXAM_LABEL[exam]}ガイド一覧</h1>
+          <h1 className={`mt-4 text-2xl font-extrabold md:text-3xl ${t.title}`}>
+            {exam === "engineer"
+              ? <><span className="inline-block">{engineerTitle[0]}</span>{" "}<span className="inline-block">{engineerTitle[1]}</span></>
+              : <>{EXAM_LABEL[exam]}ガイド一覧</>}
+          </h1>
+          {exam === "engineer" && (
+            <Link className={hub.roadmap} href="/roadmaps/pe-ie">
+              <Image src="/images/jobs/torinome_job_kyu_pe_v3.png" alt="" width={68} height={68} unoptimized />
+              <span><small>まずは全体像から：</small>技術士（経営工学部門）の<span className="inline-block">学習ロードマップを見る</span></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
           <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-700">
             {exam === "stat" ? "どんな違いを知りたいか、何を繰り返し測ったかを手がかりに、分析方法を選びます。" : exam === "engineer"
-              ? "このページは、技術士第二次試験・経営工学部門の学習入口です。過去問傾向、設問形式、答案骨子、白書・キーワード、模範答案例、答案型別練習を順に使い、合格答案に近い構成で書く力を養います。"
+              ? "出題傾向と設問パターンの整理、キーワード解説、独自演習問題から、今の学習に必要なページを探せます。"
               : `${EXAM_DESCRIPTION[exam]} ここでは個別テーマを学ぶページを主表示にし、ロードマップや演習ツールは補助枠に分けています。`}
           </p>
         </section>
@@ -296,9 +306,9 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleThemeGuides.map(({ id, href, tags, updatedYmd, title, description, section }) => (
-            <article key={id} className={exam === "qc" ? hub.item : `rounded-2xl border bg-white shadow-sm ${t.border}`}>
+            <article key={id} className={paper ? hub.item : `rounded-2xl border bg-white shadow-sm ${t.border}`}>
               <div className={`h-1 w-full rounded-t-2xl ${t.accent}`} />
-              <div className={exam === "qc" ? undefined : "p-5"}>
+              <div className={paper ? undefined : "p-5"}>
                 <h2 className="text-lg font-bold leading-snug">
                   <Link href={href} className={`${t.title} hover:underline`}>{title}</Link>
                 </h2>
@@ -307,12 +317,12 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
                   <div className="mt-2 flex flex-wrap gap-2">
 
                     {section && (
-                      <span className={exam === "qc" ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
+                      <span className={paper ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
                         {section}
                       </span>
                     )}
                     {tags.map((tag) => (
-                      <span key={tag} className={exam === "qc" ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
+                      <span key={tag} className={paper ? hub.tag : `inline-flex items-center rounded-full ${t.pillBg} ${t.pillBorder} border px-2 py-0.5 text-xs`}>
                         {tag}
                       </span>
                     ))}
@@ -325,7 +335,7 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
                   <span className="text-xs text-gray-500" suppressHydrationWarning>
                     {updatedYmd ? `更新: ${updatedYmd}` : ""}
                   </span>
-                  <Link href={href} className={exam === "qc" ? hub.open : `inline-block rounded-full ${t.btn} ${t.btnHover} px-3 py-1.5 text-sm font-semibold text-white`}>
+                  <Link href={href} className={paper ? hub.open : `inline-block rounded-full ${t.btn} ${t.btnHover} px-3 py-1.5 text-sm font-semibold text-white`}>
                     開く
                   </Link>
                 </div>
@@ -335,11 +345,11 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
         </div>
 
         {exam === "engineer" ? (
-          <div className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-sm leading-7 text-emerald-950">
+          <div className={hub.secondary}>
             個別キーワードをすべて探す場合は、まず
             <Link href="/guides/engineer/keywords" className="font-bold underline">キーワードマップ</Link>
             または
-            <Link href="/guides/engineer/keyword-priority-100" className="font-bold underline">最重要キーワード100</Link>
+            <Link href="/guides/engineer/keyword-priority-100" className="font-bold underline">最重要キーワード</Link>
             から確認してください。
           </div>
         ) : null}
@@ -348,8 +358,8 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
 
         {(learningRoutes.length > 0 || tools.length > 0) && (
           <section className="mt-10 grid gap-6 lg:grid-cols-2">
-            <AuxiliaryLinks paper={exam === "qc"} title="学習方針" description="学ぶ順番や全体像を確認するページです。" items={learningRoutes} themeLink={t.title} />
-            <AuxiliaryLinks paper={exam === "qc"} title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
+            <AuxiliaryLinks paper={paper} title="学習方針" description="学ぶ順番や全体像を確認するページです。" items={learningRoutes} themeLink={t.title} />
+            <AuxiliaryLinks paper={paper} title="演習・ツール" description="入力、選択、可視化で理解する教材です。" items={tools} themeLink={t.title} />
           </section>
         )}
         <div className="mt-12"><RoadmapAxis axis={roadmap} /></div>
@@ -358,22 +368,26 @@ export default function ExamIndex({ exam, guides, roadmap }: InferGetStaticProps
   );
 }
 
-const engineerPrimaryLabels: Record<string, { label: string; lead: string }> = {
+const engineerPrimaryLabels: Record<string, { label: string; lead: string; detail: string }> = {
   "/guides/engineer/how-to-study": {
     label: "初めての人",
     lead: "学習順序を見る",
+    detail: "用語の理解から答案作成まで、勉強の進め方を整理します。",
   },
   "/guides/engineer/past-exam-trend-map": {
     label: "出題傾向を知りたい",
-    lead: "過去問傾向を見る",
+    lead: "設問パターンを見る",
+    detail: "年度・問題形式・テーマから、設問の要求を確認します。",
   },
   "/guides/engineer/answer-structure-builder": {
     label: "答案を書きたい",
     lead: "答案骨子を作る",
+    detail: "課題と解決策を整理し、論述の順序を決めます。",
   },
   "/guides/engineer/practice": {
     label: "練習したい",
-    lead: "問題演習に進む",
+    lead: "独自答案演習に進む",
+    detail: "設問を分解し、骨子を原稿用紙に書く練習をします。",
   },
 };
 
@@ -387,38 +401,34 @@ const engineerSupportLabels: Record<string, string> = {
 
 function EngineerEntryNavigation({ primaryItems, supportItems }: { primaryItems: Card[]; supportItems: Card[] }) {
   return (
-    <section className="mt-6 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+    <section className={hub.section}>
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm font-semibold text-emerald-700">次にやることを選ぶ</p>
-          <h2 className="mt-1 text-xl font-bold text-slate-900">目的別に4つだけ表示しています</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-700">
-            詳しい説明は各ページに任せ、この入口では「何をしたいか」から次のページを選べるようにしています。
-          </p>
+          <h2 className={hub.title}>目的からガイドを選ぶ</h2>
         </div>
-        <Link href="/guides/engineer/how-to-study" className="text-sm font-semibold text-emerald-800 underline">
+        <Link href="/guides/engineer/how-to-study" className="text-sm font-semibold underline">
           学習順序を詳しく見る
         </Link>
       </div>
 
       <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {primaryItems.map((item) => {
-          const label = engineerPrimaryLabels[item.href] ?? { label: item.title, lead: "ページを開く" };
+          const label = engineerPrimaryLabels[item.href] ?? { label: item.title, lead: "ページを開く", detail: item.description };
           return (
-            <Link key={item.href} href={item.href} className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 hover:border-emerald-500">
-              <span className="block text-xs font-bold text-emerald-700">{label.label}</span>
-              <span className="mt-1 block text-base font-bold text-emerald-950">{label.lead}</span>
-              {item.description ? <span className="mt-2 line-clamp-2 block text-sm leading-6 text-emerald-900">{item.description}</span> : null}
+            <Link key={item.href} href={item.href} className={hub.pillar}>
+              <small>{label.label}</small>
+              <strong>{label.lead}</strong>
+              <span className="mt-2 text-sm leading-6">{label.detail}</span>
             </Link>
           );
         })}
       </div>
 
-      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-sm font-bold text-slate-900">補助ページ</p>
-        <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-5">
+        <p className="text-sm font-bold">補助ページ</p>
+        <div className={hub.links}>
           {supportItems.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-800">
+            <Link key={item.href} href={item.href}>
               {engineerSupportLabels[item.href] ?? item.title}
             </Link>
           ))}

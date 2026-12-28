@@ -1,3 +1,41 @@
+.overview { margin: 1.5rem auto 1rem; text-align: center; line-height: 1.85; text-wrap: pretty; }
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 2rem;
+}
+.pePage .shortcuts a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: .15rem .6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgb(108 86 64 / 40%);
+  border-radius: 4px;
+  background: rgb(250 249 245 / 45%);
+  text-decoration: none;
+}
+.shortcuts strong { font: 700 1.08rem/1.5 var(--guide-serif); }
+.shortcuts span { grid-column: 1; font-size: .88rem; color: var(--tm-sepia); }
+.shortcuts a::after {
+  content: "→";
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  color: var(--tm-muted);
+  font-size: 1.25rem;
+}
+.shortcuts a:is(:hover, :focus-visible) { background: rgb(226 193 90 / 18%); border-color: var(--tm-muted); }
+.more { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 2rem; font-size: .92rem; }
+.reviews h2 { scroll-margin-top: 6rem; }
+@media (max-width: 767px) {
+  .pePage > h1:first-of-type { max-width: 12em; margin-inline: auto; text-wrap: wrap; word-break: normal; }
+  .overview { text-align: left; font-size: .94rem; word-break: keep-all; overflow-wrap: anywhere; }
+  .shortcuts { grid-template-columns: 1fr; gap: .5rem; }
+  .pePage .shortcuts a { padding: .7rem .9rem; }
+  .shortcuts strong { font-size: 1rem; }
+}
+
 .strategy { display:grid; gap:.25rem; border-left:3px solid #e2c15a; padding-left:1rem; margin-top:1.5rem; }
 .strategy a { color:#1c3b2b; font-weight:700; text-decoration:underline; text-underline-offset:.22em; }
 .strategy span { color:#6c5640; font-size:.9rem; }

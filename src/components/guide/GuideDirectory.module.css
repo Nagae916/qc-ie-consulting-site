@@ -1,3 +1,40 @@
+.engineer { color: var(--tm-ink); }
+.engineer .lead { border: 0; padding: 0; background: transparent; }
+.engineer h1, .engineer .title, .engineer .pillar strong {
+  font-family: var(--torinome-serif);
+  text-wrap: balance;
+}
+.engineer .lead p, .engineer .pillar span { color: var(--tm-muted); }
+.engineer .pillar small { color: var(--tm-sepia); margin-bottom: .3rem; }
+.engineer .pillar strong { font-size: 1.05rem; }
+.roadmap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.3rem 1rem;
+  padding: .65rem 1.25rem;
+  background: rgb(250 249 245 / 50%);
+  border: 1px solid var(--tm-muted);
+  border-left: .32rem solid var(--tm-gold);
+  border-radius: 4px;
+  font: 700 1.25rem/1.5 var(--torinome-serif);
+  text-decoration: none;
+}
+.roadmap img { flex: none; image-rendering: pixelated; }
+.roadmap small { display: block; font: 600 .85rem/1.65 var(--torinome-sans); color: var(--tm-sepia); }
+.roadmap > span:last-child { margin-left: auto; font-size: 1.5rem; }
+.engineer :is(.roadmap,.pillar):is(:hover,:focus-visible) {
+  border-color: var(--tm-ink);
+  background: rgb(226 193 90 / 20%);
+}
+.engineer a:focus-visible { outline: 2px solid var(--tm-ink); outline-offset: 3px; }
+.engineer .secondary a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .roadmap { gap: .5rem; padding: .85rem .65rem; font-size: 1rem; }
+  .roadmap img { width: 48px; }
+  .roadmap > span:last-child { font-size: 1.1rem; }
+}
+
 .paper {
   composes: paper from "./PracticalGuide.module.css";
   @apply mx-auto max-w-6xl px-4 py-10;
