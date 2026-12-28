@@ -78,6 +78,14 @@ async function main() {
     }
   }
   const categories = { quality:0, production:0, data:0, csr:0 };
+  const peNav = 'aria-label="技術士の次の学習ステップ"';
+  for (const pilot of [
+    '/guides/engineer/psi-management', '/guides/stat/anova', '/guides/qc/mttf',
+    '/guides/qc/mtbf', '/guides/engineer/group-technology',
+  ]) {
+    assert.ok(!fs.readFileSync(pathFor(pilot, '.html'), 'utf8').includes(peNav), pilot + ': frozen SEO pilot');
+  }
+
   const details = new Map(), byHref = new Map();
   for (const id of legacyIds) assert.ok(entries.has(id), id + ' missing from index');
   for (const id of entries.keys()) {
@@ -310,6 +318,14 @@ async function main() {
     assert.ok(term.related.every(edge => edge.reason.trim()), id);
     assert.ok(term.certifications?.every(c=>c.certId && c.label),id+': structured certifications');
     for(const cert of term.certifications) if(cert.href) checkHref(cert.href,cert.certId);
+    const peTarget = !props.get(pathname).review && term.certifications.some(c => c.certId === 'pe-ie');
+    const sections = html.get(pathname).split(peNav);
+    assert.equal(sections.length, peTarget ? 2 : 1, id + ': PE study navigation');
+    if (peTarget) {
+      const nav = sections[1].split('</nav>')[0];
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+        ['/roadmaps/pe-ie', '/guides/engineer/past-exam-trend-map'], id + ': PE study links');
+    }
     if(lesson && href===pathname) {
       const rendered=html.get(pathname);
       assert.ok(rendered.includes('QUEST CLEAR チャレンジ') && rendered.includes('学習ステップの前後移動'), id+': quest UI');

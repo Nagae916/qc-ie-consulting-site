@@ -1,0 +1,36 @@
+.peSteps {
+  display: grid;
+  margin: 1.5rem auto 1rem;
+  max-width: 49rem;
+  border-block: 1px solid rgba(108, 86, 64, .35);
+  padding-block: .4rem;
+}
+.peSteps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .65rem .5rem;
+  color: #4a6252;
+  font-size: .94rem;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.peSteps a:first-child {
+  color: #1c3b2b;
+  font-size: 1.06rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(108, 86, 64, .2);
+}
+.peSteps a span[aria-hidden] {
+  flex: none;
+  color: #6c5640;
+  font-size: 1.2rem;
+}
+.peSteps a:hover, .peSteps a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
