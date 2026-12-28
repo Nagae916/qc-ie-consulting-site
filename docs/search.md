@@ -50,12 +50,14 @@ Path("generate_semantic_neighbors.py").replace("scripts/generate_semantic_neighb
 Path("search-corpus.json").replace("src/data/.catalog/search-corpus.json")
 
 import subprocess, sys
-subprocess.run([sys.executable, "scripts/generate_semantic_neighbors.py"], check=True)
+subprocess.run([sys.executable, "scripts/generate_semantic_neighbors.py", "--preserve-seo-pilot"], check=True)
 with ZipFile("search-results.zip", "w") as archive:
     archive.write("data/semantic-neighbors.json")
     archive.write("reports/unlinked_similar_candidates.csv")
 files.download("search-results.zip")
 ```
+
+PR #32 の観測中は `--preserve-seo-pilot` で MTBF・MTTF・GT の先頭3件を維持する。残り3件はモデル順から重複を除いて採用し、差があれば元順位と適用後の順位をログに出力する。確認用CSVは補正しない。観測終了後はこの引数を外すと全件がモデル順に戻る。
 
 代替モデルを使う場合は上記の実行引数リスト末尾に
 `"--model", "intfloat/multilingual-e5-small"` を加える。
@@ -74,7 +76,7 @@ node scripts/test-search.mjs
 `semantic neighbors enabled` を確認する。ローカルや Vercel への推論ライブラリの導入は不要。
 
 - 本文は台帳のレッスン・本文フィールドまたは対応 MDX から抽出する。中間ファイル
-  `src/data/.catalog/search-corpus.json` は公開しない。共通ページのアンカー語は個別の題名・要約と共通本文を使う。
+  `src/data/.catalog/search-corpus.json` は公開しない。独立した13語は親記事ではなく個別の要約・実務ポイント・対話・鳥瞰要点を使う。
 - 正規化済みチャンクの平均を再正規化してコサイン類似度を計算。
   `data/semantic-neighbors.json` をビルド環境に含めると各語上位6件を順位補正に使用する。
   未生成・本文や関連データのハッシュ不一致なら空配列で語彙検索を継続する。再生成後はブラウザを再読み込みする。

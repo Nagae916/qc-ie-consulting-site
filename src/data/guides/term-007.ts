@@ -3,10 +3,10 @@ export default {
   "title": "工程管理",
   "featuredOnMap": true,
   "category": "production",
-  "summary": "計画と実績を照らし、工程の状態と進捗を管理する。",
+  "summary": "工程管理は、定められた品質・数量・納期の製品を最も経済的に生産するため、生産計画の立案から作業の手配・進捗管理・余力管理・現品管理までを一貫して統制する生産管理の中核活動です。",
   "domainId": "production",
   "registeredOn": null,
-  "href": "/guides/engineer/production-planning#process-control",
+  "href": "/guides/engineer/process-control",
   "index": {
     "field": "production",
     "theme": "planning",
@@ -20,7 +20,9 @@ export default {
     ],
     "tier": "extended",
     "level": "基礎",
-    "aliases": []
+    "aliases": [
+      "Production / Process Control"
+    ]
   },
   "related": [
     {
@@ -40,13 +42,54 @@ export default {
     }
   ],
   "quiz": {
-    "question": "予定より完了数が少ないと分かったら、最初に何を見ますか。",
+    "question": "工程管理における「生産統制」の役割として、最も適切なものはどれか？",
     "choices": [
-      "来期の売上目標だけ",
-      "工程別の計画と実績、それぞれの差",
-      "製品名の一覧だけ"
+      "作業指示の差立を行い、進捗・設備余力・現品の状況を把握して計画とのズレを是正する",
+      "一度立てた生産計画は現場の状況にかかわらず変更せず、月末にまとめて遅れを集計する",
+      "製造現場の負荷は確認せず、営業部門の希望納期だけをそのまま作業者へ伝える"
     ],
-    "answerIndex": 1,
-    "explanation": "工程管理では、計画と実績の差がどこで生じたかを確かめます。"
+    "explanation": "生産統制は差立・進捗管理・余力管理・現品管理を通じて、計画と実績のギャップを早期に是正する活動です。",
+    "answerIndex": 0
+  },
+  "secondaryDomains": [
+    "design-qa"
+  ],
+  "body": {
+    "practicalPoints": [
+      "大きく「生産計画（手順・工数・日程計画）」と「生産統制（差立・進捗管理・余力管理・現品管理）」の2本柱で機能する。",
+      "計画を作って終わりではなく、実績との差異（遅れ・仕掛増・設備負荷の偏り）を早期に捉えてリカバリーする循環が要になる。",
+      "ボトルネック工程の負荷と仕掛在庫を見える化することで、リードタイム短縮と納期遵守率向上を同時に狙える。"
+    ],
+    "dialogue": {
+      "kyu": "立派な生産計画表を月初に作っておけば、工程管理はもうバッチリだキュ？",
+      "ai": "計画はスタートラインにすぎないピヨ。現場では急な欠品や設備トラブルが起きるから、進捗・余力・現品のズレを日々つかんで手を打つ生産統制まで回してこそ工程管理ピヨ。"
+    },
+    "birdEyeTakeaway": "工程管理は「計画」と「統制（進捗・余力・現品）」を一体で回し、QCDと納期を守り抜く工場運営の司令塔。",
+    "certifications": [
+      {
+        "certId": "biz-career-production"
+      },
+      {
+        "certId": "pe-ie"
+      }
+    ],
+    "skillTree": [
+      {
+        "id": "term-006",
+        "role": "prerequisite"
+      },
+      {
+        "id": "progress-control",
+        "role": "companion"
+      },
+      {
+        "id": "mps",
+        "role": "companion"
+      },
+      {
+        "id": "jidoka",
+        "role": "next"
+      }
+    ]
   }
 };

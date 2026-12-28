@@ -68,7 +68,7 @@ export default {
         "nodes": [
           {
             "label": "顧客要求",
-            "href": "/guides/qc/how-to-set-quality-standards#顧客要求"
+            "termId": "term-001"
           }
         ]
       },
@@ -85,7 +85,7 @@ export default {
           },
           {
             "label": "要求品質",
-            "href": "/guides/engineer/qfd#required-quality"
+            "termId": "term-002"
           }
         ]
       },

@@ -2,10 +2,10 @@ export default {
   "id": "term-090",
   "title": "データ品質",
   "category": "data",
-  "summary": "判断に使うデータの正確さ、完全性、一貫性を確かめる。",
+  "summary": "データ品質は、意思決定やAI・統計分析に用いるデータが「正確性・完全性・一貫性・適時性・妥当性」などの要件をどれだけ満たしているかを表す度合いです。",
   "domainId": "data",
   "registeredOn": null,
-  "href": "/guides/engineer/data-driven#data-quality",
+  "href": "/guides/engineer/data-quality",
   "index": {
     "field": "data",
     "theme": "systems",
@@ -25,7 +25,9 @@ export default {
     ],
     "tier": "extended",
     "level": "基礎",
-    "aliases": []
+    "aliases": [
+      "Data Quality"
+    ]
   },
   "related": [
     {
@@ -45,13 +47,55 @@ export default {
     }
   ],
   "quiz": {
-    "question": "二つの拠点で同じ「不良率」の値が食い違いました。まず何を見ますか。",
+    "question": "現場のデータ活用においてデータ品質を継続的に高めるアプローチとして、最も適切なものはどれか？",
     "choices": [
-      "対象、数え方、単位、欠測と更新時刻",
-      "見た目の小数桁だけ",
-      "入力担当者の役職だけ"
+      "入力規則の統一やマスタ整備、入力時の自動チェックを導入し、データの発生源から欠損や不整合を防ぐ",
+      "データの定義や単位のズレは放置し、分析担当者が毎回勘で数値を書き換えてからグラフを作る",
+      "データの正確さよりも件数を増やすことだけを優先し、重複データもそのまま集計に含める"
     ],
-    "answerIndex": 0,
-    "explanation": "データ品質は用途で決まるので、定義や欠測を確かめずに値を比較しません。"
+    "explanation": "品質管理の「工程で作り込む」考え方と同じく、データ品質も発生源でのルール化と入力チェックが最も効率的です。",
+    "answerIndex": 0
+  },
+  "secondaryDomains": [
+    "design-qa",
+    "management"
+  ],
+  "body": {
+    "practicalPoints": [
+      "入力ミス・欠損値・単位の混在・マスタ不整合が放置されたデータでは、高度な統計手法やAIを使っても誤った結論（ゴミを入れればゴミが出る）しか得られない。",
+      "分析のたびに手作業でクレンジングするのではなく、現場の入力ルール統一・コード体系整備・自動バリデーションなど発生源での作り込みが効果的。",
+      "データの定義・更新責任者・鮮度基準を業務ルールとして明文化することで、部門横断でも同じ基準で判断できる。"
+    ],
+    "dialogue": {
+      "kyu": "とにかく大量のデータを集めてAIに食わせれば、自動で正しい答えが出るんじゃないのかキュ？",
+      "ai": "欠損だらけだったり部門ごとに定義がバラバラなデータでは、AIも間違った判断をしてしまうピヨ。まずはデータ品質を整えて「信じられる土台」を作ることが、データ活用の一番の近道ピヨ。"
+    },
+    "birdEyeTakeaway": "データ品質は正確性・完全性・一貫性・適時性を発生源から作り込み、分析やAIの信頼性を支える土台。",
+    "certifications": [
+      {
+        "certId": "pe-ie"
+      },
+      {
+        "certId": "qc-kentei"
+      }
+    ],
+    "skillTree": [
+      {
+        "id": "term-059",
+        "role": "prerequisite"
+      },
+      {
+        "id": "descriptive-vs-inferential",
+        "role": "companion"
+      },
+      {
+        "id": "term-005",
+        "role": "companion"
+      },
+      {
+        "id": "term-007",
+        "role": "next"
+      }
+    ]
   }
 };

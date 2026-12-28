@@ -4,6 +4,7 @@ import { DomainBadges } from "./DomainBadges";
 
 export function KeywordMetaBar({term}:{term:TermDetail}) {
   return <>
+  {term.parentAnchor && term.aliases[0] && <p lang="en" className="mt-1 text-sm text-[#4a6252]">{term.aliases[0]}</p>}
   {term.domainId && !!term.secondaryDomains?.length &&
     <DomainBadges domainId={term.domainId} secondaryDomains={term.secondaryDomains} />}
   <ul className={styles.bar} aria-label="工程・関連資格">

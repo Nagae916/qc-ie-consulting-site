@@ -6,6 +6,7 @@ export type KeywordBrief = {
   practicalPoints: [string, string, string];
   dialogue: { kyu: string; ai: string };
   birdEyeTakeaway: string;
+  skillTree?: { id: string; role: import("./term-hierarchy").RelationKind }[];
   certifications: { certId: CertId }[];
 };
 

@@ -103,7 +103,22 @@ def rank(documents, scores):
     return neighbors, candidates
 
 
-def generate(root, encoder=embed, *, model_id=MODEL):
+def preserve_pilot(neighbors):
+    """Keep PR #32's displayed order during the observation window only."""
+    for term, pinned in {
+        "term-011": ["term-010", "term-047", "term-013"],
+        "term-012": ["term-011", "term-010", "term-009"],
+        "term-098": ["term-001", "term-006", "cell-production"],
+    }.items():
+        original = neighbors[term]
+        if not all(target in neighbors for target in pinned):
+            raise ValueError(f"Missing pilot neighbor for {term}")
+        if original[:3] != pinned:
+            neighbors[term] = list(dict.fromkeys(pinned + original))[:6]
+            print(f"{term}: model {original} -> pilot {neighbors[term]}")
+
+
+def generate(root, encoder=embed, *, model_id=MODEL, preserve_seo_pilot=False):
     corpus = json.loads((root / "src/data/.catalog/search-corpus.json").read_text(encoding="utf-8"))
     docs = corpus["documents"]
     by_href = {doc["href"]: doc["id"] for doc in docs}
@@ -116,6 +131,8 @@ def generate(root, encoder=embed, *, model_id=MODEL):
             rendered += 1
     print(f"Supplemented catalog links with built HTML for {rendered}/{len(docs)} terms")
     neighbors, candidates = rank(docs, encoder(docs, model_id))
+    if preserve_seo_pilot:
+        preserve_pilot(neighbors)
     report = root / "reports/unlinked_similar_candidates.csv"
     report.parent.mkdir(exist_ok=True)
     with report.open("w", encoding="utf-8-sig", newline="") as out:
@@ -138,4 +155,6 @@ def generate(root, encoder=embed, *, model_id=MODEL):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=MODEL, help="SentenceTransformer ID (default: %(default)s)")
-    generate(ROOT, model_id=parser.parse_args().model)
+    parser.add_argument("--preserve-seo-pilot", action="store_true", help="Keep PR #32's top three links")
+    args = parser.parse_args()
+    generate(ROOT, model_id=args.model, preserve_seo_pilot=args.preserve_seo_pilot)
