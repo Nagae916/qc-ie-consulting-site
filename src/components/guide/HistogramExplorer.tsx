@@ -174,7 +174,7 @@ export default function HistogramExplorer() {
             max="10"
             value={binCount}
             onChange={(event) => setBinCount(Number(event.target.value))}
-            className="mt-3 w-full"
+            className="guide-input mt-3 w-full"
           />
         </label>
 
@@ -184,7 +184,7 @@ export default function HistogramExplorer() {
             type="number"
             value={lsl}
             onChange={(event) => setLsl(Number(event.target.value))}
-            className="mt-2 w-full rounded-lg border border-slate-300 p-2 text-sm"
+            className="guide-input mt-2 w-full rounded-lg border p-2 text-sm"
           />
         </label>
 
@@ -194,7 +194,7 @@ export default function HistogramExplorer() {
             type="number"
             value={usl}
             onChange={(event) => setUsl(Number(event.target.value))}
-            className="mt-2 w-full rounded-lg border border-slate-300 p-2 text-sm"
+            className="guide-input mt-2 w-full rounded-lg border p-2 text-sm"
           />
         </label>
       </div>

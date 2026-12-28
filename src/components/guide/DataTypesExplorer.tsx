@@ -147,9 +147,9 @@ export default function DataTypesExplorer() {
         </div>
 
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <h4 className="font-bold text-amber-950">注意点</h4>
-            <p className="mt-2 text-sm leading-6 text-amber-950">{selected.caution}</p>
+          <div className="rounded-lg border border-[var(--guide-rule)] bg-[#f2e8cf] p-4">
+            <h4 className="font-bold text-[var(--tm-ink)]">注意点</h4>
+            <p className="mt-2 text-sm leading-6 text-[var(--tm-sepia)]">{selected.caution}</p>
           </div>
 
           <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">

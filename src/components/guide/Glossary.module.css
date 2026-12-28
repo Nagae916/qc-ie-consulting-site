@@ -4,9 +4,9 @@
 .study :global(#関連用語) {scroll-margin-top:6rem}
 .sectionTitle {font:700 1.35rem/1.45 var(--torinome-serif);font-variant-numeric:lining-nums tabular-nums;margin:0 0 .65rem}
 .actions {display:flex;gap:.45rem;flex-wrap:wrap}
-.actions button {min-height:2.75rem;padding:.4rem .7rem;color:#194c3d;background:#fff;border:1px solid #648878;border-radius:4px}
-.actions button[aria-pressed="true"] {background:#1d4c3e;color:#fff;border-color:#1d4c3e}
-.study :is(a,button):focus-visible {outline:3px solid #aa6127;outline-offset:2px}
+.actions button {min-height:2.75rem;padding:.4rem .7rem;color:var(--tm-ink);background:var(--guide-paper);border:1px solid var(--tm-muted);border-radius:4px}
+.actions button[aria-pressed="true"] {background:var(--tm-ink);color:var(--guide-paper);border-color:var(--tm-ink)}
+.study :is(a,button):focus-visible {outline:3px solid var(--tm-sepia);outline-offset:2px}
 .study a {color:#176051;text-decoration:underline;text-underline-offset:.16em}
 .related {list-style:none;padding:0;margin:0}
 .related li {padding:.65rem 0;border-bottom:1px solid #dae4dd}

@@ -119,7 +119,7 @@ export default function DescriptiveStatsExplorer() {
         <textarea
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          className="mt-2 min-h-24 w-full rounded-xl border border-slate-300 p-3 text-sm leading-6 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          className="guide-input mt-2 min-h-24 w-full rounded-lg border p-3 text-sm leading-6"
           placeholder="例：49, 50, 50, 51, 50, 40, 45, 55, 60"
         />
       </label>
@@ -221,7 +221,7 @@ export default function DescriptiveStatsExplorer() {
           </div>
         </>
       ) : (
-        <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">有効な数値をカンマ区切りで入力してください。</p>
+        <p className="mt-4 rounded-lg bg-[#f2e8cf] p-4 text-sm text-[var(--tm-sepia)]">有効な数値をカンマ区切りで入力してください。</p>
       )}
     </section>
   );

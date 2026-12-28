@@ -129,7 +129,7 @@ export default function ANCOVAAdjustmentExplorer() {
         <SummaryCard title="未調整比較" value={scenario.unadjustedDiff} body="群ごとの単純平均差を見ます。" />
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-base font-bold text-slate-900">共変量とアウトカム</h3>
-          <svg viewBox="0 0 320 220" role="img" aria-label="共変量とアウトカムの散布図" className="mt-3 h-56 w-full rounded-lg bg-white">
+          <svg viewBox="0 0 320 220" role="img" aria-label="共変量とアウトカムの散布図" className="mt-3 h-56 w-full bg-transparent">
             <line x1="36" y1="188" x2="300" y2="188" stroke="#cbd5e1" strokeWidth="2" />
             <line x1="36" y1="20" x2="36" y2="188" stroke="#cbd5e1" strokeWidth="2" />
             <text x="160" y="212" textAnchor="middle" className="fill-slate-500 text-[11px]">baseline</text>
@@ -158,7 +158,7 @@ export default function ANCOVAAdjustmentExplorer() {
         <InfoCard title="共変量とアウトカムの関係" body={scenario.relation} />
       </div>
 
-      <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+      <div className="mt-5 rounded-lg border border-[var(--guide-rule)] bg-[#f2e8cf] p-4 text-sm leading-7 text-[var(--tm-sepia)]">
         <p className="font-bold">この教材で理解すること</p>
         <p className="mt-1">{scenario.message}</p>
       </div>
