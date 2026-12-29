@@ -1,4 +1,4 @@
-import type { KeywordBrief } from "@/data/keyword-platform";
+import type { KeywordSupplement } from "@/data/keyword-platform";
 import { LessonMascot } from "./LessonMascot";
 import { LessonText } from "./LessonText";
 import styles from "./BriefContent.module.css";
@@ -11,9 +11,9 @@ function DialogueLine({ text }: { text: string }) {
   </>;
 }
 
-export default function BriefContent({ brief, summary }: { brief: KeywordBrief; summary: string }) {
+export default function BriefContent({ brief, summary }: { brief: KeywordSupplement; summary?: string }) {
   return <div className={styles.brief}>
-    <p><LessonText text={summary} /></p>
+    {summary !== undefined && <p><LessonText text={summary} /></p>}
     <h2>実務でのポイント</h2>
     <ol>
       {brief.practicalPoints.map(point => <li key={point}><LessonText text={point} /></li>)}

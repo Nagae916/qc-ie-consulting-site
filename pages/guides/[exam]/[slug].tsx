@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { LearningArticleHeader } from "@/components/guide/EditorialLearning";
 import editorial from "@/components/guide/EditorialLearning.module.css";
 import { buildPeAnswerReviews } from "@/lib/pe-answer-reviews";
-import type { KeywordBrief } from "@/data/keyword-platform";
+import type { KeywordBrief, KeywordSupplement } from "@/data/keyword-platform";
 import termStyle from "@/components/guide/TermGuide.module.css";
 import { themes, indexHref, displayTerm, termCategories, themeTags, glossaryIndexHref, type TermDetail, type TermIndexItem } from "@/data/term-hierarchy";
 import { termLocationFragment, useTermReturnFocus } from "@/components/guide/useTermReturnFocus";
@@ -203,6 +203,7 @@ export const getStaticProps: GetStaticProps<{
   mdxCode: string | null;
   html: string | null;
   brief?: KeywordBrief;
+  supplement?: KeywordSupplement;
   publishedYmd: string;
   updatedYmd: string;
   termIndex?: TermIndexItem[];
@@ -318,6 +319,7 @@ export const getStaticProps: GetStaticProps<{
   const review = buildTermReview(pathname, primary?.term);
   const indexProps = isIndex ? {termIndex:buildTermIndex()} : pageTerms.length ? {pageTerms} : {};
   return { props: { ...indexProps, ...lessonProps, ...peProps, ...practiceProps, ...(review ? { review } : {}), ...(doeSteps ? { doeSteps } : {}), ...(caseLinks.length ? { caseLinks } : {}), ...(reviewSeries ? { reviewSeries } : {}), guide:pageGuide, exam: examParam, mdxCode, html, publishedYmd, updatedYmd, relatedKnowledge,
+    ...(primary?.supplement ? { supplement: primary.supplement } : {}),
     ...(guideNotes.length ? {guideNotes} : {}) }, revalidate: 60 };
 };
 
@@ -327,6 +329,7 @@ export default function GuidePage({
   mdxCode,
   html,
   brief,
+  supplement,
   publishedYmd,
   updatedYmd,
   relatedKnowledge,
@@ -572,6 +575,7 @@ export default function GuidePage({
         </>}
         {brief ? <BriefContent brief={brief} summary={description} />
           : mdxCode ? <MDX components={components} /> : <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />}
+        {supplement && <BriefContent brief={supplement} />}
       </article>
 
       {url === "/guides/qc/reliability" && <ReliabilityDialogue />}

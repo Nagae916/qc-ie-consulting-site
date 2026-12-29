@@ -1,11 +1,14 @@
 import type { TermQuiz } from "./term-hierarchy";
 export type CertId = keyof typeof import("./certifications.json");
 
-// A standalone glossary entry with a single exchange, without a full lesson.
-export type KeywordBrief = {
+export type KeywordSupplement = {
   practicalPoints: [string, string, string];
   dialogue: { kyu: string; ai: string };
   birdEyeTakeaway: string;
+};
+
+// A standalone glossary entry with a single exchange, without a full lesson.
+export type KeywordBrief = KeywordSupplement & {
   skillTree?: { id: string; role: import("./term-hierarchy").RelationKind }[];
   certifications: { certId: CertId }[];
 };

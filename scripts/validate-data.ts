@@ -3,12 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import type { RelatedNote } from "../src/lib/related-notes";
-import type {KeywordBrief, KeywordPlatform} from "../src/data/keyword-platform";
+import type {KeywordBrief, KeywordPlatform, KeywordSupplement} from "../src/data/keyword-platform";
 import type {KeywordJourney} from "../src/data/keyword-journey";
 import type {KeywordSummary} from "../src/data/keywords-summary";
 import type {TermRow, TermQuiz, RelationKind} from "../src/data/term-hierarchy";
 
-type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omit<TermRow,"termId"|"label"|"category"|"href"|"domainId">; body?:string | KeywordBrief;featuredOnMap?:boolean;
+type Source = KeywordSummary & {number?:number; unified_group?:string; index:Omit<TermRow,"termId"|"label"|"category"|"href"|"domainId">; body?:string | KeywordBrief; supplement?:KeywordSupplement;featuredOnMap?:boolean;
   relatedNotes?:RelatedNote[];
   related:{id:string;role:RelationKind;reason:string}[];quiz?:TermQuiz;platform?:KeywordPlatform;externalLinks?:{note?:string;sns?:string}};
 const dir="src/data/guides", out="src/data/.catalog";
@@ -290,6 +290,12 @@ function validatePlatform(p: KeywordPlatform, id: string, recordsById: ReadonlyM
   for(const target of targets) assert.ok(target!==id && recordsById.has(target),at+".related: invalid target "+target);
 }
 const allowed=(arr:string[],options:string[],min:number,max:number)=>Array.isArray(arr)&&arr.length>=min&&arr.length<=max&&new Set(arr).size===arr.length&&arr.every(x=>options.includes(x));
+function validateSupplement(b: KeywordSupplement, file: string) {
+  texts(b.practicalPoints, 3, 3, file + ".practicalPoints");
+  shape(b.dialogue, "kyu ai", file + ".dialogue");
+  texts([b.dialogue.kyu, b.dialogue.ai, b.birdEyeTakeaway], 3, 3, file);
+}
+
 const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().map(file=>{
   // Treat agent contributions as data, never execute imports or expressions during validation.
   const m=/^export default ([\s\S]+);\s*$/.exec(fs.readFileSync(path.join(dir,file),"utf8"));
@@ -309,6 +315,11 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
   assert.ok(/^\/guides\/(qc|engineer|stat)\/[a-z0-9-]+(?:#[^\s?#/]+)?$/u.test(r.href),file+": invalid destination");
   assert.ok(allowed(r.index.themeTags,["qms","methods","planning","logistics","economics","digital","risk","sustainability"],1,3)&&allowed(r.index.processTags,["plan","design","ship","service"],1,4),file+": invalid tags");
   assert.ok(["core100","extended"].includes(r.index.tier)&&["入門","基礎","応用"].includes(r.index.level)&&Array.isArray(r.index.aliases)&&r.index.aliases.every(checkText),file+": invalid index metadata");
+  if (r.supplement !== undefined) {
+    assert.ok(!r.platform && r.body === undefined && r.quiz, file + ": supplement requires an MDX term with a quiz");
+    shape(r.supplement, "practicalPoints dialogue birdEyeTakeaway", file + ".supplement");
+    validateSupplement(r.supplement, file + ".supplement");
+  }
   if (r.body !== undefined) {
     const promoted = promotions[r.id];
     if (promoted) assert.equal(r.href, promoted.href, file + ": promoted keyword URL");
@@ -318,9 +329,7 @@ const records:Source[]=fs.readdirSync(dir).filter(p=>p.endsWith(".ts")).sort().m
       const b = r.body;
       assert.ok(!r.platform && r.quiz, file + ": brief requires its own quiz");
       shape(b, "practicalPoints dialogue birdEyeTakeaway certifications skillTree", file);
-      texts(b.practicalPoints, 3, 3, file + ".practicalPoints");
-      shape(b.dialogue, "kyu ai", file + ".dialogue");
-      texts([b.dialogue.kyu, b.dialogue.ai, b.birdEyeTakeaway], 3, 3, file);
+      validateSupplement(b, file);
       for (const ref of b.certifications) assert.ok(Object.hasOwn(certifications, ref.certId), file + ": unknown certification");
       platformQuiz(r.quiz, file + ".quiz");
     }

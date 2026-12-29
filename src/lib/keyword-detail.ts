@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { keywordsSummary, indexRows } from "@/data/keywords-summary";
 import { displayTerm, type RelationKind, type TermDetail, type TermQuiz } from "@/data/term-hierarchy";
-import type { KeywordBrief, KeywordPlatform } from "@/data/keyword-platform";
+import type { KeywordBrief, KeywordPlatform, KeywordSupplement } from "@/data/keyword-platform";
 
 import promotions from "@/data/term-promotions.json";
 import domainChapters from "@/data/domain-chapters.json";
@@ -16,6 +16,7 @@ import { NOTE_PROFILE_URL } from "@/data/social";
 type Lesson = {
   relatedNotes?: RelatedNote[];
   related: {id:string;role:RelationKind;reason:string}[];
+  supplement?:KeywordSupplement;
   quiz?:TermQuiz; externalLinks?:{note?:string;sns?:string}; body?:string | KeywordBrief; platform?:KeywordPlatform;
 };
 const byId = new Map(keywordsSummary.map(term=>[term.id,term]));
@@ -104,6 +105,6 @@ export async function pageLessons(pathname:string) {
       prerequisites:linksFor(p.related.prerequisites),
       extensions:linksFor(p.related.extensions),
     }} : null;
-    return {term,body:lesson.body,lessonPage,journey};
+    return {term,body:lesson.body,supplement:lesson.supplement,lessonPage,journey};
   }));
 }
