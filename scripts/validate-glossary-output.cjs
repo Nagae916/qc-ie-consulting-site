@@ -97,6 +97,19 @@ async function main() {
     if (!props.has(pathname)) props.set(pathname, JSON.parse(fs.readFileSync(pathFor(pathname, '.json'), 'utf8')).pageProps);
     const term = props.get(pathname).pageTerms.find(row => row.termId === id);
     assert.equal(term?.href, href, id);
+    const { supplement, mdxCode } = props.get(pathname);
+    if (supplement) {
+      assert.ok(mdxCode && term.quiz, id + ': MDX and quiz required alongside supplement');
+      const article = html.get(pathname).match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
+      assert.ok(article, id + ': missing MDX article');
+      const rendered = parseHtml(article);
+      const textOf = node => node.value ?? (node.childNodes ?? []).map(textOf).join('');
+      const content = textOf(rendered);
+      const { dialogue, birdEyeTakeaway, practicalPoints } = supplement;
+      for (const text of [dialogue.kyu, dialogue.ai, birdEyeTakeaway, ...practicalPoints]) {
+        assert.ok(content.includes(text), id + ': missing supplement text');
+      }
+    }
     const lesson=props.get(pathname).lessonPage?.lesson;
     const journey=props.get(pathname).lessonPage?.journey;
     if (id === 'term-086') assert.ok(lesson && journey, 'resilience lesson must be on the learning path');
