@@ -39,17 +39,23 @@ function links(entry) {
 
 const latest = (a, b) => b.publishDate.localeCompare(a.publishDate);
 const notes = read("data/field-notes.json").map(note => {
-  const { id, title, body, publishDate, tags } = note;
+  const { id, title, body, publishDate, tags, relatedLinks = [] } = note;
   assert.ok(/^[a-z0-9-]+$/.test(id) && !ids.has(id), "Invalid or duplicate field note: " + id);
   ids.add(id);
   assert.ok(Array.isArray(tags) && tags.every(tag => typeof tag === "string"));
+  assert.ok(Array.isArray(relatedLinks), "Invalid relatedLinks: " + id);
+  for (const link of relatedLinks) {
+    assert.ok(typeof link?.label === "string" && link.label.trim(), "Missing link label: " + id);
+    assert.ok(typeof link.href === "string" && /^\/(?!\/)[^\s\\?#]+$/.test(link.href),
+      "Expected an internal page path: " + id);
+  }
   // The three original notes are intentionally shorter than the editorial minimum.
   const minimum = ["capability", "buffer", "design-review"].includes(id) ? 1 : 100;
   assert.ok([...body.trim()].length >= minimum, "Invalid note length: " + id);
   for (const paragraph of body.split(/\r?\n\r?\n/)) {
     assert.ok(paragraph.trim() && [...paragraph].length <= 250, "Invalid paragraph length: " + id);
   }
-  return { id, title, body, publishDate, terms: links(note) };
+  return { id, title, body, publishDate, tags, relatedLinks, terms: links(note) };
 }).filter(note => note.publishDate <= today).sort(latest);
 
 assert.ok(Number.isInteger(homeItems) && Number.isInteger(maxItems) && homeItems > 0 && homeItems <= maxItems);

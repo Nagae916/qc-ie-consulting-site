@@ -38,7 +38,7 @@ noteとトリノメを接続するときは、読者にとって次の理解ま�
 
 ## 6. トリノメ日記と業界ニュース
 
-- `data/field-notes.json` に経営工学を中心に仕事やプライベートを綴る日記（100〜250字、提供済み初回3件は原文優先）を登録する。関連語には `src/data/guides` のIDを使う。予約分は `publishDate`（日本時間）以降の最初のビルドで掲載する。リポジトリ自体には予約原稿も入るため機密情報は含めない。
+- `data/field-notes.json` に経営工学を中心に仕事やプライベートを綴る日記（本文100字以上・各段落250字以内、初回3件は下限の対象外）を登録する。`tags` は一覧と詳細に表示する。関連語には `src/data/guides` のIDを使い、他の日記・ガイド等には任意の `relatedLinks`（`label` とサイト内の `href` の配列）を使う。予約分は `publishDate`（日本時間）以降の最初のビルドで掲載する。リポジトリ自体には予約原稿も入るため機密情報は含めない。
 - `data/news-config.json` の feeds にHTTPSのRSS/Atom URLを指定し、検索型は query、媒体名の指定には source を使う。excludeWords は見出しの除外語、maxAgeDays は取得対象の日数、maxItems と homeItems は一覧・トップの表示上限。外部記事には見出し・媒体名・日付・配信元提供リンクと関連用語のみを表示する。
 - `npm run validate:data` で用語台帳と公開対象を生成し、`node scripts/fetch-industry-news.mjs` でニュースを更新する。取得失敗時は前回分を維持する。`data/published-note-ids.json` は定期処理の差分判定用で、手編集しない。
 

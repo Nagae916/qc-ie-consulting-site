@@ -3,9 +3,16 @@ import styles from "./FieldUpdates.module.css";
 
 type Entry = { title: string; publishDate: string; terms: { title: string; href: string }[] };
 type Updates = {
-  notes: { id: string; title: string; publishDate: string }[];
+  notes: { id: string; title: string; publishDate: string; tags?: string[] }[];
   news: (Entry & { source: string; url: string })[];
 };
+
+export function DiaryTags({ tags }: { tags: string[] }) {
+  if (!tags.length) return null;
+  return <span className={styles.tags}>
+    {tags.map(tag => <span key={tag}>{tag}</span>)}
+  </span>;
+}
 
 export function Terms({ terms }: Pick<Entry, "terms">) {
   if (!terms.length) return null;
@@ -22,7 +29,7 @@ export function FieldUpdates({ notes, news, archive = false }: Updates & { archi
     <ul>{notes.map(note => <li key={note.id} id={"note-" + note.id}>
       <Link className={styles.diary} href={"/notes/" + note.id} prefetch={false}>
         <time dateTime={note.publishDate}>{note.publishDate}</time>
-        <span>{note.title}</span>
+        <span>{note.title}{archive && note.tags && <DiaryTags tags={note.tags} />}</span>
       </Link>
     </li>)}</ul>
     {!archive && <Link className={styles.more} href="/notes">すべての日記を見る →</Link>}
