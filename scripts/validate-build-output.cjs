@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { isDeepStrictEqual } = require('node:util');
 const path = require('path');
 const { parse } = require('parse5');
 
@@ -68,9 +69,20 @@ function main() {
   const published = readJson('data/field-notes.json').filter(note => note.publishDate <= today)
     .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
   if (routes.length !== EXPECTED_PRERENDER_ROUTES + published.length) failures.push(`prerenderRoutes=${routes.length}`);
-  for (const {id, body} of published) {
-    if (!routes.includes('/notes/' + id) || readJson('.next/server/pages/notes/' + id + '.json').pageProps.note.body !== body) {
-      failures.push('missing or incorrect diary entry: ' + id);
+  for (const [i, { id, title, publishDate, tags, body, relatedLinks = [] }] of published.entries()) {
+    const route = '/notes/' + id;
+    if (!routes.includes(route)) {
+      failures.push('missing diary entry: ' + id);
+      continue;
+    }
+    const note = readJson('.next/server/pages' + route + '.json').pageProps.note;
+    if (note.body !== body || note.title !== title || note.publishDate !== publishDate ||
+        !isDeepStrictEqual(note.tags, tags) || !isDeepStrictEqual(note.relatedLinks, relatedLinks) ||
+        !isDeepStrictEqual(archive.notes[i], { id, title, publishDate, tags })) {
+      failures.push('incorrect diary entry: ' + id);
+    }
+    for (const { href } of [...note.terms, ...note.relatedLinks]) {
+      if (!routes.includes(href)) failures.push(`missing diary link: ${route} -> ${href}`);
     }
   }
   const noteIds = entries => entries.map(note => note.id).join(',');

@@ -3,7 +3,8 @@ import { SiteMeta } from "@/components/site/SiteMeta";
 import updates from "@/data/.catalog/updates.json";
 
 export function getStaticProps() {
-  return { props: { news: updates.news, notes: updates.notes.map(({ id, title, publishDate }) => ({ id, title, publishDate })) } };
+  const notes = updates.notes.map(({ id, title, publishDate, tags }) => ({ id, title, publishDate, tags }));
+  return { props: { news: updates.news, notes } };
 }
 
 export default function NotesPage(props: ReturnType<typeof getStaticProps>["props"]) {
